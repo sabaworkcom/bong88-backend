@@ -1,0 +1,3178 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <title>201703_Integrate_Licensee_Bonus_System</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+  <meta name="description" content="Redmine">
+  <meta name="keywords" content="issue,bug,tracker">
+  <meta name="csrf-param" content="authenticity_token">
+  <meta name="csrf-token"
+    content="6VGqJ1DwTdNlPFfWjbVHp3cM8z2L3QlWaqr+CAtMGHlPI9swJCBiWra6pk19aSlTqL+fGuMHLTiFFubgsCN0ZQ==">
+  <link rel="shortcut icon" href="https://nexdev.net/favicon.ico">
+  <link rel="stylesheet" media="all" href="../assets/jquery-ui-1.11.0.css">
+  <link rel="stylesheet" media="all" href="../assets/application.css">
+  <link rel="stylesheet" media="all" href="../assets/responsive.css">
+
+  <script src="../assets/jquery-1.11.1-ui-1.11.0-ujs-3.1.4.js"></script>
+  <script src="../assets/application.js"></script>
+  <script src="../assets/responsive.js"></script>
+  <script>
+    //<![CDATA[
+    $(window).load(function () { warnLeavingUnsaved('The current page contains unsaved text that will be lost if you leave this page.'); });
+    //]]>
+  </script>
+  <script src="../assets/theme.js"></script>
+
+  <link rel="stylesheet" media="screen" href="../assets/hint.css">
+  <link rel="stylesheet" media="screen" href="../assets/a_common_styles.css">
+  <link rel="stylesheet" media="screen" href="../assets/rmp_settings.css">
+  <script src="../assets/utils.js"></script>
+
+
+
+
+
+
+  <script src="../assets/select2.js"></script>
+  <link rel="stylesheet" media="screen" href="../assets/select2.css">
+  <script src="../assets/a_common_libs.js"></script>
+  <script src="../assets/select2_extentions.js"></script>
+
+
+
+
+
+
+  <script type="text/javascript">
+    RMPlus.Utils = (function (my) {
+      var my = my || {};
+
+      my.combobox_placeholder = 'Please, enter or select data';
+      my.combobox_404 = '404 error, URL not found';
+      my.combobox_error = 'Server error, please try again later';
+      my.relative_url_root = '';
+      my.redmine_version = '3.3.3.stable';
+      my.mobile = false
+
+      my.locale = {
+        clearButton: 'Clear',
+        closeButton: 'Close',
+        monthNames: ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"],
+        quarterNames: ["I qr.", "II qr.", "III qr.", "IV qr."]
+      };
+
+      return my;
+    })(RMPlus.Utils || {});
+  </script>
+
+
+
+
+  <script src="../assets/layout_enhance.js"></script>
+  <link rel="stylesheet" media="screen" href="../assets/layout_enhance.css">
+  <link rel="stylesheet" media="screen" href="../assets/redmine_agile.css">
+  <link rel="stylesheet" media="screen" href="../assets/redmine_dmsf.css">
+  <link rel="stylesheet" media="screen" href="../assets/select2.min.css">
+  <script src="../assets/select2.min.js"></script>
+  <script src="../assets/redmine_dmsf.js"></script>
+  <script src="../assets/attachments_dmsf.js"></script>
+  <link rel="stylesheet" media="screen" href="../assets/vs.css">
+  <link rel="stylesheet" media="screen" href="../assets/fixes.css">
+  <script src="../assets/highlight.pack.min.js"></script>
+  <script src="../assets/loader.js"></script>
+  <script src="../assets/issue-history-tabs.js"></script>
+  <link rel="stylesheet" media="screen" href="../assets/issue_templates.css">
+  <link rel="stylesheet" media="screen" href="../assets/questions.css">
+  <link rel="stylesheet" media="screen" href="../assets/spent_time_query.css">
+  <script src="../assets/slides.js"></script>
+  <link rel="stylesheet" media="screen" href="../assets/style.css">
+  <link rel="stylesheet" media="all" href="../assets/sidebar_hide.css">
+  <script src="../assets/sidebar_hide.js"></script>
+  <link rel="stylesheet" media="all" href="../assets/jquery.Jcrop-0.9.12.min.css">
+  <link rel="stylesheet" media="all" href="../assets/clipboard_image_paste.css">
+  <script src="../assets/jcrop-0.9.12-p1.min.js"></script>
+  <script src="../assets/clipboard_image_paste.js"></script>
+  <script type="text/javascript">
+    var j$cbp = $;
+  </script>
+  <script src="../assets/checklists.js"></script>
+  <link rel="stylesheet" media="screen" href="../assets/checklists.css">
+  <link rel="stylesheet" media="screen" href="../assets/redmine_people.css">
+  <script src="../assets/people_select2.js"></script>
+  <!-- page specific tags -->
+  <script src="../assets/attachments.js"></script>
+  <link rel="stylesheet" media="screen" href="../assets/redmine_tags.css">
+  <script src="../assets/redmine_tags.js"></script>
+  <script src="../assets/select2(1).js"></script>
+  <link rel="stylesheet" media="screen" href="../assets/select2(1).css">
+  <script src="../assets/select2_helpers.js"></script>
+</head>
+
+<body class="theme-A1 project-nap-accounting-report controller-wiki action-show">
+
+  <div id="wrapper">
+
+    <div class="flyout-menu js-flyout-menu">
+
+
+      <div class="flyout-menu__search">
+        <form action="https://nexdev.net/projects/nap-accounting-report/search" accept-charset="UTF-8" method="get">
+          <input name="utf8" type="hidden" value="✓">
+          <input type="hidden" name="wiki_pages" value="1">
+          <label class="search-magnifier search-magnifier--flyout" for="flyout-search">⚲</label>
+          <input type="text" name="q" id="flyout-search" class="small js-search-input" placeholder="Search">
+        </form>
+      </div>
+
+      <div class="flyout-menu__avatar ">
+        <a href="https://nexdev.net/users/17"><img default="default" rating="PG" alt="" title="" class="gravatar"
+            ssl="false" width="80" height="80" src="../assets/ronny.nguyen.jpg"></a>
+        <a href="https://nexdev.net/people/17">ronny.nguyen</a>
+      </div>
+
+      <h3>Project</h3>
+      <span class="js-project-menu"></span>
+
+      <h3>General</h3>
+      <span class="js-general-menu"></span>
+
+      <span class="js-sidebar flyout-menu__sidebar"></span>
+
+      <h3>Profile</h3>
+      <span class="js-profile-menu"></span>
+
+    </div>
+
+    <div id="wrapper2">
+      <div id="wrapper3">
+        <div id="top-menu" style="visibility: visible;">
+          <div id="account">
+            <ul class="dropit">
+              <li><a class="my-account" href="https://nexdev.net/my/account">My account</a></li>
+              <li><a class="logout" rel="nofollow" data-method="post" href="https://nexdev.net/logout">Sign out</a></li>
+            </ul>
+          </div>
+          <div id="loggedas"><img id="toggle_img" src="../assets/navigation-up.png"
+              style="     position: absolute;     z-index: 99999;     right: 310px;     top: -3px;     width: 30px;     cursor: pointer 	">Logged
+            in as <a href="https://nexdev.net/people/17">ronny.nguyen</a></div>
+          <ul class="dropit">
+            <li><a class="home" href="https://nexdev.net/welcome">Home</a></li>
+            <li><a class="my-page" href="https://nexdev.net/my/page">My page</a></li>
+            <li><a class="projects" href="https://nexdev.net/projects">Projects</a></li>
+            <li class="dropit-trigger"><a class="custom-queries-menu"
+                href="https://nexdev.net/projects/nap-accounting-report/wiki/House_Win_Loss_by_Products#">Custom queries
+                ▽</a>
+              <ul class="queries dropit-submenu dropit" style="display: none;">
+                <li><a class="query" href="https://nexdev.net/issues?query_id=742">All hotfixes_LastMonth</a></li>
+                <li><a class="query" href="https://nexdev.net/issues?query_id=138">All Projects - Deployment Tickets</a>
+                </li>
+                <li><a class="query" href="https://nexdev.net/issues?query_id=777">Alpha, NAP, ExtNAP: Closed Features
+                    &amp; Hotfixes last week</a></li>
+                <li><a class="query" href="https://nexdev.net/issues?query_id=774">Alpha, NAP, ExtNAP: Open Features
+                    &amp; Hotfix - Other PMs</a></li>
+                <li><a class="query" href="https://nexdev.net/issues?query_id=1501">Alpha, NAP, ExtNAP: Release in the
+                    next 30 days</a></li>
+                <li><a class="query" href="https://nexdev.net/issues?query_id=776">Alpha, NAP, ExtNAP: Release Plan in a
+                    month</a></li>
+                <li><a class="query" href="https://nexdev.net/issues?query_id=1833">Audit: Orphaned Trackers</a></li>
+                <li><a class="query" href="https://nexdev.net/issues?query_id=1613">Ben Deploying Schedule</a></li>
+                <li><a class="query" href="https://nexdev.net/issues?query_id=1854">BU Assignment</a></li>
+                <li><a class="query" href="https://nexdev.net/issues?query_id=809">Bug, Hotfix are Wont Fix or Fixed
+                    Later</a></li>
+                <li><a class="query" href="https://nexdev.net/issues?query_id=822">Business Request - Last 30 Days</a>
+                </li>
+                <li><a class="query" href="https://nexdev.net/issues?query_id=824">Business Request: Open Features</a>
+                </li>
+                <li><a class="query" href="https://nexdev.net/issues?query_id=1614">Candy - Deploying Schedule</a></li>
+                <li><a class="query" href="https://nexdev.net/issues?query_id=1498">Candy's Reports</a></li>
+                <li><a class="query" href="https://nexdev.net/issues?query_id=817">CSD Request - Last 30 days Report</a>
+                </li>
+                <li><a class="query" href="https://nexdev.net/issues?query_id=803">CSD Request - Open Issues</a></li>
+                <li><a class="query" href="https://nexdev.net/issues?query_id=858">Design Team - Open Tasks</a></li>
+                <li><a class="query" href="https://nexdev.net/issues?query_id=44">Group By Projects</a></li>
+                <li><a class="query" href="https://nexdev.net/issues?query_id=631">Hotfix - Updated Last Week</a></li>
+                <li><a class="query" href="https://nexdev.net/issues?query_id=812">Hotfix for Alpha, NAP, ExtNAP</a>
+                </li>
+                <li><a class="query" href="https://nexdev.net/issues?query_id=732">Incidents_LastMonth</a></li>
+                <li><a class="query" href="https://nexdev.net/issues?query_id=863">Iris Team - Open Tasks</a></li>
+                <li><a class="query" href="https://nexdev.net/issues?query_id=1679">Julien - Upcoming Release</a></li>
+                <li><a class="query" href="https://nexdev.net/issues?query_id=1391">Monthly - Feature/Hotfix/Support -
+                    Data Epic</a></li>
+                <li><a class="query" href="https://nexdev.net/issues?query_id=902">NSD - Open Features</a></li>
+                <li><a class="query" href="https://nexdev.net/issues?query_id=859">Olympus Team - Open Tasks</a></li>
+                <li><a class="query" href="https://nexdev.net/issues?query_id=804">OPS Request - Open Issues</a></li>
+                <li><a class="query" href="https://nexdev.net/issues?query_id=1853">Orphaned Trackers</a></li>
+                <li><a class="query" href="https://nexdev.net/issues?query_id=1738">Pioneers - Task Management by
+                    Assignee</a></li>
+                <li><a class="query" href="https://nexdev.net/issues?query_id=1739">Pioneers Task Management by
+                    Project</a></li>
+                <li><a class="query" href="https://nexdev.net/issues?query_id=1845">Pioneers – BU Assignment Review</a>
+                </li>
+                <li><a class="query" href="https://nexdev.net/issues?query_id=1021">PMO - Open Features without Release
+                    Date</a></li>
+                <li><a class="query" href="https://nexdev.net/issues?query_id=802">Request list - Group by Department
+                    (CSD, OPS, Finance, etc.)</a></li>
+                <li><a class="query" href="https://nexdev.net/issues?query_id=1865">Sprint Meeting</a></li>
+                <li><a class="query" href="https://nexdev.net/issues?query_id=1360">Task Management</a></li>
+                <li><a class="query" href="https://nexdev.net/issues?query_id=1798">Weekly Report</a></li>
+              </ul>
+            </li>
+            <li class="dropit-trigger"><a class="my-queries-menu"
+                href="https://nexdev.net/projects/nap-accounting-report/wiki/House_Win_Loss_by_Products#">My queries
+                ▽</a>
+              <ul class="queries dropit-submenu dropit" style="display: none;">
+                <li><a class="query" href="https://nexdev.net/issues?query_id=193">My Features</a></li>
+                <li><a class="query" href="https://nexdev.net/issues?query_id=1364">Wabi Sabi Query</a></li>
+              </ul>
+            </li>
+            <li><a class="people" href="https://nexdev.net/people">People</a></li>
+            <li class="dropit-trigger"><a class="spent-time-query"
+                href="https://nexdev.net/projects/House_Win_Loss_by_Products/spent_time_query">Spent time queries ▽</a>
+              <ul class="dropit-submenu dropit" style="display: none;">
+                <li><a
+                    href="https://nexdev.net/time_entries?utf8=%E2%9C%93&amp;f[]=spent_on&amp;op[spent_on]=%3Et-&amp;v[spent_on][]=14&amp;f[]=&amp;c[]=project&amp;c[]=spent_on&amp;c[]=user&amp;c[]=activity&amp;c[]=issue&amp;c[]=comments&amp;c[]=hours&amp;query[group_by]=project&amp;v[query]=last%202%20weeks%20spent%20time%20group%20by%20project">
+                    Last 2 weeks spent time group by project
+                  </a></li>
+                <li><a
+                    href="https://nexdev.net/time_entries?utf8=%E2%9C%93&amp;f[]=spent_on&amp;op[spent_on]=w&amp;f[]=user_id&amp;op[user_id]==&amp;v[user_id][]=me&amp;f[]=&amp;c[]=project&amp;c[]=spent_on&amp;c[]=user&amp;c[]=activity&amp;c[]=issue&amp;c[]=comments&amp;c[]=hours&amp;query[group_by]=user&amp;v[query]=Candy%20Spenttime">
+                    Your spent time this week
+                  </a></li>
+                <li><a
+                    href="https://nexdev.net/time_entries?f[]=spent_on&amp;op[spent_on]=m&amp;f[]=user_id&amp;op[user_id]==&amp;v[user_id][]=me&amp;f[]=&amp;c[]=project&amp;c[]=spent_on&amp;c[]=user&amp;c[]=activity&amp;c[]=issue&amp;c[]=comments&amp;c[]=hours&amp;query[group_by]=spent_on&amp;v[query]=Your%20spent%20time%20this%20month">
+                    Your spent time this month
+                  </a></li>
+                <li><a
+                    href="https://nexdev.net/time_entries?f[]=spent_on&amp;op[spent_on]=lm&amp;f[]=user_id&amp;op[user_id]==&amp;v[user_id][]=me&amp;f[]=&amp;c[]=project&amp;c[]=spent_on&amp;c[]=user&amp;c[]=activity&amp;c[]=issue&amp;c[]=comments&amp;c[]=hours&amp;query[group_by]=spent_on&amp;v[query]=Your%20spent%20time%20last%20month">
+                    Your spent time last month
+                  </a></li>
+                <li><a
+                    href="https://nexdev.net/time_entries/report?criteria[]=user&amp;f[]=spent_on&amp;op[spent_on]=lm&amp;f[]=user_id&amp;op[user_id]=*&amp;f[]=&amp;c[]=project&amp;c[]=spent_on&amp;c[]=user&amp;c[]=activity&amp;c[]=issue&amp;c[]=comments&amp;c[]=hours&amp;query[group_by]=&amp;columns=day&amp;criteria[]=&amp;v[query]=Spent%20Time%20of%20All">
+                    Spent Time of All
+                  </a></li>
+              </ul>
+            </li>
+            <li><a class="WorkLoad" href="https://nexdev.net/work_load/show">Workload</a></li>
+            <li><a class="questions" href="https://nexdev.net/questions">Help &amp; Support</a></li>
+          </ul>
+        </div>
+
+        <div id="header">
+
+          <a href="https://nexdev.net/projects/nap-accounting-report/wiki/House_Win_Loss_by_Products#"
+            class="mobile-toggle-button js-flyout-menu-toggle-button"></a>
+
+          <div id="main-menu" class="tabs">
+            <ul>
+              <li><a class="overview" href="https://nexdev.net/projects/nap-accounting-report">Overview</a></li>
+              <li><a class="activity" href="https://nexdev.net/projects/nap-accounting-report/activity">Activity</a>
+              </li>
+              <li><a class="s2b-lists"
+                  href="https://nexdev.net/lists/index?project_id=nap-accounting-report">Taskboard</a></li>
+              <li><a class="roadmap" href="https://nexdev.net/projects/nap-accounting-report/roadmap">Roadmap</a></li>
+              <li><a class="issues" href="https://nexdev.net/projects/nap-accounting-report/issues">Issues</a></li>
+              <li><a accesskey="7" class="new-issue"
+                  href="https://nexdev.net/projects/nap-accounting-report/issues/new">New issue</a></li>
+              <li><a class="gantt" href="https://nexdev.net/projects/nap-accounting-report/issues/gantt">Gantt</a></li>
+              <li><a class="agile" href="https://nexdev.net/projects/nap-accounting-report/agile/board">Agile</a></li>
+              <li><a class="agile-backlog"
+                  href="https://nexdev.net/projects/nap-accounting-report/agile_versions">Backlog</a></li>
+              <li><a class="calendar"
+                  href="https://nexdev.net/projects/nap-accounting-report/issues/calendar">Calendar</a></li>
+              <li><a class="news" href="https://nexdev.net/projects/nap-accounting-report/news">News</a></li>
+              <li><a class="dmsf" href="https://nexdev.net/projects/nap-accounting-report/dmsf">DMSF</a></li>
+              <li><a class="documents" href="https://nexdev.net/projects/nap-accounting-report/documents">Documents</a>
+              </li>
+              <li><a class="wiki selected" href="https://nexdev.net/projects/nap-accounting-report/wiki">Wiki</a></li>
+              <li><a class="settings" href="https://nexdev.net/projects/nap-accounting-report/settings">Settings</a>
+              </li>
+            </ul>
+            <div class="tabs-buttons" style="display:none;">
+              <button class="tab-left" onclick="moveTabLeft(this); return false;"></button>
+              <button class="tab-right" onclick="moveTabRight(this); return false;"></button>
+            </div>
+          </div>
+        </div>
+
+        <div id="main" class="" style="visibility: visible;">
+          <div id="sidebar">
+
+            <h3>Wiki</h3>
+            <ul>
+              <li><a href="https://nexdev.net/projects/nap-accounting-report/wiki">Start page</a></li>
+              <li><a href="https://nexdev.net/projects/nap-accounting-report/wiki/index">Index by title</a></li>
+              <li><a href="https://nexdev.net/projects/nap-accounting-report/wiki/date_index">Index by date</a></li>
+            </ul>
+
+
+
+          </div>
+
+          <div id="content">
+
+            <div class="contextual">
+              <a class="icon icon-add" data-remote="true"
+                href="https://nexdev.net/projects/nap-accounting-report/wiki/new">New wiki page</a>
+              <a class="icon icon-edit" accesskey="e"
+                href="https://nexdev.net/projects/nap-accounting-report/wiki/House_Win_Loss_by_Products/edit">Edit</a>
+              <a class="wiki_page-1840-watcher icon icon-fav-off" data-remote="true" rel="nofollow" data-method="post"
+                href="https://nexdev.net/watchers/watch?object_id=1840&amp;object_type=wiki_page">Watch</a>
+              <a class="icon icon-lock" rel="nofollow" data-method="post"
+                href="https://nexdev.net/projects/nap-accounting-report/wiki/House_Win_Loss_by_Products/protect?protected=1">Lock</a>
+
+              <a class="icon icon-move"
+                href="https://nexdev.net/projects/nap-accounting-report/wiki/House_Win_Loss_by_Products/rename">Rename</a>
+
+              <a class="icon icon-history"
+                href="https://nexdev.net/projects/nap-accounting-report/wiki/House_Win_Loss_by_Products/history">History</a>
+            </div>
+
+
+
+            <div class="wiki wiki-page"><h1><span style="font-family:arial; font-size:18px">Sportsbook &raquo; Integrate Licensee Bonus System</span></h1>
+
+<hr>
+<p><span style="font-family:tahoma">&nbsp;</span></p>
+
+<p><span style="font-family:arial; font-size:14px"><strong>Revision History</strong></span></p>
+
+<table border="1" cellpadding="0" cellspacing="0" style="border-collapse:collapse; border:1px solid rgb(187, 187, 187)">
+	<tbody>
+		<tr>
+			<td style="background-color:#0095CC; text-align:center; width:90px">
+			<p><span style="color:#FFFFFF; font-family:tahoma">Date</span></p>
+			</td>
+			<td style="background-color:#0095CC; text-align:center; width:90px">
+			<p><span style="color:#FFFFFF; font-family:tahoma">Version</span></p>
+			</td>
+			<td style="background-color:#0095CC; text-align:center; width:350px">
+			<p><span style="color:#FFFFFF; font-family:tahoma">Description</span></p>
+			</td>
+			<td style="background-color:#0095CC; text-align:center; width:90px">
+			<p><span style="color:#FFFFFF; font-family:tahoma">Feature #</span></p>
+			</td>
+			<td style="background-color:#0095CC; text-align:center; width:120px">
+			<p><span style="color:#FFFFFF; font-family:tahoma">BA</span></p>
+			</td>
+			<td style="background-color:#0095CC; text-align:center; width:120px">
+			<p><span style="color:#FFFFFF; font-family:tahoma">PM</span></p>
+			</td>
+		</tr>
+		<tr>
+			<td style="text-align:center">
+			<p><span style="font-family:tahoma">16 Mar, 2017</span></p>
+			</td>
+			<td style="text-align:center">
+			<p><span style="font-family:tahoma">&nbsp;</span></p>
+			</td>
+			<td>
+			<p><span style="font-family:tahoma">Create the specification</span></p>
+			</td>
+			<td style="text-align:center">
+			<p><span style="font-family:tahoma">#72790</span></p>
+			</td>
+			<td style="text-align:center">
+			<p><span style="font-family:tahoma">Clara Phan</span></p>
+			</td>
+			<td style="text-align:center">
+			<p><span style="font-family:tahoma">Michael Nguyen</span></p>
+			</td>
+		</tr>
+		<tr>
+			<td style="text-align:center">
+			<p><span style="font-family:tahoma">25 Apr, 2017</span></p>
+			</td>
+			<td style="text-align:center">
+			<p><a href="https://nexdev.net/projects/nap-special-delete/wiki/201703_Integrate_Licensee_Bonus_System/21"><span style="font-family:tahoma">21</span></a></p>
+			</td>
+			<td>
+			<p><span style="font-family:tahoma">KO meeting</span></p>
+			</td>
+			<td style="text-align:center">
+			<p><span style="font-family:tahoma">#72790</span></p>
+			</td>
+			<td style="text-align:center">
+			<p><span style="font-family:tahoma">Clara Phan</span></p>
+			</td>
+			<td style="text-align:center">
+			<p><span style="font-family:tahoma">Michael Nguyen</span></p>
+			</td>
+		</tr>
+		<tr>
+			<td style="text-align:center">
+			<p><span style="font-family:tahoma">22 May, 2018</span></p>
+			</td>
+			<td style="text-align:center">
+			<p><span style="font-family:tahoma">&nbsp;</span></p>
+			</td>
+			<td>
+			<p><span style="font-family:tahoma">Add new bonus status &quot;Calculating&quot;</span></p>
+			</td>
+			<td style="text-align:center">
+			<p><span style="font-family:tahoma">#95532</span></p>
+			</td>
+			<td style="text-align:center">
+			<p><span style="font-family:tahoma">Tony Nguyen</span></p>
+			</td>
+			<td style="text-align:center">
+			<p><span style="font-family:tahoma">Michael Nguyen</span></p>
+			</td>
+		</tr>
+	</tbody>
+</table>
+
+<p><span style="font-family:tahoma">&nbsp;</span></p>
+
+<p><span style="font-family:arial; font-size:14px"><strong>Contents</strong></span></p>
+
+<p><span style="font-family:tahoma"><a href="#1I">I. Introduction</a></span></p>
+
+<p><span style="font-family:tahoma"><a href="#2I">II. Specific Requirements</a></span></p>
+
+<ul>
+	<li>
+	<p><span style="font-family:tahoma"><a href="#2I1">1. Changes on UI</a></span></p>
+	</li>
+	<li>
+	<p><span style="font-family:tahoma"><a href="#2I2">2. Changes on Void/Recover Actions</a></span></p>
+	</li>
+</ul>
+
+<p><span style="font-family:tahoma"><a href="#3I">III. References</a></span></p>
+
+<hr>
+<p><span style="font-family:tahoma">&nbsp;</span></p>
+
+<p><a name="1I"></a><span style="color:#B22222; font-family:arial; font-size:14px"><strong>I. Introduction</strong></span></p>
+
+<ul>
+	<li>
+	<p><span style="font-family:tahoma">For overview of Licensee Cash Bonus, please refer this specification: <a href="https://nexdev.net/projects/p100016/wiki/Bonus_System_Overview">Overview</a>.</span></p>
+	</li>
+	<li>
+	<p><span style="font-family:tahoma">For Bet list, please refer to this <a href="https://nexdev.net/projects/fanex-betlistcore/wiki/BonusSytem_BetList">spec</a>.</span></p>
+	</li>
+	<li>
+	<p><span style="font-family:tahoma">This document describes what should be changed on NAP Special Delete site for Licensee Bonus System.</span></p>
+	</li>
+</ul>
+
+<p><span style="font-family:tahoma">&nbsp;</span></p>
+
+<p><a name="2I"></a><span style="color:#B22222; font-family:arial; font-size:14px"><strong>II. Specific Requirements</strong></span></p>
+
+<ul>
+	<li>
+	<p><span style="color:#365F91; font-family:arial; font-size:14px"><strong>0. Business Rules</strong></span></p>
+
+	<table border="1" cellpadding="0" cellspacing="0" style="border-collapse:collapse; border:1px solid rgb(187, 187, 187)">
+		<tbody>
+			<tr>
+				<td style="background-color:#0095CC; text-align:center; width:100px">
+				<p><span style="color:#FFFFFF; font-family:tahoma">Bonus Status</span></p>
+				</td>
+				<td style="background-color:#0095CC; text-align:center; width:400px">
+				<p><span style="color:#FFFFFF; font-family:tahoma">Busines Rule</span></p>
+				</td>
+			</tr>
+			<tr>
+				<td style="text-align:center">
+				<p><span style="font-family:tahoma">Running</span></p>
+				</td>
+				<td>
+				<p><span style="font-family:tahoma">In the settlement process, the win/loss of bonus bet tickets shall be updated to both General Wallet and Bonus Wallet.</span></p>
+				</td>
+			</tr>
+			<tr>
+				<td style="text-align:center">
+				<p><span style="font-family:tahoma">Completed</span></p>
+				</td>
+				<td>
+				<p><span style="font-family:tahoma">In the settlement process, the win/loss of bonus bet tickets shall be updated to both General Wallet and Bonus Wallet.</span></p>
+				</td>
+			</tr>
+			<tr>
+				<td style="background-color:#FFFFAA; text-align:center">
+				<p><span style="font-family:tahoma">Calculating</span></p>
+				</td>
+				<td style="background-color:#FFFFAA">
+				<p><span style="font-family:tahoma">In the settlement process, the win/loss of bonus bet tickets shall be updated to both General Wallet and Bonus Wallet.</span></p>
+				</td>
+			</tr>
+			<tr>
+				<td style="text-align:center">
+				<p><span style="font-family:tahoma">Expired</span></p>
+				</td>
+				<td>
+				<p><span style="font-family:tahoma">In the settlement process, the win/loss of bonus bet tickets shall NOT be updated to General Wallet, but Bonus Wallet.</span></p>
+				</td>
+			</tr>
+			<tr>
+				<td style="text-align:center">
+				<p><span style="font-family:tahoma">Cancelled</span></p>
+				</td>
+				<td>
+				<p><span style="font-family:tahoma">In the settlement process, the win/loss of bonus bet tickets shall NOT be updated to General Wallet, but Bonus Wallet.</span></p>
+				</td>
+			</tr>
+			<tr>
+				<td style="text-align:center">
+				<p><span style="font-family:tahoma">Rejected</span></p>
+				</td>
+				<td rowspan="3">
+				<p><span style="font-family:tahoma">There shall be no bonus bet tickets.</span></p>
+				</td>
+			</tr>
+			<tr>
+				<td style="text-align:center">
+				<p><span style="font-family:tahoma">Approved</span></p>
+				</td>
+			</tr>
+			<tr>
+				<td style="text-align:center">
+				<p><span style="font-family:tahoma">Joined</span></p>
+				</td>
+			</tr>
+			<tr>
+				<td style="background-color:#DDDDDD; text-align:center">
+				<p><span style="font-family:tahoma">Closed</span></p>
+				</td>
+				<td style="background-color:#DDDDDD">
+				<p><span style="font-family:tahoma">Not be used in this phase.</span></p>
+				</td>
+			</tr>
+		</tbody>
+	</table>
+
+	<p><span style="font-family:tahoma">&nbsp;</span></p>
+	</li>
+	<li>
+	<p><a name="2I1"></a><span style="color:#365F91; font-family:arial; font-size:14px"><strong>1. Changes on UI</strong></span></p>
+
+	<ul>
+		<li>
+		<p><a name="2I11"></a><span style="color:#494429; font-family:arial"><strong>1.1. Changes on Void Actions</strong></span></p>
+
+		<ul>
+			<li>
+			<p><span style="color:#494429; font-family:arial"><strong>Void Single Bet</strong></span></p>
+
+			<ul>
+				<li>
+				<p><span style="color:#494429; font-family:arial"><strong>Expected State:</strong></span></p>
+
+				<p><span style="font-family:tahoma">Change Description:</span></p>
+
+				<ul>
+					<li>
+					<p><span style="font-family:tahoma">Bet List:</span></p>
+
+					<ul>
+						<li>
+						<p><span style="font-family:tahoma">For normal ticket: no change.</span></p>
+						</li>
+						<li>
+						<p><span style="font-family:tahoma">For Bonus ticket:</span></p>
+
+						<ul>
+							<li>
+							<p><span style="font-family:tahoma">For Bonus ticket NOT associating any Cash ticket:</span></p>
+
+							<p><span style="font-family:arial"><img src="../files/2017/04/170414160746_es_Void.Single.Bet_Bet.List_Bonus.Ticket_Alone.png"></span></p>
+
+							<ul>
+								<li>
+								<p><span style="font-family:tahoma">Column: Stake</span></p>
+
+								<p><span style="font-family:tahoma">Show more line with text &quot;(Bonus)&quot;.</span></p>
+								</li>
+							</ul>
+							</li>
+							<li>
+							<p><span style="font-family:tahoma">For Bonus ticket associating a Cash ticket (with the same [bettrans].[RefCode] and status as Waiting, Running, WON/LOSE/DRAW, <span style="background-color:#FFA07A">Refund</span>):</span></p>
+
+							<p><span style="font-family:arial"><img src="../files/2017/04/170414155727_es_Void.Single.Bet_Bet.List.png"></span></p>
+
+							<ul>
+								<li>
+								<p><span style="font-family:tahoma">Order of both tickets:</span></p>
+
+								<ul>
+									<li>
+									<p><span style="font-family:tahoma">If both Bonus ticket and associated Cash ticket are satisfied the specified search criteria, system shall show both tickets in the order: Bonus ticket, Cash ticket.</span></p>
+									</li>
+									<li>
+									<p><span style="font-family:tahoma">If only Bonus ticket is satisfied the specified search criteria, system shall show both tickets in the order: Bonus ticket, Cash ticket.</span></p>
+									</li>
+									<li>
+									<p><span style="font-family:tahoma">If only Cash ticket is satisfied the specified search criteria, system shall show both tickets in the order: Cash ticket, Bonus ticket.</span></p>
+									</li>
+								</ul>
+								</li>
+								<li>
+								<p><span style="font-family:tahoma">Column: Checboxes</span></p>
+
+								<ul>
+									<li>
+									<p><span style="font-family:tahoma">The second checkbox for the second ticket: Disabled.</span></p>
+									</li>
+									<li>
+									<p><span style="font-family:tahoma">Behavior:</span></p>
+
+									<table border="1" cellpadding="0" cellspacing="0" style="border-collapse:collapse; border:1px solid rgb(187, 187, 187)">
+										<tbody>
+											<tr>
+												<td style="background-color:#0095CC; text-align:center; width:200px">
+												<p><span style="color:#FFFFFF; font-family:tahoma">Actor Action</span></p>
+												</td>
+												<td style="background-color:#0095CC; text-align:center; width:200px">
+												<p><span style="color:#FFFFFF; font-family:tahoma">System Response</span></p>
+												</td>
+											</tr>
+											<tr>
+												<td style="background-color:#0095CC; text-align:center">
+												<p><span style="color:#FFFFFF; font-family:tahoma">Checkbox of 1st Ticket</span></p>
+												</td>
+												<td style="background-color:#0095CC; text-align:center">
+												<p><span style="color:#FFFFFF; font-family:tahoma">Checkbox of 2nd Ticket</span></p>
+												</td>
+											</tr>
+											<tr>
+												<td style="text-align:center">
+												<p><span style="font-family:tahoma">Checked</span></p>
+												</td>
+												<td style="text-align:center">
+												<p><span style="font-family:tahoma">Checked</span></p>
+												</td>
+											</tr>
+											<tr>
+												<td style="text-align:center">
+												<p><span style="font-family:tahoma">Unchecked</span></p>
+												</td>
+												<td style="text-align:center">
+												<p><span style="font-family:tahoma">Unchecked</span></p>
+												</td>
+											</tr>
+										</tbody>
+									</table>
+
+									<p><span style="font-family:tahoma">&nbsp;</span></p>
+									</li>
+								</ul>
+								</li>
+								<li>
+								<p><span style="font-family:tahoma">Column: Stake</span></p>
+
+								<ul>
+									<li>
+									<p><span style="font-family:tahoma">Bonus ticket: show more line with text &quot;(Bonus)&quot;.</span></p>
+									</li>
+									<li>
+									<p><span style="font-family:tahoma">Cash ticket: show more line with text &quot;(Cash)&quot;.</span></p>
+									</li>
+								</ul>
+								</li>
+							</ul>
+							</li>
+							<li>
+							<p><span style="font-family:tahoma">For Bonus ticket associating a Cash ticket (with the same [bettrans].[RefCode] and status as Void, Reject):</span></p>
+
+							<p><span style="font-family:tahoma">System shall show only Bonus ticket.</span></p>
+
+							<p><span style="font-family:tahoma">&nbsp;</span></p>
+							</li>
+						</ul>
+						</li>
+					</ul>
+					</li>
+				</ul>
+				</li>
+			</ul>
+			</li>
+			<li>
+			<p><span style="color:#494429; font-family:arial"><strong>Void Early Kick-off Bet</strong></span></p>
+
+			<p><span style="font-family:tahoma">Same as Void Single Bet.</span></p>
+			</li>
+			<li>
+			<p><span style="color:#494429; font-family:arial"><strong>Void By Bet ID</strong></span></p>
+
+			<p><span style="font-family:tahoma">Same as Void Single Bet.</span></p>
+			</li>
+			<li>
+			<p><span style="color:#494429; font-family:arial"><strong>Void by Currency</strong></span></p>
+
+			<p><span style="font-family:tahoma">Same as Void Single Bet.</span></p>
+			</li>
+			<li>
+			<p><span style="font-family:tahoma"><strong><span style="font-family:tahoma">Ticket Listing</span></strong></span></p>
+
+			<p><span style="font-family:tahoma"><span style="font-family:tahoma">Shall export both Bonus and Cash ticket. Show &#39;Bonus&#39;,&#39;Cash&#39; text at stake column </span></span></p>
+			<br>
+			<img alt="" src="data:image/png;base64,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">
+			<ul>
+				<li>
+				<p>Shall not support Live Casino product anymore</p>
+				</li>
+			</ul>
+			</li>
+		</ul>
+		</li>
+		<li>
+		<p><span style="color:#494429; font-family:arial"><strong>1.2. Changes on Recover Action</strong></span><a name="2I11"></a></p>
+
+		<ul>
+			<li>
+			<p><span style="color:#494429; font-family:arial"><strong>Expected State:</strong></span></p>
+
+			<p><span style="font-family:tahoma">Change description:</span></p>
+
+			<ul>
+				<li>
+				<p><span style="font-family:tahoma">Bet List:</span></p>
+
+				<ul>
+					<li>
+					<p><span style="font-family:tahoma">For normal ticket: no change.</span></p>
+					</li>
+					<li>
+					<p><span style="font-family:tahoma">For Bonus ticket:</span></p>
+
+					<ul>
+						<li>
+						<p><span style="font-family:tahoma">For Bonus ticket not associating any Cash ticket:</span></p>
+
+						<ul>
+							<li>
+							<p><span style="font-family:tahoma">Column: Stake</span></p>
+
+							<p><span style="font-family:tahoma">Show more line with text &quot;(Bonus)&quot;.</span></p>
+							</li>
+						</ul>
+						</li>
+						<li>
+						<p><span style="font-family:tahoma">For Bonus ticket associating a Cash ticket (with the same [bettrans].[RefCode] and status as Void):</span></p>
+
+						<p><span style="font-family:arial"><img src="../files/2017/04/170414163629_es_Recover.Bet_Bet.List_Bonus.Ticket_Associating.png"></span></p>
+
+						<ul>
+							<li>
+							<p><span style="font-family:tahoma">Order of both tickets:</span></p>
+
+							<ul>
+								<li>
+								<p><span style="font-family:tahoma">If both Bonus ticket and associated Cash ticket are satisfied the specified search criteria, system shall show both tickets in the order: Bonus ticket, Cash ticket.</span></p>
+								</li>
+								<li>
+								<p><span style="font-family:tahoma">If only Bonus ticket is satisfied the specified search criteria, system shall show both tickets in the order: Bonus ticket, Cash ticket.</span></p>
+								</li>
+								<li>
+								<p><span style="font-family:tahoma">If only Cash ticket is satisfied the specified search criteria, system shall show both tickets in the order: Cash ticket, Bonus ticket.</span></p>
+								</li>
+							</ul>
+							</li>
+							<li>
+							<p><span style="font-family:tahoma">Column: Checboxes</span></p>
+
+							<ul>
+								<li>
+								<p><span style="font-family:tahoma">The second checkbox for the second ticket: Disabled.</span></p>
+								</li>
+								<li>
+								<p><span style="font-family:tahoma">Behavior:</span></p>
+
+								<table border="1" cellpadding="0" cellspacing="0" style="border-collapse:collapse; border:1px solid rgb(187, 187, 187)">
+									<tbody>
+										<tr>
+											<td style="background-color:#0095CC; text-align:center; width:200px">
+											<p><span style="color:#FFFFFF; font-family:tahoma">Actor Action</span></p>
+											</td>
+											<td style="background-color:#0095CC; text-align:center; width:200px">
+											<p><span style="color:#FFFFFF; font-family:tahoma">System Response</span></p>
+											</td>
+										</tr>
+										<tr>
+											<td style="background-color:#0095CC; text-align:center">
+											<p><span style="color:#FFFFFF; font-family:tahoma">Checkbox of 1st Ticket</span></p>
+											</td>
+											<td style="background-color:#0095CC; text-align:center">
+											<p><span style="color:#FFFFFF; font-family:tahoma">Checkbox of 2nd Ticket</span></p>
+											</td>
+										</tr>
+										<tr>
+											<td style="text-align:center">
+											<p><span style="font-family:tahoma">Checked</span></p>
+											</td>
+											<td style="text-align:center">
+											<p><span style="font-family:tahoma">Checked</span></p>
+											</td>
+										</tr>
+										<tr>
+											<td style="text-align:center">
+											<p><span style="font-family:tahoma">Unchecked</span></p>
+											</td>
+											<td style="text-align:center">
+											<p><span style="font-family:tahoma">Unchecked</span></p>
+											</td>
+										</tr>
+									</tbody>
+								</table>
+
+								<p><span style="font-family:tahoma">&nbsp;</span></p>
+								</li>
+							</ul>
+							</li>
+							<li>
+							<p><span style="font-family:tahoma">Column: Stake</span></p>
+
+							<ul>
+								<li>
+								<p><span style="font-family:tahoma">Bonus ticket: show more line with text &quot;(Bonus)&quot;.</span></p>
+								</li>
+								<li>
+								<p><span style="font-family:tahoma">Cash ticket: show more line with text &quot;(Cash)&quot;.</span></p>
+								</li>
+							</ul>
+							</li>
+						</ul>
+						</li>
+						<li>
+						<p><span style="font-family:tahoma">For Bonus ticket associating a Cash ticket (with the same [bettrans].[RefCode] and status differing Void):</span></p>
+
+						<p><span style="font-family:tahoma">System shall show only Bonus ticket.</span></p>
+
+						<p><span style="font-family:tahoma">&nbsp;</span></p>
+						</li>
+					</ul>
+					</li>
+				</ul>
+				</li>
+			</ul>
+			</li>
+		</ul>
+		</li>
+	</ul>
+	</li>
+	<li>
+	<p><a name="2I2"></a><span style="color:#365F91; font-family:arial; font-size:14px"><strong>2. Changes on Void/Recover Actions</strong></span></p>
+
+	<ul>
+		<li>
+		<p><span style="color:#494429; font-family:arial"><strong>For normal bet tickets:</strong></span></p>
+
+		<p><span style="font-family:tahoma">No change.</span></p>
+		</li>
+		<li>
+		<p><span style="color:#494429; font-family:arial"><strong>For bet tickets from bonus:</strong></span></p>
+
+		<table border="1" cellpadding="0" cellspacing="0" style="border-collapse:collapse; border:1px solid rgb(187, 187, 187)">
+			<tbody>
+				<tr>
+					<td style="background-color:#0095CC; text-align:center; width:150px">
+					<p><span style="color:#FFFFFF; font-family:tahoma">Case</span></p>
+					</td>
+					<td colspan="4" style="background-color:#0095CC; text-align:center">
+					<p><span style="color:#FFFFFF; font-family:tahoma">System Response</span></p>
+					</td>
+					<td rowspan="3" style="background-color:#0095CC; text-align:center; width:350px">
+					<p><span style="color:#FFFFFF; font-family:tahoma">Implementation&#39;s Note</span></p>
+					</td>
+				</tr>
+				<tr>
+					<td rowspan="2" style="background-color:#0095CC; text-align:center">
+					<p><span style="color:#FFFFFF; font-family:tahoma">Bonus Status</span></p>
+					</td>
+					<td rowspan="2" style="background-color:#0095CC; text-align:center; width:150px">
+					<p><span style="color:#FFFFFF; font-family:tahoma">General Wallet</span></p>
+					</td>
+					<td rowspan="2" style="background-color:#0095CC; text-align:center; width:150px">
+					<p><span style="color:#FFFFFF; font-family:tahoma">Bonus Wallet</span></p>
+					</td>
+					<td colspan="2" style="background-color:#0095CC; text-align:center">
+					<p><span style="color:#FFFFFF; font-family:tahoma">Table [bettrans]</span></p>
+					</td>
+				</tr>
+				<tr>
+					<td style="background-color:#0095CC; text-align:center; width:150px">
+					<p><span style="color:#FFFFFF; font-family:tahoma">Bonus Ticket</span></p>
+					</td>
+					<td style="background-color:#0095CC; text-align:center; width:200px">
+					<p><span style="color:#FFFFFF; font-family:tahoma">Adjustment</span></p>
+					</td>
+				</tr>
+				<tr>
+					<td style="text-align:center">
+					<p><span style="font-family:tahoma">= 0<br>
+					Completed</span></p>
+					</td>
+					<td style="text-align:center">
+					<p><span style="font-family:tahoma">Update</span></p>
+					</td>
+					<td style="text-align:center">
+					<p><span style="font-family:tahoma">Update</span></p>
+					</td>
+					<td style="text-align:center">
+					<p><span style="font-family:tahoma">Same as normal tickets</span></p>
+					</td>
+					<td style="text-align:center">
+					<p><span style="font-family:tahoma">-</span></p>
+					</td>
+					<td rowspan="4">
+					<p><span style="font-family:tahoma">&raquo; Flow to update Bonus Wallet:</span></p>
+
+					<p><span style="font-family:tahoma">[BonusWalletPending] &rarr; [BonusWalletCredit]</span></p>
+
+					<hr>
+					<p><span style="font-family:tahoma">&raquo; Flow to insert adjustment:</span></p>
+
+					<p><span style="font-family:tahoma">[BonusAdjustmentTransfer] &rarr; [bettrans]</span></p>
+					</td>
+				</tr>
+				<tr>
+					<td style="text-align:center">
+					<p><span style="font-family:tahoma">= 1<br>
+					Expired</span></p>
+					</td>
+					<td style="text-align:center">
+					<p><span style="font-family:tahoma">NOT touch</span></p>
+					</td>
+					<td style="text-align:center">
+					<p><span style="font-family:tahoma">Update</span></p>
+					</td>
+					<td style="text-align:center">
+					<p><span style="font-family:tahoma">Same as normal tickets</span></p>
+					</td>
+					<td style="text-align:center">
+					<p><span style="font-family:tahoma">TotalDiff &ne; 0 : Insert</span></p>
+					</td>
+				</tr>
+				<tr>
+					<td style="text-align:center">
+					<p><span style="font-family:tahoma">= 3<br>
+					Cancelled</span></p>
+					</td>
+					<td style="text-align:center">
+					<p><span style="font-family:tahoma">NOT touch</span></p>
+					</td>
+					<td style="text-align:center">
+					<p><span style="font-family:tahoma">Update</span></p>
+					</td>
+					<td style="text-align:center">
+					<p><span style="font-family:tahoma">Same as normal tickets</span></p>
+					</td>
+					<td style="text-align:center">
+					<p><span style="font-family:tahoma">TotalDiff &ne; 0 : Insert</span></p>
+					</td>
+				</tr>
+				<tr>
+					<td style="text-align:center">
+					<p><span style="font-family:tahoma">= 4<br>
+					Running</span></p>
+					</td>
+					<td style="text-align:center">
+					<p><span style="font-family:tahoma">Update</span></p>
+					</td>
+					<td style="text-align:center">
+					<p><span style="font-family:tahoma">Update</span></p>
+					</td>
+					<td style="text-align:center">
+					<p><span style="font-family:tahoma">Same as normal tickets</span></p>
+					</td>
+					<td style="text-align:center">
+					<p><span style="font-family:tahoma">-</span></p>
+					</td>
+				</tr>
+				<tr>
+					<td style="background-color:#FFFFAA; text-align:center">
+					<p><span style="font-family:tahoma">= 8<br>
+					Calculating</span></p>
+					</td>
+					<td style="background-color:#FFFFAA; text-align:center">
+					<p><span style="font-family:tahoma">Update</span></p>
+					</td>
+					<td style="background-color:#FFFFAA; text-align:center">
+					<p><span style="font-family:tahoma">Update</span></p>
+					</td>
+					<td style="background-color:#FFFFAA; text-align:center">
+					<p><span style="font-family:tahoma">Same as normal tickets</span></p>
+					</td>
+					<td style="background-color:#FFFFAA; text-align:center">
+					<p><span style="font-family:tahoma">-</span></p>
+					</td>
+				</tr>
+			</tbody>
+		</table>
+
+		<p><span style="font-family:tahoma">&nbsp;</span></p>
+
+		<p><span style="font-family:tahoma">TotalDiff = {After}([winlost] - [actual_stake]) - {Before}([winlost] - [actual_stake])</span></p>
+
+		<p><span style="font-family:tahoma">&nbsp;</span></p>
+
+		<ul>
+			<li>
+			<p><span style="font-family:tahoma">For each customer on each match having Bonus ticket with TotalDiff&ne;0 system shall insert a couple of records as adjustment with following data:</span></p>
+
+			<ul>
+				<li>
+				<p><span style="font-family:tahoma">The record for customer:</span></p>
+
+				<table border="1" cellpadding="0" cellspacing="0" style="border-collapse:collapse; border:1px solid rgb(187, 187, 187)">
+					<tbody>
+						<tr>
+							<td style="background-color:#0095CC; text-align:center; width:90px">
+							<p><span style="color:#FFFFFF; font-family:tahoma">Field</span></p>
+							</td>
+							<td style="background-color:#0095CC; text-align:center; width:90px">
+							<p><span style="color:#FFFFFF; font-family:tahoma">Action</span></p>
+							</td>
+							<td style="background-color:#0095CC; text-align:center; width:450px">
+							<p><span style="color:#FFFFFF; font-family:tahoma">Value</span></p>
+							</td>
+							<td style="background-color:#0095CC; text-align:center; width:350px">
+							<p><span style="color:#FFFFFF; font-family:tahoma">Remark</span></p>
+							</td>
+						</tr>
+						<tr>
+							<td style="text-align:center">
+							<p><span style="font-family:tahoma">transid</span></p>
+							</td>
+							<td style="text-align:center">
+							<p><span style="font-family:tahoma">Insert</span></p>
+							</td>
+							<td>
+							<p><span style="font-family:tahoma">= &laquo; generated by system &raquo;</span></p>
+							</td>
+							<td>
+							<p><span style="font-family:tahoma">&nbsp;</span></p>
+							</td>
+						</tr>
+						<tr>
+							<td style="text-align:center">
+							<p><span style="font-family:tahoma">custid</span></p>
+							</td>
+							<td style="text-align:center">
+							<p><span style="font-family:tahoma">Insert</span></p>
+							</td>
+							<td>
+							<p><span style="font-family:tahoma">= &laquo; customer&#39;s custid &raquo;</span></p>
+							</td>
+							<td>
+							<p><span style="font-family:tahoma">&nbsp;</span></p>
+							</td>
+						</tr>
+						<tr>
+							<td style="text-align:center">
+							<p><span style="font-family:tahoma">transdate</span></p>
+							</td>
+							<td style="text-align:center">
+							<p><span style="font-family:tahoma">Insert</span></p>
+							</td>
+							<td>
+							<p><span style="font-family:tahoma">= &laquo; getdate() &raquo;</span></p>
+							</td>
+							<td>
+							<p><span style="font-family:tahoma">= system default value</span></p>
+							</td>
+						</tr>
+						<tr>
+							<td style="text-align:center">
+							<p><span style="font-family:tahoma">oddsid</span></p>
+							</td>
+							<td style="text-align:center">
+							<p><span style="font-family:tahoma">Insert</span></p>
+							</td>
+							<td>
+							<p><span style="font-family:tahoma">= 0</span></p>
+							</td>
+							<td>
+							<p><span style="font-family:tahoma">= system default value</span></p>
+							</td>
+						</tr>
+						<tr>
+							<td style="text-align:center">
+							<p><span style="font-family:tahoma">hdp1</span></p>
+							</td>
+							<td style="text-align:center">
+							<p><span style="font-family:tahoma">Insert</span></p>
+							</td>
+							<td>
+							<p><span style="font-family:tahoma">= 0</span></p>
+							</td>
+							<td>
+							<p><span style="font-family:tahoma">= system default value</span></p>
+							</td>
+						</tr>
+						<tr>
+							<td style="text-align:center">
+							<p><span style="font-family:tahoma">hdp2</span></p>
+							</td>
+							<td style="text-align:center">
+							<p><span style="font-family:tahoma">Insert</span></p>
+							</td>
+							<td>
+							<p><span style="font-family:tahoma">= 0</span></p>
+							</td>
+							<td>
+							<p><span style="font-family:tahoma">= system default value</span></p>
+							</td>
+						</tr>
+						<tr>
+							<td style="text-align:center">
+							<p><span style="font-family:tahoma">odds</span></p>
+							</td>
+							<td style="text-align:center">
+							<p><span style="font-family:tahoma">Insert</span></p>
+							</td>
+							<td>
+							<p><span style="font-family:tahoma">= 0</span></p>
+							</td>
+							<td>
+							<p><span style="font-family:tahoma">= system default value</span></p>
+							</td>
+						</tr>
+						<tr>
+							<td style="text-align:center">
+							<p><span style="font-family:tahoma">stake</span></p>
+							</td>
+							<td style="text-align:center">
+							<p><span style="font-family:tahoma">Insert</span></p>
+							</td>
+							<td>
+							<p><span style="font-family:tahoma">= 0</span></p>
+							</td>
+							<td>
+							<p><span style="font-family:tahoma">= system default value</span></p>
+							</td>
+						</tr>
+						<tr>
+							<td style="text-align:center">
+							<p><span style="font-family:tahoma">status</span></p>
+							</td>
+							<td style="text-align:center">
+							<p><span style="font-family:tahoma">Insert</span></p>
+							</td>
+							<td>
+							<p><span style="font-family:tahoma">= &#39;Completed&#39;</span></p>
+							</td>
+							<td>
+							<p><span style="font-family:tahoma">&nbsp;</span></p>
+							</td>
+						</tr>
+						<tr>
+							<td style="text-align:center">
+							<p><span style="font-family:tahoma">actual_stake</span></p>
+							</td>
+							<td style="text-align:center">
+							<p><span style="font-family:tahoma">Insert</span></p>
+							</td>
+							<td>
+							<p><span style="font-family:tahoma">= IF TotalDiff &gt; 0 THEN TotalDiff ELSE 0</span></p>
+							</td>
+							<td>
+							<p><span style="font-family:tahoma">&nbsp;</span></p>
+							</td>
+						</tr>
+						<tr>
+							<td style="text-align:center">
+							<p><span style="font-family:tahoma">winlost</span></p>
+							</td>
+							<td style="text-align:center">
+							<p><span style="font-family:tahoma">Insert</span></p>
+							</td>
+							<td>
+							<p><span style="font-family:tahoma">= IF TotalDiff &lt; 0 THEN ABS(TotalDiff) ELSE 0</span></p>
+							</td>
+							<td>
+							<p><span style="font-family:tahoma">&nbsp;</span></p>
+							</td>
+						</tr>
+						<tr>
+							<td style="text-align:center">
+							<p><span style="font-family:tahoma">awinlost</span></p>
+							</td>
+							<td style="text-align:center">
+							<p><span style="font-family:tahoma">Insert</span></p>
+							</td>
+							<td>
+							<p><span style="font-family:tahoma">= 0</span></p>
+							</td>
+							<td>
+							<p><span style="font-family:tahoma">&nbsp;</span></p>
+							</td>
+						</tr>
+						<tr>
+							<td style="text-align:center">
+							<p><span style="font-family:tahoma">mwinlost</span></p>
+							</td>
+							<td style="text-align:center">
+							<p><span style="font-family:tahoma">Insert</span></p>
+							</td>
+							<td>
+							<p><span style="font-family:tahoma">= 0</span></p>
+							</td>
+							<td>
+							<p><span style="font-family:tahoma">&nbsp;</span></p>
+							</td>
+						</tr>
+						<tr>
+							<td style="text-align:center">
+							<p><span style="font-family:tahoma">swinlost</span></p>
+							</td>
+							<td style="text-align:center">
+							<p><span style="font-family:tahoma">Insert</span></p>
+							</td>
+							<td>
+							<p><span style="font-family:tahoma">= 0</span></p>
+							</td>
+							<td>
+							<p><span style="font-family:tahoma">&nbsp;</span></p>
+							</td>
+						</tr>
+						<tr>
+							<td style="text-align:center">
+							<p><span style="font-family:tahoma">playercomm</span></p>
+							</td>
+							<td style="text-align:center">
+							<p><span style="font-family:tahoma">Insert</span></p>
+							</td>
+							<td>
+							<p><span style="font-family:tahoma">= 0</span></p>
+							</td>
+							<td>
+							<p><span style="font-family:tahoma">&nbsp;</span></p>
+							</td>
+						</tr>
+						<tr>
+							<td style="text-align:center">
+							<p><span style="font-family:tahoma">comm</span></p>
+							</td>
+							<td style="text-align:center">
+							<p><span style="font-family:tahoma">Insert</span></p>
+							</td>
+							<td>
+							<p><span style="font-family:tahoma">= 0</span></p>
+							</td>
+							<td>
+							<p><span style="font-family:tahoma">&nbsp;</span></p>
+							</td>
+						</tr>
+						<tr>
+							<td style="text-align:center">
+							<p><span style="font-family:tahoma">acomm</span></p>
+							</td>
+							<td style="text-align:center">
+							<p><span style="font-family:tahoma">Insert</span></p>
+							</td>
+							<td>
+							<p><span style="font-family:tahoma">= 0</span></p>
+							</td>
+							<td>
+							<p><span style="font-family:tahoma">&nbsp;</span></p>
+							</td>
+						</tr>
+						<tr>
+							<td style="text-align:center">
+							<p><span style="font-family:tahoma">scomm</span></p>
+							</td>
+							<td style="text-align:center">
+							<p><span style="font-family:tahoma">Insert</span></p>
+							</td>
+							<td>
+							<p><span style="font-family:tahoma">= 0</span></p>
+							</td>
+							<td>
+							<p><span style="font-family:tahoma">&nbsp;</span></p>
+							</td>
+						</tr>
+						<tr>
+							<td style="text-align:center">
+							<p><span style="font-family:tahoma">apositiontaking</span></p>
+							</td>
+							<td style="text-align:center">
+							<p><span style="font-family:tahoma">Insert</span></p>
+							</td>
+							<td>
+							<p><span style="font-family:tahoma">= 0</span></p>
+							</td>
+							<td>
+							<p><span style="font-family:tahoma">&nbsp;</span></p>
+							</td>
+						</tr>
+						<tr>
+							<td style="text-align:center">
+							<p><span style="font-family:tahoma">mpositiontaking</span></p>
+							</td>
+							<td style="text-align:center">
+							<p><span style="font-family:tahoma">Insert</span></p>
+							</td>
+							<td>
+							<p><span style="font-family:tahoma">= 0</span></p>
+							</td>
+							<td>
+							<p><span style="font-family:tahoma">&nbsp;</span></p>
+							</td>
+						</tr>
+						<tr>
+							<td style="text-align:center">
+							<p><span style="font-family:tahoma">spositiontaking</span></p>
+							</td>
+							<td style="text-align:center">
+							<p><span style="font-family:tahoma">Insert</span></p>
+							</td>
+							<td>
+							<p><span style="font-family:tahoma">= 0</span></p>
+							</td>
+							<td>
+							<p><span style="font-family:tahoma">&nbsp;</span></p>
+							</td>
+						</tr>
+						<tr>
+							<td style="text-align:center">
+							<p><span style="font-family:tahoma">tpositiontaking</span></p>
+							</td>
+							<td style="text-align:center">
+							<p><span style="font-family:tahoma">Insert</span></p>
+							</td>
+							<td>
+							<p><span style="font-family:tahoma">= 0</span></p>
+							</td>
+							<td>
+							<p><span style="font-family:tahoma">&nbsp;</span></p>
+							</td>
+						</tr>
+						<tr>
+							<td style="text-align:center">
+							<p><span style="font-family:tahoma">playerdiscount</span></p>
+							</td>
+							<td style="text-align:center">
+							<p><span style="font-family:tahoma">Insert</span></p>
+							</td>
+							<td>
+							<p><span style="font-family:tahoma">= 0</span></p>
+							</td>
+							<td>
+							<p><span style="font-family:tahoma">&nbsp;</span></p>
+							</td>
+						</tr>
+						<tr>
+							<td style="text-align:center">
+							<p><span style="font-family:tahoma">discount</span></p>
+							</td>
+							<td style="text-align:center">
+							<p><span style="font-family:tahoma">Insert</span></p>
+							</td>
+							<td>
+							<p><span style="font-family:tahoma">= 0</span></p>
+							</td>
+							<td>
+							<p><span style="font-family:tahoma">&nbsp;</span></p>
+							</td>
+						</tr>
+						<tr>
+							<td style="text-align:center">
+							<p><span style="font-family:tahoma">adiscount</span></p>
+							</td>
+							<td style="text-align:center">
+							<p><span style="font-family:tahoma">Insert</span></p>
+							</td>
+							<td>
+							<p><span style="font-family:tahoma">= 0</span></p>
+							</td>
+							<td>
+							<p><span style="font-family:tahoma">&nbsp;</span></p>
+							</td>
+						</tr>
+						<tr>
+							<td style="text-align:center">
+							<p><span style="font-family:tahoma">sdiscount</span></p>
+							</td>
+							<td style="text-align:center">
+							<p><span style="font-family:tahoma">Insert</span></p>
+							</td>
+							<td>
+							<p><span style="font-family:tahoma">= 0</span></p>
+							</td>
+							<td>
+							<p><span style="font-family:tahoma">&nbsp;</span></p>
+							</td>
+						</tr>
+						<tr>
+							<td style="text-align:center">
+							<p><span style="font-family:tahoma">livehomescore</span></p>
+							</td>
+							<td style="text-align:center">
+							<p><span style="font-family:tahoma">Insert</span></p>
+							</td>
+							<td>
+							<p><span style="font-family:tahoma">= 0</span></p>
+							</td>
+							<td>
+							<p><span style="font-family:tahoma">= system default value</span></p>
+							</td>
+						</tr>
+						<tr>
+							<td style="text-align:center">
+							<p><span style="font-family:tahoma">liveawayscore</span></p>
+							</td>
+							<td style="text-align:center">
+							<p><span style="font-family:tahoma">Insert</span></p>
+							</td>
+							<td>
+							<p><span style="font-family:tahoma">= 0</span></p>
+							</td>
+							<td>
+							<p><span style="font-family:tahoma">= system default value</span></p>
+							</td>
+						</tr>
+						<tr>
+							<td style="text-align:center">
+							<p><span style="font-family:tahoma">liveindicator</span></p>
+							</td>
+							<td style="text-align:center">
+							<p><span style="font-family:tahoma">Insert</span></p>
+							</td>
+							<td>
+							<p><span style="font-family:tahoma">= 0</span></p>
+							</td>
+							<td>
+							<p><span style="font-family:tahoma">= system default value</span></p>
+							</td>
+						</tr>
+						<tr>
+							<td style="text-align:center">
+							<p><span style="font-family:tahoma">betteam</span></p>
+							</td>
+							<td style="text-align:center">
+							<p><span style="font-family:tahoma">Insert</span></p>
+							</td>
+							<td>
+							<p><span style="font-family:tahoma">= NULL</span></p>
+							</td>
+							<td>
+							<p><span style="font-family:tahoma">&nbsp;</span></p>
+							</td>
+						</tr>
+						<tr>
+							<td style="text-align:center">
+							<p><span style="font-family:tahoma">refno</span></p>
+							</td>
+							<td style="text-align:center">
+							<p><span style="font-family:tahoma">Insert</span></p>
+							</td>
+							<td>
+							<p><span style="font-family:tahoma">= &laquo; generated by system &raquo;</span></p>
+							</td>
+							<td>
+							<p><span style="font-family:tahoma">same as refno of the record for Licensee</span></p>
+							</td>
+						</tr>
+						<tr>
+							<td style="text-align:center">
+							<p><span style="font-family:tahoma">comstatus</span></p>
+							</td>
+							<td style="text-align:center">
+							<p><span style="font-family:tahoma">Insert</span></p>
+							</td>
+							<td>
+							<p><span style="font-family:tahoma">= s</span></p>
+							</td>
+							<td>
+							<p><span style="font-family:tahoma">= system default value</span></p>
+							</td>
+						</tr>
+						<tr>
+							<td style="background-color:#FFFFAA; text-align:center">
+							<p><span style="font-family:tahoma">winlostdate</span></p>
+							</td>
+							<td style="background-color:#FFFFAA; text-align:center">
+							<p><span style="font-family:tahoma">Insert</span></p>
+							</td>
+							<td style="background-color:#FFFFAA">
+							<p><span style="font-family:tahoma">= &laquo; today &raquo;</span></p>
+							</td>
+							<td style="background-color:#FFFFAA">
+							<p><span style="font-family:tahoma">&nbsp;</span></p>
+							</td>
+						</tr>
+						<tr>
+							<td style="text-align:center">
+							<p><span style="font-family:tahoma">betfrom</span></p>
+							</td>
+							<td style="text-align:center">
+							<p><span style="font-family:tahoma">Insert</span></p>
+							</td>
+							<td>
+							<p><span style="font-family:tahoma">= i</span></p>
+							</td>
+							<td>
+							<p><span style="font-family:tahoma">= system default value</span></p>
+							</td>
+						</tr>
+						<tr>
+							<td style="text-align:center">
+							<p><span style="font-family:tahoma">betcheck</span></p>
+							</td>
+							<td style="text-align:center">
+							<p><span style="font-family:tahoma">Insert</span></p>
+							</td>
+							<td>
+							<p><span style="font-family:tahoma">= 0</span></p>
+							</td>
+							<td>
+							<p><span style="font-family:tahoma">= system default value</span></p>
+							</td>
+						</tr>
+						<tr>
+							<td style="text-align:center">
+							<p><span style="font-family:tahoma">checktime</span></p>
+							</td>
+							<td style="text-align:center">
+							<p><span style="font-family:tahoma">Insert</span></p>
+							</td>
+							<td>
+							<p><span style="font-family:tahoma">= NULL</span></p>
+							</td>
+							<td>
+							<p><span style="font-family:tahoma">&nbsp;</span></p>
+							</td>
+						</tr>
+						<tr>
+							<td style="text-align:center">
+							<p><span style="font-family:tahoma">oddsspread</span></p>
+							</td>
+							<td style="text-align:center">
+							<p><span style="font-family:tahoma">Insert</span></p>
+							</td>
+							<td>
+							<p><span style="font-family:tahoma">= NULL</span></p>
+							</td>
+							<td>
+							<p><span style="font-family:tahoma">&nbsp;</span></p>
+							</td>
+						</tr>
+						<tr>
+							<td style="background-color:#FFFFAA; text-align:center">
+							<p><span style="font-family:tahoma">actualrate</span></p>
+							</td>
+							<td style="background-color:#FFFFAA; text-align:center">
+							<p><span style="font-family:tahoma">Insert</span></p>
+							</td>
+							<td style="background-color:#FFFFAA">
+							<p><span style="font-family:tahoma">= &laquo; customer&#39;s actual_rate &raquo;</span></p>
+							</td>
+							<td style="background-color:#FFFFAA">
+							<p><span style="font-family:tahoma">shall be got from [CustDB].[dbo].[exchange].[actualrate]</span></p>
+							</td>
+						</tr>
+						<tr>
+							<td style="text-align:center">
+							<p><span style="font-family:tahoma">matchid</span></p>
+							</td>
+							<td style="text-align:center">
+							<p><span style="font-family:tahoma">Insert</span></p>
+							</td>
+							<td>
+							<p><span style="font-family:tahoma">= 0</span></p>
+							</td>
+							<td>
+							<p><span style="font-family:tahoma">&nbsp;</span></p>
+							</td>
+						</tr>
+						<tr>
+							<td style="text-align:center">
+							<p><span style="font-family:tahoma">recommend</span></p>
+							</td>
+							<td style="text-align:center">
+							<p><span style="font-family:tahoma">Insert</span></p>
+							</td>
+							<td>
+							<p><span style="font-family:tahoma">= &laquo; customer&#39;s recommend &raquo;</span></p>
+							</td>
+							<td>
+							<p><span style="font-family:tahoma">&nbsp;</span></p>
+							</td>
+						</tr>
+						<tr>
+							<td style="text-align:center">
+							<p><span style="font-family:tahoma">mrecommend</span></p>
+							</td>
+							<td style="text-align:center">
+							<p><span style="font-family:tahoma">Insert</span></p>
+							</td>
+							<td>
+							<p><span style="font-family:tahoma">= &laquo; customer&#39;s mrecommend &raquo;</span></p>
+							</td>
+							<td>
+							<p><span style="font-family:tahoma">&nbsp;</span></p>
+							</td>
+						</tr>
+						<tr>
+							<td style="text-align:center">
+							<p><span style="font-family:tahoma">srecommend</span></p>
+							</td>
+							<td style="text-align:center">
+							<p><span style="font-family:tahoma">Insert</span></p>
+							</td>
+							<td>
+							<p><span style="font-family:tahoma">= &laquo; customer&#39;s srecommend &raquo;</span></p>
+							</td>
+							<td>
+							<p><span style="font-family:tahoma">&nbsp;</span></p>
+							</td>
+						</tr>
+						<tr>
+							<td style="text-align:center">
+							<p><span style="font-family:tahoma">ruben</span></p>
+							</td>
+							<td style="text-align:center">
+							<p><span style="font-family:tahoma">Insert</span></p>
+							</td>
+							<td>
+							<p><span style="font-family:tahoma">= 1</span></p>
+							</td>
+							<td>
+							<p><span style="font-family:tahoma">&nbsp;</span></p>
+							</td>
+						</tr>
+						<tr>
+							<td style="text-align:center">
+							<p><span style="font-family:tahoma">betid</span></p>
+							</td>
+							<td style="text-align:center">
+							<p><span style="font-family:tahoma">Insert</span></p>
+							</td>
+							<td>
+							<p><span style="font-family:tahoma">= NULL</span></p>
+							</td>
+							<td>
+							<p><span style="font-family:tahoma">&nbsp;</span></p>
+							</td>
+						</tr>
+						<tr>
+							<td style="text-align:center">
+							<p><span style="font-family:tahoma">statuswinlost</span></p>
+							</td>
+							<td style="text-align:center">
+							<p><span style="font-family:tahoma">Insert</span></p>
+							</td>
+							<td>
+							<p><span style="font-family:tahoma">= NULL</span></p>
+							</td>
+							<td>
+							<p><span style="font-family:tahoma">&nbsp;</span></p>
+							</td>
+						</tr>
+						<tr>
+							<td style="text-align:center">
+							<p><span style="font-family:tahoma">modds</span></p>
+							</td>
+							<td style="text-align:center">
+							<p><span style="font-family:tahoma">Insert</span></p>
+							</td>
+							<td>
+							<p><span style="font-family:tahoma">= 1</span></p>
+							</td>
+							<td>
+							<p><span style="font-family:tahoma">= system default value</span></p>
+							</td>
+						</tr>
+						<tr>
+							<td style="text-align:center">
+							<p><span style="font-family:tahoma">bettype</span></p>
+							</td>
+							<td style="text-align:center">
+							<p><span style="font-family:tahoma">Insert</span></p>
+							</td>
+							<td>
+							<p><span style="font-family:tahoma">= 22027</span></p>
+							</td>
+							<td>
+							<p><span style="font-family:tahoma">&nbsp;</span></p>
+							</td>
+						</tr>
+						<tr>
+							<td style="text-align:center">
+							<p><span style="font-family:tahoma">betdaqid</span></p>
+							</td>
+							<td style="text-align:center">
+							<p><span style="font-family:tahoma">Insert</span></p>
+							</td>
+							<td>
+							<p><span style="font-family:tahoma">= NULL</span></p>
+							</td>
+							<td>
+							<p><span style="font-family:tahoma">&nbsp;</span></p>
+							</td>
+						</tr>
+						<tr>
+							<td style="background-color:#FFFFAA; text-align:center">
+							<p><span style="font-family:tahoma">tstamp</span></p>
+							</td>
+							<td style="background-color:#FFFFAA; text-align:center">
+							<p><span style="font-family:tahoma">Insert</span></p>
+							</td>
+							<td style="background-color:#FFFFAA">
+							<p><span style="font-family:tahoma">= ?</span></p>
+							</td>
+							<td style="background-color:#FFFFAA">
+							<p><span style="font-family:tahoma">&nbsp;</span></p>
+							</td>
+						</tr>
+						<tr>
+							<td style="text-align:center">
+							<p><span style="font-family:tahoma">currency</span></p>
+							</td>
+							<td style="text-align:center">
+							<p><span style="font-family:tahoma">Insert</span></p>
+							</td>
+							<td>
+							<p><span style="font-family:tahoma">= &laquo; customer&#39;s currency &raquo;</span></p>
+							</td>
+							<td>
+							<p><span style="font-family:tahoma">&nbsp;</span></p>
+							</td>
+						</tr>
+						<tr>
+							<td style="background-color:#FFFFAA; text-align:center">
+							<p><span style="font-family:tahoma">ip</span></p>
+							</td>
+							<td style="background-color:#FFFFAA; text-align:center">
+							<p><span style="font-family:tahoma">Insert</span></p>
+							</td>
+							<td style="background-color:#FFFFAA">
+							<p><span style="font-family:tahoma">= ?</span></p>
+							</td>
+							<td style="background-color:#FFFFAA">
+							<p><span style="font-family:tahoma">&nbsp;</span></p>
+							</td>
+						</tr>
+						<tr>
+							<td style="text-align:center">
+							<p><span style="font-family:tahoma">transdesc</span></p>
+							</td>
+							<td style="text-align:center">
+							<p><span style="font-family:tahoma">Insert</span></p>
+							</td>
+							<td>
+							<p><span style="font-family:tahoma">= &#39;Bonus Adjustment - MatchID=&laquo;@matchid&raquo;&#39;</span></p>
+							</td>
+							<td>
+							<p><span style="font-family:tahoma">&nbsp;</span></p>
+							</td>
+						</tr>
+						<tr>
+							<td style="text-align:center">
+							<p><span style="font-family:tahoma">Username</span></p>
+							</td>
+							<td style="text-align:center">
+							<p><span style="font-family:tahoma">Insert</span></p>
+							</td>
+							<td>
+							<p><span style="font-family:tahoma">= &laquo; customer&#39;s username &raquo;</span></p>
+							</td>
+							<td>
+							<p><span style="font-family:tahoma">&nbsp;</span></p>
+							</td>
+						</tr>
+						<tr>
+							<td style="text-align:center">
+							<p><span style="font-family:tahoma">CurrencyName</span></p>
+							</td>
+							<td style="text-align:center">
+							<p><span style="font-family:tahoma">Insert</span></p>
+							</td>
+							<td>
+							<p><span style="font-family:tahoma">= &laquo; customer&#39;s CurrencyName &raquo;</span></p>
+							</td>
+							<td>
+							<p><span style="font-family:tahoma">&nbsp;</span></p>
+							</td>
+						</tr>
+						<tr>
+							<td style="text-align:center">
+							<p><span style="font-family:tahoma">virtualrate</span></p>
+							</td>
+							<td style="text-align:center">
+							<p><span style="font-family:tahoma">Insert</span></p>
+							</td>
+							<td>
+							<p><span style="font-family:tahoma">= 0</span></p>
+							</td>
+							<td>
+							<p><span style="font-family:tahoma">= system default value</span></p>
+							</td>
+						</tr>
+						<tr>
+							<td style="text-align:center">
+							<p><span style="font-family:tahoma">oddstype</span></p>
+							</td>
+							<td style="text-align:center">
+							<p><span style="font-family:tahoma">Insert</span></p>
+							</td>
+							<td>
+							<p><span style="font-family:tahoma">= NULL</span></p>
+							</td>
+							<td>
+							<p><span style="font-family:tahoma">&nbsp;</span></p>
+							</td>
+						</tr>
+						<tr>
+							<td style="text-align:center">
+							<p><span style="font-family:tahoma">statusID</span></p>
+							</td>
+							<td style="text-align:center">
+							<p><span style="font-family:tahoma">Insert</span></p>
+							</td>
+							<td>
+							<p><span style="font-family:tahoma">= 131</span></p>
+							</td>
+							<td>
+							<p><span style="font-family:tahoma">&nbsp;</span></p>
+							</td>
+						</tr>
+						<tr>
+							<td style="text-align:center">
+							<p><span style="font-family:tahoma">currency2</span></p>
+							</td>
+							<td style="text-align:center">
+							<p><span style="font-family:tahoma">Insert</span></p>
+							</td>
+							<td>
+							<p><span style="font-family:tahoma">= NULL</span></p>
+							</td>
+							<td>
+							<p><span style="font-family:tahoma">&nbsp;</span></p>
+							</td>
+						</tr>
+						<tr>
+							<td style="text-align:center">
+							<p><span style="font-family:tahoma">balance</span></p>
+							</td>
+							<td style="text-align:center">
+							<p><span style="font-family:tahoma">Insert</span></p>
+							</td>
+							<td>
+							<p><span style="font-family:tahoma">= NULL</span></p>
+							</td>
+							<td>
+							<p><span style="font-family:tahoma">&nbsp;</span></p>
+							</td>
+						</tr>
+						<tr>
+							<td style="text-align:center">
+							<p><span style="font-family:tahoma">SecAcceptFlag</span></p>
+							</td>
+							<td style="text-align:center">
+							<p><span style="font-family:tahoma">Insert</span></p>
+							</td>
+							<td>
+							<p><span style="font-family:tahoma">= NULL</span></p>
+							</td>
+							<td>
+							<p><span style="font-family:tahoma">&nbsp;</span></p>
+							</td>
+						</tr>
+						<tr>
+							<td style="text-align:center">
+							<p><span style="font-family:tahoma">transid2</span></p>
+							</td>
+							<td style="text-align:center">
+							<p><span style="font-family:tahoma">Insert</span></p>
+							</td>
+							<td>
+							<p><span style="font-family:tahoma">= NULL</span></p>
+							</td>
+							<td>
+							<p><span style="font-family:tahoma">&nbsp;</span></p>
+							</td>
+						</tr>
+						<tr>
+							<td style="text-align:center">
+							<p><span style="font-family:tahoma">RecommDate</span></p>
+							</td>
+							<td style="text-align:center">
+							<p><span style="font-family:tahoma">Insert</span></p>
+							</td>
+							<td>
+							<p><span style="font-family:tahoma">= NULL</span></p>
+							</td>
+							<td>
+							<p><span style="font-family:tahoma">&nbsp;</span></p>
+							</td>
+						</tr>
+						<tr>
+							<td style="text-align:center">
+							<p><span style="font-family:tahoma">ExtraInfo</span></p>
+							</td>
+							<td style="text-align:center">
+							<p><span style="font-family:tahoma">Insert</span></p>
+							</td>
+							<td>
+							<p><span style="font-family:tahoma">= NULL</span></p>
+							</td>
+							<td>
+							<p><span style="font-family:tahoma">&nbsp;</span></p>
+							</td>
+						</tr>
+						<tr>
+							<td style="text-align:center">
+							<p><span style="font-family:tahoma">WalletType</span></p>
+							</td>
+							<td style="text-align:center">
+							<p><span style="font-family:tahoma">Insert</span></p>
+							</td>
+							<td>
+							<p><span style="font-family:tahoma">= 1</span></p>
+							</td>
+							<td>
+							<p><span style="font-family:tahoma">&nbsp;</span></p>
+							</td>
+						</tr>
+						<tr>
+							<td style="text-align:center">
+							<p><span style="font-family:tahoma">BonusID</span></p>
+							</td>
+							<td style="text-align:center">
+							<p><span style="font-family:tahoma">Insert</span></p>
+							</td>
+							<td>
+							<p><span style="font-family:tahoma">= &laquo; customer&#39;s BonusID &raquo;</span></p>
+							</td>
+							<td>
+							<p><span style="font-family:tahoma">&nbsp;</span></p>
+							</td>
+						</tr>
+						<tr>
+							<td style="background-color:#FFFFAA; text-align:center">
+							<p><span style="font-family:tahoma">RefCode</span></p>
+							</td>
+							<td style="background-color:#FFFFAA; text-align:center">
+							<p><span style="font-family:tahoma">Insert</span></p>
+							</td>
+							<td style="background-color:#FFFFAA">
+							<p><span style="font-family:tahoma">= NULL</span></p>
+							</td>
+							<td style="background-color:#FFFFAA">
+							<p><span style="font-family:tahoma">&nbsp;</span></p>
+							</td>
+						</tr>
+					</tbody>
+				</table>
+
+				<p><span style="font-family:tahoma">&nbsp;</span></p>
+				</li>
+				<li>
+				<p><span style="font-family:tahoma">The record for Licensee:</span></p>
+
+				<table border="1" cellpadding="0" cellspacing="0" style="border-collapse:collapse; border:1px solid rgb(187, 187, 187)">
+					<tbody>
+						<tr>
+							<td style="background-color:#0095CC; text-align:center; width:90px">
+							<p><span style="color:#FFFFFF; font-family:tahoma">Field</span></p>
+							</td>
+							<td style="background-color:#0095CC; text-align:center; width:90px">
+							<p><span style="color:#FFFFFF; font-family:tahoma">Action</span></p>
+							</td>
+							<td style="background-color:#0095CC; text-align:center; width:450px">
+							<p><span style="color:#FFFFFF; font-family:tahoma">Value</span></p>
+							</td>
+							<td style="background-color:#0095CC; text-align:center; width:350px">
+							<p><span style="color:#FFFFFF; font-family:tahoma">Remark</span></p>
+							</td>
+						</tr>
+						<tr>
+							<td style="text-align:center">
+							<p><span style="font-family:tahoma">transid</span></p>
+							</td>
+							<td style="text-align:center">
+							<p><span style="font-family:tahoma">Insert</span></p>
+							</td>
+							<td>
+							<p><span style="font-family:tahoma">= &laquo; generated by system &raquo;</span></p>
+							</td>
+							<td>
+							<p><span style="font-family:tahoma">&nbsp;</span></p>
+							</td>
+						</tr>
+						<tr>
+							<td style="text-align:center">
+							<p><span style="font-family:tahoma">custid</span></p>
+							</td>
+							<td style="text-align:center">
+							<p><span style="font-family:tahoma">Insert</span></p>
+							</td>
+							<td>
+							<p><span style="font-family:tahoma">= &laquo; Bonus dummy account&#39;s custid &raquo;</span></p>
+							</td>
+							<td>
+							<p><span style="font-family:tahoma">&nbsp;</span></p>
+							</td>
+						</tr>
+						<tr>
+							<td style="text-align:center">
+							<p><span style="font-family:tahoma">transdate</span></p>
+							</td>
+							<td style="text-align:center">
+							<p><span style="font-family:tahoma">Insert</span></p>
+							</td>
+							<td>
+							<p><span style="font-family:tahoma">= &laquo; getdate() &raquo;</span></p>
+							</td>
+							<td>
+							<p><span style="font-family:tahoma">= system default value</span></p>
+							</td>
+						</tr>
+						<tr>
+							<td style="text-align:center">
+							<p><span style="font-family:tahoma">oddsid</span></p>
+							</td>
+							<td style="text-align:center">
+							<p><span style="font-family:tahoma">Insert</span></p>
+							</td>
+							<td>
+							<p><span style="font-family:tahoma">= 0</span></p>
+							</td>
+							<td>
+							<p><span style="font-family:tahoma">= system default value</span></p>
+							</td>
+						</tr>
+						<tr>
+							<td style="text-align:center">
+							<p><span style="font-family:tahoma">hdp1</span></p>
+							</td>
+							<td style="text-align:center">
+							<p><span style="font-family:tahoma">Insert</span></p>
+							</td>
+							<td>
+							<p><span style="font-family:tahoma">= 0</span></p>
+							</td>
+							<td>
+							<p><span style="font-family:tahoma">= system default value</span></p>
+							</td>
+						</tr>
+						<tr>
+							<td style="text-align:center">
+							<p><span style="font-family:tahoma">hdp2</span></p>
+							</td>
+							<td style="text-align:center">
+							<p><span style="font-family:tahoma">Insert</span></p>
+							</td>
+							<td>
+							<p><span style="font-family:tahoma">= 0</span></p>
+							</td>
+							<td>
+							<p><span style="font-family:tahoma">= system default value</span></p>
+							</td>
+						</tr>
+						<tr>
+							<td style="text-align:center">
+							<p><span style="font-family:tahoma">odds</span></p>
+							</td>
+							<td style="text-align:center">
+							<p><span style="font-family:tahoma">Insert</span></p>
+							</td>
+							<td>
+							<p><span style="font-family:tahoma">= 0</span></p>
+							</td>
+							<td>
+							<p><span style="font-family:tahoma">= system default value</span></p>
+							</td>
+						</tr>
+						<tr>
+							<td style="text-align:center">
+							<p><span style="font-family:tahoma">stake</span></p>
+							</td>
+							<td style="text-align:center">
+							<p><span style="font-family:tahoma">Insert</span></p>
+							</td>
+							<td>
+							<p><span style="font-family:tahoma">= 0</span></p>
+							</td>
+							<td>
+							<p><span style="font-family:tahoma">= system default value</span></p>
+							</td>
+						</tr>
+						<tr>
+							<td style="text-align:center">
+							<p><span style="font-family:tahoma">status</span></p>
+							</td>
+							<td style="text-align:center">
+							<p><span style="font-family:tahoma">Insert</span></p>
+							</td>
+							<td>
+							<p><span style="font-family:tahoma">= &#39;Completed&#39;</span></p>
+							</td>
+							<td>
+							<p><span style="font-family:tahoma">&nbsp;</span></p>
+							</td>
+						</tr>
+						<tr>
+							<td style="text-align:center">
+							<p><span style="font-family:tahoma">actual_stake</span></p>
+							</td>
+							<td style="text-align:center">
+							<p><span style="font-family:tahoma">Insert</span></p>
+							</td>
+							<td>
+							<p><span style="font-family:tahoma">= IF TotalDiff &lt; 0 THEN ABS(TotalDiff) ELSE 0</span></p>
+							</td>
+							<td>
+							<p><span style="font-family:tahoma">&nbsp;</span></p>
+							</td>
+						</tr>
+						<tr>
+							<td style="text-align:center">
+							<p><span style="font-family:tahoma">winlost</span></p>
+							</td>
+							<td style="text-align:center">
+							<p><span style="font-family:tahoma">Insert</span></p>
+							</td>
+							<td>
+							<p><span style="font-family:tahoma">= IF TotalDiff &gt; 0 THEN TotalDiff ELSE 0</span></p>
+							</td>
+							<td>
+							<p><span style="font-family:tahoma">&nbsp;</span></p>
+							</td>
+						</tr>
+						<tr>
+							<td style="text-align:center">
+							<p><span style="font-family:tahoma">awinlost</span></p>
+							</td>
+							<td style="text-align:center">
+							<p><span style="font-family:tahoma">Insert</span></p>
+							</td>
+							<td>
+							<p><span style="font-family:tahoma">= 0</span></p>
+							</td>
+							<td>
+							<p><span style="font-family:tahoma">&nbsp;</span></p>
+							</td>
+						</tr>
+						<tr>
+							<td style="text-align:center">
+							<p><span style="font-family:tahoma">mwinlost</span></p>
+							</td>
+							<td style="text-align:center">
+							<p><span style="font-family:tahoma">Insert</span></p>
+							</td>
+							<td>
+							<p><span style="font-family:tahoma">= 0</span></p>
+							</td>
+							<td>
+							<p><span style="font-family:tahoma">&nbsp;</span></p>
+							</td>
+						</tr>
+						<tr>
+							<td style="text-align:center">
+							<p><span style="font-family:tahoma">swinlost</span></p>
+							</td>
+							<td style="text-align:center">
+							<p><span style="font-family:tahoma">Insert</span></p>
+							</td>
+							<td>
+							<p><span style="font-family:tahoma">= 0</span></p>
+							</td>
+							<td>
+							<p><span style="font-family:tahoma">&nbsp;</span></p>
+							</td>
+						</tr>
+						<tr>
+							<td style="text-align:center">
+							<p><span style="font-family:tahoma">playercomm</span></p>
+							</td>
+							<td style="text-align:center">
+							<p><span style="font-family:tahoma">Insert</span></p>
+							</td>
+							<td>
+							<p><span style="font-family:tahoma">= 0</span></p>
+							</td>
+							<td>
+							<p><span style="font-family:tahoma">&nbsp;</span></p>
+							</td>
+						</tr>
+						<tr>
+							<td style="text-align:center">
+							<p><span style="font-family:tahoma">comm</span></p>
+							</td>
+							<td style="text-align:center">
+							<p><span style="font-family:tahoma">Insert</span></p>
+							</td>
+							<td>
+							<p><span style="font-family:tahoma">= 0</span></p>
+							</td>
+							<td>
+							<p><span style="font-family:tahoma">&nbsp;</span></p>
+							</td>
+						</tr>
+						<tr>
+							<td style="text-align:center">
+							<p><span style="font-family:tahoma">acomm</span></p>
+							</td>
+							<td style="text-align:center">
+							<p><span style="font-family:tahoma">Insert</span></p>
+							</td>
+							<td>
+							<p><span style="font-family:tahoma">= 0</span></p>
+							</td>
+							<td>
+							<p><span style="font-family:tahoma">&nbsp;</span></p>
+							</td>
+						</tr>
+						<tr>
+							<td style="text-align:center">
+							<p><span style="font-family:tahoma">scomm</span></p>
+							</td>
+							<td style="text-align:center">
+							<p><span style="font-family:tahoma">Insert</span></p>
+							</td>
+							<td>
+							<p><span style="font-family:tahoma">= 0</span></p>
+							</td>
+							<td>
+							<p><span style="font-family:tahoma">&nbsp;</span></p>
+							</td>
+						</tr>
+						<tr>
+							<td style="text-align:center">
+							<p><span style="font-family:tahoma">apositiontaking</span></p>
+							</td>
+							<td style="text-align:center">
+							<p><span style="font-family:tahoma">Insert</span></p>
+							</td>
+							<td>
+							<p><span style="font-family:tahoma">= 0</span></p>
+							</td>
+							<td>
+							<p><span style="font-family:tahoma">&nbsp;</span></p>
+							</td>
+						</tr>
+						<tr>
+							<td style="text-align:center">
+							<p><span style="font-family:tahoma">mpositiontaking</span></p>
+							</td>
+							<td style="text-align:center">
+							<p><span style="font-family:tahoma">Insert</span></p>
+							</td>
+							<td>
+							<p><span style="font-family:tahoma">= 0</span></p>
+							</td>
+							<td>
+							<p><span style="font-family:tahoma">&nbsp;</span></p>
+							</td>
+						</tr>
+						<tr>
+							<td style="text-align:center">
+							<p><span style="font-family:tahoma">spositiontaking</span></p>
+							</td>
+							<td style="text-align:center">
+							<p><span style="font-family:tahoma">Insert</span></p>
+							</td>
+							<td>
+							<p><span style="font-family:tahoma">= 0</span></p>
+							</td>
+							<td>
+							<p><span style="font-family:tahoma">&nbsp;</span></p>
+							</td>
+						</tr>
+						<tr>
+							<td style="text-align:center">
+							<p><span style="font-family:tahoma">tpositiontaking</span></p>
+							</td>
+							<td style="text-align:center">
+							<p><span style="font-family:tahoma">Insert</span></p>
+							</td>
+							<td>
+							<p><span style="font-family:tahoma">= 0</span></p>
+							</td>
+							<td>
+							<p><span style="font-family:tahoma">&nbsp;</span></p>
+							</td>
+						</tr>
+						<tr>
+							<td style="text-align:center">
+							<p><span style="font-family:tahoma">playerdiscount</span></p>
+							</td>
+							<td style="text-align:center">
+							<p><span style="font-family:tahoma">Insert</span></p>
+							</td>
+							<td>
+							<p><span style="font-family:tahoma">= 0</span></p>
+							</td>
+							<td>
+							<p><span style="font-family:tahoma">&nbsp;</span></p>
+							</td>
+						</tr>
+						<tr>
+							<td style="text-align:center">
+							<p><span style="font-family:tahoma">discount</span></p>
+							</td>
+							<td style="text-align:center">
+							<p><span style="font-family:tahoma">Insert</span></p>
+							</td>
+							<td>
+							<p><span style="font-family:tahoma">= 0</span></p>
+							</td>
+							<td>
+							<p><span style="font-family:tahoma">&nbsp;</span></p>
+							</td>
+						</tr>
+						<tr>
+							<td style="text-align:center">
+							<p><span style="font-family:tahoma">adiscount</span></p>
+							</td>
+							<td style="text-align:center">
+							<p><span style="font-family:tahoma">Insert</span></p>
+							</td>
+							<td>
+							<p><span style="font-family:tahoma">= 0</span></p>
+							</td>
+							<td>
+							<p><span style="font-family:tahoma">&nbsp;</span></p>
+							</td>
+						</tr>
+						<tr>
+							<td style="text-align:center">
+							<p><span style="font-family:tahoma">sdiscount</span></p>
+							</td>
+							<td style="text-align:center">
+							<p><span style="font-family:tahoma">Insert</span></p>
+							</td>
+							<td>
+							<p><span style="font-family:tahoma">= 0</span></p>
+							</td>
+							<td>
+							<p><span style="font-family:tahoma">&nbsp;</span></p>
+							</td>
+						</tr>
+						<tr>
+							<td style="text-align:center">
+							<p><span style="font-family:tahoma">livehomescore</span></p>
+							</td>
+							<td style="text-align:center">
+							<p><span style="font-family:tahoma">Insert</span></p>
+							</td>
+							<td>
+							<p><span style="font-family:tahoma">= 0</span></p>
+							</td>
+							<td>
+							<p><span style="font-family:tahoma">= system default value</span></p>
+							</td>
+						</tr>
+						<tr>
+							<td style="text-align:center">
+							<p><span style="font-family:tahoma">liveawayscore</span></p>
+							</td>
+							<td style="text-align:center">
+							<p><span style="font-family:tahoma">Insert</span></p>
+							</td>
+							<td>
+							<p><span style="font-family:tahoma">= 0</span></p>
+							</td>
+							<td>
+							<p><span style="font-family:tahoma">= system default value</span></p>
+							</td>
+						</tr>
+						<tr>
+							<td style="text-align:center">
+							<p><span style="font-family:tahoma">liveindicator</span></p>
+							</td>
+							<td style="text-align:center">
+							<p><span style="font-family:tahoma">Insert</span></p>
+							</td>
+							<td>
+							<p><span style="font-family:tahoma">= 0</span></p>
+							</td>
+							<td>
+							<p><span style="font-family:tahoma">= system default value</span></p>
+							</td>
+						</tr>
+						<tr>
+							<td style="text-align:center">
+							<p><span style="font-family:tahoma">betteam</span></p>
+							</td>
+							<td style="text-align:center">
+							<p><span style="font-family:tahoma">Insert</span></p>
+							</td>
+							<td>
+							<p><span style="font-family:tahoma">= NULL</span></p>
+							</td>
+							<td>
+							<p><span style="font-family:tahoma">&nbsp;</span></p>
+							</td>
+						</tr>
+						<tr>
+							<td style="text-align:center">
+							<p><span style="font-family:tahoma">refno</span></p>
+							</td>
+							<td style="text-align:center">
+							<p><span style="font-family:tahoma">Insert</span></p>
+							</td>
+							<td>
+							<p><span style="font-family:tahoma">= &laquo; {customer&#39;s adjustment}.[refno] &raquo;</span></p>
+							</td>
+							<td>
+							<p><span style="font-family:tahoma">same as refno of the record for customer</span></p>
+							</td>
+						</tr>
+						<tr>
+							<td style="text-align:center">
+							<p><span style="font-family:tahoma">comstatus</span></p>
+							</td>
+							<td style="text-align:center">
+							<p><span style="font-family:tahoma">Insert</span></p>
+							</td>
+							<td>
+							<p><span style="font-family:tahoma">= s</span></p>
+							</td>
+							<td>
+							<p><span style="font-family:tahoma">= system default value</span></p>
+							</td>
+						</tr>
+						<tr>
+							<td style="background-color:#FFFFAA; text-align:center">
+							<p><span style="font-family:tahoma">winlostdate</span></p>
+							</td>
+							<td style="background-color:#FFFFAA; text-align:center">
+							<p><span style="font-family:tahoma">Insert</span></p>
+							</td>
+							<td style="background-color:#FFFFAA">
+							<p><span style="font-family:tahoma">= &laquo; today &raquo;</span></p>
+							</td>
+							<td style="background-color:#FFFFAA">
+							<p><span style="font-family:tahoma">&nbsp;</span></p>
+							</td>
+						</tr>
+						<tr>
+							<td style="text-align:center">
+							<p><span style="font-family:tahoma">betfrom</span></p>
+							</td>
+							<td style="text-align:center">
+							<p><span style="font-family:tahoma">Insert</span></p>
+							</td>
+							<td>
+							<p><span style="font-family:tahoma">= i</span></p>
+							</td>
+							<td>
+							<p><span style="font-family:tahoma">= system default value</span></p>
+							</td>
+						</tr>
+						<tr>
+							<td style="text-align:center">
+							<p><span style="font-family:tahoma">betcheck</span></p>
+							</td>
+							<td style="text-align:center">
+							<p><span style="font-family:tahoma">Insert</span></p>
+							</td>
+							<td>
+							<p><span style="font-family:tahoma">= 0</span></p>
+							</td>
+							<td>
+							<p><span style="font-family:tahoma">= system default value</span></p>
+							</td>
+						</tr>
+						<tr>
+							<td style="text-align:center">
+							<p><span style="font-family:tahoma">checktime</span></p>
+							</td>
+							<td style="text-align:center">
+							<p><span style="font-family:tahoma">Insert</span></p>
+							</td>
+							<td>
+							<p><span style="font-family:tahoma">= NULL</span></p>
+							</td>
+							<td>
+							<p><span style="font-family:tahoma">&nbsp;</span></p>
+							</td>
+						</tr>
+						<tr>
+							<td style="text-align:center">
+							<p><span style="font-family:tahoma">oddsspread</span></p>
+							</td>
+							<td style="text-align:center">
+							<p><span style="font-family:tahoma">Insert</span></p>
+							</td>
+							<td>
+							<p><span style="font-family:tahoma">= NULL</span></p>
+							</td>
+							<td>
+							<p><span style="font-family:tahoma">&nbsp;</span></p>
+							</td>
+						</tr>
+						<tr>
+							<td style="background-color:#FFFFAA; text-align:center">
+							<p><span style="font-family:tahoma">actualrate</span></p>
+							</td>
+							<td style="background-color:#FFFFAA; text-align:center">
+							<p><span style="font-family:tahoma">Insert</span></p>
+							</td>
+							<td style="background-color:#FFFFAA">
+							<p><span style="font-family:tahoma">= &laquo; customer&#39;s actual_rate &raquo;</span></p>
+							</td>
+							<td style="background-color:#FFFFAA">
+							<p><span style="font-family:tahoma">shall be got from [CustDB].[dbo].[exchange].[actualrate]</span></p>
+							</td>
+						</tr>
+						<tr>
+							<td style="text-align:center">
+							<p><span style="font-family:tahoma">matchid</span></p>
+							</td>
+							<td style="text-align:center">
+							<p><span style="font-family:tahoma">Insert</span></p>
+							</td>
+							<td>
+							<p><span style="font-family:tahoma">= 0</span></p>
+							</td>
+							<td>
+							<p><span style="font-family:tahoma">&nbsp;</span></p>
+							</td>
+						</tr>
+						<tr>
+							<td style="text-align:center">
+							<p><span style="font-family:tahoma">recommend</span></p>
+							</td>
+							<td style="text-align:center">
+							<p><span style="font-family:tahoma">Insert</span></p>
+							</td>
+							<td>
+							<p><span style="font-family:tahoma">= &laquo; Bonus dummy account&#39;s recommend &raquo;</span></p>
+							</td>
+							<td>
+							<p><span style="font-family:tahoma">&nbsp;</span></p>
+							</td>
+						</tr>
+						<tr>
+							<td style="text-align:center">
+							<p><span style="font-family:tahoma">mrecommend</span></p>
+							</td>
+							<td style="text-align:center">
+							<p><span style="font-family:tahoma">Insert</span></p>
+							</td>
+							<td>
+							<p><span style="font-family:tahoma">= &laquo; Bonus dummy account&#39;s mrecommend &raquo;</span></p>
+							</td>
+							<td>
+							<p><span style="font-family:tahoma">&nbsp;</span></p>
+							</td>
+						</tr>
+						<tr>
+							<td style="text-align:center">
+							<p><span style="font-family:tahoma">srecommend</span></p>
+							</td>
+							<td style="text-align:center">
+							<p><span style="font-family:tahoma">Insert</span></p>
+							</td>
+							<td>
+							<p><span style="font-family:tahoma">= &laquo; Bonus dummy account&#39;s srecommend &raquo;</span></p>
+							</td>
+							<td>
+							<p><span style="font-family:tahoma">&nbsp;</span></p>
+							</td>
+						</tr>
+						<tr>
+							<td style="text-align:center">
+							<p><span style="font-family:tahoma">ruben</span></p>
+							</td>
+							<td style="text-align:center">
+							<p><span style="font-family:tahoma">Insert</span></p>
+							</td>
+							<td>
+							<p><span style="font-family:tahoma">= 1</span></p>
+							</td>
+							<td>
+							<p><span style="font-family:tahoma">&nbsp;</span></p>
+							</td>
+						</tr>
+						<tr>
+							<td style="text-align:center">
+							<p><span style="font-family:tahoma">betid</span></p>
+							</td>
+							<td style="text-align:center">
+							<p><span style="font-family:tahoma">Insert</span></p>
+							</td>
+							<td>
+							<p><span style="font-family:tahoma">= NULL</span></p>
+							</td>
+							<td>
+							<p><span style="font-family:tahoma">&nbsp;</span></p>
+							</td>
+						</tr>
+						<tr>
+							<td style="text-align:center">
+							<p><span style="font-family:tahoma">statuswinlost</span></p>
+							</td>
+							<td style="text-align:center">
+							<p><span style="font-family:tahoma">Insert</span></p>
+							</td>
+							<td>
+							<p><span style="font-family:tahoma">= NULL</span></p>
+							</td>
+							<td>
+							<p><span style="font-family:tahoma">&nbsp;</span></p>
+							</td>
+						</tr>
+						<tr>
+							<td style="text-align:center">
+							<p><span style="font-family:tahoma">modds</span></p>
+							</td>
+							<td style="text-align:center">
+							<p><span style="font-family:tahoma">Insert</span></p>
+							</td>
+							<td>
+							<p><span style="font-family:tahoma">= 1</span></p>
+							</td>
+							<td>
+							<p><span style="font-family:tahoma">= system default value</span></p>
+							</td>
+						</tr>
+						<tr>
+							<td style="text-align:center">
+							<p><span style="font-family:tahoma">bettype</span></p>
+							</td>
+							<td style="text-align:center">
+							<p><span style="font-family:tahoma">Insert</span></p>
+							</td>
+							<td>
+							<p><span style="font-family:tahoma">= 22027</span></p>
+							</td>
+							<td>
+							<p><span style="font-family:tahoma">&nbsp;</span></p>
+							</td>
+						</tr>
+						<tr>
+							<td style="text-align:center">
+							<p><span style="font-family:tahoma">betdaqid</span></p>
+							</td>
+							<td style="text-align:center">
+							<p><span style="font-family:tahoma">Insert</span></p>
+							</td>
+							<td>
+							<p><span style="font-family:tahoma">= NULL</span></p>
+							</td>
+							<td>
+							<p><span style="font-family:tahoma">&nbsp;</span></p>
+							</td>
+						</tr>
+						<tr>
+							<td style="background-color:#FFFFAA; text-align:center">
+							<p><span style="font-family:tahoma">tstamp</span></p>
+							</td>
+							<td style="background-color:#FFFFAA; text-align:center">
+							<p><span style="font-family:tahoma">Insert</span></p>
+							</td>
+							<td style="background-color:#FFFFAA">
+							<p><span style="font-family:tahoma">= ?</span></p>
+							</td>
+							<td style="background-color:#FFFFAA">
+							<p><span style="font-family:tahoma">&nbsp;</span></p>
+							</td>
+						</tr>
+						<tr>
+							<td style="text-align:center">
+							<p><span style="font-family:tahoma">currency</span></p>
+							</td>
+							<td style="text-align:center">
+							<p><span style="font-family:tahoma">Insert</span></p>
+							</td>
+							<td>
+							<p><span style="font-family:tahoma">= &laquo; Bonus dummy account&#39;s currency &raquo;</span></p>
+							</td>
+							<td>
+							<p><span style="font-family:tahoma">&nbsp;</span></p>
+							</td>
+						</tr>
+						<tr>
+							<td style="background-color:#FFFFAA; text-align:center">
+							<p><span style="font-family:tahoma">ip</span></p>
+							</td>
+							<td style="background-color:#FFFFAA; text-align:center">
+							<p><span style="font-family:tahoma">Insert</span></p>
+							</td>
+							<td style="background-color:#FFFFAA">
+							<p><span style="font-family:tahoma">= ?</span></p>
+							</td>
+							<td style="background-color:#FFFFAA">
+							<p><span style="font-family:tahoma">&nbsp;</span></p>
+							</td>
+						</tr>
+						<tr>
+							<td style="text-align:center">
+							<p><span style="font-family:tahoma">transdesc</span></p>
+							</td>
+							<td style="text-align:center">
+							<p><span style="font-family:tahoma">Insert</span></p>
+							</td>
+							<td>
+							<p><span style="font-family:tahoma">= &#39;Bonus Adjustment - MatchID=&laquo;@matchid&raquo;&#39;</span></p>
+							</td>
+							<td>
+							<p><span style="font-family:tahoma">&nbsp;</span></p>
+							</td>
+						</tr>
+						<tr>
+							<td style="text-align:center">
+							<p><span style="font-family:tahoma">Username</span></p>
+							</td>
+							<td style="text-align:center">
+							<p><span style="font-family:tahoma">Insert</span></p>
+							</td>
+							<td>
+							<p><span style="font-family:tahoma">= &laquo; Bonus dummy account&#39;s username &raquo;</span></p>
+							</td>
+							<td>
+							<p><span style="font-family:tahoma">&nbsp;</span></p>
+							</td>
+						</tr>
+						<tr>
+							<td style="text-align:center">
+							<p><span style="font-family:tahoma">CurrencyName</span></p>
+							</td>
+							<td style="text-align:center">
+							<p><span style="font-family:tahoma">Insert</span></p>
+							</td>
+							<td>
+							<p><span style="font-family:tahoma">= &laquo; Bonus dummy account&#39;s CurrencyName &raquo;</span></p>
+							</td>
+							<td>
+							<p><span style="font-family:tahoma">&nbsp;</span></p>
+							</td>
+						</tr>
+						<tr>
+							<td style="text-align:center">
+							<p><span style="font-family:tahoma">virtualrate</span></p>
+							</td>
+							<td style="text-align:center">
+							<p><span style="font-family:tahoma">Insert</span></p>
+							</td>
+							<td>
+							<p><span style="font-family:tahoma">= 0</span></p>
+							</td>
+							<td>
+							<p><span style="font-family:tahoma">= system default value</span></p>
+							</td>
+						</tr>
+						<tr>
+							<td style="text-align:center">
+							<p><span style="font-family:tahoma">oddstype</span></p>
+							</td>
+							<td style="text-align:center">
+							<p><span style="font-family:tahoma">Insert</span></p>
+							</td>
+							<td>
+							<p><span style="font-family:tahoma">= NULL</span></p>
+							</td>
+							<td>
+							<p><span style="font-family:tahoma">&nbsp;</span></p>
+							</td>
+						</tr>
+						<tr>
+							<td style="text-align:center">
+							<p><span style="font-family:tahoma">statusID</span></p>
+							</td>
+							<td style="text-align:center">
+							<p><span style="font-family:tahoma">Insert</span></p>
+							</td>
+							<td>
+							<p><span style="font-family:tahoma">= 131</span></p>
+							</td>
+							<td>
+							<p><span style="font-family:tahoma">&nbsp;</span></p>
+							</td>
+						</tr>
+						<tr>
+							<td style="text-align:center">
+							<p><span style="font-family:tahoma">currency2</span></p>
+							</td>
+							<td style="text-align:center">
+							<p><span style="font-family:tahoma">Insert</span></p>
+							</td>
+							<td>
+							<p><span style="font-family:tahoma">= NULL</span></p>
+							</td>
+							<td>
+							<p><span style="font-family:tahoma">&nbsp;</span></p>
+							</td>
+						</tr>
+						<tr>
+							<td style="text-align:center">
+							<p><span style="font-family:tahoma">balance</span></p>
+							</td>
+							<td style="text-align:center">
+							<p><span style="font-family:tahoma">Insert</span></p>
+							</td>
+							<td>
+							<p><span style="font-family:tahoma">= NULL</span></p>
+							</td>
+							<td>
+							<p><span style="font-family:tahoma">&nbsp;</span></p>
+							</td>
+						</tr>
+						<tr>
+							<td style="text-align:center">
+							<p><span style="font-family:tahoma">SecAcceptFlag</span></p>
+							</td>
+							<td style="text-align:center">
+							<p><span style="font-family:tahoma">Insert</span></p>
+							</td>
+							<td>
+							<p><span style="font-family:tahoma">= NULL</span></p>
+							</td>
+							<td>
+							<p><span style="font-family:tahoma">&nbsp;</span></p>
+							</td>
+						</tr>
+						<tr>
+							<td style="text-align:center">
+							<p><span style="font-family:tahoma">transid2</span></p>
+							</td>
+							<td style="text-align:center">
+							<p><span style="font-family:tahoma">Insert</span></p>
+							</td>
+							<td>
+							<p><span style="font-family:tahoma">= NULL</span></p>
+							</td>
+							<td>
+							<p><span style="font-family:tahoma">&nbsp;</span></p>
+							</td>
+						</tr>
+						<tr>
+							<td style="text-align:center">
+							<p><span style="font-family:tahoma">RecommDate</span></p>
+							</td>
+							<td style="text-align:center">
+							<p><span style="font-family:tahoma">Insert</span></p>
+							</td>
+							<td>
+							<p><span style="font-family:tahoma">= NULL</span></p>
+							</td>
+							<td>
+							<p><span style="font-family:tahoma">&nbsp;</span></p>
+							</td>
+						</tr>
+						<tr>
+							<td style="text-align:center">
+							<p><span style="font-family:tahoma">ExtraInfo</span></p>
+							</td>
+							<td style="text-align:center">
+							<p><span style="font-family:tahoma">Insert</span></p>
+							</td>
+							<td>
+							<p><span style="font-family:tahoma">= NULL</span></p>
+							</td>
+							<td>
+							<p><span style="font-family:tahoma">&nbsp;</span></p>
+							</td>
+						</tr>
+						<tr>
+							<td style="text-align:center">
+							<p><span style="font-family:tahoma">WalletType</span></p>
+							</td>
+							<td style="text-align:center">
+							<p><span style="font-family:tahoma">Insert</span></p>
+							</td>
+							<td>
+							<p><span style="font-family:tahoma">= 1</span></p>
+							</td>
+							<td>
+							<p><span style="font-family:tahoma">&nbsp;</span></p>
+							</td>
+						</tr>
+						<tr>
+							<td style="text-align:center">
+							<p><span style="font-family:tahoma">BonusID</span></p>
+							</td>
+							<td style="text-align:center">
+							<p><span style="font-family:tahoma">Insert</span></p>
+							</td>
+							<td>
+							<p><span style="font-family:tahoma">= &laquo; customer&#39;s BonusID &raquo;</span></p>
+							</td>
+							<td>
+							<p><span style="font-family:tahoma">&nbsp;</span></p>
+							</td>
+						</tr>
+						<tr>
+							<td style="background-color:#FFFFAA; text-align:center">
+							<p><span style="font-family:tahoma">RefCode</span></p>
+							</td>
+							<td style="background-color:#FFFFAA; text-align:center">
+							<p><span style="font-family:tahoma">Insert</span></p>
+							</td>
+							<td style="background-color:#FFFFAA">
+							<p><span style="font-family:tahoma">= Null</span></p>
+							</td>
+							<td style="background-color:#FFFFAA">
+							<p><span style="font-family:tahoma">&nbsp;</span></p>
+							</td>
+						</tr>
+					</tbody>
+				</table>
+
+				<p><span style="font-family:tahoma">&nbsp;</span></p>
+				</li>
+			</ul>
+			</li>
+		</ul>
+		</li>
+	</ul>
+	</li>
+</ul>
+
+<p><a name="3I"></a><span style="color:#B22222; font-family:arial; font-size:14px"><strong>III. References</strong></span></p>
+
+<ul>
+	<li>
+	<p><span style="font-family:tahoma">Data sample: <a href="https://docs.google.com/spreadsheets/d/1_n_9Xo7iTlCwGnQ4MQRCqJaYQlxosSzjWnYySiWpCe8/edit#gid=438611585">link</a>.</span></p>
+
+	<p><em><span style="font-family:tahoma">Note: you may need permission in order to view the data sample.</span></em></p>
+	</li>
+</ul>
+
+<p><span style="font-family:tahoma">&nbsp;</span></p>
+
+<hr>
+<p><span style="font-family:tahoma">&nbsp;</span></p>
+</div>
+            <div class="attachments">
+                            <p>
+    <a class="icon icon-attachment" href="../files/2013/07/130703095540_9.png">9.png</a>
+    <span class="author">William Nguyen, 2013-07-03</span>
+</p>
+
+                        </div>
+
+
+
+            <div id="wiki_add_attachment">
+              <p><a onclick="$(&#39;#add_attachment_form&#39;).show(); return false;" id="attach_files_link"
+                  href="https://nexdev.net/projects/nap-accounting-report/wiki/House_Win_Loss_by_Products">New file</a>
+              </p>
+              <form id="add_attachment_form" style="display:none;" enctype="multipart/form-data"
+                action="https://nexdev.net/projects/nap-accounting-report/wiki/House_Win_Loss_by_Products/add_attachment"
+                accept-charset="UTF-8" method="post"><input name="utf8" type="hidden" value="✓"><input type="hidden"
+                  name="authenticity_token"
+                  value="6VGqJ1DwTdNlPFfWjbVHp3cM8z2L3QlWaqr+CAtMGHlPI9swJCBiWra6pk19aSlTqL+fGuMHLTiFFubgsCN0ZQ==">
+                <div class="box">
+                  <p><span id="attachments_fields">
+                    </span>
+                    <span class="add_attachment">
+                      <input type="file" name="attachments[dummy][file]" class="file_selector" multiple="multiple"
+                        onchange="addInputFiles(this);" data-max-file-size="15728640"
+                        data-max-file-size-message="This file cannot be uploaded because it exceeds the maximum allowed file size (15 MB)"
+                        data-max-concurrent-uploads="2" data-upload-path="/uploads.js"
+                        data-description-placeholder="Optional description">
+                      (Maximum size: 15 MB)
+                    </span><span id="cbp_images_form">
+                      <span id="cbp_image_fields"></span>
+                      <span class="add_attachment"><a
+                          href="https://nexdev.net/projects/nap-accounting-report/wiki/House_Win_Loss_by_Products#"
+                          onclick="cbImagePaste.showPasteDialog(); return false;; return false;"
+                          class="add_attachment">Add picture from clipboard</a>
+                        (Maximum size: 15 MB)</span>
+                    </span>
+
+                  </p>
+                </div>
+                <input type="submit" name="commit" value="Add">
+                <a onclick="$(&#39;#add_attachment_form&#39;).hide(); return false;"
+                  href="https://nexdev.net/projects/nap-accounting-report/wiki/House_Win_Loss_by_Products">Cancel</a>
+              </form>
+            </div>
+
+            <p class="other-formats">Also available in: <span><a class="pdf" rel="nofollow"
+                  href="https://nexdev.net/projects/nap-accounting-report/wiki/House_Win_Loss_by_Products.pdf">PDF</a></span>
+              <span><a class="html" rel="nofollow"
+                  href="https://nexdev.net/projects/nap-accounting-report/wiki/House_Win_Loss_by_Products.html">HTML</a></span>
+              <span><a class="txt" rel="nofollow"
+                  href="https://nexdev.net/projects/nap-accounting-report/wiki/House_Win_Loss_by_Products.txt">TXT</a></span>
+            </p>
+
+
+            <div id="sidebarHandler">
+              <div id="hideSidebarButton" onclick="hideSideBar()"></div>
+            </div>
+
+            <div style="clear:both;"></div>
+          </div>
+        </div>
+      </div>
+
+      <div id="ajax-indicator" style="display:none;"><span>Loading...</span></div>
+      <div id="ajax-modal" style="display:none;"></div>
+
+      <div id="footer">
+        <div class="bgl">
+          <div class="bgr">
+            Powered by <a href="https://www.redmine.org/">Redmine</a> © 2006-2017 Jean-Philippe Lang
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div style="display: none" id="custom_queries">
+    <h3>My custom queries</h3>
+    <ul class="queries">
+      <li><a class="query" href="https://nexdev.net/issues?query_id=193">My Features</a></li>
+      <li><a class="query" href="https://nexdev.net/issues?query_id=1364">Wabi Sabi Query</a></li>
+    </ul>
+    <h3>Custom queries</h3>
+    <ul class="queries">
+      <li><a class="query" href="https://nexdev.net/issues?query_id=742">All hotfixes_LastMonth</a></li>
+      <li><a class="query" href="https://nexdev.net/issues?query_id=138">All Projects - Deployment Tickets</a></li>
+      <li><a class="query" href="https://nexdev.net/issues?query_id=777">Alpha, NAP, ExtNAP: Closed Features &amp;
+          Hotfixes last week</a></li>
+      <li><a class="query" href="https://nexdev.net/issues?query_id=774">Alpha, NAP, ExtNAP: Open Features &amp; Hotfix
+          - Other PMs</a></li>
+      <li><a class="query" href="https://nexdev.net/issues?query_id=1501">Alpha, NAP, ExtNAP: Release in the next 30
+          days</a></li>
+      <li><a class="query" href="https://nexdev.net/issues?query_id=776">Alpha, NAP, ExtNAP: Release Plan in a month</a>
+      </li>
+      <li><a class="query" href="https://nexdev.net/issues?query_id=1833">Audit: Orphaned Trackers</a></li>
+      <li><a class="query" href="https://nexdev.net/issues?query_id=1613">Ben Deploying Schedule</a></li>
+      <li><a class="query" href="https://nexdev.net/issues?query_id=1854">BU Assignment</a></li>
+      <li><a class="query" href="https://nexdev.net/issues?query_id=809">Bug, Hotfix are Wont Fix or Fixed Later</a>
+      </li>
+      <li><a class="query" href="https://nexdev.net/issues?query_id=822">Business Request - Last 30 Days</a></li>
+      <li><a class="query" href="https://nexdev.net/issues?query_id=824">Business Request: Open Features</a></li>
+      <li><a class="query" href="https://nexdev.net/issues?query_id=1614">Candy - Deploying Schedule</a></li>
+      <li><a class="query" href="https://nexdev.net/issues?query_id=1498">Candy's Reports</a></li>
+      <li><a class="query" href="https://nexdev.net/issues?query_id=817">CSD Request - Last 30 days Report</a></li>
+      <li><a class="query" href="https://nexdev.net/issues?query_id=803">CSD Request - Open Issues</a></li>
+      <li><a class="query" href="https://nexdev.net/issues?query_id=858">Design Team - Open Tasks</a></li>
+      <li><a class="query" href="https://nexdev.net/issues?query_id=44">Group By Projects</a></li>
+      <li><a class="query" href="https://nexdev.net/issues?query_id=631">Hotfix - Updated Last Week</a></li>
+      <li><a class="query" href="https://nexdev.net/issues?query_id=812">Hotfix for Alpha, NAP, ExtNAP</a></li>
+      <li><a class="query" href="https://nexdev.net/issues?query_id=732">Incidents_LastMonth</a></li>
+      <li><a class="query" href="https://nexdev.net/issues?query_id=863">Iris Team - Open Tasks</a></li>
+      <li><a class="query" href="https://nexdev.net/issues?query_id=1679">Julien - Upcoming Release</a></li>
+      <li><a class="query" href="https://nexdev.net/issues?query_id=1391">Monthly - Feature/Hotfix/Support - Data
+          Epic</a></li>
+      <li><a class="query" href="https://nexdev.net/issues?query_id=902">NSD - Open Features</a></li>
+      <li><a class="query" href="https://nexdev.net/issues?query_id=859">Olympus Team - Open Tasks</a></li>
+      <li><a class="query" href="https://nexdev.net/issues?query_id=804">OPS Request - Open Issues</a></li>
+      <li><a class="query" href="https://nexdev.net/issues?query_id=1853">Orphaned Trackers</a></li>
+      <li><a class="query" href="https://nexdev.net/issues?query_id=1738">Pioneers - Task Management by Assignee</a>
+      </li>
+      <li><a class="query" href="https://nexdev.net/issues?query_id=1739">Pioneers Task Management by Project</a></li>
+      <li><a class="query" href="https://nexdev.net/issues?query_id=1845">Pioneers – BU Assignment Review</a></li>
+      <li><a class="query" href="https://nexdev.net/issues?query_id=1021">PMO - Open Features without Release Date</a>
+      </li>
+      <li><a class="query" href="https://nexdev.net/issues?query_id=802">Request list - Group by Department (CSD, OPS,
+          Finance, etc.)</a></li>
+      <li><a class="query" href="https://nexdev.net/issues?query_id=1865">Sprint Meeting</a></li>
+      <li><a class="query" href="https://nexdev.net/issues?query_id=1360">Task Management</a></li>
+      <li><a class="query" href="https://nexdev.net/issues?query_id=1798">Weekly Report</a></li>
+    </ul>
+
+  </div>
+
+  <link rel="stylesheet" media="all" href="../assets/dropit.css">
+  <script src="../assets/dropit.js"></script>
+  <script src="../assets/jquery.cookie.js"></script>
+  <script src="../assets/top_menu.js"></script>
+  <script>
+    var relative_url_root = '';
+  </script>
+
+  <div style="display: none" id="spent_time_queries">
+
+
+    <a
+      href="https://nexdev.net/time_entries?utf8=%E2%9C%93&amp;f[]=spent_on&amp;op[spent_on]=%3Et-&amp;v[spent_on][]=14&amp;f[]=&amp;c[]=project&amp;c[]=spent_on&amp;c[]=user&amp;c[]=activity&amp;c[]=issue&amp;c[]=comments&amp;c[]=hours&amp;query[group_by]=project&amp;v[query]=last%202%20weeks%20spent%20time%20group%20by%20project">
+      Last 2 weeks spent time group by project
+    </a>
+    <a
+      href="https://nexdev.net/time_entries?utf8=%E2%9C%93&amp;f[]=spent_on&amp;op[spent_on]=w&amp;f[]=user_id&amp;op[user_id]==&amp;v[user_id][]=me&amp;f[]=&amp;c[]=project&amp;c[]=spent_on&amp;c[]=user&amp;c[]=activity&amp;c[]=issue&amp;c[]=comments&amp;c[]=hours&amp;query[group_by]=user&amp;v[query]=Candy%20Spenttime">
+      Your spent time this week
+    </a>
+    <a
+      href="https://nexdev.net/time_entries?f[]=spent_on&amp;op[spent_on]=m&amp;f[]=user_id&amp;op[user_id]==&amp;v[user_id][]=me&amp;f[]=&amp;c[]=project&amp;c[]=spent_on&amp;c[]=user&amp;c[]=activity&amp;c[]=issue&amp;c[]=comments&amp;c[]=hours&amp;query[group_by]=spent_on&amp;v[query]=Your%20spent%20time%20this%20month">
+      Your spent time this month
+    </a>
+    <a
+      href="https://nexdev.net/time_entries?f[]=spent_on&amp;op[spent_on]=lm&amp;f[]=user_id&amp;op[user_id]==&amp;v[user_id][]=me&amp;f[]=&amp;c[]=project&amp;c[]=spent_on&amp;c[]=user&amp;c[]=activity&amp;c[]=issue&amp;c[]=comments&amp;c[]=hours&amp;query[group_by]=spent_on&amp;v[query]=Your%20spent%20time%20last%20month">
+      Your spent time last month
+    </a>
+    <a
+      href="https://nexdev.net/time_entries/report?criteria[]=user&amp;f[]=spent_on&amp;op[spent_on]=lm&amp;f[]=user_id&amp;op[user_id]=*&amp;f[]=&amp;c[]=project&amp;c[]=spent_on&amp;c[]=user&amp;c[]=activity&amp;c[]=issue&amp;c[]=comments&amp;c[]=hours&amp;query[group_by]=&amp;columns=day&amp;criteria[]=&amp;v[query]=Spent%20Time%20of%20All">
+      Spent Time of All
+    </a>
+
+
+  </div>
+
+  <link rel="stylesheet" media="all" href="../assets/dropit(1).css">
+  <script src="../assets/dropit(1).js"></script>
+  <script src="../assets/save_spent_time_queries.js"></script>
+  <script>
+    //<![CDATA[
+    setSelect2Filter('issue_tags', { "url": "https://nexdev.net/auto_completes/redmine_tags" });
+    //]]>
+  </script>
+
+
+
+  <!-- input field span inspired by redmine/app/views/attachments/_form.html.erb -->
+
+
+  <!-- clipboard paste dialog -->
+  <div id="cbp_paste_dlg" title="Add picture from clipboard" style="display:none">
+    <script type="text/javascript">
+      // translated labels go here (inside namespace)
+      (function (cbImagePaste, $, undefined) {
+        cbImagePaste.cbp_txt_crop_box = "crop box:  x={1}  y={2}  width={3}  height={4}";
+        cbImagePaste.cbp_txt_print = "Use PrintScreen key and then Ctrl+V.";
+        cbImagePaste.cbp_txt_select = "Use mouse to select specific part of the image.";
+        cbImagePaste.cbp_txt_deselect = "Click outside selection to deselect.";
+        cbImagePaste.cbp_txt_empty_cb = "The clipboard is empty. Try PrintScreen key again.";
+        cbImagePaste.cbp_txt_no_image_cb = "No image found in the clipboard. Try PrintScreen key again.";
+        cbImagePaste.cbp_txt_no_image_pst = "No image has been pasted yet. Insert some first.";
+        cbImagePaste.cbp_txt_too_many_files = "Cannot add another attachment. Number of file attachments allowed for one update is limited to 10.";
+        cbImagePaste.cbp_txt_wrong_browser = "Your current browser cannot paste pictures. Please use Mozilla Firefox ver. >= 5, Google Chrome ver. >= 13 or Internet Explorer ver. >= 11.";
+        cbImagePaste.cbp_txt_btn_ok = "Ok";
+        cbImagePaste.cbp_txt_btn_cancel = "Cancel";
+        cbImagePaste.cbp_txt_too_big_image = "This file cannot be uploaded because it exceeds the maximum allowed file size (15 MB)";
+        cbImagePaste.cbp_max_attach_size = 15728640;
+        cbImagePaste.cbp_max_attachments = 10;
+        cbImagePaste.cbp_min_chrome_ver = 535;
+        cbImagePaste.cbp_min_firefox_ver = 5;
+        cbImagePaste.cbp_min_ie_ver = 11;
+        cbImagePaste.cbp_act_update_id = 244;
+      }(window.cbImagePaste = window.cbImagePaste || {}, j$cbp));
+    </script>
+
+    <div id="cbp_header_box">
+      <!-- canvas id="cbp_thumbnail" width="60" height="60"></canvas -->
+      <div id="cbp_instructions">&nbsp;</div>
+    </div>
+    <div id="cbp_panel_box">
+      <!-- place for pasted image editor -->
+    </div>
+  </div>
+
+  <!-- dialog to copy image link for wiki -->
+  <div id="cbp_link_dlg" title="Copy image and thumbnail link" style="display:none">
+    <input type="text" id="cbp_image_link" readonly="">
+    <p></p>
+    <input type="text" id="cbp_thumbnail_link" readonly="">
+  </div>
+
+  <script type="text/javascript">
+    if (field_formats === undefined) {
+      var field_formats = ['people']
+      var contact_filter_urls = { 'people': "/people/new/autocomplete_for_manager" };
+    } else {
+      field_formats.push('people');
+      contact_filter_urls['people'] = "/people/new/autocomplete_for_manager";
+    }
+  </script>
+
+
+
+
+</body>
+
+</html>

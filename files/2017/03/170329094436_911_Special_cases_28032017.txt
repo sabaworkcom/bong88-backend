@@ -1,0 +1,21 @@
+---------------------Recover 911 Transaction: --------------------------------------------------
+Verify failed recover case - already recovered 911 before starting recover 911 process -> skip (no msg)
+Verify failed recover case - already void original before starting recover 911 process -> skip (no msg)
+Verify 911 changed status after searching case - refunded main before starting recover 911 -> mail (running,no msg)
+Verify changed status after searching case - settled won main before starting recover -> mail (running, no msg)
+Verify changed status after searching case - sell more transaction before starting recover -> skip
+Verify changed status after searching case - recover another transaction before starting recover -> skip
+ ----------------------------------Verify failed void 911 case-------------------------------------
+Verify failed void case - already voided 911 before starting void 911 process -> skip (concurrent)
+Verify failed void 911 case - already voided original before starting void 911 process -> Skip
+Verify changed status after searching case - refunded main before starting void 911 ->  mail(lose, msg)
+Verify changed status after searching case - settled won main before starting void 911  -> skip
+Verify changed status after searching case - sell more transaction before starting void 911  -> skip
+Verify changed status after searching case - void another transaction before starting void 911  -> skip
+
+--------------------- Recover 911 ----------------------------------
+Verify balance sum check before recover - recover 2 transactions with sum stake > original stake (only wrong ticket)
+Verify balance sum check before recover - recover 1 transactions with stake > current original stake (only wrong ticket)
+Verify balance sum check before recover - recover 2 transactions with sum stake > original stake (with another valid ticket)
+Verify balance sum check before recover - recover 1 transactions with stake > current original stake (with another valid ticket)
+Verify balance sum check before recover - return transid list on screen and skip from voiding

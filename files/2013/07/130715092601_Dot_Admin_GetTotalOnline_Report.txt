@@ -1,0 +1,264 @@
+USE [ON_USER]
+GO
+/****** Object:  StoredProcedure [dbo].[Dot_Admin_GetTotalOnline_Report]    Script Date: 07/14/2013 22:24:42 ******/
+SET ANSI_NULLS ON
+GO
+SET QUOTED_IDENTIFIER ON
+GO
+ALTER PROCEDURE[dbo].[Dot_Admin_GetTotalOnline_Report]
+	@Date datetime
+AS
+/*
+								add ServerID:206000 207000 208000 209000 210000    
+20110802@Eric(DB03.ON_USER)	  :	add Haifa site 
+20110920@Sylvia(DB03.ON_USER) : add bodog site
+20111213@Ava(DB03.ON_USER) : add IBCSmart site
+20111226@Ava(DB03.ON_USER) : Remove White Label Site 'Bezbet' (ServerID = 210000,ServerGrp = 210)
+20120222@Ava(DB03.ON_USER) : add SunGame(4201000)/Tycoon(4201200)/SilverGoose8(4201500)/Vwin(4201100)
+20120307@Ava(DB03.ON_USER) : Modify ServerID => Tycoon(215001)/SilverGoose8,SG8(214001)/Vwin(213001)
+							 and rename Suncity to Sungame 
+20120601@Daisy(DB03.ON_USER): add Macaubet site and Modify @nvDate nvarchar(10),@psDate nvarchar(10) to smalldatetime
+20120626@Daisy(DB03.ON_USER): 1. Add IBOBet.
+							  2. Reset ServerGrp.
+							  3. remove [933].
+20120822@Daisy(DB03.ON_USER): 1. Add VCBET.
+20120828@Daisy(DB03.ON_USER): 1. Add AonCash.
+20121121@Daisy(DB03.ON_USER): 1. Add Bwinning, ITCbet, LiveBet365.
+20130315@Daisy(DB03.ON_USER): 1. Add i668bet , i228bet.
+20130322@Daisy(DB03.ON_USER): 1. Add yq355 , bcr999, lebao8888.
+20130322@Daisy(DB03.ON_USER): 1. Add wplace , mymbet.
+*/
+SET NOCOUNT ON
+Declare @nvDate smalldatetime, @psDate smalldatetime
+SET @nvDate = CONVERT(char(8), @Date, 112)
+SET @psDate = CONVERT(char(8), CURRENT_TIMESTAMP, 112)
+
+INSERT INTO TotalOnline_BK
+SELECT * FROM TotalOnline WHERE LogDate < DATEADD(month,-1,@psDate)
+DELETE TotalOnline WHERE LogDate < DATEADD(month,-1,@psDate)
+
+CREATE TABLE #Report (KeyID int IDENTITY(1,1), LogHour tinyint PRIMARY KEY, TimeRange nvarchar(20), LocalTimeRange nvarchar(20), 
+	IBC int NOT NULL default 0, 
+	INDO int NOT NULL default 0, 
+	[789y] int NOT NULL default 0, 
+	XYZ int NOT NULL default 0,
+	king int NOT NULL default 0, --king and 933
+	trojan int NOT NULL default 0,
+	[611] int NOT NULL default 0, 
+	[822] int NOT NULL default 0, 
+	[722] int NOT NULL default 0, 
+	[733] int NOT NULL default 0, 
+	[755] int NOT NULL default 0,
+	[12Bet] int NOT NULL default 0,
+	[A88] int NOT NULL default 0, 
+	[IBCWAP] int NOT NULL default 0,
+	[IBCMobile] int NOT NULL default 0, 
+	[IBCSmart] int NOT NULL default 0, 
+	Total int NOT NULL default 0, 
+	others int NOT NULL default 0,
+	[Admin] int NOT NULL default 0, 
+	Agent int NOT NULL default 0,
+	TotalGames int NOT NULL default 0, 
+	TodayGames int NOT NULL default 0,
+	LiveGames int NOT NULL default 0,
+	MaxTotal int NOT NULL default 0,
+	[M88] int NOT NULL default 0,
+	[ALog] int NOT NULL default 0,
+	[KORIBC] int NOT NULL default 0,	--serverid=121000
+	[TLC] int NOT NULL default 0,
+	[spondemo] int NOT NULL default 0,	--serverid=204000 - 204101
+	[Dela] int NOT NULL default 0,		--serverid=206000 - 206103
+	[Sungame] int NOT NULL default 0,	--serverid=207000 - 207103
+	[Mayfair] int NOT NULL default 0,	--serverid=208000 - 208103
+	[Zzun88] int NOT NULL default 0,	--serverid=209000 - 209103
+	[Haifa] int NOT NULL default 0,		--serverid=211001 
+	[bodog] int NOT NULL default 0,		--serverid=212000 - 212103
+	[Tycoon] int NOT NULL default 0,	--serverid=215001 - 215103
+	[SG8] int NOT NULL default 0,		--serverid=214001 - 214103
+	[Vwin] int NOT NULL default 0,      --serverid=213001 
+	[Macaubet] int NOT NULL default 0,  --serverid=217001 - 217103
+	[IBOBet] int NOT NULL default 0,	--serverid=216001 - 216103
+    [VCBET] int NOT NULL default 0,		--serverid=218001 - 218003
+    [AonCash] int NOT NULL default 0,	--serverid=219001 - 219103
+	[Bwinning] int NOT NULL default 0,	--serverid=220001 - 220103
+	[ITCbet] int NOT NULL default 0,	--serverid=221001 - 221103
+	[LiveBet365] int NOT NULL default 0,--serverid=222001 - 222103
+	[i668bet] int NOT NULL default 0,	--serverid=228001
+	[i228bet] int NOT NULL default 0,	--serverid=229001
+	[yq355] int NOT NULL default 0,		--serverid=225001
+	[bcr999] int NOT NULL default 0,	--serverid=226001
+	[lebao8888] int NOT NULL default 0,	--serverid=227001
+	[wplace] int NOT NULL default 0,	--serverid=223001
+	[mymbet] int NOT NULL default 0		--serverid=258001
+	)
+
+
+INSERT INTO #Report (LogHour, TimeRange, LocalTimeRange) VALUES (0, '24:00-01:00','11:00-12:00')
+INSERT INTO #Report (LogHour, TimeRange, LocalTimeRange) VALUES (1, '01:00-02:00','12:00-13:00')
+INSERT INTO #Report (LogHour, TimeRange, LocalTimeRange) VALUES (2, '02:00-03:00','13:00-14:00')
+INSERT INTO #Report (LogHour, TimeRange, LocalTimeRange) VALUES (3, '03:00-04:00','14:00-15:00')
+INSERT INTO #Report (LogHour, TimeRange, LocalTimeRange) VALUES (4, '04:00-05:00','15:00-16:00')
+INSERT INTO #Report (LogHour, TimeRange, LocalTimeRange) VALUES (5, '05:00-06:00','16:00-17:00')
+INSERT INTO #Report (LogHour, TimeRange, LocalTimeRange) VALUES (6, '06:00-07:00','17:00-18:00')
+INSERT INTO #Report (LogHour, TimeRange, LocalTimeRange) VALUES (7, '07:00-08:00','18:00-19:00')
+INSERT INTO #Report (LogHour, TimeRange, LocalTimeRange) VALUES (8, '08:00-09:00','19:00-20:00')
+INSERT INTO #Report (LogHour, TimeRange, LocalTimeRange) VALUES (9, '09:00-10:00','20:00-21:00')
+INSERT INTO #Report (LogHour, TimeRange, LocalTimeRange) VALUES (10, '10:00-11:00','21:00-22:00')
+INSERT INTO #Report (LogHour, TimeRange, LocalTimeRange) VALUES (11, '11:00-12:00','22:00-23:00')
+INSERT INTO #Report (LogHour, TimeRange, LocalTimeRange) VALUES (12, '12:00-13:00','23:00-24:00')
+INSERT INTO #Report (LogHour, TimeRange, LocalTimeRange) VALUES (13, '13:00-14:00','24:00-01:00')
+INSERT INTO #Report (LogHour, TimeRange, LocalTimeRange) VALUES (14, '14:00-15:00','01:00-02:00')
+INSERT INTO #Report (LogHour, TimeRange, LocalTimeRange) VALUES (15, '15:00-16:00','02:00-03:00')
+INSERT INTO #Report (LogHour, TimeRange, LocalTimeRange) VALUES (16, '16:00-17:00','03:00-04:00')
+INSERT INTO #Report (LogHour, TimeRange, LocalTimeRange) VALUES (17, '17:00-18:00','04:00-05:00')
+INSERT INTO #Report (LogHour, TimeRange, LocalTimeRange) VALUES (18, '18:00-19:00','05:00-06:00')
+INSERT INTO #Report (LogHour, TimeRange, LocalTimeRange) VALUES (19, '19:00-20:00','06:00-07:00')
+INSERT INTO #Report (LogHour, TimeRange, LocalTimeRange) VALUES (20, '20:00-21:00','07:00-08:00')
+INSERT INTO #Report (LogHour, TimeRange, LocalTimeRange) VALUES (21, '21:00-22:00','08:00-09:00')
+INSERT INTO #Report (LogHour, TimeRange, LocalTimeRange) VALUES (22, '22:00-23:00','09:00-10:00')
+INSERT INTO #Report (LogHour, TimeRange, LocalTimeRange) VALUES (23, '23:00-24:00','10:00-11:00')
+
+
+CREATE TABLE #TotalOnline (KeyID int IDENTITY(1,1), LogHour tinyint, LogMinute tinyint, ServerGrp int, ServerID int, Users int)
+IF @nvDate >= DATEADD(month,-1,@psDate)
+	INSERT INTO #TotalOnline
+	SELECT CAST(RIGHT(CONVERT(nvarchar(13),LogDate, 120),2) as tinyint) LogHour, CAST(RIGHT(CONVERT(nvarchar(16),LogDate, 120),2) as tinyint) LogMinute, 
+		CASE
+			WHEN ServerID BETWEEN 101050 AND 101059 THEN 1011 --INDO
+			WHEN ServerID = 101101 THEN 101101 --IBCWAP
+			WHEN ServerID = 101102 THEN 101102 --IBCMobile
+			WHEN ServerID = 101103 THEN 101103 --IBCSmart
+			WHEN ServerID = 100001 THEN 900	--Admin
+			WHEN ServerID BETWEEN 90 AND 92 THEN 911	--Agent web
+			WHEN ServerID BETWEEN 93 AND 95 THEN 912	--Agent wap
+			WHEN ServerID BETWEEN 96 AND 98 THEN 913	--Agent iphone
+			WHEN ServerID = 100091 THEN 991	--GameServer
+			WHEN ServerID = 100092 THEN 992
+			WHEN ServerID = 100093 THEN 993
+			ELSE FLOOR(ServerID/1000) --EX: ServerID = 205000, ServerGrp = 205.  ServerID = 201101, ServerGrp = 201. 
+		END AS ServerGrp, ServerID, Users
+	FROM TotalOnline WITH (NOLOCK)
+	WHERE LogDate BETWEEN @nvDate AND DATEADD(day, 1, @nvDate)
+ELSE
+	INSERT INTO #TotalOnline
+	SELECT CAST(RIGHT(CONVERT(nvarchar(13),LogDate, 120),2) as tinyint) LogHour, CAST(RIGHT(CONVERT(nvarchar(16),LogDate, 120),2) as tinyint) LogMinute, 
+		CASE 
+			WHEN ServerID BETWEEN 101050 AND 101059 THEN 1011 --INDO
+			WHEN ServerID = 101101 THEN 101101 --IBCWAP
+			WHEN ServerID = 101102 THEN 101102 --IBCMobile
+			WHEN ServerID = 101103 THEN 101103 --IBCSmart
+			WHEN ServerID = 100001 THEN 900	--Admin
+			WHEN ServerID BETWEEN 90 AND 92 THEN 911	--Agent web
+			WHEN ServerID BETWEEN 93 AND 95 THEN 912	--Agent wap
+			WHEN ServerID BETWEEN 96 AND 98 THEN 913	--Agent iphone
+			WHEN ServerID = 100091 THEN 991	--GameServer
+			WHEN ServerID = 100092 THEN 992
+			WHEN ServerID = 100093 THEN 993
+			ELSE FLOOR(ServerID/1000) --EX: ServerID = 205000, ServerGrp = 205.  ServerID = 216101, ServerGrp = 216. 
+		END AS ServerGrp, ServerID, Users
+	FROM TotalOnline_BK WITH (NOLOCK)
+	WHERE LogDate BETWEEN @nvDate  AND DATEADD(day, 1, @nvDate )
+
+CREATE TABLE #tmp1 (LogHour tinyint, LogMinute tinyint, ServerGrp int, Users int)
+INSERT INTO #tmp1
+SELECT LogHour, LogMinute, ServerGrp, SUM(Users) Users FROM #TotalOnline GROUP BY LogHour, LogMinute, ServerGrp
+
+CREATE TABLE #tmp2 (LogHour tinyint, LogMinute tinyint, Users int, IsMax bit default 0)
+INSERT INTO #tmp2 (LogHour, LogMinute, Users)
+SELECT LogHour, LogMinute, SUM(Users) users FROM #tmp1 WHERE ServerGrp < 900 GROUP BY LogHour, LogMinute
+
+UPDATE #tmp2
+SET IsMax = 1
+FROM (SELECT LogHour, MAX(Users) Users FROM #tmp2 GROUP BY LogHour) X
+WHERE X.LogHour = #tmp2.LogHour AND X.Users = #tmp2.Users
+
+CREATE TABLE #AvgUser (LogHour tinyint, ServerGrp int, Users int)
+INSERT INTO #AvgUser
+SELECT a.LogHour, a.ServerGrp, a.Users
+FROM #tmp1 a INNER JOIN #tmp2 b ON a.LogHour = b.LogHour AND a.LogMinute = b.LogMinute
+WHERE b.IsMax = 1
+
+DROP TABLE #TotalOnline
+DROP TABLE #tmp1
+DROP TABLE #tmp2
+
+
+UPDATE #Report SET IBC		= a.Users FROM #AvgUser a WHERE a.LogHour = #Report.LogHour AND a.ServerGrp = 101
+UPDATE #Report SET [789y]	= a.Users FROM #AvgUser a WHERE a.LogHour = #Report.LogHour AND a.ServerGrp = 104
+UPDATE #Report SET XYZ		= a.Users FROM #AvgUser a WHERE a.LogHour = #Report.LogHour AND a.ServerGrp = 107
+UPDATE #Report SET Trojan	= a.Users FROM #AvgUser a WHERE a.LogHour = #Report.LogHour AND a.ServerGrp = -1
+UPDATE #Report SET king		= a.Users FROM #AvgUser a WHERE a.LogHour = #Report.LogHour AND a.ServerGrp = 109			--in (109,117)
+UPDATE #Report SET king		= king + a.Users FROM #AvgUser a WHERE a.LogHour = #Report.LogHour AND a.ServerGrp = 117	--in (109,117)
+UPDATE #Report SET [611]	= a.Users FROM #AvgUser a WHERE a.LogHour = #Report.LogHour AND a.ServerGrp = 115
+UPDATE #Report SET [822]	= a.Users FROM #AvgUser a WHERE a.LogHour = #Report.LogHour AND a.ServerGrp = 116
+UPDATE #Report SET [INDO]	= a.Users FROM #AvgUser a WHERE a.LogHour = #Report.LogHour AND a.ServerGrp = 1011
+UPDATE #Report SET [722]	= a.Users FROM #AvgUser a WHERE a.LogHour = #Report.LogHour AND a.ServerGrp = 118
+UPDATE #Report SET [733]	= a.Users FROM #AvgUser a WHERE a.LogHour = #Report.LogHour AND a.ServerGrp = 119
+UPDATE #Report SET [755]	= a.Users FROM #AvgUser a WHERE a.LogHour = #Report.LogHour AND a.ServerGrp = 120
+UPDATE #Report SET [12Bet]  = a.Users FROM #AvgUser a WHERE a.LogHour = #Report.LogHour AND a.ServerGrp = 200			--12Bet
+UPDATE #Report SET [IBCWAP] = a.Users FROM #AvgUser a WHERE a.LogHour = #Report.LogHour AND a.ServerGrp = 101101
+UPDATE #Report SET [IBCMobile] = a.Users FROM #AvgUser a WHERE a.LogHour = #Report.LogHour AND a.ServerGrp = 101102
+UPDATE #Report SET [IBCSmart] = a.Users FROM #AvgUser a WHERE a.LogHour = #Report.LogHour AND a.ServerGrp = 101103
+UPDATE #Report SET [A88]	= a.Users FROM #AvgUser a WHERE a.LogHour = #Report.LogHour AND a.ServerGrp = 201			--A88
+UPDATE #Report SET [M88]	= a.Users FROM #AvgUser a WHERE a.LogHour = #Report.LogHour AND a.ServerGrp = 202			--M88
+UPDATE #Report SET [ALog]	= a.Users FROM #AvgUser a WHERE a.LogHour = #Report.LogHour AND a.ServerGrp = 203			--ALog
+UPDATE #Report SET [KORIBC] = a.Users FROM #AvgUser a WHERE a.LogHour = #Report.LogHour AND a.ServerGrp = 121			--[KORIBC]
+UPDATE #Report SET [TLC]	= a.Users FROM #AvgUser a WHERE a.LogHour = #Report.LogHour AND a.ServerGrp = 205			--TLC
+UPDATE #Report SET [spondemo] = a.Users FROM #AvgUser a WHERE a.LogHour = #Report.LogHour AND a.ServerGrp = 204			--spondemo
+UPDATE #Report SET [Dela] = a.Users FROM #AvgUser a WHERE a.LogHour = #Report.LogHour AND a.ServerGrp = 206				--Dela
+UPDATE #Report SET [Sungame]  = a.Users FROM #AvgUser a WHERE a.LogHour = #Report.LogHour AND a.ServerGrp = 207			--Sungame
+UPDATE #Report SET [Mayfair]  = a.Users FROM #AvgUser a WHERE a.LogHour = #Report.LogHour AND a.ServerGrp = 208			--Mayfair
+UPDATE #Report SET [Zzun88] = a.Users FROM #AvgUser a WHERE a.LogHour = #Report.LogHour AND a.ServerGrp = 209			--Zzun88
+UPDATE #Report SET [Haifa] = a.Users FROM #AvgUser a WHERE a.LogHour = #Report.LogHour AND a.ServerGrp = 211			--Haifa
+UPDATE #Report SET [bodog] = a.Users FROM #AvgUser a WHERE a.LogHour = #Report.LogHour AND a.ServerGrp = 212			--bodog
+UPDATE #Report SET [Tycoon] = a.Users FROM #AvgUser a WHERE a.LogHour = #Report.LogHour AND a.ServerGrp = 215			--Tycoon
+UPDATE #Report SET [SG8] = a.Users FROM #AvgUser a WHERE a.LogHour = #Report.LogHour AND a.ServerGrp = 214				--SG8
+UPDATE #Report SET [Vwin] = a.Users FROM #AvgUser a WHERE a.LogHour = #Report.LogHour AND a.ServerGrp = 213				--Vwin
+UPDATE #Report SET [Macaubet] = a.Users FROM #AvgUser a WHERE a.LogHour = #Report.LogHour AND a.ServerGrp = 217			--Macaubet
+UPDATE #Report SET [IBOBet] = a.Users FROM #AvgUser a WHERE a.LogHour = #Report.LogHour AND a.ServerGrp = 216			--IBOBet
+UPDATE #Report SET [VCBET] = a.Users FROM #AvgUser a WHERE a.LogHour = #Report.LogHour AND a.ServerGrp = 218			--VCBET
+UPDATE #Report SET [AonCash] = a.Users FROM #AvgUser a WHERE a.LogHour = #Report.LogHour AND a.ServerGrp = 219			--AonCash
+UPDATE #Report SET [Bwinning] = a.Users FROM #AvgUser a WHERE a.LogHour = #Report.LogHour AND a.ServerGrp = 220		    --Bwinning
+UPDATE #Report SET [ITCbet] = a.Users FROM #AvgUser a WHERE a.LogHour = #Report.LogHour AND a.ServerGrp = 221			--ITCbet
+UPDATE #Report SET [LiveBet365] = a.Users FROM #AvgUser a WHERE a.LogHour = #Report.LogHour AND a.ServerGrp = 222		--LiveBet365
+UPDATE #Report SET [i668bet] = a.Users FROM #AvgUser a WHERE a.LogHour = #Report.LogHour AND a.ServerGrp = 228			--i688bet
+UPDATE #Report SET [i228bet] = a.Users FROM #AvgUser a WHERE a.LogHour = #Report.LogHour AND a.ServerGrp = 229			--i228bet
+UPDATE #Report SET [yq355] = a.Users FROM #AvgUser a WHERE a.LogHour = #Report.LogHour AND a.ServerGrp = 225			--yq355
+UPDATE #Report SET [bcr999] = a.Users FROM #AvgUser a WHERE a.LogHour = #Report.LogHour AND a.ServerGrp = 226			--bcr999
+UPDATE #Report SET [lebao8888] = a.Users FROM #AvgUser a WHERE a.LogHour = #Report.LogHour AND a.ServerGrp = 227		--lebao8888
+UPDATE #Report SET [wplace]  = a.Users FROM #AvgUser a WHERE a.LogHour = #Report.LogHour AND a.ServerGrp = 223			--wplace
+UPDATE #Report SET [mymbet]  = a.Users FROM #AvgUser a WHERE a.LogHour = #Report.LogHour AND a.ServerGrp = 258			--mymbet
+
+
+UPDATE #Report SET others = a.Users FROM (
+	SELECT LogHour, SUM(Users) Users 
+	FROM #AvgUser 
+	WHERE ServerGrp < 900 
+	AND ServerGrp NOT IN (101,104,107,109,115,116,117,118,119,120,200,201,202,203,121,205,204,206,207,208,209,211,212,215,214,213,217,216,218,219,220,221,222,228,229,225,226,227,223,258)
+	GROUP BY LogHour
+	) a WHERE a.LogHour = #Report.LogHour
+
+UPDATE #Report SET Total = IBC + [789y] + XYZ + Trojan + king + [611]+[822]+[INDO] + [722]+[733]+[755] + [12Bet]+ [IBCWAP] + [IBCMobile]+ [IBCSmart] + 
+						   [A88] + [M88] + [ALog] + [KORIBC] + [TLC]+ [spondemo] + [Dela] + [Sungame] + [Mayfair] + [Zzun88] + [Haifa] + [bodog] + 
+						   [Tycoon]+ [SG8]+ [Vwin] + [Macaubet] + [IBOBet] + [VCBET] + [AonCash] + [Bwinning] + [ITCbet] + [LiveBet365] + [i668bet] + [i228bet] +
+						   [yq355] + [bcr999] +	[lebao8888] + [wplace] + [mymbet] + Others
+UPDATE #Report SET [Admin] = a.Users FROM #AvgUser a WHERE a.LogHour = #Report.LogHour AND a.ServerGrp = 900
+UPDATE #Report SET Agent = a.Users FROM (SELECT LogHour, SUM(Users) Users FROM #AvgUser WHERE ServerGrp IN (911,912,913) GROUP BY LogHour) a WHERE a.LogHour = #Report.LogHour
+UPDATE #Report SET TotalGames = a.Users FROM #AvgUser a WHERE a.LogHour = #Report.LogHour AND a.ServerGrp = 991
+UPDATE #Report SET TodayGames = a.Users FROM #AvgUser a WHERE a.LogHour = #Report.LogHour AND a.ServerGrp = 992
+UPDATE #Report SET LiveGames = a.Users FROM #AvgUser a WHERE a.LogHour = #Report.LogHour AND a.ServerGrp = 993
+
+UPDATE #Report SET MaxTotal = 1 FROM #Report
+WHERE KeyID IN (SELECT KeyID FROM #Report WHERE Total IN (SELECT max(Total) FROM #Report WHERE Total <> 0))
+
+SELECT * FROM #Report ORDER BY KeyID
+
+DROP TABLE #AvgUser
+DROP TABLE #Report
+--DROP TABLE #Server
+
+
+GO
+GRANT EXECUTE ON [dbo].[Dot_Admin_GetTotalOnline_Report] TO [Dot_Admin] AS [dbo]
+GO
+GRANT EXECUTE ON [dbo].[Dot_Admin_GetTotalOnline_Report] TO [dwrs] AS [dbo]

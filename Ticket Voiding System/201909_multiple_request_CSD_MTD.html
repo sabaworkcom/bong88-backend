@@ -1,0 +1,1293 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <title>201909_multiple_request_CSD_MTD</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+  <meta name="description" content="Redmine">
+  <meta name="keywords" content="issue,bug,tracker">
+  <meta name="csrf-param" content="authenticity_token">
+  <meta name="csrf-token"
+    content="6VGqJ1DwTdNlPFfWjbVHp3cM8z2L3QlWaqr+CAtMGHlPI9swJCBiWra6pk19aSlTqL+fGuMHLTiFFubgsCN0ZQ==">
+  <link rel="shortcut icon" href="https://nexdev.net/favicon.ico">
+  <link rel="stylesheet" media="all" href="../assets/jquery-ui-1.11.0.css">
+  <link rel="stylesheet" media="all" href="../assets/application.css">
+  <link rel="stylesheet" media="all" href="../assets/responsive.css">
+
+  <script src="../assets/jquery-1.11.1-ui-1.11.0-ujs-3.1.4.js"></script>
+  <script src="../assets/application.js"></script>
+  <script src="../assets/responsive.js"></script>
+  <script>
+    //<![CDATA[
+    $(window).load(function () { warnLeavingUnsaved('The current page contains unsaved text that will be lost if you leave this page.'); });
+    //]]>
+  </script>
+  <script src="../assets/theme.js"></script>
+
+  <link rel="stylesheet" media="screen" href="../assets/hint.css">
+  <link rel="stylesheet" media="screen" href="../assets/a_common_styles.css">
+  <link rel="stylesheet" media="screen" href="../assets/rmp_settings.css">
+  <script src="../assets/utils.js"></script>
+
+
+
+
+
+
+  <script src="../assets/select2.js"></script>
+  <link rel="stylesheet" media="screen" href="../assets/select2.css">
+  <script src="../assets/a_common_libs.js"></script>
+  <script src="../assets/select2_extentions.js"></script>
+
+
+
+
+
+
+  <script type="text/javascript">
+    RMPlus.Utils = (function (my) {
+      var my = my || {};
+
+      my.combobox_placeholder = 'Please, enter or select data';
+      my.combobox_404 = '404 error, URL not found';
+      my.combobox_error = 'Server error, please try again later';
+      my.relative_url_root = '';
+      my.redmine_version = '3.3.3.stable';
+      my.mobile = false
+
+      my.locale = {
+        clearButton: 'Clear',
+        closeButton: 'Close',
+        monthNames: ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"],
+        quarterNames: ["I qr.", "II qr.", "III qr.", "IV qr."]
+      };
+
+      return my;
+    })(RMPlus.Utils || {});
+  </script>
+
+
+
+
+  <script src="../assets/layout_enhance.js"></script>
+  <link rel="stylesheet" media="screen" href="../assets/layout_enhance.css">
+  <link rel="stylesheet" media="screen" href="../assets/redmine_agile.css">
+  <link rel="stylesheet" media="screen" href="../assets/redmine_dmsf.css">
+  <link rel="stylesheet" media="screen" href="../assets/select2.min.css">
+  <script src="../assets/select2.min.js"></script>
+  <script src="../assets/redmine_dmsf.js"></script>
+  <script src="../assets/attachments_dmsf.js"></script>
+  <link rel="stylesheet" media="screen" href="../assets/vs.css">
+  <link rel="stylesheet" media="screen" href="../assets/fixes.css">
+  <script src="../assets/highlight.pack.min.js"></script>
+  <script src="../assets/loader.js"></script>
+  <script src="../assets/issue-history-tabs.js"></script>
+  <link rel="stylesheet" media="screen" href="../assets/issue_templates.css">
+  <link rel="stylesheet" media="screen" href="../assets/questions.css">
+  <link rel="stylesheet" media="screen" href="../assets/spent_time_query.css">
+  <script src="../assets/slides.js"></script>
+  <link rel="stylesheet" media="screen" href="../assets/style.css">
+  <link rel="stylesheet" media="all" href="../assets/sidebar_hide.css">
+  <script src="../assets/sidebar_hide.js"></script>
+  <link rel="stylesheet" media="all" href="../assets/jquery.Jcrop-0.9.12.min.css">
+  <link rel="stylesheet" media="all" href="../assets/clipboard_image_paste.css">
+  <script src="../assets/jcrop-0.9.12-p1.min.js"></script>
+  <script src="../assets/clipboard_image_paste.js"></script>
+  <script type="text/javascript">
+    var j$cbp = $;
+  </script>
+  <script src="../assets/checklists.js"></script>
+  <link rel="stylesheet" media="screen" href="../assets/checklists.css">
+  <link rel="stylesheet" media="screen" href="../assets/redmine_people.css">
+  <script src="../assets/people_select2.js"></script>
+  <!-- page specific tags -->
+  <script src="../assets/attachments.js"></script>
+  <link rel="stylesheet" media="screen" href="../assets/redmine_tags.css">
+  <script src="../assets/redmine_tags.js"></script>
+  <script src="../assets/select2(1).js"></script>
+  <link rel="stylesheet" media="screen" href="../assets/select2(1).css">
+  <script src="../assets/select2_helpers.js"></script>
+</head>
+
+<body class="theme-A1 project-nap-accounting-report controller-wiki action-show">
+
+  <div id="wrapper">
+
+    <div class="flyout-menu js-flyout-menu">
+
+
+      <div class="flyout-menu__search">
+        <form action="https://nexdev.net/projects/nap-accounting-report/search" accept-charset="UTF-8" method="get">
+          <input name="utf8" type="hidden" value="✓">
+          <input type="hidden" name="wiki_pages" value="1">
+          <label class="search-magnifier search-magnifier--flyout" for="flyout-search">⚲</label>
+          <input type="text" name="q" id="flyout-search" class="small js-search-input" placeholder="Search">
+        </form>
+      </div>
+
+      <div class="flyout-menu__avatar ">
+        <a href="https://nexdev.net/users/17"><img default="default" rating="PG" alt="" title="" class="gravatar"
+            ssl="false" width="80" height="80" src="../assets/ronny.nguyen.jpg"></a>
+        <a href="https://nexdev.net/people/17">ronny.nguyen</a>
+      </div>
+
+      <h3>Project</h3>
+      <span class="js-project-menu"></span>
+
+      <h3>General</h3>
+      <span class="js-general-menu"></span>
+
+      <span class="js-sidebar flyout-menu__sidebar"></span>
+
+      <h3>Profile</h3>
+      <span class="js-profile-menu"></span>
+
+    </div>
+
+    <div id="wrapper2">
+      <div id="wrapper3">
+        <div id="top-menu" style="visibility: visible;">
+          <div id="account">
+            <ul class="dropit">
+              <li><a class="my-account" href="https://nexdev.net/my/account">My account</a></li>
+              <li><a class="logout" rel="nofollow" data-method="post" href="https://nexdev.net/logout">Sign out</a></li>
+            </ul>
+          </div>
+          <div id="loggedas"><img id="toggle_img" src="../assets/navigation-up.png"
+              style="     position: absolute;     z-index: 99999;     right: 310px;     top: -3px;     width: 30px;     cursor: pointer 	">Logged
+            in as <a href="https://nexdev.net/people/17">ronny.nguyen</a></div>
+          <ul class="dropit">
+            <li><a class="home" href="https://nexdev.net/welcome">Home</a></li>
+            <li><a class="my-page" href="https://nexdev.net/my/page">My page</a></li>
+            <li><a class="projects" href="https://nexdev.net/projects">Projects</a></li>
+            <li class="dropit-trigger"><a class="custom-queries-menu"
+                href="https://nexdev.net/projects/nap-accounting-report/wiki/House_Win_Loss_by_Products#">Custom queries
+                ▽</a>
+              <ul class="queries dropit-submenu dropit" style="display: none;">
+                <li><a class="query" href="https://nexdev.net/issues?query_id=742">All hotfixes_LastMonth</a></li>
+                <li><a class="query" href="https://nexdev.net/issues?query_id=138">All Projects - Deployment Tickets</a>
+                </li>
+                <li><a class="query" href="https://nexdev.net/issues?query_id=777">Alpha, NAP, ExtNAP: Closed Features
+                    &amp; Hotfixes last week</a></li>
+                <li><a class="query" href="https://nexdev.net/issues?query_id=774">Alpha, NAP, ExtNAP: Open Features
+                    &amp; Hotfix - Other PMs</a></li>
+                <li><a class="query" href="https://nexdev.net/issues?query_id=1501">Alpha, NAP, ExtNAP: Release in the
+                    next 30 days</a></li>
+                <li><a class="query" href="https://nexdev.net/issues?query_id=776">Alpha, NAP, ExtNAP: Release Plan in a
+                    month</a></li>
+                <li><a class="query" href="https://nexdev.net/issues?query_id=1833">Audit: Orphaned Trackers</a></li>
+                <li><a class="query" href="https://nexdev.net/issues?query_id=1613">Ben Deploying Schedule</a></li>
+                <li><a class="query" href="https://nexdev.net/issues?query_id=1854">BU Assignment</a></li>
+                <li><a class="query" href="https://nexdev.net/issues?query_id=809">Bug, Hotfix are Wont Fix or Fixed
+                    Later</a></li>
+                <li><a class="query" href="https://nexdev.net/issues?query_id=822">Business Request - Last 30 Days</a>
+                </li>
+                <li><a class="query" href="https://nexdev.net/issues?query_id=824">Business Request: Open Features</a>
+                </li>
+                <li><a class="query" href="https://nexdev.net/issues?query_id=1614">Candy - Deploying Schedule</a></li>
+                <li><a class="query" href="https://nexdev.net/issues?query_id=1498">Candy's Reports</a></li>
+                <li><a class="query" href="https://nexdev.net/issues?query_id=817">CSD Request - Last 30 days Report</a>
+                </li>
+                <li><a class="query" href="https://nexdev.net/issues?query_id=803">CSD Request - Open Issues</a></li>
+                <li><a class="query" href="https://nexdev.net/issues?query_id=858">Design Team - Open Tasks</a></li>
+                <li><a class="query" href="https://nexdev.net/issues?query_id=44">Group By Projects</a></li>
+                <li><a class="query" href="https://nexdev.net/issues?query_id=631">Hotfix - Updated Last Week</a></li>
+                <li><a class="query" href="https://nexdev.net/issues?query_id=812">Hotfix for Alpha, NAP, ExtNAP</a>
+                </li>
+                <li><a class="query" href="https://nexdev.net/issues?query_id=732">Incidents_LastMonth</a></li>
+                <li><a class="query" href="https://nexdev.net/issues?query_id=863">Iris Team - Open Tasks</a></li>
+                <li><a class="query" href="https://nexdev.net/issues?query_id=1679">Julien - Upcoming Release</a></li>
+                <li><a class="query" href="https://nexdev.net/issues?query_id=1391">Monthly - Feature/Hotfix/Support -
+                    Data Epic</a></li>
+                <li><a class="query" href="https://nexdev.net/issues?query_id=902">NSD - Open Features</a></li>
+                <li><a class="query" href="https://nexdev.net/issues?query_id=859">Olympus Team - Open Tasks</a></li>
+                <li><a class="query" href="https://nexdev.net/issues?query_id=804">OPS Request - Open Issues</a></li>
+                <li><a class="query" href="https://nexdev.net/issues?query_id=1853">Orphaned Trackers</a></li>
+                <li><a class="query" href="https://nexdev.net/issues?query_id=1738">Pioneers - Task Management by
+                    Assignee</a></li>
+                <li><a class="query" href="https://nexdev.net/issues?query_id=1739">Pioneers Task Management by
+                    Project</a></li>
+                <li><a class="query" href="https://nexdev.net/issues?query_id=1845">Pioneers – BU Assignment Review</a>
+                </li>
+                <li><a class="query" href="https://nexdev.net/issues?query_id=1021">PMO - Open Features without Release
+                    Date</a></li>
+                <li><a class="query" href="https://nexdev.net/issues?query_id=802">Request list - Group by Department
+                    (CSD, OPS, Finance, etc.)</a></li>
+                <li><a class="query" href="https://nexdev.net/issues?query_id=1865">Sprint Meeting</a></li>
+                <li><a class="query" href="https://nexdev.net/issues?query_id=1360">Task Management</a></li>
+                <li><a class="query" href="https://nexdev.net/issues?query_id=1798">Weekly Report</a></li>
+              </ul>
+            </li>
+            <li class="dropit-trigger"><a class="my-queries-menu"
+                href="https://nexdev.net/projects/nap-accounting-report/wiki/House_Win_Loss_by_Products#">My queries
+                ▽</a>
+              <ul class="queries dropit-submenu dropit" style="display: none;">
+                <li><a class="query" href="https://nexdev.net/issues?query_id=193">My Features</a></li>
+                <li><a class="query" href="https://nexdev.net/issues?query_id=1364">Wabi Sabi Query</a></li>
+              </ul>
+            </li>
+            <li><a class="people" href="https://nexdev.net/people">People</a></li>
+            <li class="dropit-trigger"><a class="spent-time-query"
+                href="https://nexdev.net/projects/House_Win_Loss_by_Products/spent_time_query">Spent time queries ▽</a>
+              <ul class="dropit-submenu dropit" style="display: none;">
+                <li><a
+                    href="https://nexdev.net/time_entries?utf8=%E2%9C%93&amp;f[]=spent_on&amp;op[spent_on]=%3Et-&amp;v[spent_on][]=14&amp;f[]=&amp;c[]=project&amp;c[]=spent_on&amp;c[]=user&amp;c[]=activity&amp;c[]=issue&amp;c[]=comments&amp;c[]=hours&amp;query[group_by]=project&amp;v[query]=last%202%20weeks%20spent%20time%20group%20by%20project">
+                    Last 2 weeks spent time group by project
+                  </a></li>
+                <li><a
+                    href="https://nexdev.net/time_entries?utf8=%E2%9C%93&amp;f[]=spent_on&amp;op[spent_on]=w&amp;f[]=user_id&amp;op[user_id]==&amp;v[user_id][]=me&amp;f[]=&amp;c[]=project&amp;c[]=spent_on&amp;c[]=user&amp;c[]=activity&amp;c[]=issue&amp;c[]=comments&amp;c[]=hours&amp;query[group_by]=user&amp;v[query]=Candy%20Spenttime">
+                    Your spent time this week
+                  </a></li>
+                <li><a
+                    href="https://nexdev.net/time_entries?f[]=spent_on&amp;op[spent_on]=m&amp;f[]=user_id&amp;op[user_id]==&amp;v[user_id][]=me&amp;f[]=&amp;c[]=project&amp;c[]=spent_on&amp;c[]=user&amp;c[]=activity&amp;c[]=issue&amp;c[]=comments&amp;c[]=hours&amp;query[group_by]=spent_on&amp;v[query]=Your%20spent%20time%20this%20month">
+                    Your spent time this month
+                  </a></li>
+                <li><a
+                    href="https://nexdev.net/time_entries?f[]=spent_on&amp;op[spent_on]=lm&amp;f[]=user_id&amp;op[user_id]==&amp;v[user_id][]=me&amp;f[]=&amp;c[]=project&amp;c[]=spent_on&amp;c[]=user&amp;c[]=activity&amp;c[]=issue&amp;c[]=comments&amp;c[]=hours&amp;query[group_by]=spent_on&amp;v[query]=Your%20spent%20time%20last%20month">
+                    Your spent time last month
+                  </a></li>
+                <li><a
+                    href="https://nexdev.net/time_entries/report?criteria[]=user&amp;f[]=spent_on&amp;op[spent_on]=lm&amp;f[]=user_id&amp;op[user_id]=*&amp;f[]=&amp;c[]=project&amp;c[]=spent_on&amp;c[]=user&amp;c[]=activity&amp;c[]=issue&amp;c[]=comments&amp;c[]=hours&amp;query[group_by]=&amp;columns=day&amp;criteria[]=&amp;v[query]=Spent%20Time%20of%20All">
+                    Spent Time of All
+                  </a></li>
+              </ul>
+            </li>
+            <li><a class="WorkLoad" href="https://nexdev.net/work_load/show">Workload</a></li>
+            <li><a class="questions" href="https://nexdev.net/questions">Help &amp; Support</a></li>
+          </ul>
+        </div>
+
+        <div id="header">
+
+          <a href="https://nexdev.net/projects/nap-accounting-report/wiki/House_Win_Loss_by_Products#"
+            class="mobile-toggle-button js-flyout-menu-toggle-button"></a>
+
+          <div id="main-menu" class="tabs">
+            <ul>
+              <li><a class="overview" href="https://nexdev.net/projects/nap-accounting-report">Overview</a></li>
+              <li><a class="activity" href="https://nexdev.net/projects/nap-accounting-report/activity">Activity</a>
+              </li>
+              <li><a class="s2b-lists"
+                  href="https://nexdev.net/lists/index?project_id=nap-accounting-report">Taskboard</a></li>
+              <li><a class="roadmap" href="https://nexdev.net/projects/nap-accounting-report/roadmap">Roadmap</a></li>
+              <li><a class="issues" href="https://nexdev.net/projects/nap-accounting-report/issues">Issues</a></li>
+              <li><a accesskey="7" class="new-issue"
+                  href="https://nexdev.net/projects/nap-accounting-report/issues/new">New issue</a></li>
+              <li><a class="gantt" href="https://nexdev.net/projects/nap-accounting-report/issues/gantt">Gantt</a></li>
+              <li><a class="agile" href="https://nexdev.net/projects/nap-accounting-report/agile/board">Agile</a></li>
+              <li><a class="agile-backlog"
+                  href="https://nexdev.net/projects/nap-accounting-report/agile_versions">Backlog</a></li>
+              <li><a class="calendar"
+                  href="https://nexdev.net/projects/nap-accounting-report/issues/calendar">Calendar</a></li>
+              <li><a class="news" href="https://nexdev.net/projects/nap-accounting-report/news">News</a></li>
+              <li><a class="dmsf" href="https://nexdev.net/projects/nap-accounting-report/dmsf">DMSF</a></li>
+              <li><a class="documents" href="https://nexdev.net/projects/nap-accounting-report/documents">Documents</a>
+              </li>
+              <li><a class="wiki selected" href="https://nexdev.net/projects/nap-accounting-report/wiki">Wiki</a></li>
+              <li><a class="settings" href="https://nexdev.net/projects/nap-accounting-report/settings">Settings</a>
+              </li>
+            </ul>
+            <div class="tabs-buttons" style="display:none;">
+              <button class="tab-left" onclick="moveTabLeft(this); return false;"></button>
+              <button class="tab-right" onclick="moveTabRight(this); return false;"></button>
+            </div>
+          </div>
+        </div>
+
+        <div id="main" class="" style="visibility: visible;">
+          <div id="sidebar">
+
+            <h3>Wiki</h3>
+            <ul>
+              <li><a href="https://nexdev.net/projects/nap-accounting-report/wiki">Start page</a></li>
+              <li><a href="https://nexdev.net/projects/nap-accounting-report/wiki/index">Index by title</a></li>
+              <li><a href="https://nexdev.net/projects/nap-accounting-report/wiki/date_index">Index by date</a></li>
+            </ul>
+
+
+
+          </div>
+
+          <div id="content">
+
+            <div class="contextual">
+              <a class="icon icon-add" data-remote="true"
+                href="https://nexdev.net/projects/nap-accounting-report/wiki/new">New wiki page</a>
+              <a class="icon icon-edit" accesskey="e"
+                href="https://nexdev.net/projects/nap-accounting-report/wiki/House_Win_Loss_by_Products/edit">Edit</a>
+              <a class="wiki_page-1840-watcher icon icon-fav-off" data-remote="true" rel="nofollow" data-method="post"
+                href="https://nexdev.net/watchers/watch?object_id=1840&amp;object_type=wiki_page">Watch</a>
+              <a class="icon icon-lock" rel="nofollow" data-method="post"
+                href="https://nexdev.net/projects/nap-accounting-report/wiki/House_Win_Loss_by_Products/protect?protected=1">Lock</a>
+
+              <a class="icon icon-move"
+                href="https://nexdev.net/projects/nap-accounting-report/wiki/House_Win_Loss_by_Products/rename">Rename</a>
+
+              <a class="icon icon-history"
+                href="https://nexdev.net/projects/nap-accounting-report/wiki/House_Win_Loss_by_Products/history">History</a>
+            </div>
+
+
+
+            <div class="wiki wiki-page"><h3 style="text-align: center;">&nbsp;</h3>
+
+<h3 style="text-align: center;"><span style="color:null;"><span style="font-size:14px;"><span style="font-family:Tahoma,Geneva,sans-serif;">Mark/Unmark &gt;&gt; Special Group</span></span></span></h3>
+
+<h3 style="text-align: center;"><span style="color:null;"><span style="font-size:14px;"><span style="font-family:Tahoma,Geneva,sans-serif;"><strong>Void Single Bet &gt;&gt; Void Time Message &amp; Wrong Market Offered Msg</strong></span></span></span></h3>
+
+<h3 style="text-align: center;"><span style="color:null;"><span style="font-size:14px;"><span style="font-family:Tahoma,Geneva,sans-serif;"><strong>Void Cash Out transaction &gt;&gt; Add on time frame</strong></span></span></span></h3>
+
+<p style="text-align: center;"><span style="color:null;"><span style="font-size:14px;"><span style="font-family:Tahoma,Geneva,sans-serif;"><strong>AB Email template &gt;&gt; Add &quot;Abnormal Bet - Reason&quot;</strong></span></span></span></p>
+
+<p style="text-align: center;"><span style="color:null;"><span style="font-size:14px;"><span style="font-family:Tahoma,Geneva,sans-serif;"><strong>Ticket Listing &gt;&gt; &quot;MBC&quot; text</strong></span></span></span></p>
+
+<p style="text-align: center;"><span style="color:null;"><span style="font-size:14px;"><span style="font-family:Tahoma,Geneva,sans-serif;"><strong>8RM/BARM group</strong></span></span></span></p>
+
+<p><span style="font-size:12px"><span style="font-family:tahoma,geneva,sans-serif"><span style="color:#b22222"><strong>Revision History</strong></span></span></span></p>
+
+<table border="1" cellpadding="0" cellspacing="0">
+	<tbody>
+		<tr>
+			<td style="background-color:#0095cc; width:50px">
+			<p style="text-align:center"><span style="font-size:12px"><span style="color:#ffffff; font-family:tahoma,geneva,sans-serif">Version</span></span></p>
+			</td>
+			<td style="background-color:#0095cc; width:90px">
+			<p style="text-align:center"><span style="font-size:12px"><span style="color:#ffffff; font-family:tahoma,geneva,sans-serif">Date</span></span></p>
+			</td>
+			<td style="background-color:#0095cc; width:350px">
+			<p style="text-align:center"><span style="font-size:12px"><span style="color:#ffffff; font-family:tahoma,geneva,sans-serif">Description</span></span></p>
+			</td>
+			<td style="background-color:#0095cc; width:90px">
+			<p style="text-align:center"><span style="font-size:12px"><span style="color:#ffffff; font-family:tahoma,geneva,sans-serif">Feature </span></span></p>
+			</td>
+			<td style="background-color:#0095cc; text-align:center; width:90px"><span style="color:#ffffff"><span style="font-family:tahoma,geneva,sans-serif">BA</span></span></td>
+			<td style="background-color:#0095cc; text-align:center; width:90px"><span style="color:#ffffff"><span style="font-family:tahoma,geneva,sans-serif">PM</span></span></td>
+		</tr>
+		<tr>
+			<td style="text-align:center">
+			<p>&nbsp;</p>
+			</td>
+			<td style="text-align:center">
+			<p><span style="font-size:12px"><span style="font-family:tahoma,geneva,sans-serif">2019-09-12</span></span></p>
+			</td>
+			<td>
+			<p><span style="font-size:12px"><span style="font-family:tahoma,geneva,sans-serif">Initiate</span></span></p>
+			</td>
+			<td style="text-align:center"><a href="https://nexdev.net/issues/120586">#120586</a></td>
+			<td style="text-align:center">
+			<p><span style="font-size:12px"><span style="font-family:tahoma,geneva,sans-serif">Clara Phan</span></span></p>
+			</td>
+			<td style="text-align:center"><span style="font-family:Tahoma,Geneva,sans-serif;">Michael Nguyen</span></td>
+		</tr>
+		<tr>
+			<td style="text-align:center">&nbsp;</td>
+			<td style="text-align:center"><span style="font-family:Tahoma,Geneva,sans-serif;">2019-10-14</span></td>
+			<td><span style="font-family:Tahoma,Geneva,sans-serif;">Change on Admin site for Old Message</span></td>
+			<td style="text-align:center"><span style="font-family:Tahoma,Geneva,sans-serif;"><a href="https://nexdev.net/issues/122006">&nbsp;#122006</a></span></td>
+			<td style="text-align:center"><span style="font-family:Tahoma,Geneva,sans-serif;">Clara Phan</span></td>
+			<td style="text-align:center"><span style="font-family:Tahoma,Geneva,sans-serif;">Julien Le</span></td>
+		</tr>
+		<tr>
+			<td style="text-align:center">&nbsp;</td>
+			<td style="text-align:center">2019-10-17</td>
+			<td><a href="#OldMessage">Not insert message into Admin site if void Abnormal Bet</a></td>
+			<td style="text-align:center"><a href="https://nexdev.net/issues/122186">#122186</a></td>
+			<td style="text-align:center">&nbsp;</td>
+			<td style="text-align:center">&nbsp;</td>
+		</tr>
+		<tr>
+			<td style="text-align:center">&nbsp;</td>
+			<td style="text-align:center">2020-04-13</td>
+			<td>Add quotation mark for Wrong Market Offered issue type</td>
+			<td style="text-align:center">&nbsp;</td>
+			<td style="text-align:center">Clara</td>
+			<td style="text-align:center">&nbsp;</td>
+		</tr>
+	</tbody>
+</table>
+
+<p><span style="font-size:12px"><span style="font-family:tahoma,geneva,sans-serif"><span style="color:#b22222"><strong>Content</strong></span></span></span></p>
+
+<ul>
+	<li><span style="font-size:12px"><span style="font-family:tahoma,geneva,sans-serif">I. Introduction</span></span></li>
+	<li><span style="font-size:12px"><span style="font-family:tahoma,geneva,sans-serif">II. Functional Specification</span></span></li>
+	<li><span style="font-size:12px"><span style="font-family:tahoma,geneva,sans-serif">III. Database structure</span></span></li>
+</ul>
+
+<hr>
+<p><span style="font-size:12px"><span style="color:#b22222; font-family:tahoma,sans-serif"><strong>I. Introduction</strong></span><a id="I" name="I"></a></span></p>
+
+<p><span style="font-family:Tahoma,Geneva,sans-serif;"><span style="font-size:12px">We receive some request from CSD and MTD team</span></span></p>
+
+<p><span style="font-size:12px"><span style="color:#b22222; font-family:tahoma,sans-serif"><strong>II. Functional Specification</strong></span></span></p>
+
+<p><span style="color:null;"><span style="font-size:12px"><span style="font-family: tahoma, sans-serif;"><strong>1. Mark/Unmark function (</strong>released on<strong> </strong></span></span></span><a href="http://nexdev.net/issues/120049">#120049</a> feature)</p>
+
+<p><img alt="" src="../files/2019/09/190912063822_es_Mark_8RM.png" style="width: 1898px; height: 814px;"></p>
+
+<p>&nbsp;</p>
+
+<ul>
+	<li><span style="font-family:Tahoma,Geneva,sans-serif;">Current State: Tickets under 8RM/BARM, Betfair are <strong>unselected</strong> by default </span></li>
+	<li><span style="font-family:Tahoma,Geneva,sans-serif;">Expected State</span>: <span style="font-family:Tahoma,Geneva,sans-serif;">Tickets under 8RM/BARM, Betfair are <strong>selected</strong> by default </span>
+	<table border="1" cellpadding="1" cellspacing="1" style="width:60%;">
+		<tbody>
+			<tr>
+				<td style="background-color: rgb(0, 153, 255); text-align: left;"><span style="font-family:Tahoma,Geneva,sans-serif;"><span style="color:#ffffff;"><strong>No</strong></span></span></td>
+				<td style="background-color: rgb(0, 153, 255);"><span style="font-family:Tahoma,Geneva,sans-serif;"><span style="color:#ffffff;"><strong>Item</strong></span></span></td>
+				<td style="background-color: rgb(0, 153, 255);">Remark</td>
+			</tr>
+			<tr>
+				<td style="text-align: left;">
+				<p><span style="font-family:Tahoma,Geneva,sans-serif;">1</span></p>
+				</td>
+				<td>
+				<p><span style="font-family:Tahoma,Geneva,sans-serif;">8RM/BARM</span></p>
+				</td>
+				<td><span style="font-family:Tahoma,Geneva,sans-serif;">Agent CustID : 52466, 5707545</span></td>
+			</tr>
+			<tr>
+				<td style="text-align: left;">
+				<p><span style="font-family:Tahoma,Geneva,sans-serif;">2</span></p>
+				</td>
+				<td>
+				<p><span style="font-family:Tahoma,Geneva,sans-serif;">Betfair</span></p>
+				</td>
+				<td><span style="font-family:Tahoma,Geneva,sans-serif;">Member CustID: 1077687,2331,115770,15523642,15042477,16041068,16041058</span></td>
+			</tr>
+		</tbody>
+	</table>
+	</li>
+</ul>
+
+<p>&nbsp;</p>
+
+<ul>
+</ul>
+
+<p><span style="color:null;"><span style="font-size:12px"><span style="font-family: tahoma, sans-serif;"><strong>2. Void Single Bet &gt; Void Time Message</strong></span></span></span></p>
+
+<p><img alt="" src="../files/2019/09/190912064144_es_VoidTime_CO.png" style="width: 1890px; height: 936px;"></p>
+
+<p><strong><span style="font-family:Tahoma,Geneva,sans-serif;">Change description:</span></strong></p>
+
+<ul>
+	<li><span style="font-family:Tahoma,Geneva,sans-serif;">The Void time on message and bet list tittle shall be the real time bet tickets, not the time of ticket created by Cash Out action.</span></li>
+</ul>
+
+<p><span style="color:null;"><span style="font-size:12px"><span style="font-family: tahoma, sans-serif;"><strong>3. All Void Functions &gt; Void Message<a id="OldMessage" name="OldMessage"></a></strong></span></span></span></p>
+
+<p><img alt="" src="../files/2019/09/190912073129_es_Void_Message.png" style="width: 1862px; height: 227px;"></p>
+
+<p><strong><span style="font-family:Tahoma,Geneva,sans-serif;">Change description:</span></strong></p>
+
+<ul>
+	<li><span style="font-family:Tahoma,Geneva,sans-serif;">After successfully voiding tickets, need to capture the Message (Englisn and Chinese Traditional) into table DB05.dbo.message_new for&nbsp; Admin Site &gt; Others &gt; Old Message function to get data</span></li>
+	<li><span style="font-family:Tahoma,Geneva,sans-serif;">Not insert if void Abnormal Bet issue type.</span></li>
+	<li><span style="font-family:Tahoma,Geneva,sans-serif;">List of affected functions:</span>&nbsp;&nbsp;&nbsp;
+	<table border="1" cellpadding="0" cellspacing="0" style="border-collapse:collapse; border:1px solid #bbbbbb">
+		<tbody>
+			<tr>
+				<td style="background-color:#0095cc; text-align:center; width:30px">
+				<p><span style="color:#ffffff; font-family:tahoma">#</span></p>
+				</td>
+				<td style="background-color:#0095cc; text-align:center; width:300px">
+				<p><span style="color:#ffffff; font-family:tahoma">Function</span></p>
+				</td>
+				<td style="background-color:#0095cc; text-align:center; width:300px"><span style="color:#ffffff;"><span style="font-family:Tahoma,Geneva,sans-serif;">Remark</span></span></td>
+			</tr>
+			<tr>
+				<td style="text-align:center">
+				<p><span style="font-family:Tahoma,Geneva,sans-serif;">1</span></p>
+				</td>
+				<td>
+				<p><span style="font-family:Tahoma,Geneva,sans-serif;">Sportsbook &raquo; Void Single Bet</span></p>
+				</td>
+				<td>&nbsp;</td>
+			</tr>
+			<tr>
+				<td style="text-align:center">
+				<p><span style="font-family:Tahoma,Geneva,sans-serif;">2</span></p>
+				</td>
+				<td>
+				<p><span style="font-family:Tahoma,Geneva,sans-serif;">Sportsbook &raquo; Void Parlay Bet</span></p>
+				</td>
+				<td>&nbsp;</td>
+			</tr>
+			<tr>
+				<td style="text-align:center"><span style="font-family:Tahoma,Geneva,sans-serif;">3</span></td>
+				<td><span style="font-family:Tahoma,Geneva,sans-serif;">Sportsbook &raquo;&nbsp;Void Out Right Bet</span></td>
+				<td>&nbsp;</td>
+			</tr>
+			<tr>
+				<td style="text-align:center"><span style="font-family:Tahoma,Geneva,sans-serif;">4</span></td>
+				<td><span style="font-family:Tahoma,Geneva,sans-serif;">Sportsbook &raquo;&nbsp;Void Early Kick Off</span></td>
+				<td>&nbsp;</td>
+			</tr>
+			<tr>
+				<td style="text-align:center"><span style="font-family:Tahoma,Geneva,sans-serif;">5</span></td>
+				<td><span style="font-family:Tahoma,Geneva,sans-serif;">Sportsbook &raquo;&nbsp;Void By Currency</span></td>
+				<td>&nbsp;</td>
+			</tr>
+			<tr>
+				<td style="text-align:center"><span style="font-family:Tahoma,Geneva,sans-serif;">6</span></td>
+				<td><span style="font-family:Tahoma,Geneva,sans-serif;">Number Game &raquo; Void Number Game Bet</span></td>
+				<td>&nbsp;</td>
+			</tr>
+			<tr>
+				<td style="text-align:center"><s><span style="font-family:Tahoma,Geneva,sans-serif;">7</span></s></td>
+				<td><s><span style="font-family:Tahoma,Geneva,sans-serif;">BetTrade &raquo;&nbsp;Void BetTrade Transaction</span></s></td>
+				<td><span style="color:#0000ff;"><em><span style="font-family:Tahoma,Geneva,sans-serif;">Not offer anymore</span></em></span></td>
+			</tr>
+			<tr>
+				<td style="text-align:center"><span style="font-family:Tahoma,Geneva,sans-serif;">8</span></td>
+				<td><span style="font-family:Tahoma,Geneva,sans-serif;">Cash Out &raquo;&nbsp;Void Cash Out Transaction</span></td>
+				<td>&nbsp;</td>
+			</tr>
+			<tr>
+				<td style="text-align:center"><span style="font-family:Tahoma,Geneva,sans-serif;">9</span></td>
+				<td><span style="font-family:Tahoma,Geneva,sans-serif;">Metric Gaming &raquo;&nbsp;Void Metric Gaming Bet</span></td>
+				<td>&nbsp;</td>
+			</tr>
+			<tr>
+				<td style="text-align:center"><span style="font-family:Tahoma,Geneva,sans-serif;">10</span></td>
+				<td><span style="font-family:Tahoma,Geneva,sans-serif;">Virtual Sports&nbsp;&raquo; Void Parlay Sub Bet</span></td>
+				<td>&nbsp;</td>
+			</tr>
+			<tr>
+				<td style="text-align:center"><span style="font-family:Tahoma,Geneva,sans-serif;">11</span></td>
+				<td><span style="font-family:Tahoma,Geneva,sans-serif;">Void By Bet ID</span></td>
+				<td><span style="color:#0000ff;"><em>Not insert if void &quot;Abnormal Bet&quot; issue</em></span></td>
+			</tr>
+			<tr>
+				<td style="text-align:center"><span style="font-family:Tahoma,Geneva,sans-serif;">12</span></td>
+				<td><span style="font-family:Tahoma,Geneva,sans-serif;">Ticket Voiding System</span></td>
+				<td><span style="color:#0000ff;"><em>Not insert if void &quot;Abnormal Bet&quot; issue</em></span></td>
+			</tr>
+		</tbody>
+	</table>
+	</li>
+	<li><strong><span style="font-family:Tahoma,Geneva,sans-serif;">Admin Site &gt; Others &gt; Old Message</span></strong><br>
+	<img alt="" src="../files/2019/09/190913041114_cs_Adminsite_Msg.png" style="width: 1209px; height: 389px;">
+	<ul>
+		<li>Message inserted by these usernames (like &#39;tw%&#39; or username like &#39;pgm%&#39; or username like &#39;starix%&#39;)&nbsp; will not be displayed on Old Message function by default.</li>
+	</ul>
+	</li>
+</ul>
+
+<p><span style="color:null;"><span style="font-size:12px"><span style="font-family: tahoma, sans-serif;"><strong>4. Void Single Bet &gt; Message Template &gt; Wrong Market Offered issue</strong></span></span></span></p>
+
+<p><img alt="" src="../files/2019/09/190924023825_WrongOffer_option2.png" style="width: 1897px; height: 869px;"></p>
+
+<ul>
+	<li><span style="font-family:Tahoma,Geneva,sans-serif;">Issue Type : &quot;Wrong Market Offered&quot;</span></li>
+	<li><span style="font-family:Tahoma,Geneva,sans-serif;">Sub Issue Type: &quot;Onwards&quot;,&quot;No Onwards&quot;. Default &quot;Onwards&quot;.</span></li>
+	<li><span style="font-family:Tahoma,Geneva,sans-serif;">New label: &quot;Ex: 1-0&quot;</span></li>
+	<li><span style="font-family:Tahoma,Geneva,sans-serif;"><span style="font-size:12px">Message content:</span></span>
+	<table border="1" cellpadding="1" cellspacing="1" style="width:60%;">
+		<tbody>
+			<tr>
+				<td style="background-color: rgb(0, 153, 255);"><span style="color:#ffffff;"><span style="font-family:Tahoma,Geneva,sans-serif;">Msg ID</span></span></td>
+				<td style="background-color: rgb(0, 153, 255);"><span style="color:#ffffff;"><span style="font-family:Tahoma,Geneva,sans-serif;">Sub Type</span></span></td>
+				<td style="background-color: rgb(0, 153, 255);"><span style="color:#ffffff;"><span style="font-family:Tahoma,Geneva,sans-serif;">English</span></span></td>
+				<td style="background-color: rgb(0, 153, 255);"><span style="color:#ffffff;"><span style="font-family:Tahoma,Geneva,sans-serif;">Traditional</span></span></td>
+				<td colspan="2" style="text-align: left; background-color: rgb(0, 153, 255);"><span style="color:#ffffff;"><span style="font-family:Tahoma,Geneva,sans-serif;">Simplified/New Simplified</span></span></td>
+			</tr>
+			<tr>
+				<td>35</td>
+				<td><span style="font-family:Tahoma,Geneva,sans-serif;">Onwards</span></td>
+				<td>
+				<p><span style="font-family:Tahoma,Geneva,sans-serif;">Attn:[Soccer] Due to wrong market offered on Live betting for match between &quot;FC Copenhagen (R) -vs- Brondby IF (R)&quot; [DENMARK RESERVE LEAGUE - 10/9*Live*], bet ID: &quot;@@&quot; placed from 10/9 8:00:42 PM - 8:39:10 PM (GMT+8) (Score 1-0 onwards) are considered VOID. Parlay counted as (1). Sorry for the inconvenience caused!</span></p>
+
+				<p>&nbsp;</p>
+
+				<p><span style="font-family:Tahoma,Geneva,sans-serif;">Attn:[<span style="color:#0033cc;">{{Sport type}}</span>] Due to wrong market offered on Live betting for match between <span style="background-color:#00ffff;">&quot;</span><span style="color:#0033cc;">{{Home team name}} </span>-vs- <span style="color:#0033cc;">{{Away team name}}</span>&quot; [{<span style="color:#0033cc;">{League name}}</span> - <span style="color:#0033cc;">{{Event Date}}{{Event type}}</span>], bet ID: &quot;@@&quot; <span style="color:#0033cc;">{{PlacedFromTimeRange}}{{Score}}</span>are considered VOID. Parlay counted as (1). <span style="color:#0033cc;">{{CheckStatement}}</span>Sorry for the inconvenience caused!</span></p>
+
+				<p>&nbsp;</p>
+				</td>
+				<td>
+				<p>請注意:[足球] 由於滾球賽事盤口錯誤, &quot;哥本哈根 (後) -vs- 邦比 (後)&quot; [丹麥後備聯賽 - 10/9*走地*], 注單: &quot;@@&quot; 投注從 10/9 8:00:42 PM - 8:39:10 PM (北京時間) (比分 1-0 開始) 已被作廢. 過關以(1)計算. 不便之處 敬請見諒!</p>
+
+				<p>&nbsp;</p>
+
+				<p>請注意:[<span style="font-family:Tahoma,Geneva,sans-serif;"><span style="color:#0033cc;">{{Sport type}}</span></span>] 由於滾球賽事盤口錯誤,<span style="font-family:Tahoma,Geneva,sans-serif;"><span style="color:#0033cc;"> <span style="background-color:#00ffff;">&quot;</span>{{Home team name}} </span>-vs- <span style="color:#0033cc;">{{Away team name}}</span>&quot; [{<span style="color:#0033cc;">{League name}}</span> - <span style="color:#0033cc;">{{Event Date}}</span><span style="color:#0033cc;">{{Event type}}</span></span>] , 注單: &quot;@@&quot; <span style="font-family:Tahoma,Geneva,sans-serif;"><span style="color:#0033cc;">{{PlacedFromTimeRange}}</span><span style="color:#0033cc;">{{Score}}</span></span> 已被作廢. 過關以(1)計算. <span style="font-family:Tahoma,Geneva,sans-serif;"><span style="color:#0033cc;">{{CheckStatement}}</span></span>不便之處 敬請見諒!</p>
+
+				<p>&nbsp;</p>
+				</td>
+				<td colspan="2" rowspan="1" style="text-align: left;">
+				<p>请注意:[足球] 由于滚球赛事盘口错误, &quot;哥本哈根 (后) -vs- 邦比 (后)&quot; [丹麦后备联赛 - 10/9*走地*], 注单: &quot;@@&quot; 投注从 10/9 8:00:42 PM - 8:39:10 PM (北京时间) (比分 1-0 开始) 已被作废. 过关以(1)计算. 不便之处 敬请见谅!</p>
+
+				<p>&nbsp;</p>
+
+				<p>&nbsp;</p>
+
+				<p>请注意:[<span style="font-family:Tahoma,Geneva,sans-serif;"><span style="color:#0033cc;">{{Sport type}}</span></span>] 由于滚球赛事盘口错误, <span style="font-family:Tahoma,Geneva,sans-serif;"><span style="color:#0033cc;"><span style="background-color:#00ffff;">&quot;</span>{{Home team name}} </span>-vs- <span style="color:#0033cc;">{{Away team name}}</span>&quot; [{<span style="color:#0033cc;">{League name}}</span> - <span style="color:#0033cc;">{{Event Date}}</span><span style="color:#0033cc;">{{Event type}}</span></span>], 注单: &quot;@@&quot; <span style="font-family:Tahoma,Geneva,sans-serif;"><span style="color:#0033cc;">{{PlacedFromTimeRange}}</span><span style="color:#0033cc;">{{Score}}</span></span>已被作废. 过关以(1)计算. <span style="font-family:Tahoma,Geneva,sans-serif;"><span style="color:#0033cc;">{{CheckStatement}}</span></span>不便之处 敬请见谅!</p>
+
+				<p>&nbsp;</p>
+
+				<p>&nbsp;</p>
+
+				<p>&nbsp;</p>
+				</td>
+			</tr>
+			<tr>
+				<td>35</td>
+				<td><span style="font-family:Tahoma,Geneva,sans-serif;">No Onwards</span></td>
+				<td>
+				<p style="margin-left: 0px;"><span style="font-family:Tahoma,Geneva,sans-serif;">Attn:[Soccer] Due to wrong market offered on Live betting for match between &quot;FC Copenhagen (R) -vs- Brondby IF (R)&quot; [DENMARK RESERVE LEAGUE - 10/9*Live*], bet ID: &quot;@@&quot; placed from 10/9 8:00:42 PM - 8:39:10 PM (GMT+8) (Score 1-0 ) are considered VOID. Parlay counted as (1). Sorry for the inconvenience caused!</span></p>
+
+				<p style="margin-left: 0px;">&nbsp;</p>
+
+				<p style="margin-left: 0px;"><span style="font-family:Tahoma,Geneva,sans-serif;">Attn:[<span style="color:#0033cc;">{{Sport type}}</span>] Due to wrong market offered on Live betting for match between <span style="color:#0033cc;">&quot;{{Home team name}} </span>-vs- <span style="color:#0033cc;">{{Away team name}}</span>&quot; [{<span style="color:#0033cc;">{League name}}</span> - <span style="color:#0033cc;">{{Event Date}}{{Event type}}</span>], bet ID: &quot;@@&quot; <span style="color:#0033cc;">{{PlacedFromTimeRange}}{{Score}}</span>are considered VOID. Parlay counted as (1).<span style="color:#0033cc;"> {{CheckStatement}}</span>Sorry for the inconvenience caused!</span></p>
+				</td>
+				<td>
+				<p>請注意:[足球] 由於滾球賽事盤口錯誤, &quot;哥本哈根 (後) -vs- 邦比 (後)&quot; [丹麥後備聯賽 - 10/9*走地*], 注單: &quot;@@&quot; 投注從 10/9 8:00:42 PM - 8:39:10 PM (北京時間) (比分 1-0) 已被作廢. 過關以(1)計算. 不便之處 敬請見諒!</p>
+
+				<p>&nbsp;</p>
+
+				<p>請注意:[<span style="font-family:Tahoma,Geneva,sans-serif;"><span style="color:#0033cc;">{{Sport type}}</span></span>] 由於滾球賽事盤口錯誤, <span style="background-color:#00ffff;">&quot;</span><span style="font-family:Tahoma,Geneva,sans-serif;"><span style="color:#0033cc;">{{Home team name}} </span>-vs- <span style="color:#0033cc;">{{Away team name}}</span>&quot; [{<span style="color:#0033cc;">{League name}}</span> - <span style="color:#0033cc;">{{Event Date}}</span><span style="color:#0033cc;">{{Event type}}</span></span>], 注單: &quot;@@&quot; <span style="font-family:Tahoma,Geneva,sans-serif;"><span style="color:#0033cc;">{{PlacedFromTimeRange}}</span><span style="color:#0033cc;">{{Score}}</span></span>已被作廢. 過關以(1)計算.<span style="font-family:Tahoma,Geneva,sans-serif;"><span style="color:#0033cc;"> {{CheckStatement}}</span></span>不便之處 敬請見諒!</p>
+				</td>
+				<td colspan="2" style="text-align: left;">
+				<p>请注意:[足球] 由于滚球赛事盘口错误, &quot;哥本哈根 (后) -vs- 邦比 (后)&quot; [丹麦后备联赛 - 10/9*走地*], 注单: &quot;@@&quot; 投注从 10/9 8:00:42 PM - 8:39:10 PM (北京时间) (比分 1-0) 已被作废. 过关以(1)计算. 不便之处 敬请见谅!</p>
+
+				<p>&nbsp;</p>
+
+				<p>请注意:[<span style="font-family:Tahoma,Geneva,sans-serif;"><span style="color:#0033cc;">{{Sport type}}</span></span>] 由于滚球赛事盘口错误, <span style="font-family:Tahoma,Geneva,sans-serif;"><span style="color:#0033cc;"><span style="background-color:#00ffff;">&quot;</span>{{Home team name}} </span>-vs- <span style="color:#0033cc;">{{Away team name}}</span>&quot; [{<span style="color:#0033cc;">{League name}}</span> - <span style="color:#0033cc;">{{Event Date}}</span><span style="color:#0033cc;">{{Event type}}</span></span>], 注单: &quot;@@&quot; <span style="font-family:Tahoma,Geneva,sans-serif;"><span style="color:#0033cc;">{{PlacedFromTimeRange}}</span><span style="color:#0033cc;">{{Score}}</span></span>已被作废. 过关以(1)计算.<span style="font-family:Tahoma,Geneva,sans-serif;"><span style="color:#0033cc;"> {{CheckStatement}}</span></span>不便之处 敬请见谅!</p>
+				</td>
+			</tr>
+		</tbody>
+	</table>
+	</li>
+	<li><span style="font-family:Tahoma,Geneva,sans-serif;">Parameter:</span>
+	<table border="1" cellpadding="1" cellspacing="1" style="width:60%;">
+		<tbody>
+			<tr>
+				<td style="background-color: rgb(0, 153, 255); text-align: left;"><span style="color:#ffffff;"><strong>No</strong></span></td>
+				<td style="background-color: rgb(0, 153, 255);"><span style="color:#ffffff;"><strong>Item</strong></span></td>
+				<td style="background-color: rgb(0, 153, 255);"><span style="color:#ffffff;"><strong>Description</strong></span></td>
+				<td style="background-color: rgb(0, 153, 255);"><span style="color:#ffffff;"><strong>Format</strong></span></td>
+				<td style="background-color: rgb(0, 153, 255);"><span style="color:#ffffff;"><strong>Note</strong></span></td>
+			</tr>
+			<tr>
+				<td style="text-align: left;">
+				<p>1</p>
+				</td>
+				<td>
+				<p><span style="font-family:Tahoma,Geneva,sans-serif;"><span style="color:#0033cc;">{{Sport type}}</span></span></p>
+				</td>
+				<td>
+				<p><span style="font-family:Tahoma,Geneva,sans-serif;">Sport type name of inputed match id</span></p>
+
+				<p><span style="font-family:Tahoma,Geneva,sans-serif;">Sport.sportname (English)</span></p>
+
+				<p><span style="font-family:Tahoma,Geneva,sans-serif;">Sport.sportnameCh (Traditional)</span></p>
+
+				<p><span style="font-family:Tahoma,Geneva,sans-serif;">Sport.sportnameCs (Simplified and New Simplified)</span></p>
+				</td>
+				<td>&nbsp;</td>
+				<td><span style="font-family:Tahoma,Geneva,sans-serif;">All sport types</span></td>
+			</tr>
+			<tr>
+				<td style="text-align: left;">
+				<p>2</p>
+				</td>
+				<td>
+				<p><span style="font-family:Tahoma,Geneva,sans-serif;"><span style="color:#0033cc;">{{Home team name}}</span></span></p>
+				</td>
+				<td>
+				<p><span style="color:null;"><span style="font-family:Tahoma,Geneva,sans-serif;">Team.teamname (English)</span></span></p>
+
+				<p><span style="color:null;"><span style="font-family:Tahoma,Geneva,sans-serif;">Team.teamnamec_uni (Tradional)</span></span></p>
+
+				<p><span style="color:null;"><span style="font-family:Tahoma,Geneva,sans-serif;">Team.teamnamecn (Simplified)</span></span></p>
+
+				<p><span style="color:#ff0000;"><span style="font-family:Tahoma,Geneva,sans-serif;">Team.teamname</span></span><span style="font-family:Tahoma,Geneva,sans-serif;"><span style="color:#ff0000;">sc2</span></span><span style="color:#ff0000;"><span style="font-family:Tahoma,Geneva,sans-serif;">? (New Simplified)</span></span></p>
+				</td>
+				<td>&nbsp;</td>
+				<td>
+				<p>&nbsp;</p>
+				</td>
+			</tr>
+			<tr>
+				<td style="text-align: left;">
+				<p>3</p>
+				</td>
+				<td>
+				<p><span style="font-family:Tahoma,Geneva,sans-serif;"><span style="color:#0033cc;">{{Away team name}}</span></span></p>
+				</td>
+				<td>
+				<p><span style="font-family:Tahoma,Geneva,sans-serif;">Team.teamname (English)</span></p>
+
+				<p><span style="font-family:Tahoma,Geneva,sans-serif;">Team.teamnamec_uni (Trad)</span></p>
+
+				<p><span style="font-family:Tahoma,Geneva,sans-serif;">Team.teamnamecn (Simplified)</span></p>
+
+				<p><span style="color:#ff0000;"><span style="font-family:Tahoma,Geneva,sans-serif;">Team.teamnamesc2</span></span><span style="color:#ff0000;"><span style="font-family:Tahoma,Geneva,sans-serif;">? (New Simplified)</span></span></p>
+				</td>
+				<td>&nbsp;</td>
+				<td>
+				<p>&nbsp;</p>
+				</td>
+			</tr>
+			<tr>
+				<td style="text-align: left;">
+				<p>4</p>
+				</td>
+				<td>
+				<p><span style="font-family:Tahoma,Geneva,sans-serif;"><span style="color:#0033cc;">{{League name}}</span></span></p>
+				</td>
+				<td>
+				<p><span style="font-family:Tahoma,Geneva,sans-serif;">League.leaguename (English)</span></p>
+
+				<p><span style="font-family:Tahoma,Geneva,sans-serif;">League.leaguenamec_uni (Trad)</span></p>
+
+				<p><span style="font-family:Tahoma,Geneva,sans-serif;">League.leaguenamecn (Simplified)</span></p>
+
+				<p><span style="color:#ff0000;"><span style="font-family:Tahoma,Geneva,sans-serif;">League.leaguenamesc2</span></span><span style="color:#ff0000;"><span style="font-family:Tahoma,Geneva,sans-serif;">(New Simplified)</span></span></p>
+				</td>
+				<td>&nbsp;</td>
+				<td>
+				<p>&nbsp;</p>
+				</td>
+			</tr>
+			<tr>
+				<td style="text-align: left;">
+				<p>5</p>
+				</td>
+				<td>
+				<p><span style="font-family:Tahoma,Geneva,sans-serif;"><span style="color:#0033cc;">{{Event Date}}</span></span></p>
+				</td>
+				<td>
+				<p><span style="font-family:Tahoma,Geneva,sans-serif;">Match.Event Date</span></p>
+				</td>
+				<td><span style="font-family:Tahoma,Geneva,sans-serif;">Format: d/m</span></td>
+				<td>
+				<p>&nbsp;</p>
+				</td>
+			</tr>
+			<tr>
+				<td style="text-align: left;">
+				<p>6</p>
+				</td>
+				<td>
+				<p><span style="font-family:Tahoma,Geneva,sans-serif;"><span style="color:#0033cc;">{{Event type}}</span></span></p>
+				</td>
+				<td>
+				<p><span style="font-family:Tahoma,Geneva,sans-serif;">Display &#39;*Live*&#39; if event type = &#39;Liveball&#39;, else &#39;*Early*&#39;</span></p>
+				</td>
+				<td>&nbsp;</td>
+				<td>
+				<p>&nbsp;</p>
+				</td>
+			</tr>
+			<tr>
+				<td style="text-align: left;">7</td>
+				<td><span style="font-family:Tahoma,Geneva,sans-serif;"><span style="color:#0033cc;">{{PlacedFromTimeRange}}</span></span></td>
+				<td>
+				<p><span style="font-family:Tahoma,Geneva,sans-serif;">&quot;placed from&quot;</span> + <span style="font-family:Tahoma,Geneva,sans-serif;">min(Transdate) of tickets on bet list +&quot; - &quot;+ max transdate of ticket on bet list (without date) </span> <span style="font-family:Tahoma,Geneva,sans-serif;">+ <span style="background-color:null;">&quot; (GMT+8) &quot;</span></span></p>
+
+				<p>&nbsp;</p>
+
+				<p><span style="font-family:Tahoma,Geneva,sans-serif;">Date in GMT + 8</span></p>
+
+				<p>&nbsp;</p>
+
+				<p><span style="font-family:Tahoma,Geneva,sans-serif;">If max trans.date is not on the same date as min trans.date, shall indicate the date</span></p>
+				</td>
+				<td>
+				<p><span style="font-family:Tahoma,Geneva,sans-serif;">min: d/m&nbsp;h:mm:ss&nbsp; AM/PM </span></p>
+
+				<p><span style="font-family:Tahoma,Geneva,sans-serif;">max: </span></p>
+
+				<p><span style="font-family:Tahoma,Geneva,sans-serif;">h:mm:ss AM/PM</span></p>
+
+				<p><span style="font-family:Tahoma,Geneva,sans-serif;">or d/m&nbsp;h:mm:ss AM/PM </span></p>
+				</td>
+				<td>
+				<p><span style="font-family:Tahoma,Geneva,sans-serif;">Notes: </span></p>
+
+				<p><span style="font-family:Tahoma,Geneva,sans-serif;">- Replace <span style="color:#0033cc;">{{PlacedFromTimeRange}} </span>by &quot;placed at &quot; if there are less than 5 tickets checked (&lt;= 5) and only Live ball (at Event type) is selected</span></p>
+
+				<p><span style="font-family:Tahoma,Geneva,sans-serif;">- Else if less than 5 tickets checked and &quot;All&quot; or &quot;Dead ball&quot; (Event type) is selected: Replace <span style="color:#0033cc;">{{PlacedFromTimeRange}} </span><span style="color:null;">by blank</span></span></p>
+				</td>
+			</tr>
+			<tr>
+				<td style="text-align: left;">8</td>
+				<td><span style="font-family:Tahoma,Geneva,sans-serif;"><span style="color:#0033cc;">{{Score}}</span></span></td>
+				<td>
+				<p><span style="font-family:Tahoma,Geneva,sans-serif;">If &#39;Onwards&#39; is selected:</span></p>
+
+				<p><span style="font-family:Tahoma,Geneva,sans-serif;">- Display &quot;(Score &quot; + &quot;Inputted Score&quot; + &quot;onwards) &quot;&nbsp;</span></p>
+
+				<p><span style="font-family:Tahoma,Geneva,sans-serif;">Else if &#39;No Onwards&#39; is selected:</span></p>
+
+				<p><span style="font-family:Tahoma,Geneva,sans-serif;">- Display &quot;(Score &quot; + &quot;Inputted Score&quot;) &quot;&nbsp;</span></p>
+				</td>
+				<td>&nbsp;</td>
+				<td>&nbsp;</td>
+			</tr>
+		</tbody>
+	</table>
+	</li>
+</ul>
+
+<p>&nbsp;</p>
+
+<ul>
+	<li><span style="font-family:Tahoma,Geneva,sans-serif;">Translation:</span>
+
+	<table border="1" cellpadding="1" cellspacing="1" style="width:60%;">
+		<tbody>
+			<tr>
+				<td style="background-color: rgb(0, 153, 255); text-align: left;"><span style="font-family:Tahoma,Geneva,sans-serif;"><span style="color:#ffffff;"><strong>No</strong></span></span></td>
+				<td style="background-color: rgb(0, 153, 255);"><span style="font-family:Tahoma,Geneva,sans-serif;"><span style="color:#ffffff;"><strong>Item</strong></span></span></td>
+				<td style="background-color: rgb(0, 153, 255);"><span style="font-family:Tahoma,Geneva,sans-serif;"><span style="color:#ffffff;"><strong>English</strong></span></span></td>
+				<td style="background-color: rgb(0, 153, 255);"><span style="font-family:Tahoma,Geneva,sans-serif;"><span style="color:#ffffff;"><strong>Traditional</strong></span></span></td>
+				<td style="background-color: rgb(0, 153, 255);"><span style="font-family:Tahoma,Geneva,sans-serif;"><span style="color:#ffffff;"><strong>Simplified</strong></span></span></td>
+			</tr>
+			<tr>
+				<td style="text-align: left;">1</td>
+				<td><span style="font-family:Tahoma,Geneva,sans-serif;"><span style="color:#0033cc;">{{CheckStatement}}</span></span></td>
+				<td><span style="font-family:Tahoma,Geneva,sans-serif;">Kindly double check your statement again.</span></td>
+				<td>請重新檢查您的帳目.</td>
+				<td>请重新检查您的帐目.</td>
+			</tr>
+			<tr>
+				<td style="text-align: left;">2</td>
+				<td><span style="font-family:Tahoma,Geneva,sans-serif;"><span style="background-color:null;">(GMT+8)</span></span></td>
+				<td><span style="font-family:Tahoma,Geneva,sans-serif;"><span style="background-color:null;">(GMT+8)</span></span></td>
+				<td><span style="color:#0000ff;"><span style="background-color:null;">(北京時間)</span></span></td>
+				<td><span style="color:#0000ff;"><span style="background-color:null;">(北京时间)</span></span></td>
+			</tr>
+			<tr>
+				<td style="text-align: left;"><span style="font-family:Tahoma,Geneva,sans-serif;">3</span></td>
+				<td><span style="font-family:Tahoma,Geneva,sans-serif;">onwards</span></td>
+				<td><span style="font-family:Tahoma,Geneva,sans-serif;">onwards</span></td>
+				<td>開始</td>
+				<td>开始</td>
+			</tr>
+			<tr>
+				<td style="text-align: left;">4</td>
+				<td><span style="font-family:Tahoma,Geneva,sans-serif;"><span style="color:#0033cc;">{{Score}}</span></span></td>
+				<td>Score</td>
+				<td>比分</td>
+				<td>比分</td>
+			</tr>
+		</tbody>
+	</table>
+	</li>
+	<li><span style="font-family:Tahoma,Geneva,sans-serif;">For the main spec of message template, can refer <a href="http://nexdev.net/projects/nap-special-delete/wiki/201808_Message_Template">here</a>.</span></li>
+</ul>
+
+<p><span style="color:null;"><span style="font-size:12px"><span style="font-family: tahoma, sans-serif;"><strong>6. Void Cash Out transaction</strong></span></span></span></p>
+
+<p>&nbsp;</p>
+
+<p><img alt="" src="../files/2019/09/190912064144_es_CashOut_timeframe.png" style="width: 1481px; height: 675px;"></p>
+
+<p>&nbsp;</p>
+
+<p><strong><span style="font-family:Tahoma,Geneva,sans-serif;">Change description:</span></strong></p>
+
+<ul>
+	<li><span style="font-family:Tahoma,Geneva,sans-serif;">Add on Transdate filter, unchecked by default.</span></li>
+	<li><span style="font-family:Tahoma,Geneva,sans-serif;">Once Transdate is selected, set blank and disable From To BetID</span>
+	<ul>
+		<li>From, To Time:
+		<ul>
+			<li>controls: textbox</li>
+			<li>default value on load: current time (GMT+8) in &quot;<span style="font-family:Tahoma,Geneva,sans-serif;"><span style="background-color:null;">HH:mm:ss.SSS A&quot; format</span></span></li>
+			<li>once check/uncheck the Transdate checkbox, no need to update new value</li>
+		</ul>
+		</li>
+		<li><span style="font-family:Tahoma,Geneva,sans-serif;"><span style="background-color:null;">Allow user copy and paste &quot;HH:mm:ss.SSS A&quot; text or &quot;HH:mm:ss.SSS&quot;, &quot;HH:mm:ss.SSS &quot;.&nbsp;</span></span></li>
+		<li><span style="font-family:Tahoma,Geneva,sans-serif;">If user input wrong format, shall alert error message:</span>&nbsp;<span style="color:#800000;"> <em><span style="font-family:Tahoma,Geneva,sans-serif;">&#39;Invalid Datetime format. The correct format is &#39;HH:mm:ss.SSS AM/PM&#39;</span></em></span></li>
+	</ul>
+	</li>
+</ul>
+
+<p><span style="color:null;"><span style="font-size:12px"><span style="font-family: tahoma, sans-serif;"><strong><a href="#7">7. Add &#39;Abnormal Bet - Reason&#39; into Email Template of Abnormal Bet issue</a><a id="7" name="7"></a></strong></span></span></span></p>
+
+<p><img alt="" src="../files/2019/09/190930024054_es_AB_Emailtemplate.png"></p>
+
+<ul>
+	<li><span style="font-family:Tahoma,Geneva,sans-serif;">Current state: Reason (EN) and Reason (SC) at Reason Section</span></li>
+	<li><span style="font-family:Tahoma,Geneva,sans-serif;">Expected state: Reason (EN) + &quot;(&quot; + Abnormal Bet - Reason (EN) + &quot;)&quot; and Reason (SC) + &quot;(&quot; + Abnormal Bet - Reason (SC) + &quot;)&quot;</span></li>
+	<li><span style="font-family:Tahoma,Geneva,sans-serif;">List of <strong>Abnormal Bet - Reason</strong>:</span>
+	<table border="1" cellpadding="0" cellspacing="0" dir="ltr" style="table-layout:fixed;font-size:10pt;font-family:arial,sans,sans-serif;width:0px;border-collapse:collapse;border:none" xmlns="http://www.w3.org/1999/xhtml">
+		<colgroup>
+			<col width="100">
+			<col width="128">
+			<col width="122">
+			<col width="140">
+			<col width="139">
+		</colgroup>
+		<tbody>
+			<tr style="height:21px;">
+				<td data-sheets-value="{&quot;1&quot;:2,&quot;2&quot;:&quot;SubIssueTypeId&quot;}" style="border-top:1px solid #000000;border-right:1px solid #000000;border-bottom:1px solid #000000;border-left:1px solid #000000;overflow:hidden;padding:2px 3px 2px 3px;vertical-align:top;background-color:#3c78d8;font-family:Roboto;font-weight:normal;color:#ffffff;text-align:center;">SubIssueTypeId</td>
+				<td data-sheets-value="{&quot;1&quot;:2,&quot;2&quot;:&quot;IssueTypeId&quot;}" style="border-top:1px solid #000000;border-right:1px solid #000000;border-bottom:1px solid #000000;overflow:hidden;padding:2px 3px 2px 3px;vertical-align:top;background-color:#3c78d8;font-family:Roboto;font-weight:normal;color:#ffffff;text-align:center;">IssueTypeId</td>
+				<td data-sheets-value="{&quot;1&quot;:2,&quot;2&quot;:&quot;SubIssueTypeName&quot;}" style="border-top:1px solid #000000;border-right:1px solid #000000;border-bottom:1px solid #000000;overflow:hidden;padding:2px 3px 2px 3px;vertical-align:top;background-color:#3c78d8;font-family:Roboto;font-weight:normal;color:#ffffff;text-align:center;">SubIssueTypeName</td>
+				<td data-sheets-value="{&quot;1&quot;:2,&quot;2&quot;:&quot;SubIssueTypeNameCS&quot;}" style="border-top:1px solid #000000;border-right:1px solid #000000;border-bottom:1px solid #000000;overflow:hidden;padding:2px 3px 2px 3px;vertical-align:top;background-color:#3c78d8;font-family:Roboto;font-weight:normal;color:#ffffff;text-align:center;">SubIssueTypeNameCS</td>
+			</tr>
+			<tr style="height:21px;">
+				<td data-sheets-value="{&quot;1&quot;:3,&quot;3&quot;:1}" style="border-right:1px solid #000000;border-bottom:1px solid #000000;border-left:1px solid #000000;overflow:hidden;padding:2px 3px 2px 3px;vertical-align:bottom;text-align:right;"><span style="font-family:Tahoma,Geneva,sans-serif;">27</span></td>
+				<td data-sheets-value="{&quot;1&quot;:3,&quot;3&quot;:11}" style="border-right:1px solid #000000;border-bottom:1px solid #000000;overflow:hidden;padding:2px 3px 2px 3px;vertical-align:bottom;text-align:right;"><span style="font-family:Tahoma,Geneva,sans-serif;">11</span></td>
+				<td data-sheets-value="{&quot;1&quot;:2,&quot;2&quot;:&quot;Group Betting&quot;}" style="border-right:1px solid #000000;border-bottom:1px solid #000000;overflow:hidden;padding:2px 3px 2px 3px;vertical-align:bottom;"><span style="font-family:Tahoma,Geneva,sans-serif;">Abnormal</span></td>
+				<td style="border-right:1px solid #000000;border-bottom:1px solid #000000;overflow:hidden;padding:2px 3px 2px 3px;vertical-align:bottom;">非正常</td>
+			</tr>
+			<tr style="height:21px;">
+				<td data-sheets-value="{&quot;1&quot;:3,&quot;3&quot;:2}" style="border-right:1px solid #000000;border-bottom:1px solid #000000;border-left:1px solid #000000;overflow:hidden;padding:2px 3px 2px 3px;vertical-align:bottom;text-align:right;"><span style="font-family:Tahoma,Geneva,sans-serif;">28</span></td>
+				<td data-sheets-value="{&quot;1&quot;:3,&quot;3&quot;:11}" style="border-right:1px solid #000000;border-bottom:1px solid #000000;overflow:hidden;padding:2px 3px 2px 3px;vertical-align:bottom;text-align:right;"><span style="font-family:Tahoma,Geneva,sans-serif;">11</span></td>
+				<td data-sheets-value="{&quot;1&quot;:2,&quot;2&quot;:&quot;Hedging&quot;}" style="border-right:1px solid #000000;border-bottom:1px solid #000000;overflow:hidden;padding:2px 3px 2px 3px;vertical-align:bottom;"><span style="font-family:Tahoma,Geneva,sans-serif;">Group Betting</span></td>
+				<td style="border-right:1px solid #000000;border-bottom:1px solid #000000;overflow:hidden;padding:2px 3px 2px 3px;vertical-align:bottom;">群组投注</td>
+			</tr>
+			<tr style="height:21px;">
+				<td data-sheets-value="{&quot;1&quot;:3,&quot;3&quot;:3}" style="border-right:1px solid #000000;border-bottom:1px solid #000000;border-left:1px solid #000000;overflow:hidden;padding:2px 3px 2px 3px;vertical-align:bottom;text-align:right;">29</td>
+				<td data-sheets-value="{&quot;1&quot;:3,&quot;3&quot;:11}" style="border-right:1px solid #000000;border-bottom:1px solid #000000;overflow:hidden;padding:2px 3px 2px 3px;vertical-align:bottom;text-align:right;"><span style="font-family:Tahoma,Geneva,sans-serif;">11</span></td>
+				<td data-sheets-value="{&quot;1&quot;:2,&quot;2&quot;:&quot;Arbitrage&quot;}" style="border-right:1px solid #000000;border-bottom:1px solid #000000;overflow:hidden;padding:2px 3px 2px 3px;vertical-align:bottom;"><span style="font-family:Tahoma,Geneva,sans-serif;">Hedging</span></td>
+				<td style="border-right:1px solid #000000;border-bottom:1px solid #000000;overflow:hidden;padding:2px 3px 2px 3px;vertical-align:bottom;">出货集团</td>
+			</tr>
+			<tr style="height:21px;">
+				<td data-sheets-value="{&quot;1&quot;:3,&quot;3&quot;:4}" style="border-right:1px solid #000000;border-bottom:1px solid #000000;border-left:1px solid #000000;overflow:hidden;padding:2px 3px 2px 3px;vertical-align:bottom;text-align:right;"><span style="font-family:Tahoma,Geneva,sans-serif;">30</span></td>
+				<td data-sheets-value="{&quot;1&quot;:3,&quot;3&quot;:11}" style="border-right:1px solid #000000;border-bottom:1px solid #000000;overflow:hidden;padding:2px 3px 2px 3px;vertical-align:bottom;text-align:right;"><span style="font-family:Tahoma,Geneva,sans-serif;">11</span></td>
+				<td data-sheets-value="{&quot;1&quot;:2,&quot;2&quot;:&quot;Fixed Game&quot;}" style="border-right:1px solid #000000;border-bottom:1px solid #000000;overflow:hidden;padding:2px 3px 2px 3px;vertical-align:bottom;"><span style="font-family:Tahoma,Geneva,sans-serif;">Arbitrage</span></td>
+				<td style="border-right:1px solid #000000;border-bottom:1px solid #000000;overflow:hidden;padding:2px 3px 2px 3px;vertical-align:bottom;">打水套利</td>
+			</tr>
+			<tr style="height:21px;">
+				<td data-sheets-value="{&quot;1&quot;:3,&quot;3&quot;:5}" style="border-right:1px solid #000000;border-bottom:1px solid #000000;border-left:1px solid #000000;overflow:hidden;padding:2px 3px 2px 3px;vertical-align:bottom;text-align:right;"><span style="font-family:Tahoma,Geneva,sans-serif;">31</span></td>
+				<td data-sheets-value="{&quot;1&quot;:3,&quot;3&quot;:11}" style="border-right:1px solid #000000;border-bottom:1px solid #000000;overflow:hidden;padding:2px 3px 2px 3px;vertical-align:bottom;text-align:right;"><span style="font-family:Tahoma,Geneva,sans-serif;">11</span></td>
+				<td data-sheets-value="{&quot;1&quot;:2,&quot;2&quot;:&quot;Abnormal Bet&quot;}" style="border-right:1px solid #000000;border-bottom:1px solid #000000;overflow:hidden;padding:2px 3px 2px 3px;vertical-align:bottom;">Fixed Game</td>
+				<td style="border-right:1px solid #000000;border-bottom:1px solid #000000;overflow:hidden;padding:2px 3px 2px 3px;vertical-align:bottom;">内定赛事</td>
+			</tr>
+			<tr>
+				<td data-sheets-value="{&quot;1&quot;:3,&quot;3&quot;:5}" style="border-right:1px solid #000000;border-bottom:1px solid #000000;border-left:1px solid #000000;overflow:hidden;padding:2px 3px 2px 3px;vertical-align:bottom;text-align:right;">32</td>
+				<td data-sheets-value="{&quot;1&quot;:3,&quot;3&quot;:11}" style="border-right:1px solid #000000;border-bottom:1px solid #000000;overflow:hidden;padding:2px 3px 2px 3px;vertical-align:bottom;text-align:right;">11</td>
+				<td data-sheets-value="{&quot;1&quot;:2,&quot;2&quot;:&quot;Abnormal Bet&quot;}" style="border-right:1px solid #000000;border-bottom:1px solid #000000;overflow:hidden;padding:2px 3px 2px 3px;vertical-align:bottom;">AB Bet</td>
+				<td style="border-right:1px solid #000000;border-bottom:1px solid #000000;overflow:hidden;padding:2px 3px 2px 3px;vertical-align:bottom;">单</td>
+			</tr>
+		</tbody>
+	</table>
+	</li>
+</ul>
+
+<p>&nbsp;</p>
+
+<p><span style="color:null;"><span style="font-size:12px"><span style="font-family: tahoma, sans-serif;"><strong>8. Ticket Listing</strong></span></span></span></p>
+
+<p><img alt="" src="../files/2019/10/191001022533_es_TicketListing.png"></p>
+
+<ul>
+	<li><span style="font-family:Tahoma,Geneva,sans-serif;">Replace &#39;MBC&#39; text by &#39;Credit&#39;:</span>
+
+	<ul>
+		<li><span style="font-family:Tahoma,Geneva,sans-serif;">LicenseeId list</span></li>
+		<li><span style="font-family:Tahoma,Geneva,sans-serif;">Total Bet label</span></li>
+		<li><span style="font-family:Tahoma,Geneva,sans-serif;">Licensee table</span></li>
+		<li><span style="font-family:Tahoma,Geneva,sans-serif;">Bet list and export excel.</span></li>
+	</ul>
+	</li>
+</ul>
+
+<p><span style="color:null;"><span style="font-size:12px"><span style="font-family: tahoma, sans-serif;"><strong>9. 8RM/BARM group</strong></span></span></span></p>
+
+<p><img src="data:image/png;base64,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"></p>
+
+<ul>
+	<li><span style="font-family:Tahoma,Geneva,sans-serif;">Current state: Tickets of this group are not selected by default </span></li>
+	<li><span style="font-family:Tahoma,Geneva,sans-serif;">Expected state: shall check ticket by default</span></li>
+	<li><span style="font-family:Tahoma,Geneva,sans-serif;">Affected function:</span>
+	<ul>
+		<li><span style="font-family:tahoma,geneva,sans-serif">Void single bet</span></li>
+		<li><span style="font-family:tahoma,geneva,sans-serif">Void early KO bet</span></li>
+		<li><span style="font-family:tahoma,geneva,sans-serif"><span style="background-color:null;">Void by Bet Id</span></span></li>
+	</ul>
+	</li>
+</ul>
+
+<p><span style="color:#b22222; font-family:arial; font-size:14px"><strong>III. DB Structure</strong></span><br>
+<span style="font-family:Tahoma,Geneva,sans-serif;">Data Source=10.40.40.90;Initial Catalog=on_user;<br>
+table name is dbo.message_new</span></p>
+
+<p><span style="font-family:Tahoma,Geneva,sans-serif;">(</span>DB05.DBONUSER.dbo.message_new)</p>
+
+<p><span style="font-family:Tahoma,Geneva,sans-serif;">SP: Dot_Admin_message_new_insert</span></p>
+</div>
+            <div class="attachments">
+                            <p>
+    <a class="icon icon-attachment" href="../files/2013/08/130826135011_snapshot.png">snapshot.png</a>
+    <span class="author">Jerry Tran, 2013-08-26</span>
+</p>
+<p>
+    <a class="icon icon-attachment" href="../files/2019/09/190912063822_es_Mark_8RM.png">es_Mark_8RM.png</a>
+    <span class="author">Clara Phan, 2019-09-12</span>
+</p>
+<p>
+    <a class="icon icon-attachment" href="../files/2019/09/190912064144_es_CashOut_timeframe.png">es_CashOut_timeframe.png</a>
+    <span class="author">Clara Phan, 2019-09-12</span>
+</p>
+<p>
+    <a class="icon icon-attachment" href="../files/2019/09/190912064144_es_VoidTime_CO.png">es_VoidTime_CO.png</a>
+    <span class="author">Clara Phan, 2019-09-12</span>
+</p>
+<p>
+    <a class="icon icon-attachment" href="../files/2019/09/190912073129_es_Void_Message.png">es_Void_Message.png</a>
+    <span class="author">Clara Phan, 2019-09-12</span>
+</p>
+<p>
+    <a class="icon icon-attachment" href="../files/2019/09/190913041114_cs_Adminsite_Msg.png">cs_Adminsite_Msg.png</a>
+    <span class="author">Clara Phan, 2019-09-13</span>
+</p>
+<p>
+    <a class="icon icon-attachment" href="../files/2019/09/190924023825_WrongOffer_option2.png">WrongOffer_option2.png</a>
+    <span class="author">Clara Phan, 2019-09-24</span>
+</p>
+<p>
+    <a class="icon icon-attachment" href="../files/2019/09/190930024054_es_AB_Emailtemplate.png">es_AB_Emailtemplate.png</a>
+    <span class="author">Clara Phan, 2019-09-30</span>
+</p>
+<p>
+    <a class="icon icon-attachment" href="../files/2019/10/191001022533_es_TicketListing.png">es_TicketListing.png</a>
+    <span class="author">Clara Phan, 2019-10-01</span>
+</p>
+<p>
+    <a class="icon icon-attachment" href="../files/2019/10/191010061555_cs_void_single_bet_insertMsg.png">cs_void_single_bet_insertMsg.png</a>
+    <span class="author">Clara Phan, 2019-10-10</span>
+</p>
+
+                        </div>
+
+
+
+            <div id="wiki_add_attachment">
+              <p><a onclick="$(&#39;#add_attachment_form&#39;).show(); return false;" id="attach_files_link"
+                  href="https://nexdev.net/projects/nap-accounting-report/wiki/House_Win_Loss_by_Products">New file</a>
+              </p>
+              <form id="add_attachment_form" style="display:none;" enctype="multipart/form-data"
+                action="https://nexdev.net/projects/nap-accounting-report/wiki/House_Win_Loss_by_Products/add_attachment"
+                accept-charset="UTF-8" method="post"><input name="utf8" type="hidden" value="✓"><input type="hidden"
+                  name="authenticity_token"
+                  value="6VGqJ1DwTdNlPFfWjbVHp3cM8z2L3QlWaqr+CAtMGHlPI9swJCBiWra6pk19aSlTqL+fGuMHLTiFFubgsCN0ZQ==">
+                <div class="box">
+                  <p><span id="attachments_fields">
+                    </span>
+                    <span class="add_attachment">
+                      <input type="file" name="attachments[dummy][file]" class="file_selector" multiple="multiple"
+                        onchange="addInputFiles(this);" data-max-file-size="15728640"
+                        data-max-file-size-message="This file cannot be uploaded because it exceeds the maximum allowed file size (15 MB)"
+                        data-max-concurrent-uploads="2" data-upload-path="/uploads.js"
+                        data-description-placeholder="Optional description">
+                      (Maximum size: 15 MB)
+                    </span><span id="cbp_images_form">
+                      <span id="cbp_image_fields"></span>
+                      <span class="add_attachment"><a
+                          href="https://nexdev.net/projects/nap-accounting-report/wiki/House_Win_Loss_by_Products#"
+                          onclick="cbImagePaste.showPasteDialog(); return false;; return false;"
+                          class="add_attachment">Add picture from clipboard</a>
+                        (Maximum size: 15 MB)</span>
+                    </span>
+
+                  </p>
+                </div>
+                <input type="submit" name="commit" value="Add">
+                <a onclick="$(&#39;#add_attachment_form&#39;).hide(); return false;"
+                  href="https://nexdev.net/projects/nap-accounting-report/wiki/House_Win_Loss_by_Products">Cancel</a>
+              </form>
+            </div>
+
+            <p class="other-formats">Also available in: <span><a class="pdf" rel="nofollow"
+                  href="https://nexdev.net/projects/nap-accounting-report/wiki/House_Win_Loss_by_Products.pdf">PDF</a></span>
+              <span><a class="html" rel="nofollow"
+                  href="https://nexdev.net/projects/nap-accounting-report/wiki/House_Win_Loss_by_Products.html">HTML</a></span>
+              <span><a class="txt" rel="nofollow"
+                  href="https://nexdev.net/projects/nap-accounting-report/wiki/House_Win_Loss_by_Products.txt">TXT</a></span>
+            </p>
+
+
+            <div id="sidebarHandler">
+              <div id="hideSidebarButton" onclick="hideSideBar()"></div>
+            </div>
+
+            <div style="clear:both;"></div>
+          </div>
+        </div>
+      </div>
+
+      <div id="ajax-indicator" style="display:none;"><span>Loading...</span></div>
+      <div id="ajax-modal" style="display:none;"></div>
+
+      <div id="footer">
+        <div class="bgl">
+          <div class="bgr">
+            Powered by <a href="https://www.redmine.org/">Redmine</a> © 2006-2017 Jean-Philippe Lang
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div style="display: none" id="custom_queries">
+    <h3>My custom queries</h3>
+    <ul class="queries">
+      <li><a class="query" href="https://nexdev.net/issues?query_id=193">My Features</a></li>
+      <li><a class="query" href="https://nexdev.net/issues?query_id=1364">Wabi Sabi Query</a></li>
+    </ul>
+    <h3>Custom queries</h3>
+    <ul class="queries">
+      <li><a class="query" href="https://nexdev.net/issues?query_id=742">All hotfixes_LastMonth</a></li>
+      <li><a class="query" href="https://nexdev.net/issues?query_id=138">All Projects - Deployment Tickets</a></li>
+      <li><a class="query" href="https://nexdev.net/issues?query_id=777">Alpha, NAP, ExtNAP: Closed Features &amp;
+          Hotfixes last week</a></li>
+      <li><a class="query" href="https://nexdev.net/issues?query_id=774">Alpha, NAP, ExtNAP: Open Features &amp; Hotfix
+          - Other PMs</a></li>
+      <li><a class="query" href="https://nexdev.net/issues?query_id=1501">Alpha, NAP, ExtNAP: Release in the next 30
+          days</a></li>
+      <li><a class="query" href="https://nexdev.net/issues?query_id=776">Alpha, NAP, ExtNAP: Release Plan in a month</a>
+      </li>
+      <li><a class="query" href="https://nexdev.net/issues?query_id=1833">Audit: Orphaned Trackers</a></li>
+      <li><a class="query" href="https://nexdev.net/issues?query_id=1613">Ben Deploying Schedule</a></li>
+      <li><a class="query" href="https://nexdev.net/issues?query_id=1854">BU Assignment</a></li>
+      <li><a class="query" href="https://nexdev.net/issues?query_id=809">Bug, Hotfix are Wont Fix or Fixed Later</a>
+      </li>
+      <li><a class="query" href="https://nexdev.net/issues?query_id=822">Business Request - Last 30 Days</a></li>
+      <li><a class="query" href="https://nexdev.net/issues?query_id=824">Business Request: Open Features</a></li>
+      <li><a class="query" href="https://nexdev.net/issues?query_id=1614">Candy - Deploying Schedule</a></li>
+      <li><a class="query" href="https://nexdev.net/issues?query_id=1498">Candy's Reports</a></li>
+      <li><a class="query" href="https://nexdev.net/issues?query_id=817">CSD Request - Last 30 days Report</a></li>
+      <li><a class="query" href="https://nexdev.net/issues?query_id=803">CSD Request - Open Issues</a></li>
+      <li><a class="query" href="https://nexdev.net/issues?query_id=858">Design Team - Open Tasks</a></li>
+      <li><a class="query" href="https://nexdev.net/issues?query_id=44">Group By Projects</a></li>
+      <li><a class="query" href="https://nexdev.net/issues?query_id=631">Hotfix - Updated Last Week</a></li>
+      <li><a class="query" href="https://nexdev.net/issues?query_id=812">Hotfix for Alpha, NAP, ExtNAP</a></li>
+      <li><a class="query" href="https://nexdev.net/issues?query_id=732">Incidents_LastMonth</a></li>
+      <li><a class="query" href="https://nexdev.net/issues?query_id=863">Iris Team - Open Tasks</a></li>
+      <li><a class="query" href="https://nexdev.net/issues?query_id=1679">Julien - Upcoming Release</a></li>
+      <li><a class="query" href="https://nexdev.net/issues?query_id=1391">Monthly - Feature/Hotfix/Support - Data
+          Epic</a></li>
+      <li><a class="query" href="https://nexdev.net/issues?query_id=902">NSD - Open Features</a></li>
+      <li><a class="query" href="https://nexdev.net/issues?query_id=859">Olympus Team - Open Tasks</a></li>
+      <li><a class="query" href="https://nexdev.net/issues?query_id=804">OPS Request - Open Issues</a></li>
+      <li><a class="query" href="https://nexdev.net/issues?query_id=1853">Orphaned Trackers</a></li>
+      <li><a class="query" href="https://nexdev.net/issues?query_id=1738">Pioneers - Task Management by Assignee</a>
+      </li>
+      <li><a class="query" href="https://nexdev.net/issues?query_id=1739">Pioneers Task Management by Project</a></li>
+      <li><a class="query" href="https://nexdev.net/issues?query_id=1845">Pioneers – BU Assignment Review</a></li>
+      <li><a class="query" href="https://nexdev.net/issues?query_id=1021">PMO - Open Features without Release Date</a>
+      </li>
+      <li><a class="query" href="https://nexdev.net/issues?query_id=802">Request list - Group by Department (CSD, OPS,
+          Finance, etc.)</a></li>
+      <li><a class="query" href="https://nexdev.net/issues?query_id=1865">Sprint Meeting</a></li>
+      <li><a class="query" href="https://nexdev.net/issues?query_id=1360">Task Management</a></li>
+      <li><a class="query" href="https://nexdev.net/issues?query_id=1798">Weekly Report</a></li>
+    </ul>
+
+  </div>
+
+  <link rel="stylesheet" media="all" href="../assets/dropit.css">
+  <script src="../assets/dropit.js"></script>
+  <script src="../assets/jquery.cookie.js"></script>
+  <script src="../assets/top_menu.js"></script>
+  <script>
+    var relative_url_root = '';
+  </script>
+
+  <div style="display: none" id="spent_time_queries">
+
+
+    <a
+      href="https://nexdev.net/time_entries?utf8=%E2%9C%93&amp;f[]=spent_on&amp;op[spent_on]=%3Et-&amp;v[spent_on][]=14&amp;f[]=&amp;c[]=project&amp;c[]=spent_on&amp;c[]=user&amp;c[]=activity&amp;c[]=issue&amp;c[]=comments&amp;c[]=hours&amp;query[group_by]=project&amp;v[query]=last%202%20weeks%20spent%20time%20group%20by%20project">
+      Last 2 weeks spent time group by project
+    </a>
+    <a
+      href="https://nexdev.net/time_entries?utf8=%E2%9C%93&amp;f[]=spent_on&amp;op[spent_on]=w&amp;f[]=user_id&amp;op[user_id]==&amp;v[user_id][]=me&amp;f[]=&amp;c[]=project&amp;c[]=spent_on&amp;c[]=user&amp;c[]=activity&amp;c[]=issue&amp;c[]=comments&amp;c[]=hours&amp;query[group_by]=user&amp;v[query]=Candy%20Spenttime">
+      Your spent time this week
+    </a>
+    <a
+      href="https://nexdev.net/time_entries?f[]=spent_on&amp;op[spent_on]=m&amp;f[]=user_id&amp;op[user_id]==&amp;v[user_id][]=me&amp;f[]=&amp;c[]=project&amp;c[]=spent_on&amp;c[]=user&amp;c[]=activity&amp;c[]=issue&amp;c[]=comments&amp;c[]=hours&amp;query[group_by]=spent_on&amp;v[query]=Your%20spent%20time%20this%20month">
+      Your spent time this month
+    </a>
+    <a
+      href="https://nexdev.net/time_entries?f[]=spent_on&amp;op[spent_on]=lm&amp;f[]=user_id&amp;op[user_id]==&amp;v[user_id][]=me&amp;f[]=&amp;c[]=project&amp;c[]=spent_on&amp;c[]=user&amp;c[]=activity&amp;c[]=issue&amp;c[]=comments&amp;c[]=hours&amp;query[group_by]=spent_on&amp;v[query]=Your%20spent%20time%20last%20month">
+      Your spent time last month
+    </a>
+    <a
+      href="https://nexdev.net/time_entries/report?criteria[]=user&amp;f[]=spent_on&amp;op[spent_on]=lm&amp;f[]=user_id&amp;op[user_id]=*&amp;f[]=&amp;c[]=project&amp;c[]=spent_on&amp;c[]=user&amp;c[]=activity&amp;c[]=issue&amp;c[]=comments&amp;c[]=hours&amp;query[group_by]=&amp;columns=day&amp;criteria[]=&amp;v[query]=Spent%20Time%20of%20All">
+      Spent Time of All
+    </a>
+
+
+  </div>
+
+  <link rel="stylesheet" media="all" href="../assets/dropit(1).css">
+  <script src="../assets/dropit(1).js"></script>
+  <script src="../assets/save_spent_time_queries.js"></script>
+  <script>
+    //<![CDATA[
+    setSelect2Filter('issue_tags', { "url": "https://nexdev.net/auto_completes/redmine_tags" });
+    //]]>
+  </script>
+
+
+
+  <!-- input field span inspired by redmine/app/views/attachments/_form.html.erb -->
+
+
+  <!-- clipboard paste dialog -->
+  <div id="cbp_paste_dlg" title="Add picture from clipboard" style="display:none">
+    <script type="text/javascript">
+      // translated labels go here (inside namespace)
+      (function (cbImagePaste, $, undefined) {
+        cbImagePaste.cbp_txt_crop_box = "crop box:  x={1}  y={2}  width={3}  height={4}";
+        cbImagePaste.cbp_txt_print = "Use PrintScreen key and then Ctrl+V.";
+        cbImagePaste.cbp_txt_select = "Use mouse to select specific part of the image.";
+        cbImagePaste.cbp_txt_deselect = "Click outside selection to deselect.";
+        cbImagePaste.cbp_txt_empty_cb = "The clipboard is empty. Try PrintScreen key again.";
+        cbImagePaste.cbp_txt_no_image_cb = "No image found in the clipboard. Try PrintScreen key again.";
+        cbImagePaste.cbp_txt_no_image_pst = "No image has been pasted yet. Insert some first.";
+        cbImagePaste.cbp_txt_too_many_files = "Cannot add another attachment. Number of file attachments allowed for one update is limited to 10.";
+        cbImagePaste.cbp_txt_wrong_browser = "Your current browser cannot paste pictures. Please use Mozilla Firefox ver. >= 5, Google Chrome ver. >= 13 or Internet Explorer ver. >= 11.";
+        cbImagePaste.cbp_txt_btn_ok = "Ok";
+        cbImagePaste.cbp_txt_btn_cancel = "Cancel";
+        cbImagePaste.cbp_txt_too_big_image = "This file cannot be uploaded because it exceeds the maximum allowed file size (15 MB)";
+        cbImagePaste.cbp_max_attach_size = 15728640;
+        cbImagePaste.cbp_max_attachments = 10;
+        cbImagePaste.cbp_min_chrome_ver = 535;
+        cbImagePaste.cbp_min_firefox_ver = 5;
+        cbImagePaste.cbp_min_ie_ver = 11;
+        cbImagePaste.cbp_act_update_id = 244;
+      }(window.cbImagePaste = window.cbImagePaste || {}, j$cbp));
+    </script>
+
+    <div id="cbp_header_box">
+      <!-- canvas id="cbp_thumbnail" width="60" height="60"></canvas -->
+      <div id="cbp_instructions">&nbsp;</div>
+    </div>
+    <div id="cbp_panel_box">
+      <!-- place for pasted image editor -->
+    </div>
+  </div>
+
+  <!-- dialog to copy image link for wiki -->
+  <div id="cbp_link_dlg" title="Copy image and thumbnail link" style="display:none">
+    <input type="text" id="cbp_image_link" readonly="">
+    <p></p>
+    <input type="text" id="cbp_thumbnail_link" readonly="">
+  </div>
+
+  <script type="text/javascript">
+    if (field_formats === undefined) {
+      var field_formats = ['people']
+      var contact_filter_urls = { 'people': "/people/new/autocomplete_for_manager" };
+    } else {
+      field_formats.push('people');
+      contact_filter_urls['people'] = "/people/new/autocomplete_for_manager";
+    }
+  </script>
+
+
+
+
+</body>
+
+</html>

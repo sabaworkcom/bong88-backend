@@ -1,0 +1,1193 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <title>Integrate_Pragmatic_Product</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+  <meta name="description" content="Redmine">
+  <meta name="keywords" content="issue,bug,tracker">
+  <meta name="csrf-param" content="authenticity_token">
+  <meta name="csrf-token"
+    content="6VGqJ1DwTdNlPFfWjbVHp3cM8z2L3QlWaqr+CAtMGHlPI9swJCBiWra6pk19aSlTqL+fGuMHLTiFFubgsCN0ZQ==">
+  <link rel="shortcut icon" href="https://nexdev.net/favicon.ico">
+  <link rel="stylesheet" media="all" href="../assets/jquery-ui-1.11.0.css">
+  <link rel="stylesheet" media="all" href="../assets/application.css">
+  <link rel="stylesheet" media="all" href="../assets/responsive.css">
+
+  <script src="../assets/jquery-1.11.1-ui-1.11.0-ujs-3.1.4.js"></script>
+  <script src="../assets/application.js"></script>
+  <script src="../assets/responsive.js"></script>
+  <script>
+    //<![CDATA[
+    $(window).load(function () { warnLeavingUnsaved('The current page contains unsaved text that will be lost if you leave this page.'); });
+    //]]>
+  </script>
+  <script src="../assets/theme.js"></script>
+
+  <link rel="stylesheet" media="screen" href="../assets/hint.css">
+  <link rel="stylesheet" media="screen" href="../assets/a_common_styles.css">
+  <link rel="stylesheet" media="screen" href="../assets/rmp_settings.css">
+  <script src="../assets/utils.js"></script>
+
+
+
+
+
+
+  <script src="../assets/select2.js"></script>
+  <link rel="stylesheet" media="screen" href="../assets/select2.css">
+  <script src="../assets/a_common_libs.js"></script>
+  <script src="../assets/select2_extentions.js"></script>
+
+
+
+
+
+
+  <script type="text/javascript">
+    RMPlus.Utils = (function (my) {
+      var my = my || {};
+
+      my.combobox_placeholder = 'Please, enter or select data';
+      my.combobox_404 = '404 error, URL not found';
+      my.combobox_error = 'Server error, please try again later';
+      my.relative_url_root = '';
+      my.redmine_version = '3.3.3.stable';
+      my.mobile = false
+
+      my.locale = {
+        clearButton: 'Clear',
+        closeButton: 'Close',
+        monthNames: ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"],
+        quarterNames: ["I qr.", "II qr.", "III qr.", "IV qr."]
+      };
+
+      return my;
+    })(RMPlus.Utils || {});
+  </script>
+
+
+
+
+  <script src="../assets/layout_enhance.js"></script>
+  <link rel="stylesheet" media="screen" href="../assets/layout_enhance.css">
+  <link rel="stylesheet" media="screen" href="../assets/redmine_agile.css">
+  <link rel="stylesheet" media="screen" href="../assets/redmine_dmsf.css">
+  <link rel="stylesheet" media="screen" href="../assets/select2.min.css">
+  <script src="../assets/select2.min.js"></script>
+  <script src="../assets/redmine_dmsf.js"></script>
+  <script src="../assets/attachments_dmsf.js"></script>
+  <link rel="stylesheet" media="screen" href="../assets/vs.css">
+  <link rel="stylesheet" media="screen" href="../assets/fixes.css">
+  <script src="../assets/highlight.pack.min.js"></script>
+  <script src="../assets/loader.js"></script>
+  <script src="../assets/issue-history-tabs.js"></script>
+  <link rel="stylesheet" media="screen" href="../assets/issue_templates.css">
+  <link rel="stylesheet" media="screen" href="../assets/questions.css">
+  <link rel="stylesheet" media="screen" href="../assets/spent_time_query.css">
+  <script src="../assets/slides.js"></script>
+  <link rel="stylesheet" media="screen" href="../assets/style.css">
+  <link rel="stylesheet" media="all" href="../assets/sidebar_hide.css">
+  <script src="../assets/sidebar_hide.js"></script>
+  <link rel="stylesheet" media="all" href="../assets/jquery.Jcrop-0.9.12.min.css">
+  <link rel="stylesheet" media="all" href="../assets/clipboard_image_paste.css">
+  <script src="../assets/jcrop-0.9.12-p1.min.js"></script>
+  <script src="../assets/clipboard_image_paste.js"></script>
+  <script type="text/javascript">
+    var j$cbp = $;
+  </script>
+  <script src="../assets/checklists.js"></script>
+  <link rel="stylesheet" media="screen" href="../assets/checklists.css">
+  <link rel="stylesheet" media="screen" href="../assets/redmine_people.css">
+  <script src="../assets/people_select2.js"></script>
+  <!-- page specific tags -->
+  <script src="../assets/attachments.js"></script>
+  <link rel="stylesheet" media="screen" href="../assets/redmine_tags.css">
+  <script src="../assets/redmine_tags.js"></script>
+  <script src="../assets/select2(1).js"></script>
+  <link rel="stylesheet" media="screen" href="../assets/select2(1).css">
+  <script src="../assets/select2_helpers.js"></script>
+</head>
+
+<body class="theme-A1 project-nap-accounting-report controller-wiki action-show">
+
+  <div id="wrapper">
+
+    <div class="flyout-menu js-flyout-menu">
+
+
+      <div class="flyout-menu__search">
+        <form action="https://nexdev.net/projects/nap-accounting-report/search" accept-charset="UTF-8" method="get">
+          <input name="utf8" type="hidden" value="✓">
+          <input type="hidden" name="wiki_pages" value="1">
+          <label class="search-magnifier search-magnifier--flyout" for="flyout-search">⚲</label>
+          <input type="text" name="q" id="flyout-search" class="small js-search-input" placeholder="Search">
+        </form>
+      </div>
+
+      <div class="flyout-menu__avatar ">
+        <a href="https://nexdev.net/users/17"><img default="default" rating="PG" alt="" title="" class="gravatar"
+            ssl="false" width="80" height="80" src="../assets/ronny.nguyen.jpg"></a>
+        <a href="https://nexdev.net/people/17">ronny.nguyen</a>
+      </div>
+
+      <h3>Project</h3>
+      <span class="js-project-menu"></span>
+
+      <h3>General</h3>
+      <span class="js-general-menu"></span>
+
+      <span class="js-sidebar flyout-menu__sidebar"></span>
+
+      <h3>Profile</h3>
+      <span class="js-profile-menu"></span>
+
+    </div>
+
+    <div id="wrapper2">
+      <div id="wrapper3">
+        <div id="top-menu" style="visibility: visible;">
+          <div id="account">
+            <ul class="dropit">
+              <li><a class="my-account" href="https://nexdev.net/my/account">My account</a></li>
+              <li><a class="logout" rel="nofollow" data-method="post" href="https://nexdev.net/logout">Sign out</a></li>
+            </ul>
+          </div>
+          <div id="loggedas"><img id="toggle_img" src="../assets/navigation-up.png"
+              style="     position: absolute;     z-index: 99999;     right: 310px;     top: -3px;     width: 30px;     cursor: pointer 	">Logged
+            in as <a href="https://nexdev.net/people/17">ronny.nguyen</a></div>
+          <ul class="dropit">
+            <li><a class="home" href="https://nexdev.net/welcome">Home</a></li>
+            <li><a class="my-page" href="https://nexdev.net/my/page">My page</a></li>
+            <li><a class="projects" href="https://nexdev.net/projects">Projects</a></li>
+            <li class="dropit-trigger"><a class="custom-queries-menu"
+                href="https://nexdev.net/projects/nap-accounting-report/wiki/House_Win_Loss_by_Products#">Custom queries
+                ▽</a>
+              <ul class="queries dropit-submenu dropit" style="display: none;">
+                <li><a class="query" href="https://nexdev.net/issues?query_id=742">All hotfixes_LastMonth</a></li>
+                <li><a class="query" href="https://nexdev.net/issues?query_id=138">All Projects - Deployment Tickets</a>
+                </li>
+                <li><a class="query" href="https://nexdev.net/issues?query_id=777">Alpha, NAP, ExtNAP: Closed Features
+                    &amp; Hotfixes last week</a></li>
+                <li><a class="query" href="https://nexdev.net/issues?query_id=774">Alpha, NAP, ExtNAP: Open Features
+                    &amp; Hotfix - Other PMs</a></li>
+                <li><a class="query" href="https://nexdev.net/issues?query_id=1501">Alpha, NAP, ExtNAP: Release in the
+                    next 30 days</a></li>
+                <li><a class="query" href="https://nexdev.net/issues?query_id=776">Alpha, NAP, ExtNAP: Release Plan in a
+                    month</a></li>
+                <li><a class="query" href="https://nexdev.net/issues?query_id=1833">Audit: Orphaned Trackers</a></li>
+                <li><a class="query" href="https://nexdev.net/issues?query_id=1613">Ben Deploying Schedule</a></li>
+                <li><a class="query" href="https://nexdev.net/issues?query_id=1854">BU Assignment</a></li>
+                <li><a class="query" href="https://nexdev.net/issues?query_id=809">Bug, Hotfix are Wont Fix or Fixed
+                    Later</a></li>
+                <li><a class="query" href="https://nexdev.net/issues?query_id=822">Business Request - Last 30 Days</a>
+                </li>
+                <li><a class="query" href="https://nexdev.net/issues?query_id=824">Business Request: Open Features</a>
+                </li>
+                <li><a class="query" href="https://nexdev.net/issues?query_id=1614">Candy - Deploying Schedule</a></li>
+                <li><a class="query" href="https://nexdev.net/issues?query_id=1498">Candy's Reports</a></li>
+                <li><a class="query" href="https://nexdev.net/issues?query_id=817">CSD Request - Last 30 days Report</a>
+                </li>
+                <li><a class="query" href="https://nexdev.net/issues?query_id=803">CSD Request - Open Issues</a></li>
+                <li><a class="query" href="https://nexdev.net/issues?query_id=858">Design Team - Open Tasks</a></li>
+                <li><a class="query" href="https://nexdev.net/issues?query_id=44">Group By Projects</a></li>
+                <li><a class="query" href="https://nexdev.net/issues?query_id=631">Hotfix - Updated Last Week</a></li>
+                <li><a class="query" href="https://nexdev.net/issues?query_id=812">Hotfix for Alpha, NAP, ExtNAP</a>
+                </li>
+                <li><a class="query" href="https://nexdev.net/issues?query_id=732">Incidents_LastMonth</a></li>
+                <li><a class="query" href="https://nexdev.net/issues?query_id=863">Iris Team - Open Tasks</a></li>
+                <li><a class="query" href="https://nexdev.net/issues?query_id=1679">Julien - Upcoming Release</a></li>
+                <li><a class="query" href="https://nexdev.net/issues?query_id=1391">Monthly - Feature/Hotfix/Support -
+                    Data Epic</a></li>
+                <li><a class="query" href="https://nexdev.net/issues?query_id=902">NSD - Open Features</a></li>
+                <li><a class="query" href="https://nexdev.net/issues?query_id=859">Olympus Team - Open Tasks</a></li>
+                <li><a class="query" href="https://nexdev.net/issues?query_id=804">OPS Request - Open Issues</a></li>
+                <li><a class="query" href="https://nexdev.net/issues?query_id=1853">Orphaned Trackers</a></li>
+                <li><a class="query" href="https://nexdev.net/issues?query_id=1738">Pioneers - Task Management by
+                    Assignee</a></li>
+                <li><a class="query" href="https://nexdev.net/issues?query_id=1739">Pioneers Task Management by
+                    Project</a></li>
+                <li><a class="query" href="https://nexdev.net/issues?query_id=1845">Pioneers – BU Assignment Review</a>
+                </li>
+                <li><a class="query" href="https://nexdev.net/issues?query_id=1021">PMO - Open Features without Release
+                    Date</a></li>
+                <li><a class="query" href="https://nexdev.net/issues?query_id=802">Request list - Group by Department
+                    (CSD, OPS, Finance, etc.)</a></li>
+                <li><a class="query" href="https://nexdev.net/issues?query_id=1865">Sprint Meeting</a></li>
+                <li><a class="query" href="https://nexdev.net/issues?query_id=1360">Task Management</a></li>
+                <li><a class="query" href="https://nexdev.net/issues?query_id=1798">Weekly Report</a></li>
+              </ul>
+            </li>
+            <li class="dropit-trigger"><a class="my-queries-menu"
+                href="https://nexdev.net/projects/nap-accounting-report/wiki/House_Win_Loss_by_Products#">My queries
+                ▽</a>
+              <ul class="queries dropit-submenu dropit" style="display: none;">
+                <li><a class="query" href="https://nexdev.net/issues?query_id=193">My Features</a></li>
+                <li><a class="query" href="https://nexdev.net/issues?query_id=1364">Wabi Sabi Query</a></li>
+              </ul>
+            </li>
+            <li><a class="people" href="https://nexdev.net/people">People</a></li>
+            <li class="dropit-trigger"><a class="spent-time-query"
+                href="https://nexdev.net/projects/House_Win_Loss_by_Products/spent_time_query">Spent time queries ▽</a>
+              <ul class="dropit-submenu dropit" style="display: none;">
+                <li><a
+                    href="https://nexdev.net/time_entries?utf8=%E2%9C%93&amp;f[]=spent_on&amp;op[spent_on]=%3Et-&amp;v[spent_on][]=14&amp;f[]=&amp;c[]=project&amp;c[]=spent_on&amp;c[]=user&amp;c[]=activity&amp;c[]=issue&amp;c[]=comments&amp;c[]=hours&amp;query[group_by]=project&amp;v[query]=last%202%20weeks%20spent%20time%20group%20by%20project">
+                    Last 2 weeks spent time group by project
+                  </a></li>
+                <li><a
+                    href="https://nexdev.net/time_entries?utf8=%E2%9C%93&amp;f[]=spent_on&amp;op[spent_on]=w&amp;f[]=user_id&amp;op[user_id]==&amp;v[user_id][]=me&amp;f[]=&amp;c[]=project&amp;c[]=spent_on&amp;c[]=user&amp;c[]=activity&amp;c[]=issue&amp;c[]=comments&amp;c[]=hours&amp;query[group_by]=user&amp;v[query]=Candy%20Spenttime">
+                    Your spent time this week
+                  </a></li>
+                <li><a
+                    href="https://nexdev.net/time_entries?f[]=spent_on&amp;op[spent_on]=m&amp;f[]=user_id&amp;op[user_id]==&amp;v[user_id][]=me&amp;f[]=&amp;c[]=project&amp;c[]=spent_on&amp;c[]=user&amp;c[]=activity&amp;c[]=issue&amp;c[]=comments&amp;c[]=hours&amp;query[group_by]=spent_on&amp;v[query]=Your%20spent%20time%20this%20month">
+                    Your spent time this month
+                  </a></li>
+                <li><a
+                    href="https://nexdev.net/time_entries?f[]=spent_on&amp;op[spent_on]=lm&amp;f[]=user_id&amp;op[user_id]==&amp;v[user_id][]=me&amp;f[]=&amp;c[]=project&amp;c[]=spent_on&amp;c[]=user&amp;c[]=activity&amp;c[]=issue&amp;c[]=comments&amp;c[]=hours&amp;query[group_by]=spent_on&amp;v[query]=Your%20spent%20time%20last%20month">
+                    Your spent time last month
+                  </a></li>
+                <li><a
+                    href="https://nexdev.net/time_entries/report?criteria[]=user&amp;f[]=spent_on&amp;op[spent_on]=lm&amp;f[]=user_id&amp;op[user_id]=*&amp;f[]=&amp;c[]=project&amp;c[]=spent_on&amp;c[]=user&amp;c[]=activity&amp;c[]=issue&amp;c[]=comments&amp;c[]=hours&amp;query[group_by]=&amp;columns=day&amp;criteria[]=&amp;v[query]=Spent%20Time%20of%20All">
+                    Spent Time of All
+                  </a></li>
+              </ul>
+            </li>
+            <li><a class="WorkLoad" href="https://nexdev.net/work_load/show">Workload</a></li>
+            <li><a class="questions" href="https://nexdev.net/questions">Help &amp; Support</a></li>
+          </ul>
+        </div>
+
+        <div id="header">
+
+          <a href="https://nexdev.net/projects/nap-accounting-report/wiki/House_Win_Loss_by_Products#"
+            class="mobile-toggle-button js-flyout-menu-toggle-button"></a>
+
+          <div id="main-menu" class="tabs">
+            <ul>
+              <li><a class="overview" href="https://nexdev.net/projects/nap-accounting-report">Overview</a></li>
+              <li><a class="activity" href="https://nexdev.net/projects/nap-accounting-report/activity">Activity</a>
+              </li>
+              <li><a class="s2b-lists"
+                  href="https://nexdev.net/lists/index?project_id=nap-accounting-report">Taskboard</a></li>
+              <li><a class="roadmap" href="https://nexdev.net/projects/nap-accounting-report/roadmap">Roadmap</a></li>
+              <li><a class="issues" href="https://nexdev.net/projects/nap-accounting-report/issues">Issues</a></li>
+              <li><a accesskey="7" class="new-issue"
+                  href="https://nexdev.net/projects/nap-accounting-report/issues/new">New issue</a></li>
+              <li><a class="gantt" href="https://nexdev.net/projects/nap-accounting-report/issues/gantt">Gantt</a></li>
+              <li><a class="agile" href="https://nexdev.net/projects/nap-accounting-report/agile/board">Agile</a></li>
+              <li><a class="agile-backlog"
+                  href="https://nexdev.net/projects/nap-accounting-report/agile_versions">Backlog</a></li>
+              <li><a class="calendar"
+                  href="https://nexdev.net/projects/nap-accounting-report/issues/calendar">Calendar</a></li>
+              <li><a class="news" href="https://nexdev.net/projects/nap-accounting-report/news">News</a></li>
+              <li><a class="dmsf" href="https://nexdev.net/projects/nap-accounting-report/dmsf">DMSF</a></li>
+              <li><a class="documents" href="https://nexdev.net/projects/nap-accounting-report/documents">Documents</a>
+              </li>
+              <li><a class="wiki selected" href="https://nexdev.net/projects/nap-accounting-report/wiki">Wiki</a></li>
+              <li><a class="settings" href="https://nexdev.net/projects/nap-accounting-report/settings">Settings</a>
+              </li>
+            </ul>
+            <div class="tabs-buttons" style="display:none;">
+              <button class="tab-left" onclick="moveTabLeft(this); return false;"></button>
+              <button class="tab-right" onclick="moveTabRight(this); return false;"></button>
+            </div>
+          </div>
+        </div>
+
+        <div id="main" class="" style="visibility: visible;">
+          <div id="sidebar">
+
+            <h3>Wiki</h3>
+            <ul>
+              <li><a href="https://nexdev.net/projects/nap-accounting-report/wiki">Start page</a></li>
+              <li><a href="https://nexdev.net/projects/nap-accounting-report/wiki/index">Index by title</a></li>
+              <li><a href="https://nexdev.net/projects/nap-accounting-report/wiki/date_index">Index by date</a></li>
+            </ul>
+
+
+
+          </div>
+
+          <div id="content">
+
+            <div class="contextual">
+              <a class="icon icon-add" data-remote="true"
+                href="https://nexdev.net/projects/nap-accounting-report/wiki/new">New wiki page</a>
+              <a class="icon icon-edit" accesskey="e"
+                href="https://nexdev.net/projects/nap-accounting-report/wiki/House_Win_Loss_by_Products/edit">Edit</a>
+              <a class="wiki_page-1840-watcher icon icon-fav-off" data-remote="true" rel="nofollow" data-method="post"
+                href="https://nexdev.net/watchers/watch?object_id=1840&amp;object_type=wiki_page">Watch</a>
+              <a class="icon icon-lock" rel="nofollow" data-method="post"
+                href="https://nexdev.net/projects/nap-accounting-report/wiki/House_Win_Loss_by_Products/protect?protected=1">Lock</a>
+
+              <a class="icon icon-move"
+                href="https://nexdev.net/projects/nap-accounting-report/wiki/House_Win_Loss_by_Products/rename">Rename</a>
+
+              <a class="icon icon-history"
+                href="https://nexdev.net/projects/nap-accounting-report/wiki/House_Win_Loss_by_Products/history">History</a>
+            </div>
+
+
+
+            <div class="wiki wiki-page"><h1 style="text-align:center">&nbsp;</h1>
+
+<h1 style="text-align:center"><span style="font-size:22px"><span style="font-family:Tahoma,Geneva,sans-serif">Nap-Accounting Reports</span></span></h1>
+
+<h1 style="text-align:center"><span style="font-size:22px"><span style="font-family:Tahoma,Geneva,sans-serif">Integrate Pragmatic (PP) Product&nbsp;- Single Wallet Model</span></span></h1>
+
+<hr>
+<p><span style="font-size:12px"><span style="font-family:Tahoma,Geneva,sans-serif"><strong><span style="color:#b22222">Revision History</span></strong></span></span><br>
+&nbsp;</p>
+
+<table border="1" cellpadding="1" cellspacing="0" style="-webkit-text-stroke-width:0px; background-color:#ffffff; border-collapse:collapse; border:1px solid #bbbbbb; color:#333333; font-family:&quot;lucida grande&quot;,verdana,arial,helvetica,sans-serif; font-size:12px; font-style:normal; font-variant-caps:normal; font-variant-ligatures:normal; font-weight:400; height:54px; letter-spacing:normal; margin-bottom:1em; orphans:2; padding:4px; text-align:start; text-decoration-color:initial; text-decoration-style:initial; text-indent:0px; text-transform:none; white-space:normal; widows:2; width:1000px; word-spacing:0px">
+	<tbody>
+		<tr>
+			<td style="background-color:#0095cc; border-style:solid; border-width:1px; padding:4px; text-align:center; width:85px"><span style="font-family:tahoma,geneva,sans-serif"><span style="color:#ffffff"><span style="font-size:12px">Date</span></span></span></td>
+			<td style="background-color:#0095cc; border-style:solid; border-width:1px; padding:4px; text-align:center; width:500px"><span style="font-family:tahoma,geneva,sans-serif"><span style="color:#ffffff"><span style="font-size:12px">Description</span></span></span></td>
+			<td style="background-color:#0095cc; border-style:solid; border-width:1px; padding:4px; text-align:center; width:110px"><span style="font-family:tahoma,geneva,sans-serif"><span style="color:#ffffff"><span style="font-size:12px">Author</span></span></span></td>
+			<td style="background-color:#0095cc; border-style:solid; border-width:1px; padding:4px; text-align:center; width:80px"><span style="font-family:tahoma,geneva,sans-serif"><span style="color:#ffffff"><span style="font-size:12px">Feature</span></span></span></td>
+			<td style="background-color:#0095cc; border-style:solid; border-width:1px; height:15px; padding:4px; text-align:center; width:110px"><span style="font-family:tahoma,geneva,sans-serif"><span style="color:#ffffff">PM</span></span></td>
+		</tr>
+		<tr>
+			<td style="border-style:solid; border-width:1px; padding:4px; text-align:center"><span style="font-family:tahoma,geneva,sans-serif"><span style="font-size:12px">23 Mar, 2018</span></span></td>
+			<td style="border-style:solid; border-width:1px; padding:4px"><span style="font-family:tahoma,geneva,sans-serif"><span style="font-size:12px">- Create the specification</span></span></td>
+			<td style="border-style:solid; border-width:1px; padding:4px; text-align:center"><span style="font-family:tahoma,geneva,sans-serif"><span style="font-size:12px">Sarah Nguyen</span></span></td>
+			<td style="border-style:solid; border-width:1px; padding:4px; text-align:center">#92642</td>
+			<td style="border-style:solid; border-width:1px; height:15px; padding:4px; text-align:center"><span style="font-family:tahoma,geneva,sans-serif">Rafael Nguyen</span></td>
+		</tr>
+		<tr>
+			<td style="border-style:solid; border-width:1px; padding:4px; text-align:center"><span style="font-family:tahoma,geneva,sans-serif"><span style="font-size:12px">04 May, 2018</span></span></td>
+			<td style="border-style:solid; border-width:1px; padding:4px"><span style="font-size:12px"><span style="font-family:Tahoma,Geneva,sans-serif">- Report Total Credit Accounts Enable/Disable per Product:&nbsp;</span></span><span style="font-size:12px"><span style="font-family:Tahoma,Geneva,sans-serif"><a href="#Total Enable">The PP will use the same Enable/Disable status with product Macau Games. Therefore, when user selects Macau Games, the report will count the data off PP also.</a></span></span></td>
+			<td style="border-style:solid; border-width:1px; padding:4px; text-align:center"><span style="font-family:tahoma,geneva,sans-serif"><span style="font-size:12px">Sarah Nguyen</span></span></td>
+			<td style="border-style:solid; border-width:1px; padding:4px; text-align:center">#92642</td>
+			<td style="border-style:solid; border-width:1px; height:15px; padding:4px; text-align:center"><span style="font-family:tahoma,geneva,sans-serif">Rafael Nguyen</span></td>
+		</tr>
+		<tr>
+			<td style="border-style:solid; border-width:1px; padding:4px; text-align:center"><span style="font-size:12px;"><span style="font-family:Tahoma,Geneva,sans-serif;">17 May, 2020</span></span></td>
+			<td style="border-style:solid; border-width:1px; padding:4px">
+			<p><span style="font-family:Tahoma,Geneva,sans-serif;"><span style="color: rgb(51, 51, 51); font-style: normal; font-variant-ligatures: normal; font-variant-caps: normal; font-weight: 400; letter-spacing: normal; orphans: 2; text-align: center; text-indent: 0px; text-transform: none; white-space: normal; widows: 2; word-spacing: 0px; -webkit-text-stroke-width: 0px; background-color: rgb(255, 255, 255); text-decoration-style: initial; text-decoration-color: initial; float: none; display: inline !important;">- Add 6&nbsp;New Games for PP</span> </span></p>
+
+			<p><span style="font-family:Tahoma,Geneva,sans-serif;"><span style="color: rgb(51, 51, 51); font-style: normal; font-variant-ligatures: normal; font-variant-caps: normal; font-weight: 400; letter-spacing: normal; orphans: 2; text-align: center; text-indent: 0px; text-transform: none; white-space: normal; widows: 2; word-spacing: 0px; -webkit-text-stroke-width: 0px; background-color: rgb(255, 255, 255); text-decoration-style: initial; text-decoration-color: initial; float: none; display: inline !important;">+&nbsp;<span style="color: rgb(51, 51, 51); font-family: tahoma, geneva, sans-serif; font-size: 12px; font-style: normal; font-variant-ligatures: normal; font-variant-caps: normal; font-weight: 400; letter-spacing: normal; orphans: 2; text-align: start; text-indent: 0px; text-transform: none; white-space: normal; widows: 2; word-spacing: 0px; -webkit-text-stroke-width: 0px; background-color: rgb(255, 255, 255); text-decoration-style: initial; text-decoration-color: initial; display: inline !important; float: none;">List of<span>&nbsp;</span></span><strong style="color: rgb(51, 51, 51); font-family: tahoma, geneva, sans-serif; font-size: 12px; font-style: normal; font-variant-ligatures: normal; font-variant-caps: normal; letter-spacing: normal; orphans: 2; text-align: start; text-indent: 0px; text-transform: none; white-space: normal; widows: 2; word-spacing: 0px; -webkit-text-stroke-width: 0px; background-color: rgb(255, 255, 255); text-decoration-style: initial; text-decoration-color: initial;">6&nbsp;new games&nbsp;</strong><span style="color: rgb(51, 51, 51); font-family: tahoma, geneva, sans-serif; font-size: 12px; font-style: normal; font-variant-ligatures: normal; font-variant-caps: normal; font-weight: 400; letter-spacing: normal; orphans: 2; text-align: start; text-indent: 0px; text-transform: none; white-space: normal; widows: 2; word-spacing: 0px; -webkit-text-stroke-width: 0px; background-color: rgb(255, 255, 255); text-decoration-style: initial; text-decoration-color: initial; display: inline !important; float: none;">(Bettype ID: 4212&nbsp;- 4217). These games still belong to the current bet type range of Pragmatic.&nbsp;</span></span></span></p>
+
+			<p><span style="font-family:Tahoma,Geneva,sans-serif;"><span style="color: rgb(51, 51, 51); font-style: normal; font-variant-ligatures: normal; font-variant-caps: normal; font-weight: 400; letter-spacing: normal; orphans: 2; text-align: center; text-indent: 0px; text-transform: none; white-space: normal; widows: 2; word-spacing: 0px; -webkit-text-stroke-width: 0px; background-color: rgb(255, 255, 255); text-decoration-style: initial; text-decoration-color: initial; float: none; display: inline !important;"><span style="color: rgb(51, 51, 51); font-family: tahoma, geneva, sans-serif; font-size: 12px; font-style: normal; font-variant-ligatures: normal; font-variant-caps: normal; font-weight: 400; letter-spacing: normal; orphans: 2; text-align: start; text-indent: 0px; text-transform: none; white-space: normal; widows: 2; word-spacing: 0px; -webkit-text-stroke-width: 0px; background-color: rgb(255, 255, 255); text-decoration-style: initial; text-decoration-color: initial; display: inline !important; float: none;">+&nbsp;<a href="https://nexdev.net/projects/p111023/wiki/202004_-_Add_new_6_games_for_Pragmatic_Play"><font face="tahoma, geneva, sans-serif">Overview of 6 new games.</font></a></span></span></span></p>
+			</td>
+			<td style="border-style:solid; border-width:1px; padding:4px; text-align:center"><span style="font-size:12px;"><span style="font-family:Tahoma,Geneva,sans-serif;">Rossa Nguyen</span></span></td>
+			<td style="border-style:solid; border-width:1px; padding:4px; text-align:center"><a href="https://nexdev.net/issues/132720"><span style="font-size:12px;"><span style="font-family:Tahoma,Geneva,sans-serif;">#132720</span></span></a></td>
+			<td style="border-style:solid; border-width:1px; height:15px; padding:4px; text-align:center"><span style="font-family:tahoma,geneva,sans-serif">Rafael Nguyen</span></td>
+		</tr>
+		<tr>
+			<td style="border-style:solid; border-width:1px; padding:4px; text-align:center"><span style="font-size:12px;"><span style="font-family:Tahoma,Geneva,sans-serif;">04 Jun, 2020</span></span></td>
+			<td style="border-style:solid; border-width:1px; padding:4px">
+			<p><span style="font-family:Tahoma,Geneva,sans-serif"><span style="color:#333333; text-align:center; -webkit-text-stroke-width:0px"><span style="font-style:normal"><span style="font-variant-ligatures:normal"><span style="font-variant-caps:normal"><span style="font-weight:400"><span style="letter-spacing:normal"><span style="orphans:2"><span style="text-transform:none"><span style="white-space:normal"><span style="widows:2"><span style="word-spacing:0px"><span style="background-color:#ffffff"><span style="text-decoration-style:initial"><span style="text-decoration-color:initial"><span style="float:none"><span style="display:inline !important">- Add 10 New Games for PP (<span style="font-size:12px; text-align:start; -webkit-text-stroke-width:0px"><span style="color:#333333"><span style="font-family:tahoma, geneva, sans-serif"><span style="font-style:normal"><span style="font-variant-ligatures:normal"><span style="font-variant-caps:normal"><span style="font-weight:400"><span style="letter-spacing:normal"><span style="orphans:2"><span style="text-transform:none"><span style="white-space:normal"><span style="widows:2"><span style="word-spacing:0px"><span style="background-color:#ffffff"><span style="text-decoration-style:initial"><span style="text-decoration-color:initial"><span style="display:inline !important"><span style="float:none">&nbsp;<a href="https://nexdev.net/projects/p111023/wiki/202006_-_Add_new_10_games_for_Pragmatic_Play">Overview of 10 new games)</a></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></p>
+
+			<p><span style="font-family:Tahoma,Geneva,sans-serif;"><span style="font-size:12px;">+ Add the automail and reports in DW in the impact list.</span></span></p>
+			</td>
+			<td style="border-style:solid; border-width:1px; padding:4px; text-align:center"><span style="font-size:12px;"><span style="font-family:Tahoma,Geneva,sans-serif;">Rossa Nguyen</span></span></td>
+			<td style="border-style:solid; border-width:1px; padding:4px; text-align:center"><span style="font-family:Tahoma,Geneva,sans-serif;"><a href="https://nexdev.net/issues/135165">#135165</a></span></td>
+			<td style="border-style:solid; border-width:1px; height:15px; padding:4px; text-align:center"><span style="font-family:tahoma,geneva,sans-serif">Rafael Nguyen</span></td>
+		</tr>
+		<tr>
+			<td style="border-style:solid; border-width:1px; padding:4px; text-align:center">08-Jul-2020</td>
+			<td style="border-style:solid; border-width:1px; padding:4px">
+			<p><span style="font-size:12px;"><span style="font-family:Tahoma,Geneva,sans-serif;">- <a href="https://nexdev.net/projects/nap-accounting-report/wiki/201712_Integrate_the_Jackpot_Games_for_PP_Product">Integrate the new Jackpot games</a>. Members place bets on these games may get the Jackpot prize.</span></span></p>
+
+			<p><span style="font-size:12px;"><span style="font-family:Tahoma,Geneva,sans-serif;">- <a href="https://nexdev.net/projects/p111023/wiki/202006_PP_Jackpot_Overview">Overview of new games</a></span></span></p>
+			</td>
+			<td style="border-style:solid; border-width:1px; padding:4px; text-align:center"><span style="font-size:12px;"><span style="font-family:Tahoma,Geneva,sans-serif;">Rossa Nguyen</span></span></td>
+			<td style="border-style:solid; border-width:1px; padding:4px; text-align:center"><a href="https://nexdev.net/issues/137271"><span style="font-size:12px;"><span style="font-family:Tahoma,Geneva,sans-serif;">#137271</span></span></a></td>
+			<td style="border-style:solid; border-width:1px; height:15px; padding:4px; text-align:center"><span style="font-family:tahoma,geneva,sans-serif">Rafael Nguyen</span></td>
+		</tr>
+		<tr>
+			<td style="border-style:solid; border-width:1px; padding:4px; text-align:center"><span style="font-size:12px;"><span style="font-family:Tahoma,Geneva,sans-serif;">31-Aug-2020</span></span></td>
+			<td style="border-style:solid; border-width:1px; padding:4px"><span style="font-family:Tahoma,Geneva,sans-serif"><span style="color:#333333; text-align:center; -webkit-text-stroke-width:0px"><span style="font-style:normal"><span style="font-variant-ligatures:normal"><span style="font-variant-caps:normal"><span style="font-weight:400"><span style="letter-spacing:normal"><span style="orphans:2"><span style="text-transform:none"><span style="white-space:normal"><span style="widows:2"><span style="word-spacing:0px"><span style="background-color:#ffffff"><span style="text-decoration-style:initial"><span style="text-decoration-color:initial"><span style="float:none"><span style="display:inline !important">- Add 11 New Games for PP (<span style="font-size:12px; text-align:start; -webkit-text-stroke-width:0px"><span style="color:#333333"><span style="font-family:tahoma, geneva, sans-serif"><span style="font-style:normal"><span style="font-variant-ligatures:normal"><span style="font-variant-caps:normal"><span style="font-weight:400"><span style="letter-spacing:normal"><span style="orphans:2"><span style="text-transform:none"><span style="white-space:normal"><span style="widows:2"><span style="word-spacing:0px"><span style="background-color:#ffffff"><span style="text-decoration-style:initial"><span style="text-decoration-color:initial"><span style="display:inline !important"><span style="float:none">&nbsp;<a href="https://nexdev.net/projects/p111023/wiki/202008-Add_10_new_games_for_Pragmatic_Play">Overview of 11 new games</a><a href="https://nexdev.net/projects/p111023/wiki/202006_-_Add_new_10_games_for_Pragmatic_Play">)</a></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></td>
+			<td style="border-style:solid; border-width:1px; padding:4px; text-align:center"><span style="font-size:12px;"><span style="font-family:Tahoma,Geneva,sans-serif;">Rossa Nguyen</span></span></td>
+			<td style="border-style:solid; border-width:1px; padding:4px; text-align:center">&nbsp;</td>
+			<td style="border-style:solid; border-width:1px; height:15px; padding:4px; text-align:center"><span style="font-family:tahoma,geneva,sans-serif">Rafael Nguyen</span></td>
+		</tr>
+		<tr>
+			<td style="border-style:solid; border-width:1px; padding:4px; text-align:center"><span style="font-size:12px;"><span style="font-family:Tahoma,Geneva,sans-serif;">09-Dec-2020</span></span></td>
+			<td style="border-style:solid; border-width:1px; padding:4px">-&nbsp;<span style="font-family:Tahoma,Geneva,sans-serif"><span style="color:#333333; text-align:center; -webkit-text-stroke-width:0px"><span style="font-style:normal"><span style="font-variant-ligatures:normal"><span style="font-variant-caps:normal"><span style="font-weight:400"><span style="letter-spacing:normal"><span style="orphans:2"><span style="text-transform:none"><span style="white-space:normal"><span style="widows:2"><span style="word-spacing:0px"><span style="background-color:#ffffff"><span style="text-decoration-style:initial"><span style="text-decoration-color:initial"><span style="float:none"><span style="display:inline !important">Add 14 New Games for PP (<span style="font-size:12px; text-align:start; -webkit-text-stroke-width:0px"><span style="color:#333333"><span style="font-family:tahoma, geneva, sans-serif"><span style="font-style:normal"><span style="font-variant-ligatures:normal"><span style="font-variant-caps:normal"><span style="font-weight:400"><span style="letter-spacing:normal"><span style="orphans:2"><span style="text-transform:none"><span style="white-space:normal"><span style="widows:2"><span style="word-spacing:0px"><span style="background-color:#ffffff"><span style="text-decoration-style:initial"><span style="text-decoration-color:initial"><span style="display:inline !important"><span style="float:none"><a href="https://nexdev.net/projects/p111023/wiki/Pragmatic_Play-_146800_-_Add_14_New_Games_for_PP">&nbsp;Overview of 14 new games</a><a href="https://nexdev.net/projects/p111023/wiki/202006_-_Add_new_10_games_for_Pragmatic_Play">)</a></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></td>
+			<td style="border-style:solid; border-width:1px; padding:4px; text-align:center"><span style="font-size:12px;"><span style="font-family:Tahoma,Geneva,sans-serif;">Rossa Nguyen</span></span></td>
+			<td style="border-style:solid; border-width:1px; padding:4px; text-align:center">&nbsp;</td>
+			<td style="border-style:solid; border-width:1px; height:15px; padding:4px; text-align:center"><span style="font-family:tahoma,geneva,sans-serif">Rafael Nguyen</span></td>
+		</tr>
+		<tr>
+			<td style="border-style:solid; border-width:1px; padding:4px; text-align:center"><span style="font-size:12px;"><span style="font-family:Tahoma,Geneva,sans-serif;">04-May-2021</span></span></td>
+			<td style="border-style:solid; border-width:1px; padding:4px">-&nbsp;<span style="font-family:Tahoma,Geneva,sans-serif"><span style="color:#333333; text-align:center; -webkit-text-stroke-width:0px"><span style="font-style:normal"><span style="font-variant-ligatures:normal"><span style="font-variant-caps:normal"><span style="font-weight:400"><span style="letter-spacing:normal"><span style="orphans:2"><span style="text-transform:none"><span style="white-space:normal"><span style="widows:2"><span style="word-spacing:0px"><span style="background-color:#ffffff"><span style="text-decoration-style:initial"><span style="text-decoration-color:initial"><span style="float:none"><span style="display:inline !important">Add 08 New Games for PP (<span style="font-size:12px; text-align:start; -webkit-text-stroke-width:0px"><span style="color:#333333"><span style="font-family:tahoma, geneva, sans-serif"><span style="font-style:normal"><span style="font-variant-ligatures:normal"><span style="font-variant-caps:normal"><span style="font-weight:400"><span style="letter-spacing:normal"><span style="orphans:2"><span style="text-transform:none"><span style="white-space:normal"><span style="widows:2"><span style="word-spacing:0px"><span style="background-color:#ffffff"><span style="text-decoration-style:initial"><span style="text-decoration-color:initial"><span style="display:inline !important"><span style="float:none">&nbsp;Overview of 08&nbsp;new games<a href="https://nexdev.net/projects/p111023/wiki/202006_-_Add_new_10_games_for_Pragmatic_Play">)</a></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></td>
+			<td style="border-style:solid; border-width:1px; padding:4px; text-align:center"><span style="font-size:12px;"><span style="font-family:Tahoma,Geneva,sans-serif;">Rossa Nguyen</span></span></td>
+			<td style="border-style:solid; border-width:1px; padding:4px; text-align:center">&nbsp;</td>
+			<td style="border-style:solid; border-width:1px; height:15px; padding:4px; text-align:center"><span style="font-family:tahoma,geneva,sans-serif">Rafael Nguyen</span></td>
+		</tr>
+		<tr>
+			<td style="border-style:solid; border-width:1px; padding:4px; text-align:center"><span style="font-size:12px;"><span style="font-family:Tahoma,Geneva,sans-serif;">16-Aug-2021</span></span></td>
+			<td style="border-style:solid; border-width:1px; padding:4px">-&nbsp;<span style="font-family:Tahoma,Geneva,sans-serif"><span style="color:#333333; text-align:center; -webkit-text-stroke-width:0px"><span style="font-style:normal"><span style="font-variant-ligatures:normal"><span style="font-variant-caps:normal"><span style="font-weight:400"><span style="letter-spacing:normal"><span style="orphans:2"><span style="text-transform:none"><span style="white-space:normal"><span style="widows:2"><span style="word-spacing:0px"><span style="background-color:#ffffff"><span style="text-decoration-style:initial"><span style="text-decoration-color:initial"><span style="float:none"><span style="display:inline !important">Add 16 New Games &amp; 15 upcoming games for PP (<span style="font-size:12px; text-align:start; -webkit-text-stroke-width:0px"><span style="color:#333333"><span style="font-family:tahoma, geneva, sans-serif"><span style="font-style:normal"><span style="font-variant-ligatures:normal"><span style="font-variant-caps:normal"><span style="font-weight:400"><span style="letter-spacing:normal"><span style="orphans:2"><span style="text-transform:none"><span style="white-space:normal"><span style="widows:2"><span style="word-spacing:0px"><span style="background-color:#ffffff"><span style="text-decoration-style:initial"><span style="text-decoration-color:initial"><span style="display:inline !important"><span style="float:none">&nbsp;<a href="https://nexdev.net/projects/p111023/wiki/202108_-_Add_new_16_games_for_Pragmatic_Play">Overview of 16 new games &amp; 15 upcoming games</a><a href="https://nexdev.net/projects/p111023/wiki/202006_-_Add_new_10_games_for_Pragmatic_Play">)</a></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></td>
+			<td style="border-style:solid; border-width:1px; padding:4px; text-align:center"><span style="font-size:12px;"><span style="font-family:Tahoma,Geneva,sans-serif;">Rossa Nguyen</span></span></td>
+			<td style="border-style:solid; border-width:1px; padding:4px; text-align:center">&nbsp;</td>
+			<td style="border-style:solid; border-width:1px; height:15px; padding:4px; text-align:center"><span style="font-family:tahoma,geneva,sans-serif">Rafael Nguyen</span></td>
+		</tr>
+		<tr>
+			<td style="border-style:solid; border-width:1px; padding:4px; text-align:center">21-Oct-2021</td>
+			<td style="border-style:solid; border-width:1px; padding:4px">-&nbsp; <span style="color: rgb(51, 51, 51); font-size: 12px; font-style: normal; font-variant-ligatures: normal; font-variant-caps: normal; font-weight: 400; letter-spacing: normal; orphans: 2; text-align: start; text-indent: 0px; text-transform: none; white-space: normal; widows: 2; word-spacing: 0px; -webkit-text-stroke-width: 0px; text-decoration-thickness: initial; text-decoration-style: initial; text-decoration-color: initial; font-family: Tahoma, Geneva, sans-serif;"><span style="font-size: 12px;">Add 10 new games (</span></span><span style="color: rgb(51, 51, 51); font-size: 12px; font-style: normal; font-variant-ligatures: normal; font-variant-caps: normal; font-weight: 400; letter-spacing: normal; orphans: 2; text-align: start; text-indent: 0px; text-transform: none; white-space: normal; widows: 2; word-spacing: 0px; -webkit-text-stroke-width: 0px; text-decoration-thickness: initial; text-decoration-style: initial; text-decoration-color: initial; font-family: tahoma, geneva, sans-serif;">4282 - 4291)</span><span style="color: rgb(51, 51, 51); font-size: 12px; font-style: normal; font-variant-ligatures: normal; font-variant-caps: normal; font-weight: 400; letter-spacing: normal; orphans: 2; text-align: start; text-indent: 0px; text-transform: none; white-space: normal; widows: 2; word-spacing: 0px; -webkit-text-stroke-width: 0px; text-decoration-thickness: initial; text-decoration-style: initial; text-decoration-color: initial; font-family: Tahoma, Geneva, sans-serif;"><span style="font-size: 12px;">&nbsp;for PP (<a href="https://nexdev.net/projects/p111023/wiki/202108_-_Add_new_16_games_for_Pragmatic_Play">Overview of 10 new games</a>)</span></span></td>
+			<td style="border-style:solid; border-width:1px; padding:4px; text-align:center"><span style="font-size:12px;"><span style="font-family:Tahoma,Geneva,sans-serif;">Rossa Nguyen</span></span></td>
+			<td style="border-style:solid; border-width:1px; padding:4px; text-align:center">&nbsp;</td>
+			<td style="border-style:solid; border-width:1px; height:15px; padding:4px; text-align:center"><span style="font-family:tahoma,geneva,sans-serif">Rafael Nguyen</span></td>
+		</tr>
+		<tr>
+			<td style="border-style:solid; border-width:1px; padding:4px; text-align:center">02 Dec, 2021</td>
+			<td style="border-style:solid; border-width:1px; padding:4px"><span style="font-size:12px;"><span style="font-family:Tahoma,Geneva,sans-serif;">- Add a new range bet type fo<span style="background-color:null;">r PP: (6701-7000)</span></span></span>
+			<p style="margin: 0px; color: rgb(51, 51, 51); font-family: &quot;Lucida Grande&quot;, verdana, arial, helvetica, sans-serif; font-size: 12px; font-style: normal; font-variant-ligatures: normal; font-variant-caps: normal; font-weight: 400; letter-spacing: normal; orphans: 2; text-align: start; text-indent: 0px; text-transform: none; white-space: normal; widows: 2; word-spacing: 0px; -webkit-text-stroke-width: 0px; text-decoration-thickness: initial; text-decoration-style: initial; text-decoration-color: initial;"><span style="font-size:12px;"><span style="font-family:Tahoma,Geneva,sans-serif;"><span style="background-color:null;">- Add 20 new games with Buy Bonus Feature</span></span></span></p>
+
+			<ul>
+				<li style="margin: 0px; color: rgb(51, 51, 51); font-family: &quot;Lucida Grande&quot;, verdana, arial, helvetica, sans-serif; font-size: 12px; font-style: normal; font-variant-ligatures: normal; font-variant-caps: normal; font-weight: 400; letter-spacing: normal; orphans: 2; text-align: start; text-indent: 0px; text-transform: none; white-space: normal; widows: 2; word-spacing: 0px; -webkit-text-stroke-width: 0px; text-decoration-thickness: initial; text-decoration-style: initial; text-decoration-color: initial;"><span style="font-size:12px;"><span style="font-family:Tahoma,Geneva,sans-serif;"><span style="color: rgb(51, 51, 51); font-style: normal; font-variant-ligatures: normal; font-variant-caps: normal; font-weight: 400; letter-spacing: normal; orphans: 2; text-align: start; text-indent: 0px; text-transform: none; white-space: normal; widows: 2; word-spacing: 0px; -webkit-text-stroke-width: 0px; text-decoration-thickness: initial; text-decoration-style: initial; text-decoration-color: initial; float: none; display: inline !important;"><span style="background-color:null;">20 new games (4292-4296) and (6701-6715)</span></span><span style="background-color:null;"> </span></span></span></li>
+			</ul>
+
+			<p style="margin: 0px; color: rgb(51, 51, 51); font-family: &quot;Lucida Grande&quot;, verdana, arial, helvetica, sans-serif; font-size: 12px; font-style: normal; font-variant-ligatures: normal; font-variant-caps: normal; font-weight: 400; letter-spacing: normal; orphans: 2; text-align: start; text-indent: 0px; text-transform: none; white-space: normal; widows: 2; word-spacing: 0px; -webkit-text-stroke-width: 0px; text-decoration-thickness: initial; text-decoration-style: initial; text-decoration-color: initial;"><span style="font-size:12px;"><span style="font-family:Tahoma,Geneva,sans-serif;"><span style="color: rgb(51, 51, 51); font-style: normal; font-variant-ligatures: normal; font-variant-caps: normal; font-weight: 400; letter-spacing: normal; orphans: 2; text-align: start; text-indent: 0px; text-transform: none; white-space: normal; widows: 2; word-spacing: 0px; -webkit-text-stroke-width: 0px; text-decoration-thickness: initial; text-decoration-style: initial; text-decoration-color: initial; float: none; display: inline !important;"><span style="background-color:null;">- The Bonus amount will be included in the normal tickets. This bonus will be shared among levels as the current business. Please refer to <a href="https://nexdev.net/projects/p111023/wiki/2021_-_Add_new_games_for_Pragmatic_Play">these specs</a> for more details.</span></span></span></span></p>
+			</td>
+			<td style="border-style:solid; border-width:1px; padding:4px; text-align:center"><span style="font-size:12px;"><span style="font-family:Tahoma,Geneva,sans-serif;">Rossa Nguyen</span></span></td>
+			<td style="border-style:solid; border-width:1px; padding:4px; text-align:center"><a href="https://nexdev.net/issues/165616">#615616</a></td>
+			<td style="border-style:solid; border-width:1px; height:15px; padding:4px; text-align:center"><span style="font-family:tahoma,geneva,sans-serif">Rafael Nguyen</span></td>
+		</tr>
+		<tr>
+			<td style="border:1px solid #bbbbbb; padding:4px; text-align:center; background-color:#ffffff"><span style="font-family:Tahoma,Geneva,sans-serif;">04-Mar-2022</span></td>
+			<td style="border:1px solid #bbbbbb; padding:4px; background-color:#ffffff"><span style="font-family:Tahoma,Geneva,sans-serif;">- Add 21 new games<span style="background-color:null;"> (6716-6736)</span></span></td>
+			<td style="border:1px solid #bbbbbb; padding:4px; text-align:center; background-color:#ffffff"><span style="font-family:Tahoma,Geneva,sans-serif;">Baxter</span></td>
+			<td style="border:1px solid #bbbbbb; padding:4px; text-align:center; background-color:#ffffff">&nbsp;</td>
+			<td style="border:1px solid #bbbbbb; padding:4px; text-align:center; background-color:#ffffff"><span style="font-family:Tahoma,Geneva,sans-serif;">Peter Tong</span></td>
+		</tr>
+		<tr>
+			<td style="border:1px solid #bbbbbb; padding:4px; text-align:center; background-color:#ffffff"><span style="font-family:Tahoma,Geneva,sans-serif;">14-Jun-2022</span></td>
+			<td style="border:1px solid #bbbbbb; padding:4px; background-color:#ffffff"><span style="font-family:Tahoma,Geneva,sans-serif;">- Add 20 new ga<span style="background-color:null;">mes (6737-6756)</span></span></td>
+			<td style="border:1px solid #bbbbbb; padding:4px; text-align:center; background-color:#ffffff"><span style="font-family:Tahoma,Geneva,sans-serif;">Baxter</span></td>
+			<td style="border:1px solid #bbbbbb; padding:4px; text-align:center; background-color:#ffffff"><span style="font-family:Tahoma,Geneva,sans-serif;"><a href="https://nexdev.net/issues/173997">#173997</a></span></td>
+			<td style="border:1px solid #bbbbbb; padding:4px; text-align:center; background-color:#ffffff"><span style="font-family:Tahoma,Geneva,sans-serif;">Peter Tong</span></td>
+		</tr>
+		<tr>
+			<td style="padding: 4px; border: 1px solid rgb(187, 187, 187); text-align: center; background-color: rgb(255, 255, 255);"><span style="font-family: Tahoma, Geneva, sans-serif;">03-Aug-2022</span></td>
+			<td style="padding: 4px; border: 1px solid rgb(187, 187, 187); background-color: rgb(255, 255, 255);"><span style="font-family: Tahoma, Geneva, sans-serif;">- Add 4299 for credit sites</span></td>
+			<td style="padding: 4px; border: 1px solid rgb(187, 187, 187); text-align: center; background-color: rgb(255, 255, 255);"><span style="font-family: Tahoma, Geneva, sans-serif;">Baxter</span></td>
+			<td style="padding: 4px; border: 1px solid rgb(187, 187, 187); text-align: center; background-color: rgb(255, 255, 255);"><span style="font-family: Tahoma, Geneva, sans-serif;"><a href="https://nexdev.net/issues/123379" style="color: rgb(0, 87, 130); text-decoration: none; overflow-wrap: break-word;">#123379</a></span></td>
+			<td style="padding: 4px; border: 1px solid rgb(187, 187, 187); text-align: center; background-color: rgb(255, 255, 255);"><span style="font-family: Tahoma, Geneva, sans-serif;"><span style="font-size: 12px;">Peter Tong</span></span></td>
+		</tr>
+		<tr>
+			<td style="padding: 4px; border: 1px solid rgb(187, 187, 187); text-align: center; background-color: rgb(255, 255, 255);"><span style="font-family: Tahoma, Geneva, sans-serif;">06-Sep-2022</span></td>
+			<td style="padding: 4px; border: 1px solid rgb(187, 187, 187); background-color: rgb(255, 255, 255);">
+			<p style="margin: 0px;"><span style="font-family: Tahoma, Geneva, sans-serif;">-&nbsp;Add 22 new games&nbsp;for PP:</span></p>
+
+			<ul style="margin-bottom: 1em;">
+				<li><span style="font-family: Tahoma, Geneva, sans-serif;">6757-6772&nbsp;with 5&nbsp;buybonus games (credit &amp; license)</span></li>
+				<li><span style="font-family: Tahoma, Geneva, sans-serif;">6773-6778 with 4 buybonus games&nbsp;(only available to ultra888 first, currency TB)</span></li>
+			</ul>
+			</td>
+			<td style="padding: 4px; border: 1px solid rgb(187, 187, 187); text-align: center; background-color: rgb(255, 255, 255);"><span style="font-family: Tahoma, Geneva, sans-serif;">Baxter</span></td>
+			<td style="padding: 4px; border: 1px solid rgb(187, 187, 187); text-align: center; background-color: rgb(255, 255, 255);"><span style="font-family: Tahoma, Geneva, sans-serif;"><a href="https://nexdev.net/issues/177397" style="color: rgb(0, 87, 130); text-decoration: none; overflow-wrap: break-word;">#177397</a></span></td>
+			<td style="padding: 4px; border: 1px solid rgb(187, 187, 187); text-align: center; background-color: rgb(255, 255, 255);"><span style="font-family: Tahoma, Geneva, sans-serif;">Peter Tong</span></td>
+		</tr>
+		<tr>
+			<td style="padding: 4px; border: 1px solid rgb(187, 187, 187); text-align: center; background-color: rgb(255, 255, 255);">11-Mar-2023</td>
+			<td style="padding: 4px; border: 1px solid rgb(187, 187, 187); background-color: rgb(255, 255, 255);">-&nbsp; <span style="color: rgb(51, 51, 51); font-family: Tahoma, Geneva, sans-serif; font-size: 12px; font-style: normal; font-variant-ligatures: normal; font-variant-caps: normal; font-weight: 400; letter-spacing: normal; orphans: 2; text-align: start; text-indent: 0px; text-transform: none; white-space: normal; widows: 2; word-spacing: 0px; -webkit-text-stroke-width: 0px; background-color: rgb(255, 255, 255); text-decoration-thickness: initial; text-decoration-style: initial; text-decoration-color: initial; display: inline !important; float: none;">Add 1 new game 6798 - Spaceman for PP.</span> Click <a href="https://nexdev.net/projects/p111023/wiki/2023_-_PP_-_Add_New_Games">here </a>for more details.</td>
+			<td style="padding: 4px; border: 1px solid rgb(187, 187, 187); text-align: center; background-color: rgb(255, 255, 255);">Rossa</td>
+			<td style="padding: 4px; border: 1px solid rgb(187, 187, 187); text-align: center; background-color: rgb(255, 255, 255);"><a href="https://nexdev.net/issues/185210" style="color: rgb(0, 87, 130); text-decoration: none; overflow-wrap: break-word; font-family: Tahoma, Geneva, sans-serif; font-size: 12px; font-style: normal; font-variant-ligatures: normal; font-variant-caps: normal; font-weight: 400; letter-spacing: normal; orphans: 2; text-align: center; text-indent: 0px; text-transform: none; white-space: normal; widows: 2; word-spacing: 0px; -webkit-text-stroke-width: 0px; background-color: rgb(255, 255, 255);">#185210</a></td>
+			<td style="padding: 4px; border: 1px solid rgb(187, 187, 187); text-align: center; background-color: rgb(255, 255, 255);"><span style="font-family: Tahoma, Geneva, sans-serif;">Peter Tong</span></td>
+		</tr>
+		<tr>
+			<td style="padding: 4px; border: 1px solid rgb(187, 187, 187); text-align: center; background-color: rgb(255, 255, 255);">09-Jan-2025</td>
+			<td style="padding: 4px; border: 1px solid rgb(187, 187, 187); background-color: rgb(255, 255, 255);">- <span style="background-color:#ffff00;">Extend the bettype range&nbsp;[14000 - 14999]</span></td>
+			<td style="padding: 4px; border: 1px solid rgb(187, 187, 187); text-align: center; background-color: rgb(255, 255, 255);">Rossa</td>
+			<td style="padding: 4px; border: 1px solid rgb(187, 187, 187); text-align: center; background-color: rgb(255, 255, 255);">&nbsp;</td>
+			<td style="padding: 4px; border: 1px solid rgb(187, 187, 187); text-align: center; background-color: rgb(255, 255, 255);">Rafael Nguyen</td>
+		</tr>
+	</tbody>
+</table>
+
+<p>&nbsp;</p>
+
+<p><span style="font-size:12px"><span style="font-family:Tahoma,Geneva,sans-serif"><strong><span style="color:#b22222">Content</span></strong></span></span></p>
+
+<p><span style="font-size:12px"><span style="font-family:Tahoma,Geneva,sans-serif"><a href="https://nexdev.net/projects/nap-accounting-report/wiki/Add_new_report_2h_-_Soccer_LiveNon-Live#I" style="color: rgb(0, 87, 130);">I. Introduction</a></span></span></p>
+
+<p><span style="font-size:12px"><span style="font-family:Tahoma,Geneva,sans-serif"><span style="color:#005782"><a href="https://nexdev.net/projects/nap-accounting-report/wiki/Add_new_report_2h_-_Soccer_LiveNon-Live#II" style="color: rgb(0, 87, 130);">II. Specific Requirement</a></span></span></span></p>
+
+<hr>
+<p><strong style="font-family:Tahoma,Geneva,sans-serif"><span style="color:#b22222">I. Introduction</span></strong></p>
+
+<p><span style="font-size:12px"><span style="font-family:Tahoma,Geneva,sans-serif"><span style="background-color:#ffffff">Pragmatic (PP) is a new Casino product that is going to integrate into our system and offer to Credit and Deposit&nbsp;Licensees .</span></span></span></p>
+
+<p><span style="font-size:12px"><span style="font-family:Tahoma,Geneva,sans-serif">For an overview of integrated&nbsp;<span style="background-color:#ffffff">PP&nbsp;</span>product, please refer to this specification: <a href="https://nexdev.net/projects/bull-fighting/wiki/Pragmatic_SystemOverview">PP - Credit Model Overview</a></span></span></p>
+
+<p><span style="font-size:12px"><span style="font-family:Tahoma,Geneva,sans-serif"><u><strong>* General Information</strong></u></span></span></p>
+
+<p><span style="font-size:12px"><span style="font-family:Tahoma,Geneva,sans-serif">-&nbsp;ProductID: 32&nbsp; &nbsp; &nbsp; &nbsp; - Productname: PP</span></span></p>
+
+<p><span style="font-size:12px"><span style="font-family:Tahoma,Geneva,sans-serif">- SporttypeID: 248 &nbsp; &nbsp; - Sportname: PP</span></span></p>
+
+<p><span style="font-size:12px"><span style="font-family:Tahoma,Geneva,sans-serif">- Bettype range:&nbsp;<strong>[4101-<span style="background-color:null;">4300] and [6701-7000] </span><span style="background-color:#ffff00;">and&nbsp;</span></strong></span></span><strong><span style="background-color:#ffff00;">[14000 - 14999]</span></strong></p>
+
+<p><span style="font-size:12px"><span style="font-family:Tahoma,Geneva,sans-serif"><strong>-&nbsp;</strong></span></span> <strong style="color: rgb(51, 51, 51); font-family: tahoma, geneva, sans-serif; font-size: 12px; font-style: normal; font-variant-ligatures: normal; font-variant-caps: normal; letter-spacing: normal; orphans: 2; text-align: start; text-indent: 0px; text-transform: none; white-space: normal; widows: 2; word-spacing: 0px; -webkit-text-stroke-width: 0px; background-color: rgb(255, 255, 255); text-decoration-style: initial; text-decoration-color: initial;">New bet type range for Macau Games: 4001 - 4100</strong></p>
+
+<p><span style="font-size:12px"><span style="font-family:Tahoma,Geneva,sans-serif">-&nbsp;Offer for both&nbsp;<strong>Credit and Deposit&nbsp;site.</strong></span></span></p>
+
+<p><span style="font-size:12px"><span style="font-family:Tahoma,Geneva,sans-serif">- Offer for&nbsp;<strong>Non-Live tickets only.</strong></span></span></p>
+
+<p><span style="font-size:12px"><span style="font-family:Tahoma,Geneva,sans-serif">For the purpose of adopting this request, these following reports should be amended and&nbsp;verified.</span></span></p>
+
+<table style="border-collapse:collapse; width:685pt; border:none" width="912" xmlns="http://www.w3.org/1999/xhtml">
+	<colgroup>
+		<col style="width:26pt" width="34">
+		<col style="width:327pt" width="436">
+		<col style="width:42pt" width="56">
+		<col style="width:290pt" width="386">
+	</colgroup>
+	<tbody>
+		<tr height="26" style="height:19.5pt">
+			<td class="xl65" data-sheets-value="{&quot;1&quot;:2,&quot;2&quot;:&quot;#&quot;}" height="26" style="border:0.5pt solid #bfbfbf; background:#0095cc none repeat scroll 0% 0%; height:19.5pt; width:26pt; text-align:center; vertical-align:middle; white-space:normal; padding-top:1px; padding-right:1px; padding-left:1px" width="34"><span style="font-size:9pt"><span style="color:white"><span style="font-family:Tahoma,sans-serif"><span style="font-weight:400"><span style="font-style:normal"><span style="text-decoration:none">#</span></span></span></span></span></span></td>
+			<td class="xl65" data-sheets-value="{&quot;1&quot;:2,&quot;2&quot;:&quot;Report&quot;}" style="border:0.5pt solid #bfbfbf; background:#0095cc none repeat scroll 0% 0%; border-left:none; width:327pt; text-align:center; vertical-align:middle; white-space:normal; padding-top:1px; padding-right:1px; padding-left:1px" width="436"><span style="font-size:9pt"><span style="color:white"><span style="font-family:Tahoma,sans-serif"><span style="font-weight:400"><span style="font-style:normal"><span style="text-decoration:none">Report</span></span></span></span></span></span></td>
+			<td class="xl65" data-sheets-value="{&quot;1&quot;:2,&quot;2&quot;:&quot;Visible?&quot;}" style="border:0.5pt solid #bfbfbf; background:#0095cc none repeat scroll 0% 0%; border-left:none; width:42pt; text-align:center; vertical-align:middle; white-space:normal; padding-top:1px; padding-right:1px; padding-left:1px" width="56"><span style="font-size:9pt"><span style="color:white"><span style="font-family:Tahoma,sans-serif"><span style="font-weight:400"><span style="font-style:normal"><span style="text-decoration:none">Visible?</span></span></span></span></span></span></td>
+			<td class="xl65" data-sheets-value="{&quot;1&quot;:2,&quot;2&quot;:&quot;Remark&quot;}" style="border:0.5pt solid #bfbfbf; background:#0095cc none repeat scroll 0% 0%; border-left:none; width:290pt; text-align:center; vertical-align:middle; white-space:normal; padding-top:1px; padding-right:1px; padding-left:1px" width="386"><span style="font-size:9pt"><span style="color:white"><span style="font-family:Tahoma,sans-serif"><span style="font-weight:400"><span style="font-style:normal"><span style="text-decoration:none">Remark</span></span></span></span></span></span></td>
+		</tr>
+		<tr height="20" style="height:15.0pt">
+			<td class="xl66" height="20" style="border:0.5pt solid #bfbfbf; background:#ffffaa none repeat scroll 0% 0%; height:15.0pt; border-top:none; width:26pt; vertical-align:middle; white-space:normal; padding-top:1px; padding-right:1px; padding-left:1px" width="34"><span style="font-size:10pt"><span style="font-family:Arial,sans-serif"><span style="color:black"><span style="font-weight:400"><span style="font-style:normal"><span style="text-decoration:none">&nbsp;</span></span></span></span></span></span></td>
+			<td class="xl67" colspan="3" data-sheets-value="{&quot;1&quot;:2,&quot;2&quot;:&quot;Nap Reports&quot;}" style="border:0.5pt solid #bfbfbf; background:#ffffaa none repeat scroll 0% 0%; border-left:none; width:659pt; vertical-align:middle; white-space:normal; padding-top:1px; padding-right:1px; padding-left:1px" width="878"><span style="font-size:9pt"><span style="color:#434343"><span style="font-weight:700"><span style="font-style:italic"><span style="font-family:Tahoma,sans-serif"><span style="text-decoration:none">Nap Reports</span></span></span></span></span></span></td>
+		</tr>
+		<tr height="20" style="height:15.0pt">
+			<td class="xl68" data-sheets-value="{&quot;1&quot;:3,&quot;3&quot;:1}" height="20" style="border:0.5pt solid #bfbfbf; background:white none repeat scroll 0% 0%; height:15.0pt; border-top:none; width:26pt; text-align:center; vertical-align:middle; white-space:normal; padding-top:1px; padding-right:1px; padding-left:1px" width="34"><span style="font-size:9pt"><span style="font-family:Tahoma,sans-serif"><span style="color:black"><span style="font-weight:400"><span style="font-style:normal"><span style="text-decoration:none">1</span></span></span></span></span></span></td>
+			<td class="xl72" data-sheets-hyperlink="#House Win Loss by Products" data-sheets-value="{&quot;1&quot;:2,&quot;2&quot;:&quot;Main » House Win Loss by Products&quot;}" style="border:0.5pt solid #bfbfbf; background:white none repeat scroll 0% 0%; border-top:none; border-left:none; width:327pt; vertical-align:middle; white-space:normal; padding-top:1px; padding-right:1px; padding-left:1px" width="436"><span style="font-size:9pt"><span style="color:black"><span style="font-family:Tahoma,sans-serif"><span style="font-weight:400"><span style="font-style:normal"><span style="text-decoration:none">Main &raquo; <a href="#House Win Loss by Products">House Win Loss by Products</a></span></span></span></span></span></span></td>
+			<td class="xl70" data-sheets-value="{&quot;1&quot;:2,&quot;2&quot;:&quot;Yes&quot;}" style="border:0.5pt solid #bfbfbf; background:white none repeat scroll 0% 0%; border-top:none; border-left:none; width:42pt; text-align:center; vertical-align:middle; white-space:normal; padding-top:1px; padding-right:1px; padding-left:1px" width="56"><span style="font-size:9pt"><span style="color:red"><span style="font-family:Tahoma,sans-serif"><span style="font-weight:400"><span style="font-style:normal"><span style="text-decoration:none">Yes</span></span></span></span></span></span></td>
+			<td class="xl69" data-sheets-value="{&quot;1&quot;:2,&quot;2&quot;:&quot;Needs to show data of PP on report.&quot;}" style="border:0.5pt solid #bfbfbf; background:white none repeat scroll 0% 0%; border-top:none; border-left:none; width:290pt; vertical-align:middle; white-space:normal; padding-top:1px; padding-right:1px; padding-left:1px" width="386"><span style="font-size:9pt"><span style="font-family:Tahoma,sans-serif"><span style="color:black"><span style="font-weight:400"><span style="font-style:normal"><span style="text-decoration:none">Needs to show data of PP on report.</span></span></span></span></span></span></td>
+		</tr>
+		<tr height="20" style="height:15.0pt">
+			<td class="xl68" data-sheets-value="{&quot;1&quot;:3,&quot;3&quot;:2}" height="20" style="border:0.5pt solid #bfbfbf; background:white none repeat scroll 0% 0%; height:15.0pt; border-top:none; width:26pt; text-align:center; vertical-align:middle; white-space:normal; padding-top:1px; padding-right:1px; padding-left:1px" width="34"><span style="font-size:9pt"><span style="font-family:Tahoma,sans-serif"><span style="color:black"><span style="font-weight:400"><span style="font-style:normal"><span style="text-decoration:none">2</span></span></span></span></span></span></td>
+			<td class="xl72" data-sheets-hyperlink="#2d report" data-sheets-value="{&quot;1&quot;:2,&quot;2&quot;:&quot;Main » Summary Win Loss (2d)&quot;}" style="border:0.5pt solid #bfbfbf; background:white none repeat scroll 0% 0%; border-top:none; border-left:none; width:327pt; vertical-align:middle; white-space:normal; padding-top:1px; padding-right:1px; padding-left:1px" width="436"><span style="font-size:9pt"><span style="color:black"><span style="font-family:Tahoma,sans-serif"><span style="font-weight:400"><span style="font-style:normal"><span style="text-decoration:none">Main &raquo; <a href="#Summary Win Loss (2d)">Summary Win Loss (2d)</a></span></span></span></span></span></span></td>
+			<td class="xl70" data-sheets-value="{&quot;1&quot;:2,&quot;2&quot;:&quot;Yes&quot;}" style="border:0.5pt solid #bfbfbf; background:white none repeat scroll 0% 0%; border-top:none; border-left:none; width:42pt; text-align:center; vertical-align:middle; white-space:normal; padding-top:1px; padding-right:1px; padding-left:1px" width="56"><span style="font-size:9pt"><span style="color:red"><span style="font-family:Tahoma,sans-serif"><span style="font-weight:400"><span style="font-style:normal"><span style="text-decoration:none">Yes</span></span></span></span></span></span></td>
+			<td class="xl69" data-sheets-value="{&quot;1&quot;:2,&quot;2&quot;:&quot;Needs to show data of PP on report.&quot;}" style="border:0.5pt solid #bfbfbf; background:white none repeat scroll 0% 0%; border-top:none; border-left:none; width:290pt; vertical-align:middle; white-space:normal; padding-top:1px; padding-right:1px; padding-left:1px" width="386"><span style="font-size:9pt"><span style="font-family:Tahoma,sans-serif"><span style="color:black"><span style="font-weight:400"><span style="font-style:normal"><span style="text-decoration:none">Needs to show data of PP on report.</span></span></span></span></span></span></td>
+		</tr>
+		<tr height="30" style="height:22.5pt">
+			<td class="xl68" data-sheets-value="{&quot;1&quot;:3,&quot;3&quot;:3}" height="30" style="border:0.5pt solid #bfbfbf; background:white none repeat scroll 0% 0%; height:22.5pt; border-top:none; width:26pt; text-align:center; vertical-align:middle; white-space:normal; padding-top:1px; padding-right:1px; padding-left:1px" width="34"><span style="font-size:9pt"><span style="font-family:Tahoma,sans-serif"><span style="color:black"><span style="font-weight:400"><span style="font-style:normal"><span style="text-decoration:none">3</span></span></span></span></span></span></td>
+			<td class="xl72" data-sheets-value="{&quot;1&quot;:2,&quot;2&quot;:&quot;Main » Credit Term&quot;}" style="border:0.5pt solid #bfbfbf; background:white none repeat scroll 0% 0%; border-top:none; border-left:none; width:327pt; vertical-align:middle; white-space:normal; padding-top:1px; padding-right:1px; padding-left:1px" width="436"><span style="font-size:9pt"><span style="color:black"><span style="font-family:Tahoma,sans-serif"><span style="font-weight:400"><span style="font-style:normal"><span style="text-decoration:none">Main &raquo; Credit Term</span></span></span></span></span></span></td>
+			<td class="xl70" data-sheets-value="{&quot;1&quot;:2,&quot;2&quot;:&quot;Yes&quot;}" style="border:0.5pt solid #bfbfbf; background:white none repeat scroll 0% 0%; border-top:none; border-left:none; width:42pt; text-align:center; vertical-align:middle; white-space:normal; padding-top:1px; padding-right:1px; padding-left:1px" width="56"><span style="font-size:9pt"><span style="color:red"><span style="font-family:Tahoma,sans-serif"><span style="font-weight:400"><span style="font-style:normal"><span style="text-decoration:none">Yes</span></span></span></span></span></span></td>
+			<td class="xl69" data-sheets-value="{&quot;1&quot;:2,&quot;2&quot;:&quot;Product' dropdown list needs to show product PP.\nNeeds to include data of PP on report.&quot;,&quot;6&quot;:1}" style="border:0.5pt solid #bfbfbf; background:white none repeat scroll 0% 0%; border-top:none; border-left:none; width:290pt; vertical-align:middle; white-space:normal; padding-top:1px; padding-right:1px; padding-left:1px" width="386"><span style="font-size:9pt"><span style="font-family:Tahoma,sans-serif"><span style="color:black"><span style="font-weight:400"><span style="font-style:normal"><span style="text-decoration:none">Product&#39; dropdown list needs to show product PP.<br>
+			Needs to include data of PP on report.</span></span></span></span></span></span></td>
+		</tr>
+		<tr height="30" style="height:22.5pt">
+			<td class="xl68" data-sheets-value="{&quot;1&quot;:3,&quot;3&quot;:4}" height="30" style="border:0.5pt solid #bfbfbf; background:white none repeat scroll 0% 0%; height:22.5pt; border-top:none; width:26pt; text-align:center; vertical-align:middle; white-space:normal; padding-top:1px; padding-right:1px; padding-left:1px" width="34"><span style="font-size:9pt"><span style="font-family:Tahoma,sans-serif"><span style="color:black"><span style="font-weight:400"><span style="font-style:normal"><span style="text-decoration:none">4</span></span></span></span></span></span></td>
+			<td class="xl72" data-sheets-value="{&quot;1&quot;:2,&quot;2&quot;:&quot;Balance » Super Balance&quot;}" style="border:0.5pt solid #bfbfbf; background:white none repeat scroll 0% 0%; border-top:none; border-left:none; width:327pt; vertical-align:middle; white-space:normal; padding-top:1px; padding-right:1px; padding-left:1px" width="436"><span style="font-size:9pt"><span style="color:black"><span style="font-family:Tahoma,sans-serif"><span style="font-weight:400"><span style="font-style:normal"><span style="text-decoration:none">Balance &raquo; Super Balance</span></span></span></span></span></span></td>
+			<td class="xl70" data-sheets-value="{&quot;1&quot;:2,&quot;2&quot;:&quot;Yes&quot;}" style="border:0.5pt solid #bfbfbf; background:white none repeat scroll 0% 0%; border-top:none; border-left:none; width:42pt; text-align:center; vertical-align:middle; white-space:normal; padding-top:1px; padding-right:1px; padding-left:1px" width="56"><span style="font-size:9pt"><span style="color:red"><span style="font-family:Tahoma,sans-serif"><span style="font-weight:400"><span style="font-style:normal"><span style="text-decoration:none">Yes</span></span></span></span></span></span></td>
+			<td class="xl69" data-sheets-value="{&quot;1&quot;:2,&quot;2&quot;:&quot;Product' dropdown list needs to show product PP.\nNeeds to include data of PP on report.&quot;,&quot;6&quot;:1}" style="border:0.5pt solid #bfbfbf; background:white none repeat scroll 0% 0%; border-top:none; border-left:none; width:290pt; vertical-align:middle; white-space:normal; padding-top:1px; padding-right:1px; padding-left:1px" width="386"><span style="font-size:9pt"><span style="font-family:Tahoma,sans-serif"><span style="color:black"><span style="font-weight:400"><span style="font-style:normal"><span style="text-decoration:none">Product&#39; dropdown list needs to show product PP.<br>
+			Needs to include data of PP on report.</span></span></span></span></span></span></td>
+		</tr>
+		<tr height="30" style="height:22.5pt">
+			<td class="xl68" data-sheets-value="{&quot;1&quot;:3,&quot;3&quot;:5}" height="30" style="border:0.5pt solid #bfbfbf; background:white none repeat scroll 0% 0%; height:22.5pt; border-top:none; width:26pt; text-align:center; vertical-align:middle; white-space:normal; padding-top:1px; padding-right:1px; padding-left:1px" width="34"><span style="font-size:9pt"><span style="font-family:Tahoma,sans-serif"><span style="color:black"><span style="font-weight:400"><span style="font-style:normal"><span style="text-decoration:none">5</span></span></span></span></span></span></td>
+			<td class="xl72" data-sheets-value="{&quot;1&quot;:2,&quot;2&quot;:&quot;Balance » Direct Balance&quot;}" style="border:0.5pt solid #bfbfbf; background:white none repeat scroll 0% 0%; border-top:none; border-left:none; width:327pt; vertical-align:middle; white-space:normal; padding-top:1px; padding-right:1px; padding-left:1px" width="436"><span style="font-size:9pt"><span style="color:black"><span style="font-family:Tahoma,sans-serif"><span style="font-weight:400"><span style="font-style:normal"><span style="text-decoration:none">Balance &raquo; Direct Balance</span></span></span></span></span></span></td>
+			<td class="xl70" data-sheets-value="{&quot;1&quot;:2,&quot;2&quot;:&quot;Yes&quot;}" style="border:0.5pt solid #bfbfbf; background:white none repeat scroll 0% 0%; border-top:none; border-left:none; width:42pt; text-align:center; vertical-align:middle; white-space:normal; padding-top:1px; padding-right:1px; padding-left:1px" width="56"><span style="font-size:9pt"><span style="color:red"><span style="font-family:Tahoma,sans-serif"><span style="font-weight:400"><span style="font-style:normal"><span style="text-decoration:none">Yes</span></span></span></span></span></span></td>
+			<td class="xl69" data-sheets-value="{&quot;1&quot;:2,&quot;2&quot;:&quot;Product' dropdown list needs to show product PP.\nNeeds to include data of PP on report.&quot;,&quot;6&quot;:1}" style="border:0.5pt solid #bfbfbf; background:white none repeat scroll 0% 0%; border-top:none; border-left:none; width:290pt; vertical-align:middle; white-space:normal; padding-top:1px; padding-right:1px; padding-left:1px" width="386"><span style="font-size:9pt"><span style="font-family:Tahoma,sans-serif"><span style="color:black"><span style="font-weight:400"><span style="font-style:normal"><span style="text-decoration:none">Product&#39; dropdown list needs to show product PP.<br>
+			Needs to include data of PP on report.</span></span></span></span></span></span></td>
+		</tr>
+		<tr height="30" style="height:22.5pt">
+			<td class="xl68" data-sheets-value="{&quot;1&quot;:3,&quot;3&quot;:6}" height="30" style="border:0.5pt solid #bfbfbf; background:white none repeat scroll 0% 0%; height:22.5pt; border-top:none; width:26pt; text-align:center; vertical-align:middle; white-space:normal; padding-top:1px; padding-right:1px; padding-left:1px" width="34"><span style="font-size:9pt"><span style="font-family:Tahoma,sans-serif"><span style="color:black"><span style="font-weight:400"><span style="font-style:normal"><span style="text-decoration:none">6</span></span></span></span></span></span></td>
+			<td class="xl72" data-sheets-value="{&quot;1&quot;:2,&quot;2&quot;:&quot;Balance » Company Balance Difference&quot;}" style="border:0.5pt solid #bfbfbf; background:white none repeat scroll 0% 0%; border-top:none; border-left:none; width:327pt; vertical-align:middle; white-space:normal; padding-top:1px; padding-right:1px; padding-left:1px" width="436"><span style="font-size:9pt"><span style="color:black"><span style="font-family:Tahoma,sans-serif"><span style="font-weight:400"><span style="font-style:normal"><span style="text-decoration:none">Balance &raquo; Company Balance Difference</span></span></span></span></span></span></td>
+			<td class="xl70" data-sheets-value="{&quot;1&quot;:2,&quot;2&quot;:&quot;Yes&quot;}" style="border:0.5pt solid #bfbfbf; background:white none repeat scroll 0% 0%; border-top:none; border-left:none; width:42pt; text-align:center; vertical-align:middle; white-space:normal; padding-top:1px; padding-right:1px; padding-left:1px" width="56"><span style="font-size:9pt"><span style="color:red"><span style="font-family:Tahoma,sans-serif"><span style="font-weight:400"><span style="font-style:normal"><span style="text-decoration:none">Yes</span></span></span></span></span></span></td>
+			<td class="xl69" data-sheets-value="{&quot;1&quot;:2,&quot;2&quot;:&quot;Product' dropdown list needs to show product PP.\nNeeds to include data of PP on report.&quot;,&quot;6&quot;:1}" style="border:0.5pt solid #bfbfbf; background:white none repeat scroll 0% 0%; border-top:none; border-left:none; width:290pt; vertical-align:middle; white-space:normal; padding-top:1px; padding-right:1px; padding-left:1px" width="386"><span style="font-size:9pt"><span style="font-family:Tahoma,sans-serif"><span style="color:black"><span style="font-weight:400"><span style="font-style:normal"><span style="text-decoration:none">Product&#39; dropdown list needs to show product PP.<br>
+			Needs to include data of PP on report.</span></span></span></span></span></span></td>
+		</tr>
+		<tr height="30" style="height:22.5pt">
+			<td class="xl68" data-sheets-value="{&quot;1&quot;:3,&quot;3&quot;:7}" height="30" style="border:0.5pt solid #bfbfbf; background:white none repeat scroll 0% 0%; height:22.5pt; border-top:none; width:26pt; text-align:center; vertical-align:middle; white-space:normal; padding-top:1px; padding-right:1px; padding-left:1px" width="34"><span style="font-size:9pt"><span style="font-family:Tahoma,sans-serif"><span style="color:black"><span style="font-weight:400"><span style="font-style:normal"><span style="text-decoration:none">7</span></span></span></span></span></span></td>
+			<td class="xl72" data-sheets-value="{&quot;1&quot;:2,&quot;2&quot;:&quot;Win Loss » Tree Win Loss&quot;}" style="border:0.5pt solid #bfbfbf; background:white none repeat scroll 0% 0%; border-top:none; border-left:none; width:327pt; vertical-align:middle; white-space:normal; padding-top:1px; padding-right:1px; padding-left:1px" width="436"><span style="font-size:9pt"><span style="color:black"><span style="font-family:Tahoma,sans-serif"><span style="font-weight:400"><span style="font-style:normal"><span style="text-decoration:none">Win Loss &raquo;<a href="#Tree Win Loss"> Tree Win Loss</a></span></span></span></span></span></span></td>
+			<td class="xl70" data-sheets-value="{&quot;1&quot;:2,&quot;2&quot;:&quot;Yes&quot;}" style="border:0.5pt solid #bfbfbf; background:white none repeat scroll 0% 0%; border-top:none; border-left:none; width:42pt; text-align:center; vertical-align:middle; white-space:normal; padding-top:1px; padding-right:1px; padding-left:1px" width="56"><span style="font-size:9pt"><span style="color:red"><span style="font-family:Tahoma,sans-serif"><span style="font-weight:400"><span style="font-style:normal"><span style="text-decoration:none">Yes</span></span></span></span></span></span></td>
+			<td class="xl69" data-sheets-value="{&quot;1&quot;:2,&quot;2&quot;:&quot;Report » Product dropdown shall include the new product.\r\nReport shall include the new product's statistics.&quot;}" style="border:0.5pt solid #bfbfbf; background:white none repeat scroll 0% 0%; border-top:none; border-left:none; width:290pt; vertical-align:middle; white-space:normal; padding-top:1px; padding-right:1px; padding-left:1px" width="386"><span style="font-size:9pt"><span style="font-family:Tahoma,sans-serif"><span style="color:black"><span style="font-weight:400"><span style="font-style:normal"><span style="text-decoration:none">Report &raquo; Product dropdown shall include the new product.<br>
+			Report shall include the new product&#39;s statistics.</span></span></span></span></span></span></td>
+		</tr>
+		<tr height="20" style="height:15.0pt">
+			<td class="xl68" data-sheets-value="{&quot;1&quot;:3,&quot;3&quot;:8}" height="20" style="border:0.5pt solid #bfbfbf; background:white none repeat scroll 0% 0%; height:15.0pt; border-top:none; width:26pt; text-align:center; vertical-align:middle; white-space:normal; padding-top:1px; padding-right:1px; padding-left:1px" width="34"><span style="font-size:9pt"><span style="font-family:Tahoma,sans-serif"><span style="color:black"><span style="font-weight:400"><span style="font-style:normal"><span style="text-decoration:none">8</span></span></span></span></span></span></td>
+			<td class="xl72" data-sheets-value="{&quot;1&quot;:2,&quot;2&quot;:&quot;Licensee » Negative Balance&quot;}" style="border:0.5pt solid #bfbfbf; background:white none repeat scroll 0% 0%; border-top:none; border-left:none; width:327pt; vertical-align:middle; white-space:normal; padding-top:1px; padding-right:1px; padding-left:1px" width="436"><span style="font-size:9pt"><span style="color:black"><span style="font-family:Tahoma,sans-serif"><span style="font-weight:400"><span style="font-style:normal"><span style="text-decoration:none">Licensee &raquo; Negative Balance</span></span></span></span></span></span></td>
+			<td class="xl68" data-sheets-value="{&quot;1&quot;:2,&quot;2&quot;:&quot;No&quot;}" style="border:0.5pt solid #bfbfbf; background:white none repeat scroll 0% 0%; border-top:none; border-left:none; width:42pt; text-align:center; vertical-align:middle; white-space:normal; padding-top:1px; padding-right:1px; padding-left:1px" width="56"><span style="font-size:9pt"><span style="font-family:Tahoma,sans-serif"><span style="color:black"><span style="font-weight:400"><span style="font-style:normal"><span style="text-decoration:none">No</span></span></span></span></span></span></td>
+			<td class="xl74" data-sheets-value="{&quot;1&quot;:2,&quot;2&quot;:&quot;Report shall include the new product's statistics.&quot;}" style="border:0.5pt solid #bfbfbf; border-top:none; border-left:none; width:290pt; vertical-align:middle; white-space:normal; padding-top:1px; padding-right:1px; padding-left:1px" width="386"><span style="font-size:9pt"><span style="color:black"><span style="font-family:Tahoma,sans-serif"><span style="font-weight:400"><span style="font-style:normal"><span style="text-decoration:none">Report shall include the new product&#39;s statistics.</span></span></span></span></span></span></td>
+		</tr>
+		<tr height="30" style="height:22.5pt">
+			<td class="xl68" data-sheets-value="{&quot;1&quot;:3,&quot;3&quot;:9}" height="30" style="border:0.5pt solid #bfbfbf; background:white none repeat scroll 0% 0%; height:22.5pt; border-top:none; width:26pt; text-align:center; vertical-align:middle; white-space:normal; padding-top:1px; padding-right:1px; padding-left:1px" width="34"><span style="font-size:9pt"><span style="font-family:Tahoma,sans-serif"><span style="color:black"><span style="font-weight:400"><span style="font-style:normal"><span style="text-decoration:none">9</span></span></span></span></span></span></td>
+			<td class="xl72" data-sheets-value="{&quot;1&quot;:2,&quot;2&quot;:&quot;Licensee » Company Win Loss&quot;}" style="border:0.5pt solid #bfbfbf; background:white none repeat scroll 0% 0%; border-top:none; border-left:none; width:327pt; vertical-align:middle; white-space:normal; padding-top:1px; padding-right:1px; padding-left:1px" width="436"><span style="font-size:9pt"><span style="color:black"><span style="font-family:Tahoma,sans-serif"><span style="font-weight:400"><span style="font-style:normal"><span style="text-decoration:none">Licensee &raquo; <a href="#Company Win Loss">Company Win Loss</a></span></span></span></span></span></span></td>
+			<td class="xl70" data-sheets-value="{&quot;1&quot;:2,&quot;2&quot;:&quot;Yes&quot;}" style="border:0.5pt solid #bfbfbf; background:white none repeat scroll 0% 0%; border-top:none; border-left:none; width:42pt; text-align:center; vertical-align:middle; white-space:normal; padding-top:1px; padding-right:1px; padding-left:1px" width="56"><span style="font-size:9pt"><span style="color:red"><span style="font-family:Tahoma,sans-serif"><span style="font-weight:400"><span style="font-style:normal"><span style="text-decoration:none">Yes</span></span></span></span></span></span></td>
+			<td class="xl69" data-sheets-value="{&quot;1&quot;:2,&quot;2&quot;:&quot;\&quot;Report » Product dropdown shall include the new product.\nReport shall include the new product's statistics.\&quot;&quot;}" style="border:0.5pt solid #bfbfbf; background:white none repeat scroll 0% 0%; border-top:none; border-left:none; width:290pt; vertical-align:middle; white-space:normal; padding-top:1px; padding-right:1px; padding-left:1px" width="386"><span style="font-size:9pt"><span style="font-family:Tahoma,sans-serif"><span style="color:black"><span style="font-weight:400"><span style="font-style:normal"><span style="text-decoration:none">&quot;Report &raquo; Product dropdown shall include the new product.<br>
+			Report shall include the new product&#39;s statistics.&quot;</span></span></span></span></span></span></td>
+		</tr>
+		<tr height="30" style="height:22.5pt">
+			<td class="xl68" data-sheets-value="{&quot;1&quot;:3,&quot;3&quot;:10}" height="30" style="border:0.5pt solid #bfbfbf; background:white none repeat scroll 0% 0%; height:22.5pt; border-top:none; width:26pt; text-align:center; vertical-align:middle; white-space:normal; padding-top:1px; padding-right:1px; padding-left:1px" width="34"><span style="font-size:9pt"><span style="font-family:Tahoma,sans-serif"><span style="color:black"><span style="font-weight:400"><span style="font-style:normal"><span style="text-decoration:none">10</span></span></span></span></span></span></td>
+			<td class="xl72" data-sheets-hyperlink="#Bet Count" data-sheets-value="{&quot;1&quot;:2,&quot;2&quot;:&quot;Misc » Bet Count&quot;}" style="border:0.5pt solid #bfbfbf; background:white none repeat scroll 0% 0%; border-top:none; border-left:none; width:327pt; vertical-align:middle; white-space:normal; padding-top:1px; padding-right:1px; padding-left:1px" width="436"><span style="font-size:9pt"><span style="color:black"><span style="font-family:Tahoma,sans-serif"><span style="font-weight:400"><span style="font-style:normal"><span style="text-decoration:none">Misc &raquo; <a href="#Bet Count"><span style="font-size:12px;"><span style="font-family:Tahoma,Geneva,sans-serif;">Bet Count</span></span></a></span></span></span></span></span></span></td>
+			<td class="xl70" data-sheets-value="{&quot;1&quot;:2,&quot;2&quot;:&quot;Yes&quot;}" style="border:0.5pt solid #bfbfbf; background:white none repeat scroll 0% 0%; border-top:none; border-left:none; width:42pt; text-align:center; vertical-align:middle; white-space:normal; padding-top:1px; padding-right:1px; padding-left:1px" width="56"><span style="font-size:9pt"><span style="color:red"><span style="font-family:Tahoma,sans-serif"><span style="font-weight:400"><span style="font-style:normal"><span style="text-decoration:none">Yes</span></span></span></span></span></span></td>
+			<td class="xl72" data-sheets-value="{&quot;1&quot;:2,&quot;2&quot;:&quot;Report » Product dropdown shall include the new product.\nReport shall include the new product's statistics.&quot;}" style="border:0.5pt solid #bfbfbf; background:white none repeat scroll 0% 0%; border-top:none; border-left:none; width:290pt; vertical-align:middle; white-space:normal; padding-top:1px; padding-right:1px; padding-left:1px" width="386"><span style="font-size:9pt"><span style="wrap-strategy:4"><span style="word-wrap:break-word"><span style="color:black"><span style="font-family:Tahoma,sans-serif"><span style="font-weight:400"><span style="font-style:normal"><span style="text-decoration:none">Report &raquo; Product dropdown shall include the new product.<br>
+			Report shall include the new product&#39;s statistics.</span></span></span></span></span></span></span></span></td>
+		</tr>
+		<tr height="30" style="height:22.5pt">
+			<td class="xl68" data-sheets-value="{&quot;1&quot;:3,&quot;3&quot;:11}" height="30" style="border:0.5pt solid #bfbfbf; background:white none repeat scroll 0% 0%; height:22.5pt; border-top:none; width:26pt; text-align:center; vertical-align:middle; white-space:normal; padding-top:1px; padding-right:1px; padding-left:1px" width="34"><span style="font-size:9pt"><span style="font-family:Tahoma,sans-serif"><span style="color:black"><span style="font-weight:400"><span style="font-style:normal"><span style="text-decoration:none">11</span></span></span></span></span></span></td>
+			<td class="xl72" data-sheets-value="{&quot;1&quot;:2,&quot;2&quot;:&quot;Misc » Total Credit Accounts Enabled/Disabled per Product&quot;}" style="border:0.5pt solid #bfbfbf; background:white none repeat scroll 0% 0%; border-top:none; border-left:none; width:327pt; vertical-align:middle; white-space:normal; padding-top:1px; padding-right:1px; padding-left:1px" width="436"><span style="font-size:9pt"><span style="color:black"><span style="font-family:Tahoma,sans-serif"><span style="font-weight:400"><span style="font-style:normal"><span style="text-decoration:none">Misc &raquo;<a href="#Total Credit Accounts Enable/Disable per Product"> Total Credit Accounts Enabled/Disabled per Product</a></span></span></span></span></span></span></td>
+			<td class="xl70" data-sheets-value="{&quot;1&quot;:2,&quot;2&quot;:&quot;Yes&quot;}" style="border:0.5pt solid #bfbfbf; background:white none repeat scroll 0% 0%; border-top:none; border-left:none; width:42pt; text-align:center; vertical-align:middle; white-space:normal; padding-top:1px; padding-right:1px; padding-left:1px" width="56"><span style="font-size:9pt"><span style="color:red"><span style="font-family:Tahoma,sans-serif"><span style="font-weight:400"><span style="font-style:normal"><span style="text-decoration:none">Yes</span></span></span></span></span></span></td>
+			<td class="xl72" data-sheets-value="{&quot;1&quot;:2,&quot;2&quot;:&quot;Report » Product dropdown shall include the new product.\nReport shall include the new product's statistics.&quot;}" style="border:0.5pt solid #bfbfbf; background:white none repeat scroll 0% 0%; border-top:none; border-left:none; width:290pt; vertical-align:middle; white-space:normal; padding-top:1px; padding-right:1px; padding-left:1px" width="386"><span style="font-size:9pt"><span style="wrap-strategy:4"><span style="word-wrap:break-word"><span style="color:black"><span style="font-family:Tahoma,sans-serif"><span style="font-weight:400"><span style="font-style:normal"><span style="text-decoration:none">Report &raquo; Product dropdown shall include the new product.<br>
+			Report shall include the new product&#39;s statistics.</span></span></span></span></span></span></span></span></td>
+		</tr>
+		<tr height="30" style="height:22.5pt">
+			<td class="xl68" data-sheets-value="{&quot;1&quot;:3,&quot;3&quot;:12}" height="30" style="border:0.5pt solid #bfbfbf; background:white none repeat scroll 0% 0%; height:22.5pt; border-top:none; width:26pt; text-align:center; vertical-align:middle; white-space:normal; padding-top:1px; padding-right:1px; padding-left:1px" width="34"><span style="font-size:9pt"><span style="font-family:Tahoma,sans-serif"><span style="color:black"><span style="font-weight:400"><span style="font-style:normal"><span style="text-decoration:none">12</span></span></span></span></span></span></td>
+			<td class="xl72" data-sheets-value="{&quot;1&quot;:2,&quot;2&quot;:&quot;Misc » SMA Turnover by Product&quot;}" style="border:0.5pt solid #bfbfbf; background:white none repeat scroll 0% 0%; border-top:none; border-left:none; width:327pt; vertical-align:middle; white-space:normal; padding-top:1px; padding-right:1px; padding-left:1px" width="436"><span style="font-size:9pt"><span style="color:black"><span style="font-family:Tahoma,sans-serif"><span style="font-weight:400"><span style="font-style:normal"><span style="text-decoration:none">Misc &raquo;<a href="#SMA Turnover by Product"> SMA Turnover by Product</a></span></span></span></span></span></span></td>
+			<td class="xl70" data-sheets-value="{&quot;1&quot;:2,&quot;2&quot;:&quot;Yes&quot;}" style="border:0.5pt solid #bfbfbf; background:white none repeat scroll 0% 0%; border-top:none; border-left:none; width:42pt; text-align:center; vertical-align:middle; white-space:normal; padding-top:1px; padding-right:1px; padding-left:1px" width="56"><span style="font-size:9pt"><span style="color:red"><span style="font-family:Tahoma,sans-serif"><span style="font-weight:400"><span style="font-style:normal"><span style="text-decoration:none"><span style="background-color:null;">Yes</span></span></span></span></span></span></span></td>
+			<td class="xl69" data-sheets-value="{&quot;1&quot;:2,&quot;2&quot;:&quot;Report » Product dropdown shall include the new product.\r\nReport shall include the new product's statistics.&quot;}" style="border:0.5pt solid #bfbfbf; background:white none repeat scroll 0% 0%; border-top:none; border-left:none; width:290pt; vertical-align:middle; white-space:normal; padding-top:1px; padding-right:1px; padding-left:1px" width="386"><span style="font-size:9pt"><span style="font-family:Tahoma,sans-serif"><span style="color:black"><span style="font-weight:400"><span style="font-style:normal"><span style="text-decoration:none"><span style="background-color:null;">Report &raquo; Product dropdown shall include the new product.</span><br>
+			<span style="background-color:null;">Report shall include the new product&#39;s statistics.</span></span></span></span></span></span></span></td>
+		</tr>
+		<tr height="30" style="height:22.5pt">
+			<td class="xl68" data-sheets-value="{&quot;1&quot;:3,&quot;3&quot;:13}" height="30" style="border:0.5pt solid #bfbfbf; background:white none repeat scroll 0% 0%; height:22.5pt; border-top:none; width:26pt; text-align:center; vertical-align:middle; white-space:normal; padding-top:1px; padding-right:1px; padding-left:1px" width="34"><span style="font-size:9pt"><span style="font-family:Tahoma,sans-serif"><span style="color:black"><span style="font-weight:400"><span style="font-style:normal"><span style="text-decoration:none">13</span></span></span></span></span></span></td>
+			<td class="xl72" data-sheets-value="{&quot;1&quot;:2,&quot;2&quot;:&quot;Misc » Actual Member Bet&quot;}" style="border:0.5pt solid #bfbfbf; background:white none repeat scroll 0% 0%; border-top:none; border-left:none; width:327pt; vertical-align:middle; white-space:normal; padding-top:1px; padding-right:1px; padding-left:1px" width="436"><span style="font-size:9pt"><span style="color:black"><span style="font-family:Tahoma,sans-serif"><span style="font-weight:400"><span style="font-style:normal"><span style="text-decoration:none">Misc &raquo; Actual Member Bet</span></span></span></span></span></span></td>
+			<td class="xl70" data-sheets-value="{&quot;1&quot;:2,&quot;2&quot;:&quot;Yes&quot;}" style="border:0.5pt solid #bfbfbf; background:white none repeat scroll 0% 0%; border-top:none; border-left:none; width:42pt; text-align:center; vertical-align:middle; white-space:normal; padding-top:1px; padding-right:1px; padding-left:1px" width="56"><span style="font-size:9pt"><span style="color:red"><span style="font-family:Tahoma,sans-serif"><span style="font-weight:400"><span style="font-style:normal"><span style="text-decoration:none"><span style="background-color:null;">Yes</span></span></span></span></span></span></span></td>
+			<td class="xl69" data-sheets-value="{&quot;1&quot;:2,&quot;2&quot;:&quot;Product' dropdown list needs to show product PP.\nNeeds to include data of PP on report.&quot;,&quot;6&quot;:1}" style="border:0.5pt solid #bfbfbf; background:white none repeat scroll 0% 0%; border-top:none; border-left:none; width:290pt; vertical-align:middle; white-space:normal; padding-top:1px; padding-right:1px; padding-left:1px" width="386">
+			<p><span style="font-size:9pt"><span style="font-family:Tahoma,sans-serif"><span style="color:black"><span style="font-weight:400"><span style="font-style:normal"><span style="text-decoration:none"><span style="background-color:null;">Product&#39; dropdown list needs to show product PP.</span><br>
+			<span style="background-color:null;">Needs to include data of PP on report.</span></span></span></span></span></span></span></p>
+
+			<p><span style="font-size:9pt"><span style="font-family:Tahoma,sans-serif"><span style="color:black"><span style="font-weight:400"><span style="font-style:normal"><span style="text-decoration:none"><span style="background-color:null;">PP shall be grouped in Casino group.</span></span></span></span></span></span></span></p>
+			</td>
+		</tr>
+		<tr height="45" style="height:33.75pt">
+			<td class="xl68" data-sheets-value="{&quot;1&quot;:3,&quot;3&quot;:14}" height="45" style="border:0.5pt solid #bfbfbf; background:white none repeat scroll 0% 0%; height:33.75pt; border-top:none; width:26pt; text-align:center; vertical-align:middle; white-space:normal; padding-top:1px; padding-right:1px; padding-left:1px" width="34"><span style="font-size:9pt"><span style="font-family:Tahoma,sans-serif"><span style="color:black"><span style="font-weight:400"><span style="font-style:normal"><span style="text-decoration:none">14</span></span></span></span></span></span></td>
+			<td class="xl72" data-sheets-hyperlink="http://nexdev.net/projects/nap-accounting-report/wiki/Integrate_PH_AIO_-_Phase_4_-_Adding_the_new_bettypes_of_Corners_#18" data-sheets-value="{&quot;1&quot;:2,&quot;2&quot;:&quot;Fraud &amp; Risk » Punter Analysis&quot;}" style="border:0.5pt solid #bfbfbf; background:white none repeat scroll 0% 0%; border-top:none; border-left:none; width:327pt; vertical-align:middle; white-space:normal; padding-top:1px; padding-right:1px; padding-left:1px" width="436"><span style="font-size:9pt"><span style="color:black"><span style="font-family:Tahoma,sans-serif"><span style="font-weight:400"><span style="font-style:normal"><span style="text-decoration:none">Fraud &amp; Risk &raquo; Punter Analysis</span></span></span></span></span></span></td>
+			<td class="xl70" data-sheets-value="{&quot;1&quot;:2,&quot;2&quot;:&quot;Yes&quot;}" style="border:0.5pt solid #bfbfbf; background:white none repeat scroll 0% 0%; border-top:none; border-left:none; width:42pt; text-align:center; vertical-align:middle; white-space:normal; padding-top:1px; padding-right:1px; padding-left:1px" width="56"><span style="font-size:9pt"><span style="color:red"><span style="font-family:Tahoma,sans-serif"><span style="font-weight:400"><span style="font-style:normal"><span style="text-decoration:none"><span style="background-color:null;">Yes</span></span></span></span></span></span></span></td>
+			<td class="xl69" data-sheets-value="{&quot;1&quot;:2,&quot;2&quot;:&quot;Product' dropdown list needs to show product PP and its bettypes.\nNeeds to show data of PP on report.&quot;,&quot;6&quot;:1}" style="border:0.5pt solid #bfbfbf; background:white none repeat scroll 0% 0%; border-top:none; border-left:none; width:290pt; vertical-align:middle; white-space:normal; padding-top:1px; padding-right:1px; padding-left:1px" width="386"><span style="font-size:9pt"><span style="font-family:Tahoma,sans-serif"><span style="color:black"><span style="font-weight:400"><span style="font-style:normal"><span style="text-decoration:none"><span style="background-color:null;">Product&#39; dropdown list needs to show product PP and its bettypes.</span><br>
+			<span style="background-color:null;">Needs to show data of PP on report.</span></span></span></span></span></span></span></td>
+		</tr>
+		<tr height="20" style="height:15.0pt">
+			<td class="xl66" height="20" style="border:0.5pt solid #bfbfbf; background:#ffffaa none repeat scroll 0% 0%; height:15.0pt; border-top:none; width:26pt; vertical-align:middle; white-space:normal; padding-top:1px; padding-right:1px; padding-left:1px" width="34"><span style="font-size:10pt"><span style="font-family:Arial,sans-serif"><span style="color:black"><span style="font-weight:400"><span style="font-style:normal"><span style="text-decoration:none">&nbsp;</span></span></span></span></span></span></td>
+			<td class="xl67" colspan="3" data-sheets-value="{&quot;1&quot;:2,&quot;2&quot;:&quot;DW&quot;}" style="border:0.5pt solid #bfbfbf; background:#ffffaa none repeat scroll 0% 0%; border-left:none; width:659pt; vertical-align:middle; white-space:normal; padding-top:1px; padding-right:1px; padding-left:1px" width="878"><span style="font-size:9pt"><span style="color:#434343"><span style="font-weight:700"><span style="font-style:italic"><span style="font-family:Tahoma,sans-serif"><span style="text-decoration:none">DW</span></span></span></span></span></span></td>
+		</tr>
+		<tr height="20" style="height:15.0pt">
+			<td class="xl71" data-sheets-value="{&quot;1&quot;:3,&quot;3&quot;:15}" height="20" style="border:0.5pt solid #bfbfbf; background:white none repeat scroll 0% 0%; height:15.0pt; border-top:none; width:26pt; text-align:center; vertical-align:middle; white-space:normal; padding-top:1px; padding-right:1px; padding-left:1px" width="34"><span style="font-size:9pt"><span style="wrap-strategy:4"><span style="word-wrap:break-word"><span style="color:black"><span style="font-family:Tahoma,sans-serif"><span style="font-weight:400"><span style="font-style:normal"><span style="text-decoration:none">15</span></span></span></span></span></span></span></span></td>
+			<td class="xl72" data-sheets-value="{&quot;1&quot;:2,&quot;2&quot;:&quot;Summary  » Active Site Winloss&quot;}" style="border:0.5pt solid #bfbfbf; background:white none repeat scroll 0% 0%; border-top:none; border-left:none; width:327pt; vertical-align:middle; white-space:normal; padding-top:1px; padding-right:1px; padding-left:1px" width="436"><span style="font-size:9pt"><span style="color:black"><span style="font-family:Tahoma,sans-serif"><span style="font-weight:400"><span style="font-style:normal"><span style="text-decoration:none">Summary &raquo; Active Site Winloss</span></span></span></span></span></span></td>
+			<td class="xl68" data-sheets-value="{&quot;1&quot;:2,&quot;2&quot;:&quot;No&quot;}" style="border:0.5pt solid #bfbfbf; background:white none repeat scroll 0% 0%; border-top:none; border-left:none; width:42pt; text-align:center; vertical-align:middle; white-space:normal; padding-top:1px; padding-right:1px; padding-left:1px" width="56"><span style="font-size:9pt"><span style="font-family:Tahoma,sans-serif"><span style="color:black"><span style="font-weight:400"><span style="font-style:normal"><span style="text-decoration:none">No</span></span></span></span></span></span></td>
+			<td class="xl72" data-sheets-value="{&quot;1&quot;:2,&quot;2&quot;:&quot;Report shall include the new product's statistics.&quot;}" style="border:0.5pt solid #bfbfbf; background:white none repeat scroll 0% 0%; border-top:none; border-left:none; width:290pt; vertical-align:middle; white-space:normal; padding-top:1px; padding-right:1px; padding-left:1px" width="386"><span style="font-size:9pt"><span style="wrap-strategy:4"><span style="word-wrap:break-word"><span style="color:black"><span style="font-family:Tahoma,sans-serif"><span style="font-weight:400"><span style="font-style:normal"><span style="text-decoration:none">Report shall include the new product&#39;s statistics.</span></span></span></span></span></span></span></span></td>
+		</tr>
+		<tr height="20" style="height:15.0pt">
+			<td class="xl71" data-sheets-value="{&quot;1&quot;:3,&quot;3&quot;:16}" height="20" style="border:0.5pt solid #bfbfbf; background:white none repeat scroll 0% 0%; height:15.0pt; border-top:none; width:26pt; text-align:center; vertical-align:middle; white-space:normal; padding-top:1px; padding-right:1px; padding-left:1px" width="34"><span style="font-size:9pt"><span style="wrap-strategy:4"><span style="word-wrap:break-word"><span style="color:black"><span style="font-family:Tahoma,sans-serif"><span style="font-weight:400"><span style="font-style:normal"><span style="text-decoration:none">16</span></span></span></span></span></span></span></span></td>
+			<td class="xl72" data-sheets-value="{&quot;1&quot;:2,&quot;2&quot;:&quot;Summary » Daily Games&quot;}" style="border:0.5pt solid #bfbfbf; background:white none repeat scroll 0% 0%; border-top:none; border-left:none; width:327pt; vertical-align:middle; white-space:normal; padding-top:1px; padding-right:1px; padding-left:1px" width="436"><span style="font-size:9pt"><span style="color:black"><span style="font-family:Tahoma,sans-serif"><span style="font-weight:400"><span style="font-style:normal"><span style="text-decoration:none">Summary &raquo; Daily Games</span></span></span></span></span></span></td>
+			<td class="xl70" data-sheets-value="{&quot;1&quot;:2,&quot;2&quot;:&quot;Yes&quot;}" style="border:0.5pt solid #bfbfbf; background:white none repeat scroll 0% 0%; border-top:none; border-left:none; width:42pt; text-align:center; vertical-align:middle; white-space:normal; padding-top:1px; padding-right:1px; padding-left:1px" width="56"><span style="font-size:9pt"><span style="color:red"><span style="font-family:Tahoma,sans-serif"><span style="font-weight:400"><span style="font-style:normal"><span style="text-decoration:none">Yes</span></span></span></span></span></span></td>
+			<td class="xl72" data-sheets-value="{&quot;1&quot;:2,&quot;2&quot;:&quot;Report shall include the new product's statistics.&quot;}" style="border:0.5pt solid #bfbfbf; background:white none repeat scroll 0% 0%; border-top:none; border-left:none; width:290pt; vertical-align:middle; white-space:normal; padding-top:1px; padding-right:1px; padding-left:1px" width="386"><span style="font-size:9pt"><span style="wrap-strategy:4"><span style="word-wrap:break-word"><span style="color:black"><span style="font-family:Tahoma,sans-serif"><span style="font-weight:400"><span style="font-style:normal"><span style="text-decoration:none">Report shall include the new product&#39;s statistics.</span></span></span></span></span></span></span></span></td>
+		</tr>
+		<tr height="20" style="height:15.0pt">
+			<td class="xl71" data-sheets-value="{&quot;1&quot;:3,&quot;3&quot;:17}" height="20" style="border:0.5pt solid #bfbfbf; background:white none repeat scroll 0% 0%; height:15.0pt; border-top:none; width:26pt; text-align:center; vertical-align:middle; white-space:normal; padding-top:1px; padding-right:1px; padding-left:1px" width="34"><span style="font-size:9pt"><span style="wrap-strategy:4"><span style="word-wrap:break-word"><span style="color:black"><span style="font-family:Tahoma,sans-serif"><span style="font-weight:400"><span style="font-style:normal"><span style="text-decoration:none">17</span></span></span></span></span></span></span></span></td>
+			<td class="xl72" data-sheets-value="{&quot;1&quot;:2,&quot;2&quot;:&quot;Details » Distribution of Margin&quot;}" style="border:0.5pt solid #bfbfbf; background:white none repeat scroll 0% 0%; border-top:none; border-left:none; width:327pt; vertical-align:middle; white-space:normal; padding-top:1px; padding-right:1px; padding-left:1px" width="436"><span style="font-size:9pt"><span style="color:black"><span style="font-family:Tahoma,sans-serif"><span style="font-weight:400"><span style="font-style:normal"><span style="text-decoration:none">Details &raquo; Distribution of Margin</span></span></span></span></span></span></td>
+			<td class="xl70" data-sheets-value="{&quot;1&quot;:2,&quot;2&quot;:&quot;Yes&quot;}" style="border:0.5pt solid #bfbfbf; background:white none repeat scroll 0% 0%; border-top:none; border-left:none; width:42pt; text-align:center; vertical-align:middle; white-space:normal; padding-top:1px; padding-right:1px; padding-left:1px" width="56"><span style="font-size:9pt"><span style="color:red"><span style="font-family:Tahoma,sans-serif"><span style="font-weight:400"><span style="font-style:normal"><span style="text-decoration:none">Yes</span></span></span></span></span></span></td>
+			<td class="xl72" data-sheets-value="{&quot;1&quot;:2,&quot;2&quot;:&quot;Report shall include the new product's statistics.&quot;}" style="border:0.5pt solid #bfbfbf; background:white none repeat scroll 0% 0%; border-top:none; border-left:none; width:290pt; vertical-align:middle; white-space:normal; padding-top:1px; padding-right:1px; padding-left:1px" width="386"><span style="font-size:9pt"><span style="wrap-strategy:4"><span style="word-wrap:break-word"><span style="color:black"><span style="font-family:Tahoma,sans-serif"><span style="font-weight:400"><span style="font-style:normal"><span style="text-decoration:none">Report shall include the new product&#39;s statistics.</span></span></span></span></span></span></span></span></td>
+		</tr>
+		<tr height="20" style="height:15.0pt">
+			<td class="xl66" height="20" style="border:0.5pt solid #bfbfbf; background:#ffffaa none repeat scroll 0% 0%; height:15.0pt; border-top:none; width:26pt; vertical-align:middle; white-space:normal; padding-top:1px; padding-right:1px; padding-left:1px" width="34"><span style="font-size:10pt"><span style="font-family:Arial,sans-serif"><span style="color:black"><span style="font-weight:400"><span style="font-style:normal"><span style="text-decoration:none">&nbsp;</span></span></span></span></span></span></td>
+			<td class="xl67" colspan="3" data-sheets-value="{&quot;1&quot;:2,&quot;2&quot;:&quot;Automail&quot;}" style="border:0.5pt solid #bfbfbf; background:#ffffaa none repeat scroll 0% 0%; border-left:none; width:659pt; vertical-align:middle; white-space:normal; padding-top:1px; padding-right:1px; padding-left:1px" width="878"><span style="font-size:9pt"><span style="color:#434343"><span style="font-weight:700"><span style="font-style:italic"><span style="font-family:Tahoma,sans-serif"><span style="text-decoration:none">Automail</span></span></span></span></span></span></td>
+		</tr>
+		<tr height="20" style="height:15.0pt">
+			<td class="xl71" data-sheets-value="{&quot;1&quot;:3,&quot;3&quot;:18}" height="20" style="border:0.5pt solid #bfbfbf; background:white none repeat scroll 0% 0%; height:15.0pt; border-top:none; width:26pt; text-align:center; vertical-align:middle; white-space:normal; padding-top:1px; padding-right:1px; padding-left:1px" width="34"><span style="font-size:9pt"><span style="wrap-strategy:4"><span style="word-wrap:break-word"><span style="color:black"><span style="font-family:Tahoma,sans-serif"><span style="font-weight:400"><span style="font-style:normal"><span style="text-decoration:none">18</span></span></span></span></span></span></span></span></td>
+			<td class="xl72" data-sheets-value="{&quot;1&quot;:2,&quot;2&quot;:&quot;Auto-mail » Active Member Per Platform All products&quot;}" style="border:0.5pt solid #bfbfbf; background:white none repeat scroll 0% 0%; border-top:none; border-left:none; width:327pt; vertical-align:middle; white-space:normal; padding-top:1px; padding-right:1px; padding-left:1px" width="436"><span style="font-size:9pt"><span style="color:black"><span style="font-family:Tahoma,sans-serif"><span style="font-weight:400"><span style="font-style:normal"><span style="text-decoration:none">Auto-mail &raquo; Active Member Per Platform All products</span></span></span></span></span></span></td>
+			<td class="xl68" data-sheets-value="{&quot;1&quot;:2,&quot;2&quot;:&quot;No&quot;}" style="border:0.5pt solid #bfbfbf; background:white none repeat scroll 0% 0%; border-top:none; border-left:none; width:42pt; text-align:center; vertical-align:middle; white-space:normal; padding-top:1px; padding-right:1px; padding-left:1px" width="56"><span style="font-size:9pt"><span style="font-family:Tahoma,sans-serif"><span style="color:black"><span style="font-weight:400"><span style="font-style:normal"><span style="text-decoration:none">No</span></span></span></span></span></span></td>
+			<td class="xl72" data-sheets-value="{&quot;1&quot;:2,&quot;2&quot;:&quot;Report shall include the new product's statistics.&quot;}" style="border:0.5pt solid #bfbfbf; background:white none repeat scroll 0% 0%; border-top:none; border-left:none; width:290pt; vertical-align:middle; white-space:normal; padding-top:1px; padding-right:1px; padding-left:1px" width="386"><span style="font-size:9pt"><span style="wrap-strategy:4"><span style="word-wrap:break-word"><span style="color:black"><span style="font-family:Tahoma,sans-serif"><span style="font-weight:400"><span style="font-style:normal"><span style="text-decoration:none">Report shall include the new product&#39;s statistics.</span></span></span></span></span></span></span></span></td>
+		</tr>
+		<tr height="20" style="height:15.0pt">
+			<td class="xl71" data-sheets-value="{&quot;1&quot;:3,&quot;3&quot;:19}" height="20" style="border:0.5pt solid #bfbfbf; background:white none repeat scroll 0% 0%; height:15.0pt; border-top:none; width:26pt; text-align:center; vertical-align:middle; white-space:normal; padding-top:1px; padding-right:1px; padding-left:1px" width="34"><span style="font-size:9pt"><span style="wrap-strategy:4"><span style="word-wrap:break-word"><span style="color:black"><span style="font-family:Tahoma,sans-serif"><span style="font-weight:400"><span style="font-style:normal"><span style="text-decoration:none">19</span></span></span></span></span></span></span></span></td>
+			<td class="xl72" data-sheets-value="{&quot;1&quot;:2,&quot;2&quot;:&quot;Auto-mail » Active Member Per Platform SB only&quot;}" style="border:0.5pt solid #bfbfbf; background:white none repeat scroll 0% 0%; border-top:none; border-left:none; width:327pt; vertical-align:middle; white-space:normal; padding-top:1px; padding-right:1px; padding-left:1px" width="436"><span style="font-size:9pt"><span style="color:black"><span style="font-family:Tahoma,sans-serif"><span style="font-weight:400"><span style="font-style:normal"><span style="text-decoration:none">Auto-mail &raquo; Active Member Per Platform SB only</span></span></span></span></span></span></td>
+			<td class="xl73" data-sheets-value="{&quot;1&quot;:2,&quot;2&quot;:&quot;No&quot;}" style="border:0.5pt solid #bfbfbf; background:#b7b7b7 none repeat scroll 0% 0%; border-top:none; border-left:none; width:42pt; text-align:center; vertical-align:middle; white-space:normal; padding-top:1px; padding-right:1px; padding-left:1px" width="56"><span style="font-size:9pt"><span style="color:black"><span style="font-family:Tahoma,sans-serif"><span style="font-weight:400"><span style="font-style:normal"><span style="text-decoration:none">No</span></span></span></span></span></span></td>
+			<td class="xl72" data-sheets-textstyleruns="{&quot;1&quot;:0}{&quot;1&quot;:13,&quot;2&quot;:{&quot;5&quot;:1}}{&quot;1&quot;:24}" data-sheets-value="{&quot;1&quot;:2,&quot;2&quot;:&quot;Report shall not include the new product's statistics.&quot;}" style="border:0.5pt solid #bfbfbf; background:white none repeat scroll 0% 0%; border-top:none; border-left:none; width:290pt; vertical-align:middle; white-space:normal; padding-top:1px; padding-right:1px; padding-left:1px" width="386"><span style="font-size:9pt"><span style="wrap-strategy:4"><span style="word-wrap:break-word"><span style="color:black"><span style="font-family:Tahoma,sans-serif"><span style="font-weight:400"><span style="font-style:normal"><span style="text-decoration:none">Report shall <font><span style="font-size:9pt"><span style="color:black"><span style="font-weight:700"><span style="font-style:normal"><span style="text-decoration:none"><span style="font-family:Tahoma,sans-serif">not include</span></span></span></span></span></span></font><font><span style="font-size:9pt"><span style="color:black"><span style="font-weight:400"><span style="font-style:normal"><span style="text-decoration:none"><span style="font-family:Tahoma,sans-serif"> the new product&#39;s statistics.</span></span></span></span></span></span></font></span></span></span></span></span></span></span></span></td>
+		</tr>
+		<tr height="20" style="height:15.0pt">
+			<td class="xl71" data-sheets-value="{&quot;1&quot;:3,&quot;3&quot;:20}" height="20" style="border:0.5pt solid #bfbfbf; background:white none repeat scroll 0% 0%; height:15.0pt; border-top:none; width:26pt; text-align:center; vertical-align:middle; white-space:normal; padding-top:1px; padding-right:1px; padding-left:1px" width="34"><span style="font-size:9pt"><span style="wrap-strategy:4"><span style="word-wrap:break-word"><span style="color:black"><span style="font-family:Tahoma,sans-serif"><span style="font-weight:400"><span style="font-style:normal"><span style="text-decoration:none">20</span></span></span></span></span></span></span></span></td>
+			<td class="xl72" data-sheets-value="{&quot;1&quot;:2,&quot;2&quot;:&quot;Automail » FIN Management Report&quot;}" style="border:0.5pt solid #bfbfbf; background:white none repeat scroll 0% 0%; border-top:none; border-left:none; width:327pt; vertical-align:middle; white-space:normal; padding-top:1px; padding-right:1px; padding-left:1px" width="436"><span style="font-size:9pt"><span style="color:black"><span style="font-family:Tahoma,sans-serif"><span style="font-weight:400"><span style="font-style:normal"><span style="text-decoration:none">Automail &raquo; FIN Management Report</span></span></span></span></span></span></td>
+			<td class="xl70" data-sheets-value="{&quot;1&quot;:2,&quot;2&quot;:&quot;Yes&quot;}" style="border:0.5pt solid #bfbfbf; background:white none repeat scroll 0% 0%; border-top:none; border-left:none; width:42pt; text-align:center; vertical-align:middle; white-space:normal; padding-top:1px; padding-right:1px; padding-left:1px" width="56"><span style="font-size:9pt"><span style="color:red"><span style="font-family:Tahoma,sans-serif"><span style="font-weight:400"><span style="font-style:normal"><span style="text-decoration:none">Yes</span></span></span></span></span></span></td>
+			<td class="xl72" data-sheets-value="{&quot;1&quot;:2,&quot;2&quot;:&quot;Report shall include the new product's statistics.&quot;}" style="border:0.5pt solid #bfbfbf; background:white none repeat scroll 0% 0%; border-top:none; border-left:none; width:290pt; vertical-align:middle; white-space:normal; padding-top:1px; padding-right:1px; padding-left:1px" width="386"><span style="font-size:9pt"><span style="wrap-strategy:4"><span style="word-wrap:break-word"><span style="color:black"><span style="font-family:Tahoma,sans-serif"><span style="font-weight:400"><span style="font-style:normal"><span style="text-decoration:none">Report shall include the new product&#39;s statistics.</span></span></span></span></span></span></span></span></td>
+		</tr>
+		<tr height="20" style="height:15.0pt">
+			<td class="xl71" data-sheets-value="{&quot;1&quot;:3,&quot;3&quot;:21}" height="20" style="border:0.5pt solid #bfbfbf; background:white none repeat scroll 0% 0%; height:15.0pt; border-top:none; width:26pt; text-align:center; vertical-align:middle; white-space:normal; padding-top:1px; padding-right:1px; padding-left:1px" width="34"><span style="font-size:9pt"><span style="wrap-strategy:4"><span style="word-wrap:break-word"><span style="color:black"><span style="font-family:Tahoma,sans-serif"><span style="font-weight:400"><span style="font-style:normal"><span style="text-decoration:none">21</span></span></span></span></span></span></span></span></td>
+			<td class="xl72" data-sheets-value="{&quot;1&quot;:2,&quot;2&quot;:&quot;Automail » Performance by Credit SMA according to Credit Sites&quot;}" style="border:0.5pt solid #bfbfbf; background:white none repeat scroll 0% 0%; border-top:none; border-left:none; width:327pt; vertical-align:middle; white-space:normal; padding-top:1px; padding-right:1px; padding-left:1px" width="436"><span style="font-size:9pt"><span style="wrap-strategy:4"><span style="word-wrap:break-word"><span style="color:black"><span style="font-family:Tahoma,sans-serif"><span style="font-weight:400"><span style="font-style:normal"><span style="text-decoration:none">Automail &raquo; Performance by Credit SMA according to Credit Sites</span></span></span></span></span></span></span></span></td>
+			<td class="xl68" data-sheets-value="{&quot;1&quot;:2,&quot;2&quot;:&quot;No&quot;}" style="border:0.5pt solid #bfbfbf; background:white none repeat scroll 0% 0%; border-top:none; border-left:none; width:42pt; text-align:center; vertical-align:middle; white-space:normal; padding-top:1px; padding-right:1px; padding-left:1px" width="56"><span style="font-size:9pt"><span style="font-family:Tahoma,sans-serif"><span style="color:black"><span style="font-weight:400"><span style="font-style:normal"><span style="text-decoration:none">No</span></span></span></span></span></span></td>
+			<td class="xl72" data-sheets-value="{&quot;1&quot;:2,&quot;2&quot;:&quot;Report shall include the new product's statistics.&quot;}" style="border:0.5pt solid #bfbfbf; background:white none repeat scroll 0% 0%; border-top:none; border-left:none; width:290pt; vertical-align:middle; white-space:normal; padding-top:1px; padding-right:1px; padding-left:1px" width="386"><span style="font-size:9pt"><span style="wrap-strategy:4"><span style="word-wrap:break-word"><span style="color:black"><span style="font-family:Tahoma,sans-serif"><span style="font-weight:400"><span style="font-style:normal"><span style="text-decoration:none">Report shall include the new product&#39;s statistics.</span></span></span></span></span></span></span></span></td>
+		</tr>
+		<tr height="20" style="height:15.0pt">
+			<td class="xl71" data-sheets-value="{&quot;1&quot;:3,&quot;3&quot;:22}" height="20" style="border:0.5pt solid #bfbfbf; background:white none repeat scroll 0% 0%; height:15.0pt; border-top:none; width:26pt; text-align:center; vertical-align:middle; white-space:normal; padding-top:1px; padding-right:1px; padding-left:1px" width="34"><span style="font-size:9pt"><span style="wrap-strategy:4"><span style="word-wrap:break-word"><span style="color:black"><span style="font-family:Tahoma,sans-serif"><span style="font-weight:400"><span style="font-style:normal"><span style="text-decoration:none">22</span></span></span></span></span></span></span></span></td>
+			<td class="xl72" data-sheets-value="{&quot;1&quot;:2,&quot;2&quot;:&quot;Auto-mail » Balance Breakdown&quot;}" style="border:0.5pt solid #bfbfbf; background:white none repeat scroll 0% 0%; border-top:none; border-left:none; width:327pt; vertical-align:middle; white-space:normal; padding-top:1px; padding-right:1px; padding-left:1px" width="436"><span style="font-size:9pt"><span style="color:black"><span style="font-family:Tahoma,sans-serif"><span style="font-weight:400"><span style="font-style:normal"><span style="text-decoration:none">Auto-mail &raquo; Balance Breakdown</span></span></span></span></span></span></td>
+			<td class="xl68" data-sheets-value="{&quot;1&quot;:2,&quot;2&quot;:&quot;No&quot;}" style="border:0.5pt solid #bfbfbf; background:white none repeat scroll 0% 0%; border-top:none; border-left:none; width:42pt; text-align:center; vertical-align:middle; white-space:normal; padding-top:1px; padding-right:1px; padding-left:1px" width="56"><span style="font-size:9pt"><span style="font-family:Tahoma,sans-serif"><span style="color:black"><span style="font-weight:400"><span style="font-style:normal"><span style="text-decoration:none">No</span></span></span></span></span></span></td>
+			<td class="xl72" data-sheets-value="{&quot;1&quot;:2,&quot;2&quot;:&quot;Report shall include the new product's statistics.&quot;}" style="border:0.5pt solid #bfbfbf; background:white none repeat scroll 0% 0%; border-top:none; border-left:none; width:290pt; vertical-align:middle; white-space:normal; padding-top:1px; padding-right:1px; padding-left:1px" width="386"><span style="font-size:9pt"><span style="wrap-strategy:4"><span style="word-wrap:break-word"><span style="color:black"><span style="font-family:Tahoma,sans-serif"><span style="font-weight:400"><span style="font-style:normal"><span style="text-decoration:none">Report shall include the new product&#39;s statistics.</span></span></span></span></span></span></span></span></td>
+		</tr>
+		<tr height="20" style="height:15.0pt">
+			<td class="xl71" data-sheets-value="{&quot;1&quot;:3,&quot;3&quot;:23}" height="20" style="border:0.5pt solid #bfbfbf; background:white none repeat scroll 0% 0%; height:15.0pt; border-top:none; width:26pt; text-align:center; vertical-align:middle; white-space:normal; padding-top:1px; padding-right:1px; padding-left:1px" width="34"><span style="font-size:9pt"><span style="wrap-strategy:4"><span style="word-wrap:break-word"><span style="color:black"><span style="font-family:Tahoma,sans-serif"><span style="font-weight:400"><span style="font-style:normal"><span style="text-decoration:none">23</span></span></span></span></span></span></span></span></td>
+			<td class="xl74" data-sheets-value="{&quot;1&quot;:2,&quot;2&quot;:&quot;Auto-mail » Balance Monthly Report - Credit Term&quot;}" style="border:0.5pt solid #bfbfbf; border-top:none; border-left:none; width:327pt; vertical-align:middle; white-space:normal; padding-top:1px; padding-right:1px; padding-left:1px" width="436"><span style="font-size:9pt"><span style="color:black"><span style="font-family:Tahoma,sans-serif"><span style="font-weight:400"><span style="font-style:normal"><span style="text-decoration:none">Auto-mail &raquo; Balance Monthly Report - Credit Term</span></span></span></span></span></span></td>
+			<td class="xl68" data-sheets-value="{&quot;1&quot;:2,&quot;2&quot;:&quot;No&quot;}" style="border:0.5pt solid #bfbfbf; background:white none repeat scroll 0% 0%; border-top:none; border-left:none; width:42pt; text-align:center; vertical-align:middle; white-space:normal; padding-top:1px; padding-right:1px; padding-left:1px" width="56"><span style="font-size:9pt"><span style="font-family:Tahoma,sans-serif"><span style="color:black"><span style="font-weight:400"><span style="font-style:normal"><span style="text-decoration:none">No</span></span></span></span></span></span></td>
+			<td class="xl72" data-sheets-value="{&quot;1&quot;:2,&quot;2&quot;:&quot;Report shall include the new product's statistics.&quot;}" style="border:0.5pt solid #bfbfbf; background:white none repeat scroll 0% 0%; border-top:none; border-left:none; width:290pt; vertical-align:middle; white-space:normal; padding-top:1px; padding-right:1px; padding-left:1px" width="386"><span style="font-size:9pt"><span style="wrap-strategy:4"><span style="word-wrap:break-word"><span style="color:black"><span style="font-family:Tahoma,sans-serif"><span style="font-weight:400"><span style="font-style:normal"><span style="text-decoration:none">Report shall include the new product&#39;s statistics.</span></span></span></span></span></span></span></span></td>
+		</tr>
+		<tr height="20" style="height:15.0pt">
+			<td class="xl71" data-sheets-value="{&quot;1&quot;:3,&quot;3&quot;:24}" height="20" style="border:0.5pt solid #bfbfbf; background:white none repeat scroll 0% 0%; height:15.0pt; border-top:none; width:26pt; text-align:center; vertical-align:middle; white-space:normal; padding-top:1px; padding-right:1px; padding-left:1px" width="34"><span style="font-size:9pt"><span style="wrap-strategy:4"><span style="word-wrap:break-word"><span style="color:black"><span style="font-family:Tahoma,sans-serif"><span style="font-weight:400"><span style="font-style:normal"><span style="text-decoration:none">24</span></span></span></span></span></span></span></span></td>
+			<td class="xl74" data-sheets-value="{&quot;1&quot;:2,&quot;2&quot;:&quot;Auto-mail » Balance Monthly Report - Direct Balance&quot;}" style="border:0.5pt solid #bfbfbf; border-top:none; border-left:none; width:327pt; vertical-align:middle; white-space:normal; padding-top:1px; padding-right:1px; padding-left:1px" width="436"><span style="font-size:9pt"><span style="color:black"><span style="font-family:Tahoma,sans-serif"><span style="font-weight:400"><span style="font-style:normal"><span style="text-decoration:none">Auto-mail &raquo; Balance Monthly Report - Direct Balance</span></span></span></span></span></span></td>
+			<td class="xl68" data-sheets-value="{&quot;1&quot;:2,&quot;2&quot;:&quot;No&quot;}" style="border:0.5pt solid #bfbfbf; background:white none repeat scroll 0% 0%; border-top:none; border-left:none; width:42pt; text-align:center; vertical-align:middle; white-space:normal; padding-top:1px; padding-right:1px; padding-left:1px" width="56"><span style="font-size:9pt"><span style="font-family:Tahoma,sans-serif"><span style="color:black"><span style="font-weight:400"><span style="font-style:normal"><span style="text-decoration:none">No</span></span></span></span></span></span></td>
+			<td class="xl72" data-sheets-value="{&quot;1&quot;:2,&quot;2&quot;:&quot;Report shall include the new product's statistics.&quot;}" style="border:0.5pt solid #bfbfbf; background:white none repeat scroll 0% 0%; border-top:none; border-left:none; width:290pt; vertical-align:middle; white-space:normal; padding-top:1px; padding-right:1px; padding-left:1px" width="386"><span style="font-size:9pt"><span style="wrap-strategy:4"><span style="word-wrap:break-word"><span style="color:black"><span style="font-family:Tahoma,sans-serif"><span style="font-weight:400"><span style="font-style:normal"><span style="text-decoration:none">Report shall include the new product&#39;s statistics.</span></span></span></span></span></span></span></span></td>
+		</tr>
+		<tr height="20" style="height:15.0pt">
+			<td class="xl71" data-sheets-value="{&quot;1&quot;:3,&quot;3&quot;:25}" height="20" style="border:0.5pt solid #bfbfbf; background:white none repeat scroll 0% 0%; height:15.0pt; border-top:none; width:26pt; text-align:center; vertical-align:middle; white-space:normal; padding-top:1px; padding-right:1px; padding-left:1px" width="34"><span style="font-size:9pt"><span style="wrap-strategy:4"><span style="word-wrap:break-word"><span style="color:black"><span style="font-family:Tahoma,sans-serif"><span style="font-weight:400"><span style="font-style:normal"><span style="text-decoration:none">25</span></span></span></span></span></span></span></span></td>
+			<td class="xl74" data-sheets-value="{&quot;1&quot;:2,&quot;2&quot;:&quot;Auto-mail » Balance Monthly Report - Super Balance&quot;}" style="border:0.5pt solid #bfbfbf; border-top:none; border-left:none; width:327pt; vertical-align:middle; white-space:normal; padding-top:1px; padding-right:1px; padding-left:1px" width="436"><span style="font-size:9pt"><span style="color:black"><span style="font-family:Tahoma,sans-serif"><span style="font-weight:400"><span style="font-style:normal"><span style="text-decoration:none">Auto-mail &raquo; Balance Monthly Report - Super Balance</span></span></span></span></span></span></td>
+			<td class="xl68" data-sheets-value="{&quot;1&quot;:2,&quot;2&quot;:&quot;No&quot;}" style="border:0.5pt solid #bfbfbf; background:white none repeat scroll 0% 0%; border-top:none; border-left:none; width:42pt; text-align:center; vertical-align:middle; white-space:normal; padding-top:1px; padding-right:1px; padding-left:1px" width="56"><span style="font-size:9pt"><span style="font-family:Tahoma,sans-serif"><span style="color:black"><span style="font-weight:400"><span style="font-style:normal"><span style="text-decoration:none">No</span></span></span></span></span></span></td>
+			<td class="xl72" data-sheets-value="{&quot;1&quot;:2,&quot;2&quot;:&quot;Report shall include the new product's statistics.&quot;}" style="border:0.5pt solid #bfbfbf; background:white none repeat scroll 0% 0%; border-top:none; border-left:none; width:290pt; vertical-align:middle; white-space:normal; padding-top:1px; padding-right:1px; padding-left:1px" width="386"><span style="font-size:9pt"><span style="wrap-strategy:4"><span style="word-wrap:break-word"><span style="color:black"><span style="font-family:Tahoma,sans-serif"><span style="font-weight:400"><span style="font-style:normal"><span style="text-decoration:none">Report shall include the new product&#39;s statistics.</span></span></span></span></span></span></span></span></td>
+		</tr>
+		<tr height="20" style="height:15.0pt">
+			<td class="xl71" data-sheets-value="{&quot;1&quot;:3,&quot;3&quot;:26}" height="20" style="border:0.5pt solid #bfbfbf; background:white none repeat scroll 0% 0%; height:15.0pt; border-top:none; width:26pt; text-align:center; vertical-align:middle; white-space:normal; padding-top:1px; padding-right:1px; padding-left:1px" width="34"><span style="font-size:9pt"><span style="wrap-strategy:4"><span style="word-wrap:break-word"><span style="color:black"><span style="font-family:Tahoma,sans-serif"><span style="font-weight:400"><span style="font-style:normal"><span style="text-decoration:none">26</span></span></span></span></span></span></span></span></td>
+			<td class="xl72" data-sheets-value="{&quot;1&quot;:2,&quot;2&quot;:&quot;Auto-mail » Reporting Service - Company Balance&quot;}" style="border:0.5pt solid #bfbfbf; background:white none repeat scroll 0% 0%; border-top:none; border-left:none; width:327pt; vertical-align:middle; white-space:normal; padding-top:1px; padding-right:1px; padding-left:1px" width="436"><span style="font-size:9pt"><span style="color:black"><span style="font-family:Tahoma,sans-serif"><span style="font-weight:400"><span style="font-style:normal"><span style="text-decoration:none">Auto-mail &raquo; Reporting Service - Company Balance</span></span></span></span></span></span></td>
+			<td class="xl68" data-sheets-value="{&quot;1&quot;:2,&quot;2&quot;:&quot;No&quot;}" style="border:0.5pt solid #bfbfbf; background:white none repeat scroll 0% 0%; border-top:none; border-left:none; width:42pt; text-align:center; vertical-align:middle; white-space:normal; padding-top:1px; padding-right:1px; padding-left:1px" width="56"><span style="font-size:9pt"><span style="font-family:Tahoma,sans-serif"><span style="color:black"><span style="font-weight:400"><span style="font-style:normal"><span style="text-decoration:none">No</span></span></span></span></span></span></td>
+			<td class="xl72" data-sheets-value="{&quot;1&quot;:2,&quot;2&quot;:&quot;Report shall include the new product's statistics.&quot;}" style="border:0.5pt solid #bfbfbf; background:white none repeat scroll 0% 0%; border-top:none; border-left:none; width:290pt; vertical-align:middle; white-space:normal; padding-top:1px; padding-right:1px; padding-left:1px" width="386"><span style="font-size:9pt"><span style="wrap-strategy:4"><span style="word-wrap:break-word"><span style="color:black"><span style="font-family:Tahoma,sans-serif"><span style="font-weight:400"><span style="font-style:normal"><span style="text-decoration:none">Report shall include the new product&#39;s statistics.</span></span></span></span></span></span></span></span></td>
+		</tr>
+		<tr height="20" style="height:15.0pt">
+			<td class="xl71" data-sheets-value="{&quot;1&quot;:3,&quot;3&quot;:27}" height="20" style="border:0.5pt solid #bfbfbf; background:white none repeat scroll 0% 0%; height:15.0pt; border-top:none; width:26pt; text-align:center; vertical-align:middle; white-space:normal; padding-top:1px; padding-right:1px; padding-left:1px" width="34"><span style="font-size:9pt"><span style="wrap-strategy:4"><span style="word-wrap:break-word"><span style="color:black"><span style="font-family:Tahoma,sans-serif"><span style="font-weight:400"><span style="font-style:normal"><span style="text-decoration:none">27</span></span></span></span></span></span></span></span></td>
+			<td class="xl72" data-sheets-value="{&quot;1&quot;:2,&quot;2&quot;:&quot;Auto-mail » Reporting Service - Company Yesterday Balance&quot;}" style="border:0.5pt solid #bfbfbf; background:white none repeat scroll 0% 0%; border-top:none; border-left:none; width:327pt; vertical-align:middle; white-space:normal; padding-top:1px; padding-right:1px; padding-left:1px" width="436"><span style="font-size:9pt"><span style="color:black"><span style="font-family:Tahoma,sans-serif"><span style="font-weight:400"><span style="font-style:normal"><span style="text-decoration:none">Auto-mail &raquo; Reporting Service - Company Yesterday Balance</span></span></span></span></span></span></td>
+			<td class="xl68" data-sheets-value="{&quot;1&quot;:2,&quot;2&quot;:&quot;No&quot;}" style="border:0.5pt solid #bfbfbf; background:white none repeat scroll 0% 0%; border-top:none; border-left:none; width:42pt; text-align:center; vertical-align:middle; white-space:normal; padding-top:1px; padding-right:1px; padding-left:1px" width="56"><span style="font-size:9pt"><span style="font-family:Tahoma,sans-serif"><span style="color:black"><span style="font-weight:400"><span style="font-style:normal"><span style="text-decoration:none">No</span></span></span></span></span></span></td>
+			<td class="xl72" data-sheets-value="{&quot;1&quot;:2,&quot;2&quot;:&quot;Report shall include the new product's statistics.&quot;}" style="border:0.5pt solid #bfbfbf; background:white none repeat scroll 0% 0%; border-top:none; border-left:none; width:290pt; vertical-align:middle; white-space:normal; padding-top:1px; padding-right:1px; padding-left:1px" width="386"><span style="font-size:9pt"><span style="wrap-strategy:4"><span style="word-wrap:break-word"><span style="color:black"><span style="font-family:Tahoma,sans-serif"><span style="font-weight:400"><span style="font-style:normal"><span style="text-decoration:none">Report shall include the new product&#39;s statistics.</span></span></span></span></span></span></span></span></td>
+		</tr>
+		<tr height="20" style="height:15.0pt">
+			<td class="xl71" data-sheets-value="{&quot;1&quot;:3,&quot;3&quot;:28}" height="20" style="border:0.5pt solid #bfbfbf; background:white none repeat scroll 0% 0%; height:15.0pt; border-top:none; width:26pt; text-align:center; vertical-align:middle; white-space:normal; padding-top:1px; padding-right:1px; padding-left:1px" width="34"><span style="font-size:9pt"><span style="wrap-strategy:4"><span style="word-wrap:break-word"><span style="color:black"><span style="font-family:Tahoma,sans-serif"><span style="font-weight:400"><span style="font-style:normal"><span style="text-decoration:none">28</span></span></span></span></span></span></span></span></td>
+			<td class="xl72" data-sheets-value="{&quot;1&quot;:2,&quot;2&quot;:&quot;Auto-mail » Reporting Service - Company Statement&quot;}" style="border:0.5pt solid #bfbfbf; background:white none repeat scroll 0% 0%; border-top:none; border-left:none; width:327pt; vertical-align:middle; white-space:normal; padding-top:1px; padding-right:1px; padding-left:1px" width="436"><span style="font-size:9pt"><span style="color:black"><span style="font-family:Tahoma,sans-serif"><span style="font-weight:400"><span style="font-style:normal"><span style="text-decoration:none">Auto-mail &raquo; Reporting Service - Company Statement</span></span></span></span></span></span></td>
+			<td class="xl68" data-sheets-value="{&quot;1&quot;:2,&quot;2&quot;:&quot;No&quot;}" style="border:0.5pt solid #bfbfbf; background:white none repeat scroll 0% 0%; border-top:none; border-left:none; width:42pt; text-align:center; vertical-align:middle; white-space:normal; padding-top:1px; padding-right:1px; padding-left:1px" width="56"><span style="font-size:9pt"><span style="font-family:Tahoma,sans-serif"><span style="color:black"><span style="font-weight:400"><span style="font-style:normal"><span style="text-decoration:none">No</span></span></span></span></span></span></td>
+			<td class="xl72" data-sheets-value="{&quot;1&quot;:2,&quot;2&quot;:&quot;Report shall include the new product's statistics.&quot;}" style="border:0.5pt solid #bfbfbf; background:white none repeat scroll 0% 0%; border-top:none; border-left:none; width:290pt; vertical-align:middle; white-space:normal; padding-top:1px; padding-right:1px; padding-left:1px" width="386"><span style="font-size:9pt"><span style="wrap-strategy:4"><span style="word-wrap:break-word"><span style="color:black"><span style="font-family:Tahoma,sans-serif"><span style="font-weight:400"><span style="font-style:normal"><span style="text-decoration:none">Report shall include the new product&#39;s statistics.</span></span></span></span></span></span></span></span></td>
+		</tr>
+		<tr height="20" style="height:15.0pt">
+			<td class="xl71" data-sheets-value="{&quot;1&quot;:3,&quot;3&quot;:29}" height="20" style="border:0.5pt solid #bfbfbf; background:white none repeat scroll 0% 0%; height:15.0pt; border-top:none; width:26pt; text-align:center; vertical-align:middle; white-space:normal; padding-top:1px; padding-right:1px; padding-left:1px" width="34"><span style="font-size:9pt"><span style="wrap-strategy:4"><span style="word-wrap:break-word"><span style="color:black"><span style="font-family:Tahoma,sans-serif"><span style="font-weight:400"><span style="font-style:normal"><span style="text-decoration:none">29</span></span></span></span></span></span></span></span></td>
+			<td class="xl72" data-sheets-value="{&quot;1&quot;:2,&quot;2&quot;:&quot;Auto-mail » Reporting Service - Super Yesterday Balance&quot;}" style="border:0.5pt solid #bfbfbf; background:white none repeat scroll 0% 0%; border-top:none; border-left:none; width:327pt; vertical-align:middle; white-space:normal; padding-top:1px; padding-right:1px; padding-left:1px" width="436"><span style="font-size:9pt"><span style="color:black"><span style="font-family:Tahoma,sans-serif"><span style="font-weight:400"><span style="font-style:normal"><span style="text-decoration:none">Auto-mail &raquo; Reporting Service - Super Yesterday Balance</span></span></span></span></span></span></td>
+			<td class="xl68" data-sheets-value="{&quot;1&quot;:2,&quot;2&quot;:&quot;No&quot;}" style="border:0.5pt solid #bfbfbf; background:white none repeat scroll 0% 0%; border-top:none; border-left:none; width:42pt; text-align:center; vertical-align:middle; white-space:normal; padding-top:1px; padding-right:1px; padding-left:1px" width="56"><span style="font-size:9pt"><span style="font-family:Tahoma,sans-serif"><span style="color:black"><span style="font-weight:400"><span style="font-style:normal"><span style="text-decoration:none">No</span></span></span></span></span></span></td>
+			<td class="xl72" data-sheets-value="{&quot;1&quot;:2,&quot;2&quot;:&quot;Report shall include the new product's statistics.&quot;}" style="border:0.5pt solid #bfbfbf; background:white none repeat scroll 0% 0%; border-top:none; border-left:none; width:290pt; vertical-align:middle; white-space:normal; padding-top:1px; padding-right:1px; padding-left:1px" width="386"><span style="font-size:9pt"><span style="wrap-strategy:4"><span style="word-wrap:break-word"><span style="color:black"><span style="font-family:Tahoma,sans-serif"><span style="font-weight:400"><span style="font-style:normal"><span style="text-decoration:none">Report shall include the new product&#39;s statistics.</span></span></span></span></span></span></span></span></td>
+		</tr>
+		<tr height="20" style="height:15.0pt">
+			<td class="xl71" data-sheets-value="{&quot;1&quot;:3,&quot;3&quot;:30}" height="20" style="border:0.5pt solid #bfbfbf; background:white none repeat scroll 0% 0%; height:15.0pt; border-top:none; width:26pt; text-align:center; vertical-align:middle; white-space:normal; padding-top:1px; padding-right:1px; padding-left:1px" width="34"><span style="font-size:9pt"><span style="wrap-strategy:4"><span style="word-wrap:break-word"><span style="color:black"><span style="font-family:Tahoma,sans-serif"><span style="font-weight:400"><span style="font-style:normal"><span style="text-decoration:none">30</span></span></span></span></span></span></span></span></td>
+			<td class="xl72" data-sheets-value="{&quot;1&quot;:2,&quot;2&quot;:&quot;Auto-mail » Bettype With 3rd Products&quot;}" style="border:0.5pt solid #bfbfbf; background:white none repeat scroll 0% 0%; border-top:none; border-left:none; width:327pt; vertical-align:middle; white-space:normal; padding-top:1px; padding-right:1px; padding-left:1px" width="436"><span style="font-size:9pt"><span style="color:black"><span style="font-family:Tahoma,sans-serif"><span style="font-weight:400"><span style="font-style:normal"><span style="text-decoration:none">Auto-mail &raquo; Bettype With 3rd Products</span></span></span></span></span></span></td>
+			<td class="xl70" data-sheets-value="{&quot;1&quot;:2,&quot;2&quot;:&quot;Yes&quot;}" style="border:0.5pt solid #bfbfbf; background:white none repeat scroll 0% 0%; border-top:none; border-left:none; width:42pt; text-align:center; vertical-align:middle; white-space:normal; padding-top:1px; padding-right:1px; padding-left:1px" width="56"><span style="font-size:9pt"><span style="color:red"><span style="font-family:Tahoma,sans-serif"><span style="font-weight:400"><span style="font-style:normal"><span style="text-decoration:none">Yes</span></span></span></span></span></span></td>
+			<td class="xl72" data-sheets-value="{&quot;1&quot;:2,&quot;2&quot;:&quot;Report shall include the new product's statistics.&quot;}" style="border:0.5pt solid #bfbfbf; background:white none repeat scroll 0% 0%; border-top:none; border-left:none; width:290pt; vertical-align:middle; white-space:normal; padding-top:1px; padding-right:1px; padding-left:1px" width="386"><span style="font-size:9pt"><span style="wrap-strategy:4"><span style="word-wrap:break-word"><span style="color:black"><span style="font-family:Tahoma,sans-serif"><span style="font-weight:400"><span style="font-style:normal"><span style="text-decoration:none">Report shall include the new product&#39;s statistics.</span></span></span></span></span></span></span></span></td>
+		</tr>
+		<tr height="20" style="height:15.0pt">
+			<td class="xl71" data-sheets-value="{&quot;1&quot;:3,&quot;3&quot;:31}" height="20" style="border:0.5pt solid #bfbfbf; background:white none repeat scroll 0% 0%; height:15.0pt; border-top:none; width:26pt; text-align:center; vertical-align:middle; white-space:normal; padding-top:1px; padding-right:1px; padding-left:1px" width="34"><span style="font-size:9pt"><span style="wrap-strategy:4"><span style="word-wrap:break-word"><span style="color:black"><span style="font-family:Tahoma,sans-serif"><span style="font-weight:400"><span style="font-style:normal"><span style="text-decoration:none">31</span></span></span></span></span></span></span></span></td>
+			<td class="xl72" data-sheets-value="{&quot;1&quot;:2,&quot;2&quot;:&quot;Auto-mail » Weekly Top Winning Agent&quot;}" style="border:0.5pt solid #bfbfbf; background:white none repeat scroll 0% 0%; border-top:none; border-left:none; width:327pt; vertical-align:middle; white-space:normal; padding-top:1px; padding-right:1px; padding-left:1px" width="436"><span style="font-size:9pt"><span style="color:black"><span style="font-family:Tahoma,sans-serif"><span style="font-weight:400"><span style="font-style:normal"><span style="text-decoration:none">Auto-mail &raquo; Weekly Top Winning Agent</span></span></span></span></span></span></td>
+			<td class="xl68" data-sheets-value="{&quot;1&quot;:2,&quot;2&quot;:&quot;No&quot;}" style="border:0.5pt solid #bfbfbf; background:white none repeat scroll 0% 0%; border-top:none; border-left:none; width:42pt; text-align:center; vertical-align:middle; white-space:normal; padding-top:1px; padding-right:1px; padding-left:1px" width="56"><span style="font-size:9pt"><span style="font-family:Tahoma,sans-serif"><span style="color:black"><span style="font-weight:400"><span style="font-style:normal"><span style="text-decoration:none">No</span></span></span></span></span></span></td>
+			<td class="xl72" data-sheets-value="{&quot;1&quot;:2,&quot;2&quot;:&quot;Report shall include the new product's statistics.&quot;}" style="border:0.5pt solid #bfbfbf; background:white none repeat scroll 0% 0%; border-top:none; border-left:none; width:290pt; vertical-align:middle; white-space:normal; padding-top:1px; padding-right:1px; padding-left:1px" width="386"><span style="font-size:9pt"><span style="wrap-strategy:4"><span style="word-wrap:break-word"><span style="color:black"><span style="font-family:Tahoma,sans-serif"><span style="font-weight:400"><span style="font-style:normal"><span style="text-decoration:none">Report shall include the new product&#39;s statistics.</span></span></span></span></span></span></span></span></td>
+		</tr>
+		<tr height="20" style="height:15.0pt">
+			<td class="xl71" data-sheets-value="{&quot;1&quot;:3,&quot;3&quot;:32}" height="20" style="border:0.5pt solid #bfbfbf; background:white none repeat scroll 0% 0%; height:15.0pt; border-top:none; width:26pt; text-align:center; vertical-align:middle; white-space:normal; padding-top:1px; padding-right:1px; padding-left:1px" width="34"><span style="font-size:9pt"><span style="wrap-strategy:4"><span style="word-wrap:break-word"><span style="color:black"><span style="font-family:Tahoma,sans-serif"><span style="font-weight:400"><span style="font-style:normal"><span style="text-decoration:none">32</span></span></span></span></span></span></span></span></td>
+			<td class="xl75" data-sheets-value="{&quot;1&quot;:2,&quot;2&quot;:&quot;Auto-mail » List of SMA Reaching Allowable Max Loss&quot;}" style="border:0.5pt solid #bfbfbf; background:white none repeat scroll 0% 0%; border-top:none; border-left:none; width:327pt; vertical-align:middle; white-space:normal; padding-top:1px; padding-right:1px; padding-left:1px" width="436"><span style="font-size:9pt"><span style="color:red"><span style="font-family:Tahoma,sans-serif"><span style="font-weight:400"><span style="font-style:normal"><span style="text-decoration:none">Auto-mail &raquo; List of SMA Reaching Allowable Max Loss</span></span></span></span></span></span></td>
+			<td class="xl68" data-sheets-value="{&quot;1&quot;:2,&quot;2&quot;:&quot;No&quot;}" style="border:0.5pt solid #bfbfbf; background:white none repeat scroll 0% 0%; border-top:none; border-left:none; width:42pt; text-align:center; vertical-align:middle; white-space:normal; padding-top:1px; padding-right:1px; padding-left:1px" width="56"><span style="font-size:9pt"><span style="font-family:Tahoma,sans-serif"><span style="color:black"><span style="font-weight:400"><span style="font-style:normal"><span style="text-decoration:none">No</span></span></span></span></span></span></td>
+			<td class="xl72" data-sheets-value="{&quot;1&quot;:2,&quot;2&quot;:&quot;Report shall include the new product's statistics.&quot;}" style="border:0.5pt solid #bfbfbf; background:white none repeat scroll 0% 0%; border-top:none; border-left:none; width:290pt; vertical-align:middle; white-space:normal; padding-top:1px; padding-right:1px; padding-left:1px" width="386"><span style="font-size:9pt"><span style="wrap-strategy:4"><span style="word-wrap:break-word"><span style="color:black"><span style="font-family:Tahoma,sans-serif"><span style="font-weight:400"><span style="font-style:normal"><span style="text-decoration:none">Report shall include the new product&#39;s statistics.</span></span></span></span></span></span></span></span></td>
+		</tr>
+		<tr height="20" style="height:15.0pt">
+			<td class="xl71" data-sheets-value="{&quot;1&quot;:3,&quot;3&quot;:33}" height="20" style="border:0.5pt solid #bfbfbf; background:white none repeat scroll 0% 0%; height:15.0pt; border-top:none; width:26pt; text-align:center; vertical-align:middle; white-space:normal; padding-top:1px; padding-right:1px; padding-left:1px" width="34"><span style="font-size:9pt"><span style="wrap-strategy:4"><span style="word-wrap:break-word"><span style="color:black"><span style="font-family:Tahoma,sans-serif"><span style="font-weight:400"><span style="font-style:normal"><span style="text-decoration:none">33</span></span></span></span></span></span></span></span></td>
+			<td class="xl72" data-sheets-value="{&quot;1&quot;:2,&quot;2&quot;:&quot;Auto-mail » Monthly Active Member's VR Performance by Site and Currency&quot;}" style="border:0.5pt solid #bfbfbf; background:white none repeat scroll 0% 0%; border-top:none; border-left:none; width:327pt; vertical-align:middle; white-space:normal; padding-top:1px; padding-right:1px; padding-left:1px" width="436"><span style="font-size:9pt"><span style="color:black"><span style="font-family:Tahoma,sans-serif"><span style="font-weight:400"><span style="font-style:normal"><span style="text-decoration:none">Auto-mail &raquo; Monthly Active Member&#39;s VR Performance by Site and Currency</span></span></span></span></span></span></td>
+			<td class="xl68" data-sheets-value="{&quot;1&quot;:2,&quot;2&quot;:&quot;No&quot;}" style="border:0.5pt solid #bfbfbf; background:white none repeat scroll 0% 0%; border-top:none; border-left:none; width:42pt; text-align:center; vertical-align:middle; white-space:normal; padding-top:1px; padding-right:1px; padding-left:1px" width="56"><span style="font-size:9pt"><span style="font-family:Tahoma,sans-serif"><span style="color:black"><span style="font-weight:400"><span style="font-style:normal"><span style="text-decoration:none">No</span></span></span></span></span></span></td>
+			<td class="xl72" data-sheets-value="{&quot;1&quot;:2,&quot;2&quot;:&quot;Report shall include the new product's statistics.&quot;}" style="border:0.5pt solid #bfbfbf; background:white none repeat scroll 0% 0%; border-top:none; border-left:none; width:290pt; vertical-align:middle; white-space:normal; padding-top:1px; padding-right:1px; padding-left:1px" width="386"><span style="font-size:9pt"><span style="wrap-strategy:4"><span style="word-wrap:break-word"><span style="color:black"><span style="font-family:Tahoma,sans-serif"><span style="font-weight:400"><span style="font-style:normal"><span style="text-decoration:none">Report shall include the new product&#39;s statistics.</span></span></span></span></span></span></span></span></td>
+		</tr>
+	</tbody>
+</table>
+
+<p><br>
+<span style="font-size:12px"><span style="font-family:Tahoma,Geneva,sans-serif"><span style="color:#0000ff"><span style="background-color:#ffffff">To get the correct data of PP (Bet Count,&nbsp;Turnover number, ...ect..), data of&nbsp;PP&nbsp;</span></span><span style="background-color:#ffffff"><span style="color:#0000ff">should be retrieved from&nbsp;<strong>bettransRNG&nbsp;</strong>table.</span></span><br>
+<br>
+<strong><span style="color:#b22222"><a id="II" name="II"></a>II. Specific Requirement</span></strong></span></span></p>
+
+<ul>
+	<li><span style="font-size:12px"><span style="font-family:Tahoma,Geneva,sans-serif"><strong><span style="background-color:#ffffff"><a id="Summary Win Loss (2d)" name="Summary Win Loss (2d)"></a>1. Main Report &raquo; Summary Win Loss (2d)</span></strong></span></span><br>
+	&nbsp;
+	<ul>
+		<li><span style="font-size:12px"><span style="font-family:Tahoma,Geneva,sans-serif"><span style="background-color:#ffffff">​Report needs to show statistic figures&nbsp;of PP and its bettypes.</span></span></span></li>
+		<li><span style="font-size:12px"><span style="font-family:Tahoma,Geneva,sans-serif"><span style="background-color:#ffffff">Click to Expand button to view report by bet types detail. Don&#39;t support drill down icon for PP.</span><br>
+		<br>
+		<img alt="" src="../files/2018/03/180323162645_2d.png" style="height:635px; width:1200px"></span></span><br>
+		&nbsp;</li>
+	</ul>
+	</li>
+	<li><span style="font-size:12px"><span style="font-family:Tahoma,Geneva,sans-serif"><strong><span style="background-color:#ffffff"><a id="House Win Loss by Products" name="House Win Loss by Products"></a>2. Main Report &raquo; House Win Loss by Products</span></strong></span></span><br>
+	&nbsp;
+	<ul>
+		<li><span style="-webkit-text-stroke-width:0px; background-color:#ffffff; color:#333333; display:inline !important; float:none; font-family:tahoma,geneva,sans-serif; font-size:12px; font-style:normal; font-variant-caps:normal; font-variant-ligatures:normal; font-weight:400; letter-spacing:normal; orphans:2; text-align:left; text-decoration-color:initial; text-decoration-style:initial; text-indent:0px; text-transform:none; white-space:normal; widows:2; word-spacing:0px">Main Report:&nbsp;Report needs to show statistic figures of PP at Casino since PP is a RNG Casino product.</span><br>
+		<span style="font-size:12px"><span style="font-family:Tahoma,Geneva,sans-serif"><span style="background-color:#ffffff"><img alt="" src="../files/2018/03/180323162646_4f336aa3e9d239f23ae58e23827700f4.PNG" style="height:406px; width:1200px"></span></span></span><br>
+		&nbsp;</li>
+		<li><span style="font-size:12px"><span style="font-family:Tahoma,Geneva,sans-serif"><span style="background-color:#ffffff">Clicks to Casino to drilldown to list of 3rd products which belong to RNG Casino games.<br>
+		<img alt="" src="../files/2018/03/180323162646_45048dbdad22fc497227aaddd65b653a.PNG" style="height:353px; width:1162px"></span></span></span><br>
+		&nbsp;</li>
+		<li><span style="font-size:12px"><span style="font-family:Tahoma,Geneva,sans-serif"><span style="background-color:#ffffff">Clicks to PP to drill down to PP&#39;s bettypes.<br>
+		<img alt="" src="../files/2018/03/180323162645_7c566fdd2cc29b4c3f21f2ee813300f4.PNG" style="height:405px; width:1129px"></span></span></span><br>
+		&nbsp;</li>
+		<li><span style="font-size:12px"><span style="font-family:Tahoma,Geneva,sans-serif"><span style="background-color:#ffffff">Clicks to Site to view information&nbsp; by site of each&nbsp; bettype.<br>
+		<img alt="" src="../files/2018/03/180323162646_4bce2f84c06da18678dfc7e73193c5f8.PNG" style="height:220px; width:1052px"></span></span></span><br>
+		&nbsp;</li>
+	</ul>
+	</li>
+	<li><span style="font-size:12px"><span style="font-family:Tahoma,Geneva,sans-serif"><strong><span style="background-color:#ffffff"><a id="Tree Win Loss" name="Tree Win Loss"></a>3. Win Loss &raquo; Tree Win Loss</span></strong></span></span><br>
+	&nbsp;
+	<ul>
+		<li><span style="font-size:12px"><span style="font-family:Tahoma,Geneva,sans-serif"><span style="background-color:#ffffff">The &#39;Product&#39; dropdown list needs to show new product PP and its tooltip information.</span></span></span><br>
+		&nbsp;</li>
+		<li><span style="font-size:12px"><span style="font-family:Tahoma,Geneva,sans-serif"><span style="background-color:#ffffff">Report needs to include PP&#39;s statistic firgures.</span></span></span><br>
+		<br>
+		<img alt="" src="../files/2018/03/180323162702_4e668b60da24da1a560dff3de45369d9.png" style="height:422px; width:1200px"></li>
+	</ul>
+	</li>
+	<li><span style="font-size:12px"><span style="font-family:Tahoma,Geneva,sans-serif"><strong><span style="background-color:#ffffff"><a id="Company Win Loss" name="Company Win Loss"></a>4. Licensee &raquo; Company Win Loss</span></strong></span></span><br>
+	&nbsp;
+	<ul>
+		<li><span style="font-size:12px"><span style="font-family:Tahoma,Geneva,sans-serif"><span style="background-color:#ffffff">The &#39;Product&#39; dropdown list needs to show new product PP.</span></span></span><br>
+		&nbsp;</li>
+		<li><span style="font-size:12px"><span style="font-family:Tahoma,Geneva,sans-serif"><span style="background-color:#ffffff">Report needs to show PP&#39;s statistic firgure.</span></span></span><br>
+		<br>
+		<img alt="" src="../files/2018/03/180323162645_ae042407879a0f4d0610850a6b36c11c.png" style="height:254px; width:1195px"><br>
+		&nbsp;</li>
+	</ul>
+	</li>
+	<li><span style="font-size:12px"><span style="font-family:Tahoma,Geneva,sans-serif"><strong><span style="background-color:#ffffff"><a id="Bet Count" name="Bet Count"></a>5. Misc &raquo; Bet Count</span></strong></span></span><br>
+	&nbsp;
+	<ul>
+		<li><span style="font-size:12px"><span style="font-family:Tahoma,Geneva,sans-serif">The &#39;Product&#39; dropdown list needs to show new product&nbsp;PP and its bet types.</span></span><br>
+		&nbsp;</li>
+		<li><span style="font-size:12px"><span style="font-family:Tahoma,Geneva,sans-serif">Report needs to include PP&#39;s statistic figures.<br>
+		<br>
+		<img alt="" src="../files/2018/03/180323162645_0216c8f45b54c08e06d8b8f4c8e66798.png" style="height:460px; width:1200px"></span></span><br>
+		&nbsp;</li>
+	</ul>
+	</li>
+	<li><span style="font-size:12px"><span style="font-family:Tahoma,Geneva,sans-serif"><strong><span style="background-color:#ffffff"><a id="Total Credit Accounts Enable/Disable per Product" name="Total Credit Accounts Enable/Disable per Product"></a>6. Misc &raquo; Total Credit Accounts Enable/Disable per Product</span></strong></span></span><br>
+	&nbsp;
+	<ul>
+		<li><span style="font-size:12px"><span style="font-family:Tahoma,Geneva,sans-serif">The PP will use the same Enable/Disable status with product Macau Games. Since there, when user select Macau Games, the report will count the data off PP also.</span></span><br>
+		&nbsp;</li>
+		<li><span style="font-size:12px"><span style="font-family:Tahoma,Geneva,sans-serif">Report needs to include PP&#39;s statistic figures.</span></span><br>
+		<br>
+		<img alt="" src="../files/2019/03/190328024206_c01cb5932e9bde7300cd626e5effa8b8.png" style="width: 1047px; height: 607px;"><br>
+		&nbsp;</li>
+	</ul>
+	</li>
+	<li><span style="font-size:12px"><span style="font-family:Tahoma,Geneva,sans-serif"><strong><span style="background-color:#ffffff"><a id="SMA Turnover by Product" name="SMA Turnover by Product"></a>7. Misc &raquo; SMA Turnover by Product</span></strong></span></span><br>
+	&nbsp;
+	<ul>
+		<li><span style="font-size:12px"><span style="font-family:Tahoma,Geneva,sans-serif"><span style="background-color:#ffffff">The &#39;Product&#39; dropdown list needs to show new product PP and its tooltip information.</span></span></span><br>
+		&nbsp;</li>
+		<li><span style="font-size:12px"><span style="font-family:Tahoma,Geneva,sans-serif"><span style="background-color:#ffffff">Report needs to include&nbsp; PP&#39;s statistic firgure.</span></span></span><br>
+		<br>
+		<img alt="" src="../files/2018/03/180323162702_f6481e634b87c68c72492d9e221bdf5f.png" style="height:575px; width:1169px"><br>
+		&nbsp;</li>
+	</ul>
+	</li>
+	<li><span style="font-size:12px"><span style="font-family:Tahoma,Geneva,sans-serif"><strong><span style="background-color:#ffffff"><a id="Punter Analysis" name="Punter Analysis"></a>8. Fraud &amp; Risk &raquo; Punter Analysis</span></strong></span></span><br>
+	&nbsp;
+	<ul>
+		<li><span style="font-size:12px"><span style="font-family:Tahoma,Geneva,sans-serif"><span style="background-color:#ffffff">The &#39;Product&#39; dropdown list needs to show new product PP and its bet types.</span></span></span><br>
+		&nbsp;</li>
+		<li><span style="font-size:12px"><span style="font-family:Tahoma,Geneva,sans-serif"><span style="background-color:#ffffff">Report needs to show PP&#39;s statistic firgure.</span><br>
+		<br>
+		<img alt="" src="../files/2018/03/180323162646_070ce1409d040125795e8f538f1b255b.png" style="height:739px; width:1300px"></span></span><br>
+		&nbsp;</li>
+	</ul>
+	</li>
+	<li><span style="font-size:12px"><span style="font-family:Tahoma,Geneva,sans-serif"><strong><span style="background-color:#ffffff"><a id="Products Win Loss" name="Products Win Loss"></a>9. Auto-mail &raquo; Products Win Loss</span></strong></span></span><br>
+	&nbsp;
+	<ul>
+		<li><span style="font-size:12px"><span style="font-family:Tahoma,Geneva,sans-serif"><span style="background-color:#ffffff">Report needs to show PP&#39;s statistic figure in a separate line. Following product&#39;s order in Reset Winning report.<br>
+		<br>
+		<img alt="" src="../files/2018/03/180323162646_745bd8ad4055aca4f98fc13f200f0406.PNG" style="height:775px; width:1200px"></span></span></span><br>
+		<br>
+		&nbsp;</li>
+	</ul>
+	</li>
+	<li><span style="color:null"><span style="-webkit-text-stroke-width:0px; background-color:#ffffff; font-family:Tahoma,Geneva,sans-serif; font-size:12px; font-style:normal; font-variant-caps:normal; font-variant-ligatures:normal; font-weight:400; letter-spacing:normal; orphans:2; text-align:left; text-decoration-color:initial; text-decoration-style:initial; text-indent:0px; text-transform:none; white-space:normal; widows:2; word-spacing:0px"><strong><a id="FIN Management" name="FIN Management"></a>10. Automail &raquo; FIN Management</strong></span></span><br style="color: rgb(51, 51, 51); font-family: &quot;Lucida Grande&quot;, verdana, arial, helvetica, sans-serif; font-size: 12px; font-style: normal; font-variant-ligatures: normal; font-variant-caps: normal; font-weight: 400; letter-spacing: normal; orphans: 2; text-align: left; text-indent: 0px; text-transform: none; white-space: normal; widows: 2; word-spacing: 0px; -webkit-text-stroke-width: 0px; background-color: rgb(255, 255, 255); text-decoration-style: initial; text-decoration-color: initial;">
+	&nbsp;
+	<ul>
+		<li><span><span style="font-family:Tahoma,Geneva,sans-serif">Product sheet:<span>&nbsp;</span>Report need to shows PP product and its statistics at Casino group.</span></span><br>
+		&nbsp;</li>
+		<li><span><span style="font-family:Tahoma,Geneva,sans-serif">Remaining sheet (Country by Site, Country by IP, Deposit, Top 10 Deposit, Credit SMA):&nbsp;Report needs&nbsp;</span></span><span style="font-family:Tahoma,Geneva,sans-serif">to include PP product&nbsp;when calculating statistics</span><span><span style="font-family:Tahoma,Geneva,sans-serif">.<br>
+		<br>
+		<img alt="" src="../files/2018/03/180323162645_FIN.PNG" style="height:803px; width:1200px"></span></span></li>
+	</ul>
+	</li>
+</ul>
+</div>
+            <div class="attachments">
+                            <p>
+    <a class="icon icon-attachment" href="../files/2013/07/130718141030_b5a36ff6f9401f9eeb111aa8de6f7214.png">Image 2013-07-18 14 04 19.png</a>
+    <span class="author">John Ngo, 2013-07-18</span>
+</p>
+<p>
+    <a class="icon icon-attachment" href="../files/2018/03/180323162645_2d.png">2d.png</a>
+    <span class="author">Sarah Nguyen, 2018-03-23</span>
+</p>
+<p>
+    <a class="icon icon-attachment" href="../files/2018/03/180323162645_0216c8f45b54c08e06d8b8f4c8e66798.png">Bet Count.png</a>
+    <span class="author">Sarah Nguyen, 2018-03-23</span>
+</p>
+<p>
+    <a class="icon icon-attachment" href="../files/2018/03/180323162645_ae042407879a0f4d0610850a6b36c11c.png">Company WL.png</a>
+    <span class="author">Sarah Nguyen, 2018-03-23</span>
+</p>
+<p>
+    <a class="icon icon-attachment" href="../files/2018/03/180323162645_FIN.PNG">FIN.PNG</a>
+    <span class="author">Sarah Nguyen, 2018-03-23</span>
+</p>
+<p>
+    <a class="icon icon-attachment" href="../files/2018/03/180323162645_7c566fdd2cc29b4c3f21f2ee813300f4.PNG">House WL by Product -Bettype.PNG</a>
+    <span class="author">Sarah Nguyen, 2018-03-23</span>
+</p>
+<p>
+    <a class="icon icon-attachment" href="../files/2018/03/180323162646_4f336aa3e9d239f23ae58e23827700f4.PNG">House WL by Product -Casino.PNG</a>
+    <span class="author">Sarah Nguyen, 2018-03-23</span>
+</p>
+<p>
+    <a class="icon icon-attachment" href="../files/2018/03/180323162646_45048dbdad22fc497227aaddd65b653a.PNG">House WL by Product -Product.PNG</a>
+    <span class="author">Sarah Nguyen, 2018-03-23</span>
+</p>
+<p>
+    <a class="icon icon-attachment" href="../files/2018/03/180323162646_4bce2f84c06da18678dfc7e73193c5f8.PNG">House WL by Product -Site.PNG</a>
+    <span class="author">Sarah Nguyen, 2018-03-23</span>
+</p>
+<p>
+    <a class="icon icon-attachment" href="../files/2018/03/180323162646_745bd8ad4055aca4f98fc13f200f0406.PNG">Products WL.PNG</a>
+    <span class="author">Sarah Nguyen, 2018-03-23</span>
+</p>
+<p>
+    <a class="icon icon-attachment" href="../files/2018/03/180323162646_070ce1409d040125795e8f538f1b255b.png">Punter Analysis.png</a>
+    <span class="author">Sarah Nguyen, 2018-03-23</span>
+</p>
+<p>
+    <a class="icon icon-attachment" href="../files/2018/03/180323162702_c01cb5932e9bde7300cd626e5effa8b8.png">Total Credit Account.png</a>
+    <span class="author">Sarah Nguyen, 2018-03-23</span>
+</p>
+<p>
+    <a class="icon icon-attachment" href="../files/2018/03/180323162702_f6481e634b87c68c72492d9e221bdf5f.png">SMA Turnover by Products.png</a>
+    <span class="author">Sarah Nguyen, 2018-03-23</span>
+</p>
+<p>
+    <a class="icon icon-attachment" href="../files/2018/03/180323162702_4e668b60da24da1a560dff3de45369d9.png">Tree Win Loss.png</a>
+    <span class="author">Sarah Nguyen, 2018-03-23</span>
+</p>
+<p>
+    <a class="icon icon-attachment" href="../files/2019/03/190328024206_c01cb5932e9bde7300cd626e5effa8b8.png">Total Credit Account.png</a>
+    <span class="author">Sarah Nguyen, 2019-03-28</span>
+</p>
+
+                        </div>
+
+
+
+            <div id="wiki_add_attachment">
+              <p><a onclick="$(&#39;#add_attachment_form&#39;).show(); return false;" id="attach_files_link"
+                  href="https://nexdev.net/projects/nap-accounting-report/wiki/House_Win_Loss_by_Products">New file</a>
+              </p>
+              <form id="add_attachment_form" style="display:none;" enctype="multipart/form-data"
+                action="https://nexdev.net/projects/nap-accounting-report/wiki/House_Win_Loss_by_Products/add_attachment"
+                accept-charset="UTF-8" method="post"><input name="utf8" type="hidden" value="✓"><input type="hidden"
+                  name="authenticity_token"
+                  value="6VGqJ1DwTdNlPFfWjbVHp3cM8z2L3QlWaqr+CAtMGHlPI9swJCBiWra6pk19aSlTqL+fGuMHLTiFFubgsCN0ZQ==">
+                <div class="box">
+                  <p><span id="attachments_fields">
+                    </span>
+                    <span class="add_attachment">
+                      <input type="file" name="attachments[dummy][file]" class="file_selector" multiple="multiple"
+                        onchange="addInputFiles(this);" data-max-file-size="15728640"
+                        data-max-file-size-message="This file cannot be uploaded because it exceeds the maximum allowed file size (15 MB)"
+                        data-max-concurrent-uploads="2" data-upload-path="/uploads.js"
+                        data-description-placeholder="Optional description">
+                      (Maximum size: 15 MB)
+                    </span><span id="cbp_images_form">
+                      <span id="cbp_image_fields"></span>
+                      <span class="add_attachment"><a
+                          href="https://nexdev.net/projects/nap-accounting-report/wiki/House_Win_Loss_by_Products#"
+                          onclick="cbImagePaste.showPasteDialog(); return false;; return false;"
+                          class="add_attachment">Add picture from clipboard</a>
+                        (Maximum size: 15 MB)</span>
+                    </span>
+
+                  </p>
+                </div>
+                <input type="submit" name="commit" value="Add">
+                <a onclick="$(&#39;#add_attachment_form&#39;).hide(); return false;"
+                  href="https://nexdev.net/projects/nap-accounting-report/wiki/House_Win_Loss_by_Products">Cancel</a>
+              </form>
+            </div>
+
+            <p class="other-formats">Also available in: <span><a class="pdf" rel="nofollow"
+                  href="https://nexdev.net/projects/nap-accounting-report/wiki/House_Win_Loss_by_Products.pdf">PDF</a></span>
+              <span><a class="html" rel="nofollow"
+                  href="https://nexdev.net/projects/nap-accounting-report/wiki/House_Win_Loss_by_Products.html">HTML</a></span>
+              <span><a class="txt" rel="nofollow"
+                  href="https://nexdev.net/projects/nap-accounting-report/wiki/House_Win_Loss_by_Products.txt">TXT</a></span>
+            </p>
+
+
+            <div id="sidebarHandler">
+              <div id="hideSidebarButton" onclick="hideSideBar()"></div>
+            </div>
+
+            <div style="clear:both;"></div>
+          </div>
+        </div>
+      </div>
+
+      <div id="ajax-indicator" style="display:none;"><span>Loading...</span></div>
+      <div id="ajax-modal" style="display:none;"></div>
+
+      <div id="footer">
+        <div class="bgl">
+          <div class="bgr">
+            Powered by <a href="https://www.redmine.org/">Redmine</a> © 2006-2017 Jean-Philippe Lang
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div style="display: none" id="custom_queries">
+    <h3>My custom queries</h3>
+    <ul class="queries">
+      <li><a class="query" href="https://nexdev.net/issues?query_id=193">My Features</a></li>
+      <li><a class="query" href="https://nexdev.net/issues?query_id=1364">Wabi Sabi Query</a></li>
+    </ul>
+    <h3>Custom queries</h3>
+    <ul class="queries">
+      <li><a class="query" href="https://nexdev.net/issues?query_id=742">All hotfixes_LastMonth</a></li>
+      <li><a class="query" href="https://nexdev.net/issues?query_id=138">All Projects - Deployment Tickets</a></li>
+      <li><a class="query" href="https://nexdev.net/issues?query_id=777">Alpha, NAP, ExtNAP: Closed Features &amp;
+          Hotfixes last week</a></li>
+      <li><a class="query" href="https://nexdev.net/issues?query_id=774">Alpha, NAP, ExtNAP: Open Features &amp; Hotfix
+          - Other PMs</a></li>
+      <li><a class="query" href="https://nexdev.net/issues?query_id=1501">Alpha, NAP, ExtNAP: Release in the next 30
+          days</a></li>
+      <li><a class="query" href="https://nexdev.net/issues?query_id=776">Alpha, NAP, ExtNAP: Release Plan in a month</a>
+      </li>
+      <li><a class="query" href="https://nexdev.net/issues?query_id=1833">Audit: Orphaned Trackers</a></li>
+      <li><a class="query" href="https://nexdev.net/issues?query_id=1613">Ben Deploying Schedule</a></li>
+      <li><a class="query" href="https://nexdev.net/issues?query_id=1854">BU Assignment</a></li>
+      <li><a class="query" href="https://nexdev.net/issues?query_id=809">Bug, Hotfix are Wont Fix or Fixed Later</a>
+      </li>
+      <li><a class="query" href="https://nexdev.net/issues?query_id=822">Business Request - Last 30 Days</a></li>
+      <li><a class="query" href="https://nexdev.net/issues?query_id=824">Business Request: Open Features</a></li>
+      <li><a class="query" href="https://nexdev.net/issues?query_id=1614">Candy - Deploying Schedule</a></li>
+      <li><a class="query" href="https://nexdev.net/issues?query_id=1498">Candy's Reports</a></li>
+      <li><a class="query" href="https://nexdev.net/issues?query_id=817">CSD Request - Last 30 days Report</a></li>
+      <li><a class="query" href="https://nexdev.net/issues?query_id=803">CSD Request - Open Issues</a></li>
+      <li><a class="query" href="https://nexdev.net/issues?query_id=858">Design Team - Open Tasks</a></li>
+      <li><a class="query" href="https://nexdev.net/issues?query_id=44">Group By Projects</a></li>
+      <li><a class="query" href="https://nexdev.net/issues?query_id=631">Hotfix - Updated Last Week</a></li>
+      <li><a class="query" href="https://nexdev.net/issues?query_id=812">Hotfix for Alpha, NAP, ExtNAP</a></li>
+      <li><a class="query" href="https://nexdev.net/issues?query_id=732">Incidents_LastMonth</a></li>
+      <li><a class="query" href="https://nexdev.net/issues?query_id=863">Iris Team - Open Tasks</a></li>
+      <li><a class="query" href="https://nexdev.net/issues?query_id=1679">Julien - Upcoming Release</a></li>
+      <li><a class="query" href="https://nexdev.net/issues?query_id=1391">Monthly - Feature/Hotfix/Support - Data
+          Epic</a></li>
+      <li><a class="query" href="https://nexdev.net/issues?query_id=902">NSD - Open Features</a></li>
+      <li><a class="query" href="https://nexdev.net/issues?query_id=859">Olympus Team - Open Tasks</a></li>
+      <li><a class="query" href="https://nexdev.net/issues?query_id=804">OPS Request - Open Issues</a></li>
+      <li><a class="query" href="https://nexdev.net/issues?query_id=1853">Orphaned Trackers</a></li>
+      <li><a class="query" href="https://nexdev.net/issues?query_id=1738">Pioneers - Task Management by Assignee</a>
+      </li>
+      <li><a class="query" href="https://nexdev.net/issues?query_id=1739">Pioneers Task Management by Project</a></li>
+      <li><a class="query" href="https://nexdev.net/issues?query_id=1845">Pioneers – BU Assignment Review</a></li>
+      <li><a class="query" href="https://nexdev.net/issues?query_id=1021">PMO - Open Features without Release Date</a>
+      </li>
+      <li><a class="query" href="https://nexdev.net/issues?query_id=802">Request list - Group by Department (CSD, OPS,
+          Finance, etc.)</a></li>
+      <li><a class="query" href="https://nexdev.net/issues?query_id=1865">Sprint Meeting</a></li>
+      <li><a class="query" href="https://nexdev.net/issues?query_id=1360">Task Management</a></li>
+      <li><a class="query" href="https://nexdev.net/issues?query_id=1798">Weekly Report</a></li>
+    </ul>
+
+  </div>
+
+  <link rel="stylesheet" media="all" href="../assets/dropit.css">
+  <script src="../assets/dropit.js"></script>
+  <script src="../assets/jquery.cookie.js"></script>
+  <script src="../assets/top_menu.js"></script>
+  <script>
+    var relative_url_root = '';
+  </script>
+
+  <div style="display: none" id="spent_time_queries">
+
+
+    <a
+      href="https://nexdev.net/time_entries?utf8=%E2%9C%93&amp;f[]=spent_on&amp;op[spent_on]=%3Et-&amp;v[spent_on][]=14&amp;f[]=&amp;c[]=project&amp;c[]=spent_on&amp;c[]=user&amp;c[]=activity&amp;c[]=issue&amp;c[]=comments&amp;c[]=hours&amp;query[group_by]=project&amp;v[query]=last%202%20weeks%20spent%20time%20group%20by%20project">
+      Last 2 weeks spent time group by project
+    </a>
+    <a
+      href="https://nexdev.net/time_entries?utf8=%E2%9C%93&amp;f[]=spent_on&amp;op[spent_on]=w&amp;f[]=user_id&amp;op[user_id]==&amp;v[user_id][]=me&amp;f[]=&amp;c[]=project&amp;c[]=spent_on&amp;c[]=user&amp;c[]=activity&amp;c[]=issue&amp;c[]=comments&amp;c[]=hours&amp;query[group_by]=user&amp;v[query]=Candy%20Spenttime">
+      Your spent time this week
+    </a>
+    <a
+      href="https://nexdev.net/time_entries?f[]=spent_on&amp;op[spent_on]=m&amp;f[]=user_id&amp;op[user_id]==&amp;v[user_id][]=me&amp;f[]=&amp;c[]=project&amp;c[]=spent_on&amp;c[]=user&amp;c[]=activity&amp;c[]=issue&amp;c[]=comments&amp;c[]=hours&amp;query[group_by]=spent_on&amp;v[query]=Your%20spent%20time%20this%20month">
+      Your spent time this month
+    </a>
+    <a
+      href="https://nexdev.net/time_entries?f[]=spent_on&amp;op[spent_on]=lm&amp;f[]=user_id&amp;op[user_id]==&amp;v[user_id][]=me&amp;f[]=&amp;c[]=project&amp;c[]=spent_on&amp;c[]=user&amp;c[]=activity&amp;c[]=issue&amp;c[]=comments&amp;c[]=hours&amp;query[group_by]=spent_on&amp;v[query]=Your%20spent%20time%20last%20month">
+      Your spent time last month
+    </a>
+    <a
+      href="https://nexdev.net/time_entries/report?criteria[]=user&amp;f[]=spent_on&amp;op[spent_on]=lm&amp;f[]=user_id&amp;op[user_id]=*&amp;f[]=&amp;c[]=project&amp;c[]=spent_on&amp;c[]=user&amp;c[]=activity&amp;c[]=issue&amp;c[]=comments&amp;c[]=hours&amp;query[group_by]=&amp;columns=day&amp;criteria[]=&amp;v[query]=Spent%20Time%20of%20All">
+      Spent Time of All
+    </a>
+
+
+  </div>
+
+  <link rel="stylesheet" media="all" href="../assets/dropit(1).css">
+  <script src="../assets/dropit(1).js"></script>
+  <script src="../assets/save_spent_time_queries.js"></script>
+  <script>
+    //<![CDATA[
+    setSelect2Filter('issue_tags', { "url": "https://nexdev.net/auto_completes/redmine_tags" });
+    //]]>
+  </script>
+
+
+
+  <!-- input field span inspired by redmine/app/views/attachments/_form.html.erb -->
+
+
+  <!-- clipboard paste dialog -->
+  <div id="cbp_paste_dlg" title="Add picture from clipboard" style="display:none">
+    <script type="text/javascript">
+      // translated labels go here (inside namespace)
+      (function (cbImagePaste, $, undefined) {
+        cbImagePaste.cbp_txt_crop_box = "crop box:  x={1}  y={2}  width={3}  height={4}";
+        cbImagePaste.cbp_txt_print = "Use PrintScreen key and then Ctrl+V.";
+        cbImagePaste.cbp_txt_select = "Use mouse to select specific part of the image.";
+        cbImagePaste.cbp_txt_deselect = "Click outside selection to deselect.";
+        cbImagePaste.cbp_txt_empty_cb = "The clipboard is empty. Try PrintScreen key again.";
+        cbImagePaste.cbp_txt_no_image_cb = "No image found in the clipboard. Try PrintScreen key again.";
+        cbImagePaste.cbp_txt_no_image_pst = "No image has been pasted yet. Insert some first.";
+        cbImagePaste.cbp_txt_too_many_files = "Cannot add another attachment. Number of file attachments allowed for one update is limited to 10.";
+        cbImagePaste.cbp_txt_wrong_browser = "Your current browser cannot paste pictures. Please use Mozilla Firefox ver. >= 5, Google Chrome ver. >= 13 or Internet Explorer ver. >= 11.";
+        cbImagePaste.cbp_txt_btn_ok = "Ok";
+        cbImagePaste.cbp_txt_btn_cancel = "Cancel";
+        cbImagePaste.cbp_txt_too_big_image = "This file cannot be uploaded because it exceeds the maximum allowed file size (15 MB)";
+        cbImagePaste.cbp_max_attach_size = 15728640;
+        cbImagePaste.cbp_max_attachments = 10;
+        cbImagePaste.cbp_min_chrome_ver = 535;
+        cbImagePaste.cbp_min_firefox_ver = 5;
+        cbImagePaste.cbp_min_ie_ver = 11;
+        cbImagePaste.cbp_act_update_id = 244;
+      }(window.cbImagePaste = window.cbImagePaste || {}, j$cbp));
+    </script>
+
+    <div id="cbp_header_box">
+      <!-- canvas id="cbp_thumbnail" width="60" height="60"></canvas -->
+      <div id="cbp_instructions">&nbsp;</div>
+    </div>
+    <div id="cbp_panel_box">
+      <!-- place for pasted image editor -->
+    </div>
+  </div>
+
+  <!-- dialog to copy image link for wiki -->
+  <div id="cbp_link_dlg" title="Copy image and thumbnail link" style="display:none">
+    <input type="text" id="cbp_image_link" readonly="">
+    <p></p>
+    <input type="text" id="cbp_thumbnail_link" readonly="">
+  </div>
+
+  <script type="text/javascript">
+    if (field_formats === undefined) {
+      var field_formats = ['people']
+      var contact_filter_urls = { 'people': "/people/new/autocomplete_for_manager" };
+    } else {
+      field_formats.push('people');
+      contact_filter_urls['people'] = "/people/new/autocomplete_for_manager";
+    }
+  </script>
+
+
+
+
+</body>
+
+</html>

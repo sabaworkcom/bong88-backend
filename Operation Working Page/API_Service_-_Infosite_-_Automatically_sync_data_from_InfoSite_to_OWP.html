@@ -1,0 +1,1192 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <title>API_Service_-_Infosite_-_Automatically_sync_data_from_InfoSite_to_OWP</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+  <meta name="description" content="Redmine">
+  <meta name="keywords" content="issue,bug,tracker">
+  <meta name="csrf-param" content="authenticity_token">
+  <meta name="csrf-token"
+    content="6VGqJ1DwTdNlPFfWjbVHp3cM8z2L3QlWaqr+CAtMGHlPI9swJCBiWra6pk19aSlTqL+fGuMHLTiFFubgsCN0ZQ==">
+  <link rel="shortcut icon" href="https://nexdev.net/favicon.ico">
+  <link rel="stylesheet" media="all" href="../assets/jquery-ui-1.11.0.css">
+  <link rel="stylesheet" media="all" href="../assets/application.css">
+  <link rel="stylesheet" media="all" href="../assets/responsive.css">
+
+  <script src="../assets/jquery-1.11.1-ui-1.11.0-ujs-3.1.4.js"></script>
+  <script src="../assets/application.js"></script>
+  <script src="../assets/responsive.js"></script>
+  <script>
+    //<![CDATA[
+    $(window).load(function () { warnLeavingUnsaved('The current page contains unsaved text that will be lost if you leave this page.'); });
+    //]]>
+  </script>
+  <script src="../assets/theme.js"></script>
+
+  <link rel="stylesheet" media="screen" href="../assets/hint.css">
+  <link rel="stylesheet" media="screen" href="../assets/a_common_styles.css">
+  <link rel="stylesheet" media="screen" href="../assets/rmp_settings.css">
+  <script src="../assets/utils.js"></script>
+
+
+
+
+
+
+  <script src="../assets/select2.js"></script>
+  <link rel="stylesheet" media="screen" href="../assets/select2.css">
+  <script src="../assets/a_common_libs.js"></script>
+  <script src="../assets/select2_extentions.js"></script>
+
+
+
+
+
+
+  <script type="text/javascript">
+    RMPlus.Utils = (function (my) {
+      var my = my || {};
+
+      my.combobox_placeholder = 'Please, enter or select data';
+      my.combobox_404 = '404 error, URL not found';
+      my.combobox_error = 'Server error, please try again later';
+      my.relative_url_root = '';
+      my.redmine_version = '3.3.3.stable';
+      my.mobile = false
+
+      my.locale = {
+        clearButton: 'Clear',
+        closeButton: 'Close',
+        monthNames: ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"],
+        quarterNames: ["I qr.", "II qr.", "III qr.", "IV qr."]
+      };
+
+      return my;
+    })(RMPlus.Utils || {});
+  </script>
+
+
+
+
+  <script src="../assets/layout_enhance.js"></script>
+  <link rel="stylesheet" media="screen" href="../assets/layout_enhance.css">
+  <link rel="stylesheet" media="screen" href="../assets/redmine_agile.css">
+  <link rel="stylesheet" media="screen" href="../assets/redmine_dmsf.css">
+  <link rel="stylesheet" media="screen" href="../assets/select2.min.css">
+  <script src="../assets/select2.min.js"></script>
+  <script src="../assets/redmine_dmsf.js"></script>
+  <script src="../assets/attachments_dmsf.js"></script>
+  <link rel="stylesheet" media="screen" href="../assets/vs.css">
+  <link rel="stylesheet" media="screen" href="../assets/fixes.css">
+  <script src="../assets/highlight.pack.min.js"></script>
+  <script src="../assets/loader.js"></script>
+  <script src="../assets/issue-history-tabs.js"></script>
+  <link rel="stylesheet" media="screen" href="../assets/issue_templates.css">
+  <link rel="stylesheet" media="screen" href="../assets/questions.css">
+  <link rel="stylesheet" media="screen" href="../assets/spent_time_query.css">
+  <script src="../assets/slides.js"></script>
+  <link rel="stylesheet" media="screen" href="../assets/style.css">
+  <link rel="stylesheet" media="all" href="../assets/sidebar_hide.css">
+  <script src="../assets/sidebar_hide.js"></script>
+  <link rel="stylesheet" media="all" href="../assets/jquery.Jcrop-0.9.12.min.css">
+  <link rel="stylesheet" media="all" href="../assets/clipboard_image_paste.css">
+  <script src="../assets/jcrop-0.9.12-p1.min.js"></script>
+  <script src="../assets/clipboard_image_paste.js"></script>
+  <script type="text/javascript">
+    var j$cbp = $;
+  </script>
+  <script src="../assets/checklists.js"></script>
+  <link rel="stylesheet" media="screen" href="../assets/checklists.css">
+  <link rel="stylesheet" media="screen" href="../assets/redmine_people.css">
+  <script src="../assets/people_select2.js"></script>
+  <!-- page specific tags -->
+  <script src="../assets/attachments.js"></script>
+  <link rel="stylesheet" media="screen" href="../assets/redmine_tags.css">
+  <script src="../assets/redmine_tags.js"></script>
+  <script src="../assets/select2(1).js"></script>
+  <link rel="stylesheet" media="screen" href="../assets/select2(1).css">
+  <script src="../assets/select2_helpers.js"></script>
+</head>
+
+<body class="theme-A1 project-nap-accounting-report controller-wiki action-show">
+
+  <div id="wrapper">
+
+    <div class="flyout-menu js-flyout-menu">
+
+
+      <div class="flyout-menu__search">
+        <form action="https://nexdev.net/projects/nap-accounting-report/search" accept-charset="UTF-8" method="get">
+          <input name="utf8" type="hidden" value="✓">
+          <input type="hidden" name="wiki_pages" value="1">
+          <label class="search-magnifier search-magnifier--flyout" for="flyout-search">⚲</label>
+          <input type="text" name="q" id="flyout-search" class="small js-search-input" placeholder="Search">
+        </form>
+      </div>
+
+      <div class="flyout-menu__avatar ">
+        <a href="https://nexdev.net/users/17"><img default="default" rating="PG" alt="" title="" class="gravatar"
+            ssl="false" width="80" height="80" src="../assets/ronny.nguyen.jpg"></a>
+        <a href="https://nexdev.net/people/17">ronny.nguyen</a>
+      </div>
+
+      <h3>Project</h3>
+      <span class="js-project-menu"></span>
+
+      <h3>General</h3>
+      <span class="js-general-menu"></span>
+
+      <span class="js-sidebar flyout-menu__sidebar"></span>
+
+      <h3>Profile</h3>
+      <span class="js-profile-menu"></span>
+
+    </div>
+
+    <div id="wrapper2">
+      <div id="wrapper3">
+        <div id="top-menu" style="visibility: visible;">
+          <div id="account">
+            <ul class="dropit">
+              <li><a class="my-account" href="https://nexdev.net/my/account">My account</a></li>
+              <li><a class="logout" rel="nofollow" data-method="post" href="https://nexdev.net/logout">Sign out</a></li>
+            </ul>
+          </div>
+          <div id="loggedas"><img id="toggle_img" src="../assets/navigation-up.png"
+              style="     position: absolute;     z-index: 99999;     right: 310px;     top: -3px;     width: 30px;     cursor: pointer 	">Logged
+            in as <a href="https://nexdev.net/people/17">ronny.nguyen</a></div>
+          <ul class="dropit">
+            <li><a class="home" href="https://nexdev.net/welcome">Home</a></li>
+            <li><a class="my-page" href="https://nexdev.net/my/page">My page</a></li>
+            <li><a class="projects" href="https://nexdev.net/projects">Projects</a></li>
+            <li class="dropit-trigger"><a class="custom-queries-menu"
+                href="https://nexdev.net/projects/nap-accounting-report/wiki/House_Win_Loss_by_Products#">Custom queries
+                ▽</a>
+              <ul class="queries dropit-submenu dropit" style="display: none;">
+                <li><a class="query" href="https://nexdev.net/issues?query_id=742">All hotfixes_LastMonth</a></li>
+                <li><a class="query" href="https://nexdev.net/issues?query_id=138">All Projects - Deployment Tickets</a>
+                </li>
+                <li><a class="query" href="https://nexdev.net/issues?query_id=777">Alpha, NAP, ExtNAP: Closed Features
+                    &amp; Hotfixes last week</a></li>
+                <li><a class="query" href="https://nexdev.net/issues?query_id=774">Alpha, NAP, ExtNAP: Open Features
+                    &amp; Hotfix - Other PMs</a></li>
+                <li><a class="query" href="https://nexdev.net/issues?query_id=1501">Alpha, NAP, ExtNAP: Release in the
+                    next 30 days</a></li>
+                <li><a class="query" href="https://nexdev.net/issues?query_id=776">Alpha, NAP, ExtNAP: Release Plan in a
+                    month</a></li>
+                <li><a class="query" href="https://nexdev.net/issues?query_id=1833">Audit: Orphaned Trackers</a></li>
+                <li><a class="query" href="https://nexdev.net/issues?query_id=1613">Ben Deploying Schedule</a></li>
+                <li><a class="query" href="https://nexdev.net/issues?query_id=1854">BU Assignment</a></li>
+                <li><a class="query" href="https://nexdev.net/issues?query_id=809">Bug, Hotfix are Wont Fix or Fixed
+                    Later</a></li>
+                <li><a class="query" href="https://nexdev.net/issues?query_id=822">Business Request - Last 30 Days</a>
+                </li>
+                <li><a class="query" href="https://nexdev.net/issues?query_id=824">Business Request: Open Features</a>
+                </li>
+                <li><a class="query" href="https://nexdev.net/issues?query_id=1614">Candy - Deploying Schedule</a></li>
+                <li><a class="query" href="https://nexdev.net/issues?query_id=1498">Candy's Reports</a></li>
+                <li><a class="query" href="https://nexdev.net/issues?query_id=817">CSD Request - Last 30 days Report</a>
+                </li>
+                <li><a class="query" href="https://nexdev.net/issues?query_id=803">CSD Request - Open Issues</a></li>
+                <li><a class="query" href="https://nexdev.net/issues?query_id=858">Design Team - Open Tasks</a></li>
+                <li><a class="query" href="https://nexdev.net/issues?query_id=44">Group By Projects</a></li>
+                <li><a class="query" href="https://nexdev.net/issues?query_id=631">Hotfix - Updated Last Week</a></li>
+                <li><a class="query" href="https://nexdev.net/issues?query_id=812">Hotfix for Alpha, NAP, ExtNAP</a>
+                </li>
+                <li><a class="query" href="https://nexdev.net/issues?query_id=732">Incidents_LastMonth</a></li>
+                <li><a class="query" href="https://nexdev.net/issues?query_id=863">Iris Team - Open Tasks</a></li>
+                <li><a class="query" href="https://nexdev.net/issues?query_id=1679">Julien - Upcoming Release</a></li>
+                <li><a class="query" href="https://nexdev.net/issues?query_id=1391">Monthly - Feature/Hotfix/Support -
+                    Data Epic</a></li>
+                <li><a class="query" href="https://nexdev.net/issues?query_id=902">NSD - Open Features</a></li>
+                <li><a class="query" href="https://nexdev.net/issues?query_id=859">Olympus Team - Open Tasks</a></li>
+                <li><a class="query" href="https://nexdev.net/issues?query_id=804">OPS Request - Open Issues</a></li>
+                <li><a class="query" href="https://nexdev.net/issues?query_id=1853">Orphaned Trackers</a></li>
+                <li><a class="query" href="https://nexdev.net/issues?query_id=1738">Pioneers - Task Management by
+                    Assignee</a></li>
+                <li><a class="query" href="https://nexdev.net/issues?query_id=1739">Pioneers Task Management by
+                    Project</a></li>
+                <li><a class="query" href="https://nexdev.net/issues?query_id=1845">Pioneers – BU Assignment Review</a>
+                </li>
+                <li><a class="query" href="https://nexdev.net/issues?query_id=1021">PMO - Open Features without Release
+                    Date</a></li>
+                <li><a class="query" href="https://nexdev.net/issues?query_id=802">Request list - Group by Department
+                    (CSD, OPS, Finance, etc.)</a></li>
+                <li><a class="query" href="https://nexdev.net/issues?query_id=1865">Sprint Meeting</a></li>
+                <li><a class="query" href="https://nexdev.net/issues?query_id=1360">Task Management</a></li>
+                <li><a class="query" href="https://nexdev.net/issues?query_id=1798">Weekly Report</a></li>
+              </ul>
+            </li>
+            <li class="dropit-trigger"><a class="my-queries-menu"
+                href="https://nexdev.net/projects/nap-accounting-report/wiki/House_Win_Loss_by_Products#">My queries
+                ▽</a>
+              <ul class="queries dropit-submenu dropit" style="display: none;">
+                <li><a class="query" href="https://nexdev.net/issues?query_id=193">My Features</a></li>
+                <li><a class="query" href="https://nexdev.net/issues?query_id=1364">Wabi Sabi Query</a></li>
+              </ul>
+            </li>
+            <li><a class="people" href="https://nexdev.net/people">People</a></li>
+            <li class="dropit-trigger"><a class="spent-time-query"
+                href="https://nexdev.net/projects/House_Win_Loss_by_Products/spent_time_query">Spent time queries ▽</a>
+              <ul class="dropit-submenu dropit" style="display: none;">
+                <li><a
+                    href="https://nexdev.net/time_entries?utf8=%E2%9C%93&amp;f[]=spent_on&amp;op[spent_on]=%3Et-&amp;v[spent_on][]=14&amp;f[]=&amp;c[]=project&amp;c[]=spent_on&amp;c[]=user&amp;c[]=activity&amp;c[]=issue&amp;c[]=comments&amp;c[]=hours&amp;query[group_by]=project&amp;v[query]=last%202%20weeks%20spent%20time%20group%20by%20project">
+                    Last 2 weeks spent time group by project
+                  </a></li>
+                <li><a
+                    href="https://nexdev.net/time_entries?utf8=%E2%9C%93&amp;f[]=spent_on&amp;op[spent_on]=w&amp;f[]=user_id&amp;op[user_id]==&amp;v[user_id][]=me&amp;f[]=&amp;c[]=project&amp;c[]=spent_on&amp;c[]=user&amp;c[]=activity&amp;c[]=issue&amp;c[]=comments&amp;c[]=hours&amp;query[group_by]=user&amp;v[query]=Candy%20Spenttime">
+                    Your spent time this week
+                  </a></li>
+                <li><a
+                    href="https://nexdev.net/time_entries?f[]=spent_on&amp;op[spent_on]=m&amp;f[]=user_id&amp;op[user_id]==&amp;v[user_id][]=me&amp;f[]=&amp;c[]=project&amp;c[]=spent_on&amp;c[]=user&amp;c[]=activity&amp;c[]=issue&amp;c[]=comments&amp;c[]=hours&amp;query[group_by]=spent_on&amp;v[query]=Your%20spent%20time%20this%20month">
+                    Your spent time this month
+                  </a></li>
+                <li><a
+                    href="https://nexdev.net/time_entries?f[]=spent_on&amp;op[spent_on]=lm&amp;f[]=user_id&amp;op[user_id]==&amp;v[user_id][]=me&amp;f[]=&amp;c[]=project&amp;c[]=spent_on&amp;c[]=user&amp;c[]=activity&amp;c[]=issue&amp;c[]=comments&amp;c[]=hours&amp;query[group_by]=spent_on&amp;v[query]=Your%20spent%20time%20last%20month">
+                    Your spent time last month
+                  </a></li>
+                <li><a
+                    href="https://nexdev.net/time_entries/report?criteria[]=user&amp;f[]=spent_on&amp;op[spent_on]=lm&amp;f[]=user_id&amp;op[user_id]=*&amp;f[]=&amp;c[]=project&amp;c[]=spent_on&amp;c[]=user&amp;c[]=activity&amp;c[]=issue&amp;c[]=comments&amp;c[]=hours&amp;query[group_by]=&amp;columns=day&amp;criteria[]=&amp;v[query]=Spent%20Time%20of%20All">
+                    Spent Time of All
+                  </a></li>
+              </ul>
+            </li>
+            <li><a class="WorkLoad" href="https://nexdev.net/work_load/show">Workload</a></li>
+            <li><a class="questions" href="https://nexdev.net/questions">Help &amp; Support</a></li>
+          </ul>
+        </div>
+
+        <div id="header">
+
+          <a href="https://nexdev.net/projects/nap-accounting-report/wiki/House_Win_Loss_by_Products#"
+            class="mobile-toggle-button js-flyout-menu-toggle-button"></a>
+
+          <div id="main-menu" class="tabs">
+            <ul>
+              <li><a class="overview" href="https://nexdev.net/projects/nap-accounting-report">Overview</a></li>
+              <li><a class="activity" href="https://nexdev.net/projects/nap-accounting-report/activity">Activity</a>
+              </li>
+              <li><a class="s2b-lists"
+                  href="https://nexdev.net/lists/index?project_id=nap-accounting-report">Taskboard</a></li>
+              <li><a class="roadmap" href="https://nexdev.net/projects/nap-accounting-report/roadmap">Roadmap</a></li>
+              <li><a class="issues" href="https://nexdev.net/projects/nap-accounting-report/issues">Issues</a></li>
+              <li><a accesskey="7" class="new-issue"
+                  href="https://nexdev.net/projects/nap-accounting-report/issues/new">New issue</a></li>
+              <li><a class="gantt" href="https://nexdev.net/projects/nap-accounting-report/issues/gantt">Gantt</a></li>
+              <li><a class="agile" href="https://nexdev.net/projects/nap-accounting-report/agile/board">Agile</a></li>
+              <li><a class="agile-backlog"
+                  href="https://nexdev.net/projects/nap-accounting-report/agile_versions">Backlog</a></li>
+              <li><a class="calendar"
+                  href="https://nexdev.net/projects/nap-accounting-report/issues/calendar">Calendar</a></li>
+              <li><a class="news" href="https://nexdev.net/projects/nap-accounting-report/news">News</a></li>
+              <li><a class="dmsf" href="https://nexdev.net/projects/nap-accounting-report/dmsf">DMSF</a></li>
+              <li><a class="documents" href="https://nexdev.net/projects/nap-accounting-report/documents">Documents</a>
+              </li>
+              <li><a class="wiki selected" href="https://nexdev.net/projects/nap-accounting-report/wiki">Wiki</a></li>
+              <li><a class="settings" href="https://nexdev.net/projects/nap-accounting-report/settings">Settings</a>
+              </li>
+            </ul>
+            <div class="tabs-buttons" style="display:none;">
+              <button class="tab-left" onclick="moveTabLeft(this); return false;"></button>
+              <button class="tab-right" onclick="moveTabRight(this); return false;"></button>
+            </div>
+          </div>
+        </div>
+
+        <div id="main" class="" style="visibility: visible;">
+          <div id="sidebar">
+
+            <h3>Wiki</h3>
+            <ul>
+              <li><a href="https://nexdev.net/projects/nap-accounting-report/wiki">Start page</a></li>
+              <li><a href="https://nexdev.net/projects/nap-accounting-report/wiki/index">Index by title</a></li>
+              <li><a href="https://nexdev.net/projects/nap-accounting-report/wiki/date_index">Index by date</a></li>
+            </ul>
+
+
+
+          </div>
+
+          <div id="content">
+
+            <div class="contextual">
+              <a class="icon icon-add" data-remote="true"
+                href="https://nexdev.net/projects/nap-accounting-report/wiki/new">New wiki page</a>
+              <a class="icon icon-edit" accesskey="e"
+                href="https://nexdev.net/projects/nap-accounting-report/wiki/House_Win_Loss_by_Products/edit">Edit</a>
+              <a class="wiki_page-1840-watcher icon icon-fav-off" data-remote="true" rel="nofollow" data-method="post"
+                href="https://nexdev.net/watchers/watch?object_id=1840&amp;object_type=wiki_page">Watch</a>
+              <a class="icon icon-lock" rel="nofollow" data-method="post"
+                href="https://nexdev.net/projects/nap-accounting-report/wiki/House_Win_Loss_by_Products/protect?protected=1">Lock</a>
+
+              <a class="icon icon-move"
+                href="https://nexdev.net/projects/nap-accounting-report/wiki/House_Win_Loss_by_Products/rename">Rename</a>
+
+              <a class="icon icon-history"
+                href="https://nexdev.net/projects/nap-accounting-report/wiki/House_Win_Loss_by_Products/history">History</a>
+            </div>
+
+
+
+            <div class="wiki wiki-page"><h1><span style="background-color:null;">Automatically sync data from InfoSite to OWP</span></h1>
+
+<hr>
+<p style="color: rgb(51, 51, 51); font-family: &quot;Lucida Grande&quot;, verdana, arial, helvetica, sans-serif; font-size: 12px; font-style: normal; font-variant-ligatures: normal; font-variant-caps: normal; font-weight: 400; letter-spacing: normal; orphans: 2; text-align: start; text-indent: 0px; text-transform: none; white-space: normal; widows: 2; word-spacing: 0px; -webkit-text-stroke-width: 0px; background-color: rgb(255, 255, 255); text-decoration-style: initial; text-decoration-color: initial;"><span style="font-family: arial; font-size: 14px;"><strong><span style="background-color:null;">Revision History</span></strong></span></p>
+
+<table border="1" cellpadding="0" cellspacing="0" style="border-collapse: collapse; margin-bottom: 1em; border: 1px solid rgb(187, 187, 187); padding: 4px; color: rgb(51, 51, 51); font-family: &quot;Lucida Grande&quot;, verdana, arial, helvetica, sans-serif; font-size: 12px; font-style: normal; font-variant-ligatures: normal; font-variant-caps: normal; font-weight: 400; letter-spacing: normal; orphans: 2; text-align: start; text-indent: 0px; text-transform: none; white-space: normal; widows: 2; word-spacing: 0px; -webkit-text-stroke-width: 0px; background-color: rgb(255, 255, 255); text-decoration-style: initial; text-decoration-color: initial;">
+	<tbody>
+		<tr>
+			<td style="padding: 4px; border: 1px solid rgb(187, 187, 187); background-color: rgb(0, 149, 204); text-align: center; width: 90px;">
+			<p style="margin: 0px;"><span style="color: rgb(255, 255, 255); font-family: tahoma;"><span style="background-color:null;">Date</span></span></p>
+			</td>
+			<td style="padding: 4px; border: 1px solid rgb(187, 187, 187); background-color: rgb(0, 149, 204); text-align: center; width: 90px;">
+			<p style="margin: 0px;"><span style="color: rgb(255, 255, 255); font-family: tahoma;"><span style="background-color:null;">Version</span></span></p>
+			</td>
+			<td style="padding: 4px; border: 1px solid rgb(187, 187, 187); background-color: rgb(0, 149, 204); text-align: center; width: 400px;">
+			<p style="margin: 0px;"><span style="color: rgb(255, 255, 255); font-family: tahoma;"><span style="background-color:null;">Description</span></span></p>
+			</td>
+			<td style="padding: 4px; border: 1px solid rgb(187, 187, 187); background-color: rgb(0, 149, 204); text-align: center; width: 90px;">
+			<p style="margin: 0px;"><span style="color: rgb(255, 255, 255); font-family: tahoma;"><span style="background-color:null;">Feature #</span></span></p>
+			</td>
+			<td style="padding: 4px; border: 1px solid rgb(187, 187, 187); background-color: rgb(0, 149, 204); text-align: center; width: 120px;">
+			<p style="margin: 0px;"><span style="color: rgb(255, 255, 255); font-family: tahoma;"><span style="background-color:null;">BA</span></span></p>
+			</td>
+			<td style="padding: 4px; border: 1px solid rgb(187, 187, 187); background-color: rgb(0, 149, 204); text-align: center; width: 120px;">
+			<p style="margin: 0px;"><span style="color: rgb(255, 255, 255); font-family: tahoma;"><span style="background-color:null;">PM</span></span></p>
+			</td>
+		</tr>
+		<tr>
+			<td style="padding: 4px; border: 1px solid rgb(187, 187, 187); text-align: center;">
+			<p style="margin: 0px;"><span style="font-family: tahoma;"><span style="background-color:null;">&nbsp;</span></span></p>
+			</td>
+			<td style="padding: 4px; border: 1px solid rgb(187, 187, 187); text-align: center;"><span style="background-color:null;">0.1&nbsp;</span></td>
+			<td style="padding: 4px; border: 1px solid rgb(187, 187, 187);"><span style="background-color:null;">Initialize</span></td>
+			<td style="padding: 4px; border: 1px solid rgb(187, 187, 187); text-align: center;">
+			<p style="margin: 0px;">&nbsp;</p>
+			</td>
+			<td style="padding: 4px; border: 1px solid rgb(187, 187, 187); text-align: center;"><span style="background-color:null;">Dale</span></td>
+			<td style="padding: 4px; border: 1px solid rgb(187, 187, 187); text-align: center;"><span style="background-color:null;">Julien</span></td>
+		</tr>
+		<tr>
+			<td style="padding: 4px; border: 1px solid rgb(187, 187, 187); text-align: center;"><span style="background-color:null;">June 24, 2020</span></td>
+			<td style="padding: 4px; border: 1px solid rgb(187, 187, 187); text-align: center;"><span style="background-color:null;">0.2</span></td>
+			<td style="padding: 4px; border: 1px solid rgb(187, 187, 187);">
+			<p><span style="background-color:null;">Add more information needed to sync from Infosite to OWP:&nbsp;</span></p>
+
+			<ul>
+				<li><span style="background-color:null;">IPTV&nbsp;</span></li>
+				<li><span style="background-color:null;">Streaming Source 2</span></li>
+				<li><span style="background-color:null;">Streaming ID 2</span></li>
+			</ul>
+			</td>
+			<td style="padding: 4px; border: 1px solid rgb(187, 187, 187); text-align: center;"><span style="font-family: tahoma;"><span style="background-color:null;">#137755</span></span></td>
+			<td style="padding: 4px; border: 1px solid rgb(187, 187, 187); text-align: center;"><span style="background-color:null;">Simon Lai</span></td>
+			<td style="padding: 4px; border: 1px solid rgb(187, 187, 187); text-align: center;"><span style="background-color:null;">Julien&nbsp;</span></td>
+		</tr>
+		<tr>
+			<td style="padding: 4px; border: 1px solid rgb(187, 187, 187); text-align: center;"><span style="background-color:null;">Jan 12, 2022</span></td>
+			<td style="padding: 4px; border: 1px solid rgb(187, 187, 187); text-align: center;"><span style="background-color:null;">0.3</span></td>
+			<td style="padding: 4px; border: 1px solid rgb(187, 187, 187);">
+			<p><span style="background-color:null;">Add more information needed to sync from Infosite to OWP:&nbsp;</span></p>
+
+			<ul>
+				<li><span style="background-color:null;">Streaming Source 1</span></li>
+			</ul>
+			</td>
+			<td style="padding: 4px; border: 1px solid rgb(187, 187, 187); text-align: center;">&nbsp;</td>
+			<td style="padding: 4px; border: 1px solid rgb(187, 187, 187); text-align: center;"><span style="background-color:null;">Blair</span></td>
+			<td style="padding: 4px; border: 1px solid rgb(187, 187, 187); text-align: center;"><span style="background-color:null;">Julien&nbsp;</span></td>
+		</tr>
+		<tr>
+			<td style="padding: 4px; border: 1px solid rgb(187, 187, 187); text-align: center;"><span style="background-color:null;">Jan 12, 2022</span></td>
+			<td style="padding: 4px; border: 1px solid rgb(187, 187, 187); text-align: center;"><span style="background-color:null;">0.4</span></td>
+			<td style="padding: 4px; border: 1px solid rgb(187, 187, 187);">
+			<p>Add a new streaming source:&nbsp;&quot;LiveStreamer&quot;</p>
+			</td>
+			<td style="padding: 4px; border: 1px solid rgb(187, 187, 187); text-align: center;">&nbsp;</td>
+			<td style="padding: 4px; border: 1px solid rgb(187, 187, 187); text-align: center;"><span style="background-color:null;">Blair</span></td>
+			<td style="padding: 4px; border: 1px solid rgb(187, 187, 187); text-align: center;"><span style="background-color:null;">Julien&nbsp;</span></td>
+		</tr>
+		<tr>
+			<td style="padding: 4px; border: 1px solid rgb(187, 187, 187); text-align: center;"><span style="background-color:null;">Jul 25, 2023</span></td>
+			<td style="padding: 4px; border: 1px solid rgb(187, 187, 187); text-align: center;"><span style="background-color:null;">0.5</span></td>
+			<td style="padding: 4px; border: 1px solid rgb(187, 187, 187);">
+			<p>Add a new streaming source:&nbsp;&quot;LiveStreamerVn&quot;,&nbsp;&quot;LiveStreamerTh&quot;,&nbsp;&quot;LiveStreamerId&quot;</p>
+			</td>
+			<td style="padding: 4px; border: 1px solid rgb(187, 187, 187); text-align: center;">&nbsp;</td>
+			<td style="padding: 4px; border: 1px solid rgb(187, 187, 187); text-align: center;"><span style="background-color:null;">Blair</span></td>
+			<td style="padding: 4px; border: 1px solid rgb(187, 187, 187); text-align: center;"><span style="background-color:null;">Julien&nbsp;</span></td>
+		</tr>
+		<tr>
+			<td style="padding: 4px; border: 1px solid rgb(187, 187, 187); text-align: center;"><span style="background-color:null;">May 14, 2025</span></td>
+			<td style="padding: 4px; border: 1px solid rgb(187, 187, 187); text-align: center;"><span style="background-color:null;">0.5</span></td>
+			<td style="padding: 4px; border: 1px solid rgb(187, 187, 187);">
+			<p><span style="background-color:#daa520;">Add a new streaming source:&nbsp;&quot;Vocal&quot;</span></p>
+			</td>
+			<td style="padding: 4px; border: 1px solid rgb(187, 187, 187); text-align: center;"><a href="https://nexdev.net/issues/227828" target="_blank">#227828</a></td>
+			<td style="padding: 4px; border: 1px solid rgb(187, 187, 187); text-align: center;"><span style="background-color:null;">Mary Vu</span></td>
+			<td style="padding: 4px; border: 1px solid rgb(187, 187, 187); text-align: center;"><span style="background-color:null;">Julien&nbsp;</span></td>
+		</tr>
+	</tbody>
+</table>
+
+<p>&nbsp;</p>
+
+<p>&nbsp;</p>
+
+<hr>
+<p>&nbsp;</p>
+
+<p><span style="font-family:Tahoma,Geneva,sans-serif;"><span style="color: rgb(178, 34, 34);"><strong><span style="background-color:null;">I. Introduction</span></strong></span></span></p>
+
+<table border="1" cellpadding="1" cellspacing="1" style="height:36px; width:774px">
+	<tbody>
+		<tr>
+			<td style="background-color:#3399cc"><span style="font-family:Tahoma,Geneva,sans-serif;"><span style="color:#ffffff"><span style="background-color:null;">ID/Name</span></span></span></td>
+			<td><span style="font-family:Tahoma,Geneva,sans-serif;"><span style="background-color:null;">US009</span></span></td>
+		</tr>
+		<tr>
+			<td style="background-color:#3399cc"><span style="font-family:Tahoma,Geneva,sans-serif;"><span style="color:#ffffff"><span style="background-color:null;">Description</span></span></span></td>
+			<td>
+			<p><span style="font-family:Tahoma,Geneva,sans-serif;"><span style="background-color:null;">As a satff of LST team</span></span></p>
+
+			<p><span style="font-family:Tahoma,Geneva,sans-serif;"><span style="background-color:null;">I want the event info on OWP is synced from InfoSite</span></span></p>
+
+			<p><span style="font-family:Tahoma,Geneva,sans-serif;"><span style="background-color:null;">So that I can view the correct data</span></span></p>
+			</td>
+		</tr>
+	</tbody>
+</table>
+
+<p>&nbsp;</p>
+
+<p><span style="font-family:Tahoma,Geneva,sans-serif;"><span style="color:#b22222"><strong><span style="background-color:null;">II. Acceptance Criteria</span></strong></span></span></p>
+
+<table border="1" cellpadding="1" cellspacing="1" style="height:29px;width:100%;">
+	<tbody>
+		<tr>
+			<td style="background-color:#3399cc; text-align:center; white-space:nowrap; width:100px"><span style="font-family:Tahoma,Geneva,sans-serif;"><span style="color:#ffffff"><span style="background-color:null;">AC ID</span></span></span></td>
+			<td style="background-color:#3399cc"><span style="font-family:Tahoma,Geneva,sans-serif;"><span style="color:#ffffff"><span style="background-color:null;">Description</span></span></span></td>
+		</tr>
+		<tr>
+			<td style="text-align:center"><span style="font-family:Tahoma,Geneva,sans-serif;"><span style="background-color:null;">AC01</span></span></td>
+			<td><span style="font-family:Tahoma,Geneva,sans-serif;"><span style="background-color:null;">I want the system automatically sync data from InfoSite to OWP in every 1 minute for today matches</span></span></td>
+		</tr>
+		<tr>
+			<td style="text-align:center"><span style="font-family:Tahoma,Geneva,sans-serif;"><span style="background-color:null;">AC02</span></span></td>
+			<td><span style="font-family:Tahoma,Geneva,sans-serif;"><span style="background-color:null;">I want to sync data for today matches from InfoSite to OWP manully by clicking a button on Live Game List </span></span></td>
+		</tr>
+		<tr>
+			<td style="text-align:center"><span style="font-family:Tahoma,Geneva,sans-serif;"><span style="background-color:null;">AC03</span></span></td>
+			<td><span style="font-family:Tahoma,Geneva,sans-serif;"><span style="background-color:null;">I want the system automatically sync data from InfoSite to OWP in every 60 minutes for other future matches</span></span></td>
+		</tr>
+		<tr>
+			<td style="text-align:center"><span style="font-family:Tahoma,Geneva,sans-serif;"><span style="background-color:null;">AC04</span></span></td>
+			<td><span style="font-family:Tahoma,Geneva,sans-serif;"><span style="background-color:null;">I want to sync data for future matches from InfoSite to OWP manully by clicking a button on Live Game List </span></span></td>
+		</tr>
+		<tr>
+			<td style="text-align:center"><span style="font-family:Tahoma,Geneva,sans-serif;"><span style="background-color:null;">AC05</span></span></td>
+			<td><span style="font-family:Tahoma,Geneva,sans-serif;"><span style="background-color:null;">I want the system syncs data from InfoSite to OWP via field InfoSite ID </span></span></td>
+		</tr>
+		<tr>
+			<td style="text-align:center"><span style="font-family:Tahoma,Geneva,sans-serif;"><span style="background-color:null;">AC06</span></span></td>
+			<td><span style="font-family:Tahoma,Geneva,sans-serif;"><span style="background-color:null;">I want the system will not sync data for the matches having no InfoSite ID </span></span></td>
+		</tr>
+		<tr>
+			<td style="text-align:center"><span style="font-family:Tahoma,Geneva,sans-serif;"><span style="background-color:null;">AC07</span></span></td>
+			<td>
+			<p><span style="font-family:Tahoma,Geneva,sans-serif;"><span style="background-color:null;">I want the system will sync the following information from InfoSite to OWP: </span></span></p>
+
+			<ul>
+				<li><span style="font-family:Tahoma,Geneva,sans-serif;"><span style="background-color:null;">League</span></span></li>
+				<li><span style="font-family:Tahoma,Geneva,sans-serif;"><span style="background-color:null;">Home</span></span></li>
+				<li><span style="font-family:Tahoma,Geneva,sans-serif;"><span style="background-color:null;">Away</span></span></li>
+				<li><span style="font-family:Tahoma,Geneva,sans-serif;"><span style="background-color:null;">Round</span></span></li>
+				<li><span style="font-family:Tahoma,Geneva,sans-serif;"><span style="background-color:null;">Division</span></span></li>
+				<li><s><span style="font-family:Tahoma,Geneva,sans-serif;"><span style="background-color:null;">Agent&nbsp;</span></span></s></li>
+				<li><span style="font-family:Tahoma,Geneva,sans-serif;"><span style="background-color:null;">TV</span></span></li>
+				<li><span style="font-family:Tahoma,Geneva,sans-serif;"><span style="background-color:null;">Channel/IPTV</span></span></li>
+				<li><span style="font-family:Tahoma,Geneva,sans-serif;"><span style="background-color:null;">WB</span></span></li>
+				<li><span style="font-family:Tahoma,Geneva,sans-serif;"><span style="background-color:null;">Web1</span></span></li>
+				<li><span style="font-family:Tahoma,Geneva,sans-serif;"><span style="background-color:null;">Web2</span></span></li>
+				<li><span style="font-family:Tahoma,Geneva,sans-serif;"><span style="background-color:null;">Web3</span></span></li>
+				<li><span style="font-family:Tahoma,Geneva,sans-serif;"><span style="background-color:null;">Web4</span></span></li>
+			</ul>
+
+			<p>&nbsp;</p>
+
+			<p>&nbsp;</p>
+
+			<table border="1" cellpadding="1" cellspacing="1" style="margin-left:10px;width:90%;">
+				<tbody>
+					<tr>
+						<td style="text-align: center; background-color: rgb(51, 153, 255);"><span style="color:#ffffff;"><span style="background-color:null;">Infosite UI</span></span></td>
+						<td style="text-align: center; background-color: rgb(51, 153, 255); width: 15%;"><span style="color:#ffffff;"><span style="background-color:null;">Infosite JSON files</span></span></td>
+						<td style="text-align: center; background-color: rgb(51, 153, 255);"><span style="color:#ffffff;"><span style="background-color:null;">OWP DB</span></span></td>
+						<td style="text-align: center; background-color: rgb(51, 153, 255); width: 15%;"><span style="color:#ffffff;"><span style="background-color:null;">OWP Upload</span></span></td>
+						<td style="text-align: center; background-color: rgb(51, 153, 255); width: 25%;"><span style="color:#ffffff;"><span style="background-color:null;">OWP download</span></span></td>
+						<td style="text-align: center; background-color: rgb(51, 153, 255); width: 25%;"><span style="color:#ffffff;"><span style="background-color:null;">OWP UI</span></span></td>
+						<td style="text-align: center; background-color: rgb(51, 153, 255);"><span style="color:#ffffff;"><span style="background-color:null;">Remark&nbsp;</span></span></td>
+					</tr>
+					<tr>
+						<td>&nbsp;</td>
+						<td><span data-sheets-userformat="{&quot;2&quot;:4225,&quot;3&quot;:{&quot;1&quot;:0},&quot;10&quot;:1,&quot;15&quot;:&quot;Roboto&quot;}" data-sheets-value="{&quot;1&quot;:2,&quot;2&quot;:&quot;     ext_info» round&quot;}" style="font-size:10pt;font-family:Roboto,Arial;font-weight:normal;font-style:normal;"><span style="background-color:null;">ext_info&raquo;match_ID</span></span></td>
+						<td><span style="background-color:null;">InfositeMatchID</span></td>
+						<td><span style="background-color:null;">InfositeMatchID</span></td>
+						<td><span style="background-color:null;">InfositeMatchID</span></td>
+						<td style="width: 25%;"><span style="background-color:null;">N/A</span></td>
+						<td>&nbsp;</td>
+					</tr>
+					<tr>
+						<td>&nbsp;</td>
+						<td><span data-sheets-userformat="{&quot;2&quot;:4225,&quot;3&quot;:{&quot;1&quot;:0},&quot;10&quot;:1,&quot;15&quot;:&quot;Roboto&quot;}" data-sheets-value="{&quot;1&quot;:2,&quot;2&quot;:&quot;     ext_info» round&quot;}" style="font-size:10pt;font-family:Roboto,Arial;font-weight:normal;font-style:normal;"><span style="background-color:null;">ext_info&raquo;create_match_ID</span></span></td>
+						<td><span style="background-color:null;">AdminsiteID</span></td>
+						<td><span style="background-color:null;">AdminsiteID</span></td>
+						<td><span style="background-color:null;">AdminsiteID</span></td>
+						<td style="width: 25%;"><span style="background-color:null;">N/A</span></td>
+						<td>&nbsp;</td>
+					</tr>
+					<tr>
+						<td>&nbsp;</td>
+						<td>
+						<style type="text/css"><!--td {border: 1px solid #ccc;}br {mso-data-placement:same-cell;}-->
+						</style>
+						<span data-sheets-userformat="{&quot;2&quot;:4737,&quot;3&quot;:{&quot;1&quot;:0},&quot;10&quot;:1,&quot;12&quot;:0,&quot;15&quot;:&quot;Roboto&quot;}" data-sheets-value="{&quot;1&quot;:2,&quot;2&quot;:&quot;league_name&quot;}" style="font-size:10pt;font-family:Roboto,Arial;font-weight:normal;font-style:normal;"><span style="background-color:null;">league_name</span></span></td>
+						<td><span style="font-family:Tahoma,Geneva,sans-serif;"><span style="background-color:null;">League</span></span></td>
+						<td>&nbsp;</td>
+						<td style="width: 25%;">&nbsp;</td>
+						<td style="width: 25%;">&nbsp;</td>
+						<td>&nbsp;</td>
+					</tr>
+					<tr>
+						<td>&nbsp;</td>
+						<td>
+						<style type="text/css"><!--td {border: 1px solid #ccc;}br {mso-data-placement:same-cell;}-->
+						</style>
+						<span data-sheets-userformat="{&quot;2&quot;:4737,&quot;3&quot;:{&quot;1&quot;:0},&quot;10&quot;:1,&quot;12&quot;:0,&quot;15&quot;:&quot;Roboto&quot;}" data-sheets-value="{&quot;1&quot;:2,&quot;2&quot;:&quot;home_name&quot;}" style="font-size:10pt;font-family:Roboto,Arial;font-weight:normal;font-style:normal;"><span style="background-color:null;">home_name</span></span></td>
+						<td><span style="font-family:Tahoma,Geneva,sans-serif;"><span style="background-color:null;">Home</span></span></td>
+						<td>&nbsp;</td>
+						<td style="width: 25%;">&nbsp;</td>
+						<td style="width: 25%;">&nbsp;</td>
+						<td>&nbsp;</td>
+					</tr>
+					<tr>
+						<td>&nbsp;</td>
+						<td>
+						<style type="text/css"><!--td {border: 1px solid #ccc;}br {mso-data-placement:same-cell;}-->
+						</style>
+						<span data-sheets-userformat="{&quot;2&quot;:4737,&quot;3&quot;:{&quot;1&quot;:0},&quot;10&quot;:1,&quot;12&quot;:0,&quot;15&quot;:&quot;Roboto&quot;}" data-sheets-value="{&quot;1&quot;:2,&quot;2&quot;:&quot;away_name&quot;}" style="font-size:10pt;font-family:Roboto,Arial;font-weight:normal;font-style:normal;"><span style="background-color:null;">away_name</span></span></td>
+						<td><span style="font-family:Tahoma,Geneva,sans-serif;"><span style="background-color:null;">Away</span></span></td>
+						<td>&nbsp;</td>
+						<td style="width: 25%;">&nbsp;</td>
+						<td style="width: 25%;">&nbsp;</td>
+						<td>&nbsp;</td>
+					</tr>
+					<tr>
+						<td>&nbsp;</td>
+						<td>
+						<style type="text/css"><!--td {border: 1px solid #ccc;}br {mso-data-placement:same-cell;}-->
+						</style>
+						<span data-sheets-userformat="{&quot;2&quot;:4225,&quot;3&quot;:{&quot;1&quot;:0},&quot;10&quot;:1,&quot;15&quot;:&quot;Roboto&quot;}" data-sheets-value="{&quot;1&quot;:2,&quot;2&quot;:&quot;     ext_info» round&quot;}" style="font-size:10pt;font-family:Roboto,Arial;font-weight:normal;font-style:normal;"><span style="background-color:null;">round</span></span></td>
+						<td><span style="font-family:Tahoma,Geneva,sans-serif;"><span style="background-color:null;">Round</span></span></td>
+						<td>&nbsp;</td>
+						<td style="width: 25%;">&nbsp;</td>
+						<td style="width: 25%;">&nbsp;</td>
+						<td>&nbsp;</td>
+					</tr>
+					<tr>
+						<td>&nbsp;</td>
+						<td>
+						<style type="text/css"><!--td {border: 1px solid #ccc;}br {mso-data-placement:same-cell;}-->
+						</style>
+						<span data-sheets-userformat="{&quot;2&quot;:4225,&quot;3&quot;:{&quot;1&quot;:0},&quot;10&quot;:1,&quot;15&quot;:&quot;Roboto&quot;}" data-sheets-value="{&quot;1&quot;:2,&quot;2&quot;:&quot;     ext_info» code&quot;}" style="font-size:10pt;font-family:Roboto,Arial;font-weight:normal;font-style:normal;"><span style="background-color:null;">ext_info&raquo; code</span></span></td>
+						<td><span style="font-family:Tahoma,Geneva,sans-serif;"><span style="background-color:null;">Division</span></span></td>
+						<td>&nbsp;</td>
+						<td style="width: 25%;">&nbsp;</td>
+						<td style="width: 25%;">&nbsp;</td>
+						<td>&nbsp;</td>
+					</tr>
+					<tr>
+						<td>&nbsp;</td>
+						<td>
+						<style type="text/css"><!--td {border: 1px solid #ccc;}br {mso-data-placement:same-cell;}-->
+						</style>
+						<span data-sheets-userformat="{&quot;2&quot;:4225,&quot;3&quot;:{&quot;1&quot;:0},&quot;10&quot;:1,&quot;15&quot;:&quot;Roboto&quot;}" data-sheets-value="{&quot;1&quot;:2,&quot;2&quot;:&quot;     ext_info» agent&quot;}" style="font-size:10pt;font-family:Roboto,Arial;font-weight:normal;font-style:normal;"><span style="background-color:null;">ext_info&raquo; agent</span></span></td>
+						<td><s><span style="font-family:Tahoma,Geneva,sans-serif;"><span style="background-color:null;">Agent </span></span></s></td>
+						<td>&nbsp;</td>
+						<td style="width: 25%;">&nbsp;</td>
+						<td style="width: 25%;">&nbsp;</td>
+						<td><em><span style="font-family:Tahoma,Geneva,sans-serif;"><span style="background-color:null;">(Dale updated on Sep 3rd, 2019)</span></span></em></td>
+					</tr>
+					<tr>
+						<td>&nbsp;</td>
+						<td>
+						<style type="text/css"><!--td {border: 1px solid #ccc;}br {mso-data-placement:same-cell;}-->
+						</style>
+						<span data-sheets-userformat="{&quot;2&quot;:4225,&quot;3&quot;:{&quot;1&quot;:0},&quot;10&quot;:1,&quot;15&quot;:&quot;Roboto&quot;}" data-sheets-value="{&quot;1&quot;:2,&quot;2&quot;:&quot;     ext_info» local_tv&quot;}" style="font-size:10pt;font-family:Roboto,Arial;font-weight:normal;font-style:normal;"><span style="background-color:null;">ext_info&raquo; local_tv</span></span></td>
+						<td><span style="font-family:Tahoma,Geneva,sans-serif;"><span style="background-color:null;">TV</span></span></td>
+						<td>&nbsp;</td>
+						<td style="width: 25%;">&nbsp;</td>
+						<td style="width: 25%;">&nbsp;</td>
+						<td>&nbsp;</td>
+					</tr>
+					<tr>
+						<td>&nbsp;</td>
+						<td>
+						<style type="text/css"><!--td {border: 1px solid #ccc;}br {mso-data-placement:same-cell;}-->
+						</style>
+						<span data-sheets-userformat="{&quot;2&quot;:4225,&quot;3&quot;:{&quot;1&quot;:0},&quot;10&quot;:1,&quot;15&quot;:&quot;Roboto&quot;}" data-sheets-value="{&quot;1&quot;:2,&quot;2&quot;:&quot;     ext_info» tv_live&quot;}" style="font-size:10pt;font-family:Roboto,Arial;font-weight:normal;font-style:normal;"><span style="background-color:null;">ext_info&raquo; tv_live</span></span></td>
+						<td style="background-color: rgb(255, 255, 255);"><span style="font-family:Tahoma,Geneva,sans-serif;"><span style="background-color:null;">Channel</span></span></td>
+						<td colspan="1" style="background-color: rgb(255, 255, 255);">
+						<p style="background-color: rgb(255, 255, 102);"><span style="background-color:#ffffff;">Channel</span></p>
+						</td>
+						<td style="width: 25%; background-color: rgb(255, 255, 255);">
+						<p style="background-color: rgb(255, 255, 102);"><span style="background-color:#ffffff;">Channel</span></p>
+						</td>
+						<td colspan="1" rowspan="2" style="width: 25%; background-color: rgb(255, 255, 255);">
+						<p><strong><span style="background-color:null;">1. In Event Details Popup&nbsp;</span></strong></p>
+
+						<p><em><u><span style="background-color:null;">Current:&nbsp;</span></u></em></p>
+
+						<p><span style="background-color:null;">IPTV/Channel = &lt;Channel/IPTV&gt;</span></p>
+
+						<p>&nbsp;</p>
+
+						<p><u><em><span style="background-color:null;">Expected:</span></em></u><span style="background-color:null;">&nbsp;</span></p>
+
+						<p><span style="background-color:null;">IPTV/Channel = &lt;IPTV&gt;/&lt;Channel&gt;&nbsp;</span></p>
+
+						<p>&nbsp;</p>
+
+						<p><strong><span style="background-color:null;">2. In LGA main page&nbsp;</span></strong></p>
+
+						<p><em><u><span style="background-color:null;">Current:</span></u></em><span style="background-color:null;"> Channel button&nbsp;</span></p>
+
+						<p>&nbsp;</p>
+
+						<p><em><u><span style="background-color:null;">Expected: </span></u></em><span style="background-color:null;">IPTV/Channel button&nbsp;</span></p>
+						</td>
+						<td colspan="1" rowspan="2" style="background-color: rgb(255, 255, 255);">
+						<p>&nbsp;</p>
+						</td>
+					</tr>
+					<tr>
+						<td style="background-color: rgb(255, 255, 255);"><span style="background-color:null;">IPTV&nbsp;</span></td>
+						<td style="background-color: rgb(255, 255, 255);"><span data-sheets-userformat="{&quot;2&quot;:4225,&quot;3&quot;:{&quot;1&quot;:0},&quot;10&quot;:1,&quot;15&quot;:&quot;Roboto&quot;}" data-sheets-value="{&quot;1&quot;:2,&quot;2&quot;:&quot;     ext_info» tv_live&quot;}" style="font-size:10pt;font-family:Roboto,Arial;font-weight:normal;font-style:normal;"><span style="background-color:null;">ext_info&raquo;&nbsp;</span></span><span style="background-color:null;">ip_tv</span><br>
+						&nbsp;</td>
+						<td colspan="1" style="background-color: rgb(255, 255, 255);"><span style="background-color:null;">IPTV</span></td>
+						<td colspan="1" style=""><span style="background-color:null;">IPTV&nbsp;</span></td>
+						<td style="width: 25%; background-color: rgb(255, 255, 255);"><span style="background-color:null;">IPTV&nbsp;</span></td>
+					</tr>
+					<tr>
+						<td>&nbsp;</td>
+						<td>
+						<style type="text/css"><!--td {border: 1px solid #ccc;}br {mso-data-placement:same-cell;}-->
+						</style>
+						<span data-sheets-userformat="{&quot;2&quot;:4225,&quot;3&quot;:{&quot;1&quot;:0},&quot;10&quot;:1,&quot;15&quot;:&quot;Roboto&quot;}" data-sheets-value="{&quot;1&quot;:2,&quot;2&quot;:&quot;     ext_info» wb&quot;}" style="font-size:10pt;font-family:Roboto,Arial;font-weight:normal;font-style:normal;"><span style="background-color:null;">ext_info&raquo; wb</span></span></td>
+						<td><span style="font-family:Tahoma,Geneva,sans-serif;"><span style="background-color:null;">WB</span></span></td>
+						<td><span style="background-color:null;">Streaming Info(WB)</span></td>
+						<td colspan="1" rowspan="5" style="width: 25%;">
+						<p><strong><span style="background-color:null;">Current state:&nbsp;</span></strong></p>
+
+						<p><span style="background-color:null;">Streaming Info(WB):&nbsp;&lt;WB&gt;/&lt;Streaming src&gt;-&lt;streaming Id&gt;&nbsp;</span></p>
+
+						<p>&nbsp;</p>
+
+						<p><strong><span style="background-color:null;">Expected state:&nbsp;</span></strong></p>
+
+						<p><span style="background-color:null;">Streaming Info(WB):</span></p>
+
+						<p>&nbsp;</p>
+
+						<p><span style="background-color:null;">&lt;WB&gt;/&lt;Streaming source 1&gt;-&lt;Streaming ID 1&gt;/&lt;Streaming source 2&gt;-&lt;Streaming ID2&gt;&nbsp;</span></p>
+						</td>
+						<td rowspan="5" style="width: 25%;">
+						<p><strong><span style="background-color:null;">1. In Event Detail Popup</span></strong></p>
+
+						<p><em><u><span style="background-color:null;">Current:&nbsp;</span></u></em></p>
+
+						<p><span style="background-color:null;">WB:&nbsp;&lt;WB&gt;/&lt;Streaming src&gt;-&lt;streaming Id&gt;&nbsp;</span></p>
+
+						<p>&nbsp;</p>
+
+						<p><em><u><span style="background-color:null;">Expect: </span></u></em></p>
+
+						<p><span style="background-color:null;">Streaming :&nbsp;&lt;WB&gt;/&lt;Streaming source&gt;-&lt;Streaming ID 1&gt;/&lt;Streaming source 2&gt;-&lt;Streaming ID2&gt;&nbsp;</span></p>
+
+						<p>&nbsp;</p>
+
+						<p><strong><span style="background-color:null;">2. In LGA main page&nbsp;</span></strong></p>
+
+						<p><em><u><span style="background-color:null;">Current:</span></u></em><span style="background-color:null;"> text under Provider column&nbsp;</span></p>
+
+						<p>&nbsp;</p>
+
+						<p><em><u><span style="background-color:null;">Expected:</span></u></em><span style="background-color:null;">&nbsp;</span></p>
+
+						<p><strong><span style="background-color:null;">New </span></strong><span style="background-color:null;">button under IPTV/Channel in&nbsp;field TV/IPTV,&nbsp;called Streaming. On&nbsp;click show the following info in a tooltip:&nbsp;</span></p>
+
+						<p>&nbsp;</p>
+
+						<p><span style="background-color:null;">&lt;WB&gt;/&lt;Streaming source&gt;-&lt;Streaming ID 1&gt;/&lt;Streaming source 2&gt;-&lt;Streaming ID2&gt;</span></p>
+
+						<p>&nbsp;</p>
+
+						<p><span style="background-color:null;">If the value of IPTV/Channel is NULL, then do not show the Streaming button</span></p>
+						</td>
+						<td colspan="1" rowspan="5">
+						<p><img alt="" src="../files/2020/07/200728023148_streaming.png" style="width: 200px; height: 252px;"></p>
+
+						<p><span style="background-color:#ffff00;">Impact List:</span></p>
+
+						<ul>
+							<li>LGA</li>
+							<li>LGL</li>
+							<li>Export LGA file</li>
+							<li>Task List</li>
+						</ul>
+						</td>
+					</tr>
+					<tr>
+						<td><span style="background-color:null;">Streaming source 1</span></td>
+						<td data-sheets-value="{&quot;1&quot;:2,&quot;2&quot;:&quot;     ext_info» create_streaming_src&quot;}" style="overflow:hidden;padding:2px 3px 2px 3px;vertical-align:middle;font-family:Roboto;font-weight:normal;">
+						<p><span style="background-color:null;">ext_info&raquo; create_streaming_src</span></p>
+
+						<p>&nbsp;</p>
+
+						<p><span style="background-color:null;">Mapping:&nbsp;</span></p>
+
+						<ul>
+							<li><span style="background-color:null;">No_Setting = 0 =&gt; NULL,</span></li>
+							<li><span style="background-color:null;">SportRadar&nbsp;= 12,</span></li>
+							<li><span style="background-color:null;">CloudRock&nbsp;= 19,</span></li>
+							<li><span style="background-color:null;">Lsports = 17</span></li>
+							<li><span style="background-color:null;">IMG = 8</span></li>
+							<li><span style="background-color:null;">Watch_and_Bet = 9,</span></li>
+							<li><span style="background-color:null;">Betgenius = 15</span></li>
+							<li><span style="background-color:null;">Weverdat = 18</span></li>
+							<li><span style="background-color:null;">In_House = 13,&nbsp;&nbsp;</span></li>
+							<li><span style="background-color:#ffff00;">Current State: </span><span style="background-color:null;">LiveStreamer = 20</span></li>
+							<li><span style="background-color: rgb(255, 255, 0);">Expected State: Rename into </span><span style="background-color:null;">&#39;LiveStreamerCn = 20</span></li>
+							<li><span style="background-color: rgb(255, 255, 0);">Add more 3 streamers:</span></li>
+							<li>&quot;LiveStreamerVn&quot; = 21</li>
+							<li>&quot;LiveStreamerTh&quot; = 22&nbsp;</li>
+							<li>&quot;LiveStreamerId&quot; = 23</li>
+							<li><span style="background-color:#daa520;">&quot;Vocal&quot; = 32</span></li>
+						</ul>
+						</td>
+						<td><span style="background-color:null;">WB</span></td>
+						<td><span style="background-color:null;">N/A</span></td>
+					</tr>
+					<tr>
+						<td><span style="background-color:null;">Streaming ID 1</span></td>
+						<td data-sheets-value="{&quot;1&quot;:2,&quot;2&quot;:&quot;     ext_info» create_streaming_id&quot;}" style="overflow:hidden;padding:2px 3px 2px 3px;vertical-align:middle;font-family:Roboto;font-weight:normal;">
+						<p><span style="background-color:null;">ext_info&raquo; create_streaming_id</span></p>
+
+						<ul>
+							<li><span style="background-color:null;">0 =&gt; Empty&nbsp;</span></li>
+						</ul>
+						</td>
+						<td><span style="background-color:null;">WB</span></td>
+						<td><span style="background-color:null;">N/A</span></td>
+					</tr>
+					<tr>
+						<td>
+						<p><span style="background-color:null;">Streaming Source 2</span></p>
+						</td>
+						<td>
+						<p><span style="background-color:null;">create_streaming2_src</span></p>
+
+						<p>&nbsp;</p>
+
+						<p><span style="background-color:null;">Mapping:&nbsp;</span></p>
+
+						<ul>
+							<li><span style="background-color:null;">0:&nbsp;No Setting =&gt;&nbsp;NULL</span></li>
+							<li><span style="background-color:null;">11:&nbsp;Glive</span></li>
+						</ul>
+						</td>
+						<td><span style="background-color:null;">WB</span></td>
+						<td><span style="background-color:null;">N/A</span></td>
+					</tr>
+					<tr>
+						<td><span style="background-color:null;">Streaming ID 2</span></td>
+						<td>
+						<p><span style="background-color:null;">create_streaming2_id</span></p>
+
+						<ul>
+							<li><span style="background-color:null;">0 =&gt; Empty&nbsp;</span></li>
+						</ul>
+						</td>
+						<td><span style="background-color:null;">WB</span></td>
+						<td><span style="background-color:null;">N/A</span></td>
+					</tr>
+					<tr>
+						<td>&nbsp;</td>
+						<td>
+						<style type="text/css"><!--td {border: 1px solid #ccc;}br {mso-data-placement:same-cell;}-->
+						</style>
+						<span data-sheets-userformat="{&quot;2&quot;:4225,&quot;3&quot;:{&quot;1&quot;:0},&quot;10&quot;:1,&quot;15&quot;:&quot;Roboto&quot;}" data-sheets-value="{&quot;1&quot;:2,&quot;2&quot;:&quot;     ext_info» website1&quot;}" style="font-size:10pt;font-family:Roboto,Arial;font-weight:normal;font-style:normal;"><span style="background-color:null;">ext_info&raquo; website1</span></span></td>
+						<td><span style="font-family:Tahoma,Geneva,sans-serif;"><span style="background-color:null;">Web1</span></span></td>
+						<td>&nbsp;</td>
+						<td style="width: 25%;">&nbsp;</td>
+						<td style="width: 25%;">&nbsp;</td>
+						<td>&nbsp;</td>
+					</tr>
+					<tr>
+						<td>&nbsp;</td>
+						<td>
+						<style type="text/css"><!--td {border: 1px solid #ccc;}br {mso-data-placement:same-cell;}-->
+						</style>
+						<span data-sheets-userformat="{&quot;2&quot;:4225,&quot;3&quot;:{&quot;1&quot;:0},&quot;10&quot;:1,&quot;15&quot;:&quot;Roboto&quot;}" data-sheets-value="{&quot;1&quot;:2,&quot;2&quot;:&quot;     ext_info» website2&quot;}" style="font-size:10pt;font-family:Roboto,Arial;font-weight:normal;font-style:normal;"><span style="background-color:null;">ext_info&raquo; website2</span></span></td>
+						<td><span style="font-family:Tahoma,Geneva,sans-serif;"><span style="background-color:null;">Web2</span></span></td>
+						<td>&nbsp;</td>
+						<td style="width: 25%;">&nbsp;</td>
+						<td style="width: 25%;">&nbsp;</td>
+						<td>&nbsp;</td>
+					</tr>
+					<tr>
+						<td>&nbsp;</td>
+						<td>
+						<style type="text/css"><!--td {border: 1px solid #ccc;}br {mso-data-placement:same-cell;}-->
+						</style>
+						<span data-sheets-userformat="{&quot;2&quot;:4225,&quot;3&quot;:{&quot;1&quot;:0},&quot;10&quot;:1,&quot;15&quot;:&quot;Roboto&quot;}" data-sheets-value="{&quot;1&quot;:2,&quot;2&quot;:&quot;     ext_info» website3&quot;}" style="font-size:10pt;font-family:Roboto,Arial;font-weight:normal;font-style:normal;"><span style="background-color:null;">ext_info&raquo; website3</span></span></td>
+						<td><span style="font-family:Tahoma,Geneva,sans-serif;"><span style="background-color:null;">Web3</span></span></td>
+						<td>&nbsp;</td>
+						<td style="width: 25%;">&nbsp;</td>
+						<td style="width: 25%;">&nbsp;</td>
+						<td>&nbsp;</td>
+					</tr>
+					<tr>
+						<td>&nbsp;</td>
+						<td>
+						<style type="text/css"><!--td {border: 1px solid #ccc;}br {mso-data-placement:same-cell;}-->
+						</style>
+						<span data-sheets-userformat="{&quot;2&quot;:4225,&quot;3&quot;:{&quot;1&quot;:0},&quot;10&quot;:1,&quot;15&quot;:&quot;Roboto&quot;}" data-sheets-value="{&quot;1&quot;:2,&quot;2&quot;:&quot;     ext_info» website4&quot;}" style="font-size:10pt;font-family:Roboto,Arial;font-weight:normal;font-style:normal;"><span style="background-color:null;">ext_info&raquo; website4</span></span></td>
+						<td><span style="font-family:Tahoma,Geneva,sans-serif;"><span style="background-color:null;">Web4</span></span></td>
+						<td>&nbsp;</td>
+						<td style="width: 25%;">&nbsp;</td>
+						<td style="width: 25%;">&nbsp;</td>
+						<td>&nbsp;</td>
+					</tr>
+					<tr>
+						<td>&nbsp;</td>
+						<td>&nbsp;</td>
+						<td>&nbsp;</td>
+						<td>&nbsp;</td>
+						<td rowspan="2" style="width: 25%;">&nbsp;</td>
+						<td rowspan="2" style="width: 25%;">&nbsp;</td>
+						<td rowspan="2">
+						<p>&nbsp;</p>
+
+						<p>&nbsp;</p>
+
+						<p>&nbsp;</p>
+						</td>
+					</tr>
+					<tr>
+						<td>&nbsp;</td>
+						<td>&nbsp;</td>
+						<td>&nbsp;</td>
+						<td>&nbsp;</td>
+					</tr>
+				</tbody>
+			</table>
+			</td>
+		</tr>
+	</tbody>
+</table>
+
+<p>&nbsp;</p>
+
+<p><span style="font-family:Tahoma,Geneva,sans-serif;"><span style="color:#b22222"><strong><span style="background-color:null;">III. Wireframe/mockup</span></strong></span></span></p>
+
+<table border="1" cellpadding="1" cellspacing="1" style="height:21px; width:1205px">
+	<tbody>
+		<tr>
+			<td style="background-color:#3399cc; width:100px"><span style="font-family:Tahoma,Geneva,sans-serif;"><span style="color:#ffffff"><span style="background-color:null;">Field Name</span></span></span></td>
+			<td style="background-color:#3399cc; width:350px"><span style="font-family:Tahoma,Geneva,sans-serif;"><span style="color:#ffffff"><span style="background-color:null;">Description</span></span></span></td>
+			<td style="background-color:#3399cc; width:80px"><span style="font-family:Tahoma,Geneva,sans-serif;"><span style="color:#ffffff"><span style="background-color:null;">Control Type</span></span></span></td>
+			<td style="background-color:#3399cc; white-space:nowrap; width:80px"><span style="font-family:Tahoma,Geneva,sans-serif;"><span style="color:#ffffff"><span style="background-color:null;">Data Type</span></span></span></td>
+			<td style="background-color:#3399cc; white-space:nowrap; width:80px"><span style="font-family:Tahoma,Geneva,sans-serif;"><span style="color:#ffffff"><span style="background-color:null;">Default Value</span></span></span></td>
+			<td style="background-color:#3399cc; white-space:nowrap; width:80px">
+			<p><span style="font-family:Tahoma,Geneva,sans-serif;"><span style="color:#ffffff"><span style="background-color:null;">Required</span></span></span></p>
+
+			<p><span style="font-family:Tahoma,Geneva,sans-serif;"><span style="color:#ffffff"><span style="background-color:null;">(Y/N)</span></span></span></p>
+			</td>
+			<td style="background-color:#3399cc; width:400px"><span style="font-family:Tahoma,Geneva,sans-serif;"><span style="color:#ffffff"><span style="background-color:null;">Rules</span></span></span></td>
+		</tr>
+		<tr>
+			<td>&nbsp;</td>
+			<td>&nbsp;</td>
+			<td>&nbsp;</td>
+			<td>&nbsp;</td>
+			<td>&nbsp;</td>
+			<td>&nbsp;</td>
+			<td>&nbsp;</td>
+		</tr>
+	</tbody>
+</table>
+
+<p>&nbsp;</p>
+
+<p>&nbsp;</p>
+
+<p><span style="font-family:Tahoma,Geneva,sans-serif;"><span style="color:#b22222"><strong><span style="background-color:null;">IV. Apprendices</span></strong></span></span></p>
+
+<p><span style="font-family:Tahoma,Geneva,sans-serif;"><span style="color:#0000ff"><span style="background-color:null;">&nbsp;&nbsp; 1. Workflow</span></span></span></p>
+
+<p>&nbsp;</p>
+
+<p><span style="font-family:Tahoma,Geneva,sans-serif;"><span style="color:#0000ff"><span style="background-color:null;">&nbsp;&nbsp; 2. Data model</span></span></span></p>
+
+<p><span style="font-family:Tahoma,Geneva,sans-serif;"><span style="color:#008000"><span style="background-color:null;">&lt;Provide data diagrams that support more details to User Story (if any)&gt;</span></span></span></p>
+</div>
+            <div class="attachments">
+                            <p>
+    <a class="icon icon-attachment" href="../files/2020/07/200728022836_streaming.png">streaming.png</a>
+    <span class="author">Simon Lai, 2020-07-28</span>
+</p>
+<p>
+    <a class="icon icon-attachment" href="../files/2020/07/200728023148_streaming.png">streaming.png</a>
+    <span class="author">Simon Lai, 2020-07-28</span>
+</p>
+
+                        </div>
+
+
+
+            <div id="wiki_add_attachment">
+              <p><a onclick="$(&#39;#add_attachment_form&#39;).show(); return false;" id="attach_files_link"
+                  href="https://nexdev.net/projects/nap-accounting-report/wiki/House_Win_Loss_by_Products">New file</a>
+              </p>
+              <form id="add_attachment_form" style="display:none;" enctype="multipart/form-data"
+                action="https://nexdev.net/projects/nap-accounting-report/wiki/House_Win_Loss_by_Products/add_attachment"
+                accept-charset="UTF-8" method="post"><input name="utf8" type="hidden" value="✓"><input type="hidden"
+                  name="authenticity_token"
+                  value="6VGqJ1DwTdNlPFfWjbVHp3cM8z2L3QlWaqr+CAtMGHlPI9swJCBiWra6pk19aSlTqL+fGuMHLTiFFubgsCN0ZQ==">
+                <div class="box">
+                  <p><span id="attachments_fields">
+                    </span>
+                    <span class="add_attachment">
+                      <input type="file" name="attachments[dummy][file]" class="file_selector" multiple="multiple"
+                        onchange="addInputFiles(this);" data-max-file-size="15728640"
+                        data-max-file-size-message="This file cannot be uploaded because it exceeds the maximum allowed file size (15 MB)"
+                        data-max-concurrent-uploads="2" data-upload-path="/uploads.js"
+                        data-description-placeholder="Optional description">
+                      (Maximum size: 15 MB)
+                    </span><span id="cbp_images_form">
+                      <span id="cbp_image_fields"></span>
+                      <span class="add_attachment"><a
+                          href="https://nexdev.net/projects/nap-accounting-report/wiki/House_Win_Loss_by_Products#"
+                          onclick="cbImagePaste.showPasteDialog(); return false;; return false;"
+                          class="add_attachment">Add picture from clipboard</a>
+                        (Maximum size: 15 MB)</span>
+                    </span>
+
+                  </p>
+                </div>
+                <input type="submit" name="commit" value="Add">
+                <a onclick="$(&#39;#add_attachment_form&#39;).hide(); return false;"
+                  href="https://nexdev.net/projects/nap-accounting-report/wiki/House_Win_Loss_by_Products">Cancel</a>
+              </form>
+            </div>
+
+            <p class="other-formats">Also available in: <span><a class="pdf" rel="nofollow"
+                  href="https://nexdev.net/projects/nap-accounting-report/wiki/House_Win_Loss_by_Products.pdf">PDF</a></span>
+              <span><a class="html" rel="nofollow"
+                  href="https://nexdev.net/projects/nap-accounting-report/wiki/House_Win_Loss_by_Products.html">HTML</a></span>
+              <span><a class="txt" rel="nofollow"
+                  href="https://nexdev.net/projects/nap-accounting-report/wiki/House_Win_Loss_by_Products.txt">TXT</a></span>
+            </p>
+
+
+            <div id="sidebarHandler">
+              <div id="hideSidebarButton" onclick="hideSideBar()"></div>
+            </div>
+
+            <div style="clear:both;"></div>
+          </div>
+        </div>
+      </div>
+
+      <div id="ajax-indicator" style="display:none;"><span>Loading...</span></div>
+      <div id="ajax-modal" style="display:none;"></div>
+
+      <div id="footer">
+        <div class="bgl">
+          <div class="bgr">
+            Powered by <a href="https://www.redmine.org/">Redmine</a> © 2006-2017 Jean-Philippe Lang
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div style="display: none" id="custom_queries">
+    <h3>My custom queries</h3>
+    <ul class="queries">
+      <li><a class="query" href="https://nexdev.net/issues?query_id=193">My Features</a></li>
+      <li><a class="query" href="https://nexdev.net/issues?query_id=1364">Wabi Sabi Query</a></li>
+    </ul>
+    <h3>Custom queries</h3>
+    <ul class="queries">
+      <li><a class="query" href="https://nexdev.net/issues?query_id=742">All hotfixes_LastMonth</a></li>
+      <li><a class="query" href="https://nexdev.net/issues?query_id=138">All Projects - Deployment Tickets</a></li>
+      <li><a class="query" href="https://nexdev.net/issues?query_id=777">Alpha, NAP, ExtNAP: Closed Features &amp;
+          Hotfixes last week</a></li>
+      <li><a class="query" href="https://nexdev.net/issues?query_id=774">Alpha, NAP, ExtNAP: Open Features &amp; Hotfix
+          - Other PMs</a></li>
+      <li><a class="query" href="https://nexdev.net/issues?query_id=1501">Alpha, NAP, ExtNAP: Release in the next 30
+          days</a></li>
+      <li><a class="query" href="https://nexdev.net/issues?query_id=776">Alpha, NAP, ExtNAP: Release Plan in a month</a>
+      </li>
+      <li><a class="query" href="https://nexdev.net/issues?query_id=1833">Audit: Orphaned Trackers</a></li>
+      <li><a class="query" href="https://nexdev.net/issues?query_id=1613">Ben Deploying Schedule</a></li>
+      <li><a class="query" href="https://nexdev.net/issues?query_id=1854">BU Assignment</a></li>
+      <li><a class="query" href="https://nexdev.net/issues?query_id=809">Bug, Hotfix are Wont Fix or Fixed Later</a>
+      </li>
+      <li><a class="query" href="https://nexdev.net/issues?query_id=822">Business Request - Last 30 Days</a></li>
+      <li><a class="query" href="https://nexdev.net/issues?query_id=824">Business Request: Open Features</a></li>
+      <li><a class="query" href="https://nexdev.net/issues?query_id=1614">Candy - Deploying Schedule</a></li>
+      <li><a class="query" href="https://nexdev.net/issues?query_id=1498">Candy's Reports</a></li>
+      <li><a class="query" href="https://nexdev.net/issues?query_id=817">CSD Request - Last 30 days Report</a></li>
+      <li><a class="query" href="https://nexdev.net/issues?query_id=803">CSD Request - Open Issues</a></li>
+      <li><a class="query" href="https://nexdev.net/issues?query_id=858">Design Team - Open Tasks</a></li>
+      <li><a class="query" href="https://nexdev.net/issues?query_id=44">Group By Projects</a></li>
+      <li><a class="query" href="https://nexdev.net/issues?query_id=631">Hotfix - Updated Last Week</a></li>
+      <li><a class="query" href="https://nexdev.net/issues?query_id=812">Hotfix for Alpha, NAP, ExtNAP</a></li>
+      <li><a class="query" href="https://nexdev.net/issues?query_id=732">Incidents_LastMonth</a></li>
+      <li><a class="query" href="https://nexdev.net/issues?query_id=863">Iris Team - Open Tasks</a></li>
+      <li><a class="query" href="https://nexdev.net/issues?query_id=1679">Julien - Upcoming Release</a></li>
+      <li><a class="query" href="https://nexdev.net/issues?query_id=1391">Monthly - Feature/Hotfix/Support - Data
+          Epic</a></li>
+      <li><a class="query" href="https://nexdev.net/issues?query_id=902">NSD - Open Features</a></li>
+      <li><a class="query" href="https://nexdev.net/issues?query_id=859">Olympus Team - Open Tasks</a></li>
+      <li><a class="query" href="https://nexdev.net/issues?query_id=804">OPS Request - Open Issues</a></li>
+      <li><a class="query" href="https://nexdev.net/issues?query_id=1853">Orphaned Trackers</a></li>
+      <li><a class="query" href="https://nexdev.net/issues?query_id=1738">Pioneers - Task Management by Assignee</a>
+      </li>
+      <li><a class="query" href="https://nexdev.net/issues?query_id=1739">Pioneers Task Management by Project</a></li>
+      <li><a class="query" href="https://nexdev.net/issues?query_id=1845">Pioneers – BU Assignment Review</a></li>
+      <li><a class="query" href="https://nexdev.net/issues?query_id=1021">PMO - Open Features without Release Date</a>
+      </li>
+      <li><a class="query" href="https://nexdev.net/issues?query_id=802">Request list - Group by Department (CSD, OPS,
+          Finance, etc.)</a></li>
+      <li><a class="query" href="https://nexdev.net/issues?query_id=1865">Sprint Meeting</a></li>
+      <li><a class="query" href="https://nexdev.net/issues?query_id=1360">Task Management</a></li>
+      <li><a class="query" href="https://nexdev.net/issues?query_id=1798">Weekly Report</a></li>
+    </ul>
+
+  </div>
+
+  <link rel="stylesheet" media="all" href="../assets/dropit.css">
+  <script src="../assets/dropit.js"></script>
+  <script src="../assets/jquery.cookie.js"></script>
+  <script src="../assets/top_menu.js"></script>
+  <script>
+    var relative_url_root = '';
+  </script>
+
+  <div style="display: none" id="spent_time_queries">
+
+
+    <a
+      href="https://nexdev.net/time_entries?utf8=%E2%9C%93&amp;f[]=spent_on&amp;op[spent_on]=%3Et-&amp;v[spent_on][]=14&amp;f[]=&amp;c[]=project&amp;c[]=spent_on&amp;c[]=user&amp;c[]=activity&amp;c[]=issue&amp;c[]=comments&amp;c[]=hours&amp;query[group_by]=project&amp;v[query]=last%202%20weeks%20spent%20time%20group%20by%20project">
+      Last 2 weeks spent time group by project
+    </a>
+    <a
+      href="https://nexdev.net/time_entries?utf8=%E2%9C%93&amp;f[]=spent_on&amp;op[spent_on]=w&amp;f[]=user_id&amp;op[user_id]==&amp;v[user_id][]=me&amp;f[]=&amp;c[]=project&amp;c[]=spent_on&amp;c[]=user&amp;c[]=activity&amp;c[]=issue&amp;c[]=comments&amp;c[]=hours&amp;query[group_by]=user&amp;v[query]=Candy%20Spenttime">
+      Your spent time this week
+    </a>
+    <a
+      href="https://nexdev.net/time_entries?f[]=spent_on&amp;op[spent_on]=m&amp;f[]=user_id&amp;op[user_id]==&amp;v[user_id][]=me&amp;f[]=&amp;c[]=project&amp;c[]=spent_on&amp;c[]=user&amp;c[]=activity&amp;c[]=issue&amp;c[]=comments&amp;c[]=hours&amp;query[group_by]=spent_on&amp;v[query]=Your%20spent%20time%20this%20month">
+      Your spent time this month
+    </a>
+    <a
+      href="https://nexdev.net/time_entries?f[]=spent_on&amp;op[spent_on]=lm&amp;f[]=user_id&amp;op[user_id]==&amp;v[user_id][]=me&amp;f[]=&amp;c[]=project&amp;c[]=spent_on&amp;c[]=user&amp;c[]=activity&amp;c[]=issue&amp;c[]=comments&amp;c[]=hours&amp;query[group_by]=spent_on&amp;v[query]=Your%20spent%20time%20last%20month">
+      Your spent time last month
+    </a>
+    <a
+      href="https://nexdev.net/time_entries/report?criteria[]=user&amp;f[]=spent_on&amp;op[spent_on]=lm&amp;f[]=user_id&amp;op[user_id]=*&amp;f[]=&amp;c[]=project&amp;c[]=spent_on&amp;c[]=user&amp;c[]=activity&amp;c[]=issue&amp;c[]=comments&amp;c[]=hours&amp;query[group_by]=&amp;columns=day&amp;criteria[]=&amp;v[query]=Spent%20Time%20of%20All">
+      Spent Time of All
+    </a>
+
+
+  </div>
+
+  <link rel="stylesheet" media="all" href="../assets/dropit(1).css">
+  <script src="../assets/dropit(1).js"></script>
+  <script src="../assets/save_spent_time_queries.js"></script>
+  <script>
+    //<![CDATA[
+    setSelect2Filter('issue_tags', { "url": "https://nexdev.net/auto_completes/redmine_tags" });
+    //]]>
+  </script>
+
+
+
+  <!-- input field span inspired by redmine/app/views/attachments/_form.html.erb -->
+
+
+  <!-- clipboard paste dialog -->
+  <div id="cbp_paste_dlg" title="Add picture from clipboard" style="display:none">
+    <script type="text/javascript">
+      // translated labels go here (inside namespace)
+      (function (cbImagePaste, $, undefined) {
+        cbImagePaste.cbp_txt_crop_box = "crop box:  x={1}  y={2}  width={3}  height={4}";
+        cbImagePaste.cbp_txt_print = "Use PrintScreen key and then Ctrl+V.";
+        cbImagePaste.cbp_txt_select = "Use mouse to select specific part of the image.";
+        cbImagePaste.cbp_txt_deselect = "Click outside selection to deselect.";
+        cbImagePaste.cbp_txt_empty_cb = "The clipboard is empty. Try PrintScreen key again.";
+        cbImagePaste.cbp_txt_no_image_cb = "No image found in the clipboard. Try PrintScreen key again.";
+        cbImagePaste.cbp_txt_no_image_pst = "No image has been pasted yet. Insert some first.";
+        cbImagePaste.cbp_txt_too_many_files = "Cannot add another attachment. Number of file attachments allowed for one update is limited to 10.";
+        cbImagePaste.cbp_txt_wrong_browser = "Your current browser cannot paste pictures. Please use Mozilla Firefox ver. >= 5, Google Chrome ver. >= 13 or Internet Explorer ver. >= 11.";
+        cbImagePaste.cbp_txt_btn_ok = "Ok";
+        cbImagePaste.cbp_txt_btn_cancel = "Cancel";
+        cbImagePaste.cbp_txt_too_big_image = "This file cannot be uploaded because it exceeds the maximum allowed file size (15 MB)";
+        cbImagePaste.cbp_max_attach_size = 15728640;
+        cbImagePaste.cbp_max_attachments = 10;
+        cbImagePaste.cbp_min_chrome_ver = 535;
+        cbImagePaste.cbp_min_firefox_ver = 5;
+        cbImagePaste.cbp_min_ie_ver = 11;
+        cbImagePaste.cbp_act_update_id = 244;
+      }(window.cbImagePaste = window.cbImagePaste || {}, j$cbp));
+    </script>
+
+    <div id="cbp_header_box">
+      <!-- canvas id="cbp_thumbnail" width="60" height="60"></canvas -->
+      <div id="cbp_instructions">&nbsp;</div>
+    </div>
+    <div id="cbp_panel_box">
+      <!-- place for pasted image editor -->
+    </div>
+  </div>
+
+  <!-- dialog to copy image link for wiki -->
+  <div id="cbp_link_dlg" title="Copy image and thumbnail link" style="display:none">
+    <input type="text" id="cbp_image_link" readonly="">
+    <p></p>
+    <input type="text" id="cbp_thumbnail_link" readonly="">
+  </div>
+
+  <script type="text/javascript">
+    if (field_formats === undefined) {
+      var field_formats = ['people']
+      var contact_filter_urls = { 'people': "/people/new/autocomplete_for_manager" };
+    } else {
+      field_formats.push('people');
+      contact_filter_urls['people'] = "/people/new/autocomplete_for_manager";
+    }
+  </script>
+
+
+
+
+</body>
+
+</html>

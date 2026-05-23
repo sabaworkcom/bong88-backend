@@ -1,0 +1,2347 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <title>Main_Specification</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+  <meta name="description" content="Redmine">
+  <meta name="keywords" content="issue,bug,tracker">
+  <meta name="csrf-param" content="authenticity_token">
+  <meta name="csrf-token"
+    content="6VGqJ1DwTdNlPFfWjbVHp3cM8z2L3QlWaqr+CAtMGHlPI9swJCBiWra6pk19aSlTqL+fGuMHLTiFFubgsCN0ZQ==">
+  <link rel="shortcut icon" href="https://nexdev.net/favicon.ico">
+  <link rel="stylesheet" media="all" href="../assets/jquery-ui-1.11.0.css">
+  <link rel="stylesheet" media="all" href="../assets/application.css">
+  <link rel="stylesheet" media="all" href="../assets/responsive.css">
+
+  <script src="../assets/jquery-1.11.1-ui-1.11.0-ujs-3.1.4.js"></script>
+  <script src="../assets/application.js"></script>
+  <script src="../assets/responsive.js"></script>
+  <script>
+    //<![CDATA[
+    $(window).load(function () { warnLeavingUnsaved('The current page contains unsaved text that will be lost if you leave this page.'); });
+    //]]>
+  </script>
+  <script src="../assets/theme.js"></script>
+
+  <link rel="stylesheet" media="screen" href="../assets/hint.css">
+  <link rel="stylesheet" media="screen" href="../assets/a_common_styles.css">
+  <link rel="stylesheet" media="screen" href="../assets/rmp_settings.css">
+  <script src="../assets/utils.js"></script>
+
+
+
+
+
+
+  <script src="../assets/select2.js"></script>
+  <link rel="stylesheet" media="screen" href="../assets/select2.css">
+  <script src="../assets/a_common_libs.js"></script>
+  <script src="../assets/select2_extentions.js"></script>
+
+
+
+
+
+
+  <script type="text/javascript">
+    RMPlus.Utils = (function (my) {
+      var my = my || {};
+
+      my.combobox_placeholder = 'Please, enter or select data';
+      my.combobox_404 = '404 error, URL not found';
+      my.combobox_error = 'Server error, please try again later';
+      my.relative_url_root = '';
+      my.redmine_version = '3.3.3.stable';
+      my.mobile = false
+
+      my.locale = {
+        clearButton: 'Clear',
+        closeButton: 'Close',
+        monthNames: ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"],
+        quarterNames: ["I qr.", "II qr.", "III qr.", "IV qr."]
+      };
+
+      return my;
+    })(RMPlus.Utils || {});
+  </script>
+
+
+
+
+  <script src="../assets/layout_enhance.js"></script>
+  <link rel="stylesheet" media="screen" href="../assets/layout_enhance.css">
+  <link rel="stylesheet" media="screen" href="../assets/redmine_agile.css">
+  <link rel="stylesheet" media="screen" href="../assets/redmine_dmsf.css">
+  <link rel="stylesheet" media="screen" href="../assets/select2.min.css">
+  <script src="../assets/select2.min.js"></script>
+  <script src="../assets/redmine_dmsf.js"></script>
+  <script src="../assets/attachments_dmsf.js"></script>
+  <link rel="stylesheet" media="screen" href="../assets/vs.css">
+  <link rel="stylesheet" media="screen" href="../assets/fixes.css">
+  <script src="../assets/highlight.pack.min.js"></script>
+  <script src="../assets/loader.js"></script>
+  <script src="../assets/issue-history-tabs.js"></script>
+  <link rel="stylesheet" media="screen" href="../assets/issue_templates.css">
+  <link rel="stylesheet" media="screen" href="../assets/questions.css">
+  <link rel="stylesheet" media="screen" href="../assets/spent_time_query.css">
+  <script src="../assets/slides.js"></script>
+  <link rel="stylesheet" media="screen" href="../assets/style.css">
+  <link rel="stylesheet" media="all" href="../assets/sidebar_hide.css">
+  <script src="../assets/sidebar_hide.js"></script>
+  <link rel="stylesheet" media="all" href="../assets/jquery.Jcrop-0.9.12.min.css">
+  <link rel="stylesheet" media="all" href="../assets/clipboard_image_paste.css">
+  <script src="../assets/jcrop-0.9.12-p1.min.js"></script>
+  <script src="../assets/clipboard_image_paste.js"></script>
+  <script type="text/javascript">
+    var j$cbp = $;
+  </script>
+  <script src="../assets/checklists.js"></script>
+  <link rel="stylesheet" media="screen" href="../assets/checklists.css">
+  <link rel="stylesheet" media="screen" href="../assets/redmine_people.css">
+  <script src="../assets/people_select2.js"></script>
+  <!-- page specific tags -->
+  <script src="../assets/attachments.js"></script>
+  <link rel="stylesheet" media="screen" href="../assets/redmine_tags.css">
+  <script src="../assets/redmine_tags.js"></script>
+  <script src="../assets/select2(1).js"></script>
+  <link rel="stylesheet" media="screen" href="../assets/select2(1).css">
+  <script src="../assets/select2_helpers.js"></script>
+</head>
+
+<body class="theme-A1 project-nap-accounting-report controller-wiki action-show">
+
+  <div id="wrapper">
+
+    <div class="flyout-menu js-flyout-menu">
+
+
+      <div class="flyout-menu__search">
+        <form action="https://nexdev.net/projects/nap-accounting-report/search" accept-charset="UTF-8" method="get">
+          <input name="utf8" type="hidden" value="✓">
+          <input type="hidden" name="wiki_pages" value="1">
+          <label class="search-magnifier search-magnifier--flyout" for="flyout-search">⚲</label>
+          <input type="text" name="q" id="flyout-search" class="small js-search-input" placeholder="Search">
+        </form>
+      </div>
+
+      <div class="flyout-menu__avatar ">
+        <a href="https://nexdev.net/users/17"><img default="default" rating="PG" alt="" title="" class="gravatar"
+            ssl="false" width="80" height="80" src="../assets/ronny.nguyen.jpg"></a>
+        <a href="https://nexdev.net/people/17">ronny.nguyen</a>
+      </div>
+
+      <h3>Project</h3>
+      <span class="js-project-menu"></span>
+
+      <h3>General</h3>
+      <span class="js-general-menu"></span>
+
+      <span class="js-sidebar flyout-menu__sidebar"></span>
+
+      <h3>Profile</h3>
+      <span class="js-profile-menu"></span>
+
+    </div>
+
+    <div id="wrapper2">
+      <div id="wrapper3">
+        <div id="top-menu" style="visibility: visible;">
+          <div id="account">
+            <ul class="dropit">
+              <li><a class="my-account" href="https://nexdev.net/my/account">My account</a></li>
+              <li><a class="logout" rel="nofollow" data-method="post" href="https://nexdev.net/logout">Sign out</a></li>
+            </ul>
+          </div>
+          <div id="loggedas"><img id="toggle_img" src="../assets/navigation-up.png"
+              style="     position: absolute;     z-index: 99999;     right: 310px;     top: -3px;     width: 30px;     cursor: pointer 	">Logged
+            in as <a href="https://nexdev.net/people/17">ronny.nguyen</a></div>
+          <ul class="dropit">
+            <li><a class="home" href="https://nexdev.net/welcome">Home</a></li>
+            <li><a class="my-page" href="https://nexdev.net/my/page">My page</a></li>
+            <li><a class="projects" href="https://nexdev.net/projects">Projects</a></li>
+            <li class="dropit-trigger"><a class="custom-queries-menu"
+                href="https://nexdev.net/projects/nap-accounting-report/wiki/House_Win_Loss_by_Products#">Custom queries
+                ▽</a>
+              <ul class="queries dropit-submenu dropit" style="display: none;">
+                <li><a class="query" href="https://nexdev.net/issues?query_id=742">All hotfixes_LastMonth</a></li>
+                <li><a class="query" href="https://nexdev.net/issues?query_id=138">All Projects - Deployment Tickets</a>
+                </li>
+                <li><a class="query" href="https://nexdev.net/issues?query_id=777">Alpha, NAP, ExtNAP: Closed Features
+                    &amp; Hotfixes last week</a></li>
+                <li><a class="query" href="https://nexdev.net/issues?query_id=774">Alpha, NAP, ExtNAP: Open Features
+                    &amp; Hotfix - Other PMs</a></li>
+                <li><a class="query" href="https://nexdev.net/issues?query_id=1501">Alpha, NAP, ExtNAP: Release in the
+                    next 30 days</a></li>
+                <li><a class="query" href="https://nexdev.net/issues?query_id=776">Alpha, NAP, ExtNAP: Release Plan in a
+                    month</a></li>
+                <li><a class="query" href="https://nexdev.net/issues?query_id=1833">Audit: Orphaned Trackers</a></li>
+                <li><a class="query" href="https://nexdev.net/issues?query_id=1613">Ben Deploying Schedule</a></li>
+                <li><a class="query" href="https://nexdev.net/issues?query_id=1854">BU Assignment</a></li>
+                <li><a class="query" href="https://nexdev.net/issues?query_id=809">Bug, Hotfix are Wont Fix or Fixed
+                    Later</a></li>
+                <li><a class="query" href="https://nexdev.net/issues?query_id=822">Business Request - Last 30 Days</a>
+                </li>
+                <li><a class="query" href="https://nexdev.net/issues?query_id=824">Business Request: Open Features</a>
+                </li>
+                <li><a class="query" href="https://nexdev.net/issues?query_id=1614">Candy - Deploying Schedule</a></li>
+                <li><a class="query" href="https://nexdev.net/issues?query_id=1498">Candy's Reports</a></li>
+                <li><a class="query" href="https://nexdev.net/issues?query_id=817">CSD Request - Last 30 days Report</a>
+                </li>
+                <li><a class="query" href="https://nexdev.net/issues?query_id=803">CSD Request - Open Issues</a></li>
+                <li><a class="query" href="https://nexdev.net/issues?query_id=858">Design Team - Open Tasks</a></li>
+                <li><a class="query" href="https://nexdev.net/issues?query_id=44">Group By Projects</a></li>
+                <li><a class="query" href="https://nexdev.net/issues?query_id=631">Hotfix - Updated Last Week</a></li>
+                <li><a class="query" href="https://nexdev.net/issues?query_id=812">Hotfix for Alpha, NAP, ExtNAP</a>
+                </li>
+                <li><a class="query" href="https://nexdev.net/issues?query_id=732">Incidents_LastMonth</a></li>
+                <li><a class="query" href="https://nexdev.net/issues?query_id=863">Iris Team - Open Tasks</a></li>
+                <li><a class="query" href="https://nexdev.net/issues?query_id=1679">Julien - Upcoming Release</a></li>
+                <li><a class="query" href="https://nexdev.net/issues?query_id=1391">Monthly - Feature/Hotfix/Support -
+                    Data Epic</a></li>
+                <li><a class="query" href="https://nexdev.net/issues?query_id=902">NSD - Open Features</a></li>
+                <li><a class="query" href="https://nexdev.net/issues?query_id=859">Olympus Team - Open Tasks</a></li>
+                <li><a class="query" href="https://nexdev.net/issues?query_id=804">OPS Request - Open Issues</a></li>
+                <li><a class="query" href="https://nexdev.net/issues?query_id=1853">Orphaned Trackers</a></li>
+                <li><a class="query" href="https://nexdev.net/issues?query_id=1738">Pioneers - Task Management by
+                    Assignee</a></li>
+                <li><a class="query" href="https://nexdev.net/issues?query_id=1739">Pioneers Task Management by
+                    Project</a></li>
+                <li><a class="query" href="https://nexdev.net/issues?query_id=1845">Pioneers – BU Assignment Review</a>
+                </li>
+                <li><a class="query" href="https://nexdev.net/issues?query_id=1021">PMO - Open Features without Release
+                    Date</a></li>
+                <li><a class="query" href="https://nexdev.net/issues?query_id=802">Request list - Group by Department
+                    (CSD, OPS, Finance, etc.)</a></li>
+                <li><a class="query" href="https://nexdev.net/issues?query_id=1865">Sprint Meeting</a></li>
+                <li><a class="query" href="https://nexdev.net/issues?query_id=1360">Task Management</a></li>
+                <li><a class="query" href="https://nexdev.net/issues?query_id=1798">Weekly Report</a></li>
+              </ul>
+            </li>
+            <li class="dropit-trigger"><a class="my-queries-menu"
+                href="https://nexdev.net/projects/nap-accounting-report/wiki/House_Win_Loss_by_Products#">My queries
+                ▽</a>
+              <ul class="queries dropit-submenu dropit" style="display: none;">
+                <li><a class="query" href="https://nexdev.net/issues?query_id=193">My Features</a></li>
+                <li><a class="query" href="https://nexdev.net/issues?query_id=1364">Wabi Sabi Query</a></li>
+              </ul>
+            </li>
+            <li><a class="people" href="https://nexdev.net/people">People</a></li>
+            <li class="dropit-trigger"><a class="spent-time-query"
+                href="https://nexdev.net/projects/House_Win_Loss_by_Products/spent_time_query">Spent time queries ▽</a>
+              <ul class="dropit-submenu dropit" style="display: none;">
+                <li><a
+                    href="https://nexdev.net/time_entries?utf8=%E2%9C%93&amp;f[]=spent_on&amp;op[spent_on]=%3Et-&amp;v[spent_on][]=14&amp;f[]=&amp;c[]=project&amp;c[]=spent_on&amp;c[]=user&amp;c[]=activity&amp;c[]=issue&amp;c[]=comments&amp;c[]=hours&amp;query[group_by]=project&amp;v[query]=last%202%20weeks%20spent%20time%20group%20by%20project">
+                    Last 2 weeks spent time group by project
+                  </a></li>
+                <li><a
+                    href="https://nexdev.net/time_entries?utf8=%E2%9C%93&amp;f[]=spent_on&amp;op[spent_on]=w&amp;f[]=user_id&amp;op[user_id]==&amp;v[user_id][]=me&amp;f[]=&amp;c[]=project&amp;c[]=spent_on&amp;c[]=user&amp;c[]=activity&amp;c[]=issue&amp;c[]=comments&amp;c[]=hours&amp;query[group_by]=user&amp;v[query]=Candy%20Spenttime">
+                    Your spent time this week
+                  </a></li>
+                <li><a
+                    href="https://nexdev.net/time_entries?f[]=spent_on&amp;op[spent_on]=m&amp;f[]=user_id&amp;op[user_id]==&amp;v[user_id][]=me&amp;f[]=&amp;c[]=project&amp;c[]=spent_on&amp;c[]=user&amp;c[]=activity&amp;c[]=issue&amp;c[]=comments&amp;c[]=hours&amp;query[group_by]=spent_on&amp;v[query]=Your%20spent%20time%20this%20month">
+                    Your spent time this month
+                  </a></li>
+                <li><a
+                    href="https://nexdev.net/time_entries?f[]=spent_on&amp;op[spent_on]=lm&amp;f[]=user_id&amp;op[user_id]==&amp;v[user_id][]=me&amp;f[]=&amp;c[]=project&amp;c[]=spent_on&amp;c[]=user&amp;c[]=activity&amp;c[]=issue&amp;c[]=comments&amp;c[]=hours&amp;query[group_by]=spent_on&amp;v[query]=Your%20spent%20time%20last%20month">
+                    Your spent time last month
+                  </a></li>
+                <li><a
+                    href="https://nexdev.net/time_entries/report?criteria[]=user&amp;f[]=spent_on&amp;op[spent_on]=lm&amp;f[]=user_id&amp;op[user_id]=*&amp;f[]=&amp;c[]=project&amp;c[]=spent_on&amp;c[]=user&amp;c[]=activity&amp;c[]=issue&amp;c[]=comments&amp;c[]=hours&amp;query[group_by]=&amp;columns=day&amp;criteria[]=&amp;v[query]=Spent%20Time%20of%20All">
+                    Spent Time of All
+                  </a></li>
+              </ul>
+            </li>
+            <li><a class="WorkLoad" href="https://nexdev.net/work_load/show">Workload</a></li>
+            <li><a class="questions" href="https://nexdev.net/questions">Help &amp; Support</a></li>
+          </ul>
+        </div>
+
+        <div id="header">
+
+          <a href="https://nexdev.net/projects/nap-accounting-report/wiki/House_Win_Loss_by_Products#"
+            class="mobile-toggle-button js-flyout-menu-toggle-button"></a>
+
+          <div id="main-menu" class="tabs">
+            <ul>
+              <li><a class="overview" href="https://nexdev.net/projects/nap-accounting-report">Overview</a></li>
+              <li><a class="activity" href="https://nexdev.net/projects/nap-accounting-report/activity">Activity</a>
+              </li>
+              <li><a class="s2b-lists"
+                  href="https://nexdev.net/lists/index?project_id=nap-accounting-report">Taskboard</a></li>
+              <li><a class="roadmap" href="https://nexdev.net/projects/nap-accounting-report/roadmap">Roadmap</a></li>
+              <li><a class="issues" href="https://nexdev.net/projects/nap-accounting-report/issues">Issues</a></li>
+              <li><a accesskey="7" class="new-issue"
+                  href="https://nexdev.net/projects/nap-accounting-report/issues/new">New issue</a></li>
+              <li><a class="gantt" href="https://nexdev.net/projects/nap-accounting-report/issues/gantt">Gantt</a></li>
+              <li><a class="agile" href="https://nexdev.net/projects/nap-accounting-report/agile/board">Agile</a></li>
+              <li><a class="agile-backlog"
+                  href="https://nexdev.net/projects/nap-accounting-report/agile_versions">Backlog</a></li>
+              <li><a class="calendar"
+                  href="https://nexdev.net/projects/nap-accounting-report/issues/calendar">Calendar</a></li>
+              <li><a class="news" href="https://nexdev.net/projects/nap-accounting-report/news">News</a></li>
+              <li><a class="dmsf" href="https://nexdev.net/projects/nap-accounting-report/dmsf">DMSF</a></li>
+              <li><a class="documents" href="https://nexdev.net/projects/nap-accounting-report/documents">Documents</a>
+              </li>
+              <li><a class="wiki selected" href="https://nexdev.net/projects/nap-accounting-report/wiki">Wiki</a></li>
+              <li><a class="settings" href="https://nexdev.net/projects/nap-accounting-report/settings">Settings</a>
+              </li>
+            </ul>
+            <div class="tabs-buttons" style="display:none;">
+              <button class="tab-left" onclick="moveTabLeft(this); return false;"></button>
+              <button class="tab-right" onclick="moveTabRight(this); return false;"></button>
+            </div>
+          </div>
+        </div>
+
+        <div id="main" class="" style="visibility: visible;">
+          <div id="sidebar">
+
+            <h3>Wiki</h3>
+            <ul>
+              <li><a href="https://nexdev.net/projects/nap-accounting-report/wiki">Start page</a></li>
+              <li><a href="https://nexdev.net/projects/nap-accounting-report/wiki/index">Index by title</a></li>
+              <li><a href="https://nexdev.net/projects/nap-accounting-report/wiki/date_index">Index by date</a></li>
+            </ul>
+
+
+
+          </div>
+
+          <div id="content">
+
+            <div class="contextual">
+              <a class="icon icon-add" data-remote="true"
+                href="https://nexdev.net/projects/nap-accounting-report/wiki/new">New wiki page</a>
+              <a class="icon icon-edit" accesskey="e"
+                href="https://nexdev.net/projects/nap-accounting-report/wiki/House_Win_Loss_by_Products/edit">Edit</a>
+              <a class="wiki_page-1840-watcher icon icon-fav-off" data-remote="true" rel="nofollow" data-method="post"
+                href="https://nexdev.net/watchers/watch?object_id=1840&amp;object_type=wiki_page">Watch</a>
+              <a class="icon icon-lock" rel="nofollow" data-method="post"
+                href="https://nexdev.net/projects/nap-accounting-report/wiki/House_Win_Loss_by_Products/protect?protected=1">Lock</a>
+
+              <a class="icon icon-move"
+                href="https://nexdev.net/projects/nap-accounting-report/wiki/House_Win_Loss_by_Products/rename">Rename</a>
+
+              <a class="icon icon-history"
+                href="https://nexdev.net/projects/nap-accounting-report/wiki/House_Win_Loss_by_Products/history">History</a>
+            </div>
+
+
+
+            <div class="wiki wiki-page"><h1><span style="font-family:tahoma,geneva,sans-serif">Daily Win Loss (2h)</span></h1>
+
+<hr>
+<p><span style="font-family:tahoma,geneva,sans-serif"><span style="font-size:14px"><span style="color:rgb(178, 34, 34)"><strong>Revision History</strong></span></span></span></p>
+
+<table border="1" cellpadding="1" cellspacing="1" style="height:45px; width:597px">
+	<tbody>
+		<tr>
+			<td style="background-color:rgb(0, 149, 204)"><span style="font-family:tahoma,geneva,sans-serif"><span style="color:rgb(255, 255, 255)"><strong>Version</strong></span></span></td>
+			<td style="background-color:rgb(0, 149, 204)"><span style="font-family:tahoma,geneva,sans-serif"><span style="color:rgb(255, 255, 255)"><strong>Date</strong></span></span></td>
+			<td style="background-color:rgb(0, 149, 204)"><span style="font-family:tahoma,geneva,sans-serif"><span style="color:rgb(255, 255, 255)"><strong>Description</strong></span></span></td>
+			<td style="background-color:rgb(0, 149, 204)"><span style="font-family:tahoma,geneva,sans-serif"><span style="color:rgb(255, 255, 255)"><strong>Author</strong></span></span></td>
+			<td style="background-color:rgb(0, 149, 204)"><span style="font-family:tahoma,geneva,sans-serif"><span style="color:rgb(255, 255, 255)"><strong>Feature</strong></span></span></td>
+		</tr>
+		<tr>
+			<td><span style="font-family:tahoma,geneva,sans-serif">1.0</span></td>
+			<td><span style="font-family:tahoma,geneva,sans-serif">26-Aug-2014</span></td>
+			<td><span style="font-family:tahoma,geneva,sans-serif">Initial</span></td>
+			<td><span style="font-family:tahoma,geneva,sans-serif">Julien Le</span></td>
+			<td>&nbsp;</td>
+		</tr>
+		<tr>
+			<td><span style="font-family:tahoma,geneva,sans-serif">2.0</span></td>
+			<td><span style="font-family:tahoma,geneva,sans-serif">15-Sep-2014</span></td>
+			<td><span style="font-family:tahoma,geneva,sans-serif">Add new report 2h Soccer Minor Bet Type</span></td>
+			<td><span style="font-family:tahoma,geneva,sans-serif">Julien Le</span></td>
+			<td><span style="font-family:tahoma,geneva,sans-serif">#22448</span></td>
+		</tr>
+		<tr>
+			<td><span style="font-family:tahoma,geneva,sans-serif">3.0</span></td>
+			<td><span style="font-family:tahoma,geneva,sans-serif">15-Jun-2015</span></td>
+			<td><span style="font-family:tahoma,geneva,sans-serif">Add new contents for version 3.0</span></td>
+			<td><span style="font-family:tahoma,geneva,sans-serif">Kai Nguyen</span></td>
+			<td>&nbsp;</td>
+		</tr>
+		<tr>
+			<td><span style="font-family:tahoma,geneva,sans-serif">3.1</span></td>
+			<td><span style="font-family:tahoma,geneva,sans-serif">02-Jul-2015</span></td>
+			<td><span style="font-size:11px">Comments for incorrect</span></td>
+			<td><span style="font-size:11px">Sarah Nguyen</span></td>
+			<td>&nbsp;</td>
+		</tr>
+		<tr>
+			<td><span style="font-size:11px">3.2</span></td>
+			<td><span style="font-size:11px"><span style="font-family:tahoma,geneva,sans-serif">03-Jul-2015</span></span></td>
+			<td><span style="font-size:11px">Update to admend for comments from Sarah</span></td>
+			<td><span style="font-size:11px">Kai Nguyen</span></td>
+			<td>&nbsp;</td>
+		</tr>
+	</tbody>
+</table>
+
+<p><span style="font-family:tahoma,geneva,sans-serif"><span style="font-size:14px"><span style="color:rgb(178, 34, 34)"><strong>Content</strong></span></span></span></p>
+
+<p><span style="font-family:tahoma,geneva,sans-serif"><a href="#I. Introduction">I. Introduction</a></span></p>
+
+<p><span style="font-family:tahoma,geneva,sans-serif"><a href="#II. Functional Specifications">II. Functional Specification</a></span></p>
+
+<p><span style="font-family:tahoma,geneva,sans-serif">&nbsp;&nbsp;&nbsp; <a href="#1. General business rules">1. General business rules</a></span></p>
+
+<p><span style="font-family:tahoma,geneva,sans-serif">&nbsp;&nbsp;&nbsp; <a href="#2. Term explanation">2. Term explanation</a></span></p>
+
+<p><span style="font-family:tahoma,geneva,sans-serif">&nbsp;&nbsp;&nbsp; <a href="#3. Parameter Selection">3. Parameter Selection</a></span></p>
+
+<p><span style="font-family:tahoma,geneva,sans-serif">&nbsp;&nbsp;&nbsp; <a href="#Report Structure">4. Report structure</a></span></p>
+
+<p><span style="font-family:tahoma,geneva,sans-serif">&nbsp;&nbsp;&nbsp; <a href="#8RM and BARM">5. 8RM and BARM</a></span></p>
+
+<p><span style="font-family:tahoma,geneva,sans-serif">&nbsp;&nbsp;&nbsp; <a href="#Hedge Match">6. Hedge Match</a></span></p>
+
+<p><span style="font-family:tahoma,geneva,sans-serif">&nbsp;&nbsp;&nbsp; <a href="#Actual Rate and Virtual Rate">7. Actual Rate and Virtual Rate</a></span></p>
+
+<p><span style="font-family:tahoma,geneva,sans-serif">&nbsp;&nbsp;&nbsp; <a href="#Main Reports">8. Main reports</a></span></p>
+
+<p><span style="font-family:tahoma,geneva,sans-serif"><a href="#III. Database structure &amp; SPs">III. Database structure and SPs</a></span></p>
+
+<hr>
+<p><span style="font-family:tahoma,geneva,sans-serif"><a id="I. Introduction" name="I. Introduction"><span style="font-size:14px"><span style="color:rgb(178, 34, 34)"><strong>I. Introduction</strong></span></span></a></span></p>
+
+<p><span style="font-family:tahoma,geneva,sans-serif">This specification describes a collection of reports named Daily Win Loss (2h) on Accounting Site. This collection contains the following reports:</span></p>
+
+<table border="1" cellpadding="1" cellspacing="1">
+	<tbody>
+		<tr>
+			<td style="background-color:rgb(0, 149, 204)"><span style="font-family:tahoma,geneva,sans-serif"><strong><span style="color:rgb(255, 255, 255)">#</span></strong></span></td>
+			<td style="background-color:rgb(0, 149, 204)"><span style="font-family:tahoma,geneva,sans-serif"><strong><span style="color:rgb(255, 255, 255)">Report Name</span></strong></span></td>
+			<td style="background-color:rgb(0, 149, 204)"><span style="font-family:tahoma,geneva,sans-serif"><strong><span style="color:rgb(255, 255, 255)">Description</span></strong></span></td>
+		</tr>
+		<tr>
+			<td><span style="font-family:tahoma,geneva,sans-serif">1</span></td>
+			<td style="white-space:nowrap"><span style="font-family:tahoma,geneva,sans-serif">Daily Win Loss (2h)</span></td>
+			<td><span style="font-family:tahoma,geneva,sans-serif">Showing daily win loss report for all sports/product: soccer, other sports of SB, Parlay, Number Game....</span></td>
+		</tr>
+		<tr>
+			<td><span style="font-family:tahoma,geneva,sans-serif">2</span></td>
+			<td style="white-space:nowrap"><span style="font-family:tahoma,geneva,sans-serif">Daily Win Loss (2h) Soccer</span></td>
+			<td><span style="font-family:tahoma,geneva,sans-serif">Showing daily win loss report of soccer only</span></td>
+		</tr>
+		<tr>
+			<td><span style="font-family:tahoma,geneva,sans-serif">3</span></td>
+			<td style="white-space:nowrap"><span style="font-family:tahoma,geneva,sans-serif">Daily Win Loss (2h) Soccer Minor Bet Types</span></td>
+			<td><span style="font-family:tahoma,geneva,sans-serif">Showing daily win loss report of soccer minor bet type</span></td>
+		</tr>
+		<tr>
+			<td><span style="font-family:tahoma,geneva,sans-serif">4</span></td>
+			<td style="white-space:nowrap"><span style="font-family:tahoma,geneva,sans-serif">Daily Win Loss (2h) Other Sports</span></td>
+			<td><span style="font-family:tahoma,geneva,sans-serif">Showing daily win loss report of other sports of SB only</span></td>
+		</tr>
+	</tbody>
+</table>
+
+<p><span style="font-family:tahoma,geneva,sans-serif">Only users with permission can have the ability to see and access to this report in NAP Accounting Site:</span></p>
+
+<p><span style="font-family:tahoma,geneva,sans-serif"><img alt="" src="../files/2015/07/150703132017_content_daily_win_loss_2h_-_collection.png" style="height:336px; width:327px"></span></p>
+
+<p><span style="font-family:tahoma,geneva,sans-serif">All the 2h reports display figures as in member view which means:</span></p>
+
+<ul>
+	<li><span style="font-family:tahoma,geneva,sans-serif">Negative number or zero winloss (in <span style="color:rgb(0, 0, 0)">Black</span>) means member lose and company win.</span></li>
+	<li><span style="font-family:tahoma,geneva,sans-serif">Positive number winloss (in <span style="color:rgb(255, 0, 0)">Red</span>) means member win and company lose.</span></li>
+</ul>
+
+<p><span style="font-family:tahoma,geneva,sans-serif"><a id="II. Functional Specifications" name="II. Functional Specifications"><span style="font-size:14px"><span style="color:rgb(178, 34, 34)"><strong>II. Functional Specifications</strong></span></span></a></span></p>
+
+<p><span style="font-family:tahoma,geneva,sans-serif"><a id="1. General business rules" name="1. General business rules"><span style="color:rgb(54, 95, 145); font-size:14px"><strong>1. General business rules</strong></span></a></span></p>
+
+<ul>
+	<li><span style="font-family:tahoma,geneva,sans-serif">&nbsp;&nbsp;&nbsp; All amounts shown are in MYR (Malaysian ringgit).</span></li>
+	<li><span style="font-family:tahoma,geneva,sans-serif">&nbsp;&nbsp;&nbsp; This report contains tickets which are not Reject, Void, Refund and Done</span></li>
+	<li><span style="font-family:tahoma,geneva,sans-serif">&nbsp;&nbsp;&nbsp; This report is grouped by sport type and bet type</span></li>
+	<li><span style="font-family:tahoma,geneva,sans-serif">&nbsp;&nbsp;&nbsp; For company, a negative amount indicates a win and vice versa.</span></li>
+	<li><span style="font-family:tahoma,geneva,sans-serif">&nbsp;&nbsp;&nbsp; For products in which Virtual rate is not available, <span style="color:rgb(0, 0, 0)">N/A</span> will be displayed instead of <span style="color:rgb(0, 0, 0)">0.00</span>.</span></li>
+	<li><span style="font-family:tahoma,geneva,sans-serif">&nbsp;&nbsp;&nbsp; This report uses liveindicator to separate live and non-live</span></li>
+	<li><span style="font-family:tahoma,geneva,sans-serif">&nbsp;&nbsp;&nbsp; Users can expand the Bet Type name to drill down to Credit and Deposit view</span></li>
+	<li><span style="font-family:tahoma,geneva,sans-serif">&nbsp;&nbsp;&nbsp; The breadcrumbs will be displayed properly at the correct report level.</span></li>
+</ul>
+
+<p><span style="font-family:tahoma,geneva,sans-serif"><a id="2. Term explanation" name="2. Term explanation"><span style="color:rgb(54, 95, 145); font-size:14px"><strong>2. Terms explanation</strong></span></a></span></p>
+
+<table border="1" cellpadding="1" cellspacing="1">
+	<tbody>
+		<tr>
+			<td style="background-color:rgb(0, 149, 204); width:200px"><span style="font-family:tahoma,geneva,sans-serif"><strong><span style="color:rgb(255, 255, 255)">Terms</span></strong></span></td>
+			<td style="background-color:rgb(0, 149, 204); width:800px"><span style="font-family:tahoma,geneva,sans-serif"><strong><span style="color:rgb(255, 255, 255)">Description</span></strong></span></td>
+		</tr>
+		<tr>
+			<td style="white-space:nowrap"><span style="font-family:tahoma,geneva,sans-serif">Sport Type</span></td>
+			<td><span style="font-family:tahoma,geneva,sans-serif">list all the available sport types on reported date</span></td>
+		</tr>
+		<tr>
+			<td style="white-space:nowrap"><span style="font-family:tahoma,geneva,sans-serif">Bet Type</span></td>
+			<td><span style="font-family:tahoma,geneva,sans-serif">list all the available bet types on reported date</span></td>
+		</tr>
+		<tr>
+			<td style="white-space:nowrap"><span style="font-family:tahoma,geneva,sans-serif">Member Win Loss</span></td>
+			<td>
+			<p><span style="font-family:tahoma,geneva,sans-serif">Sum up for each custid</span></p>
+
+			<p><span style="font-family:tahoma,geneva,sans-serif">&gt; 0: in <span style="color:rgb(255, 0, 0)">Red</span></span></p>
+
+			<p><span style="font-family:tahoma,geneva,sans-serif">&lt;= 0: in <span style="color:rgb(0, 0, 0)">Black</span></span></p>
+			</td>
+		</tr>
+		<tr>
+			<td style="white-space:nowrap"><span style="font-family:tahoma,geneva,sans-serif">SMA Win Loss</span></td>
+			<td>
+			<p><span style="font-family:tahoma,geneva,sans-serif">Sum up for each custid.</span></p>
+			</td>
+		</tr>
+		<tr>
+			<td style="white-space:nowrap"><span style="font-family:tahoma,geneva,sans-serif">Commisision</span></td>
+			<td>&nbsp;</td>
+		</tr>
+		<tr>
+			<td style="white-space:nowrap"><span style="font-family:tahoma,geneva,sans-serif">Actual Rate</span></td>
+			<td><span style="font-family:tahoma,geneva,sans-serif">Actual rate for bet, based on RM currency</span></td>
+		</tr>
+		<tr>
+			<td style="white-space:nowrap"><span style="font-family:tahoma,geneva,sans-serif">Virtual Rate</span></td>
+			<td>
+			<p><span style="font-family:tahoma,geneva,sans-serif">Virtual rate is a multiple of actual rate and virtualmultiplier field in CustInfo table. It is set for each member.</span></p>
+
+			<p><span style="font-family:tahoma,geneva,sans-serif">Example: actual rate = 3.5 &nbsp;<br>
+			+ Virtualmultiplier = 1.2 &rarr; virtual rate = 4.2&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<br>
+			+ Virtualmultiplier = 0.5 &rarr; virtual rate = 1.75</span></p>
+
+			<p><span style="font-family:tahoma,geneva,sans-serif">This value is used to control risk for each member. It affects decision that the odds of match is increased or not (decreased or not) when this cusomer bets</span></p>
+
+			<p><span style="font-family:tahoma,geneva,sans-serif">Default value is equal to actual rate</span></p>
+			</td>
+		</tr>
+		<tr>
+			<td style="white-space:nowrap"><span style="font-family:tahoma,geneva,sans-serif">Company Income Real</span></td>
+			<td>
+			<p><span style="font-family:tahoma,geneva,sans-serif">Company income: net win/loss of the company multiplied by actual rate.</span></p>
+
+			<p><span style="font-family:tahoma,geneva,sans-serif">Company Income Real is calculated as follows:<br>
+			<em>Company Income Real = WinLoss Real + Position Real + Comm Real</em></span></p>
+
+			<p><span style="font-family:tahoma,geneva,sans-serif">&gt; 0: in <span style="color:rgb(255, 0, 0)">Red</span></span></p>
+
+			<p><span style="font-family:tahoma,geneva,sans-serif">&lt;= 0: in <span style="color:rgb(0, 0, 0)">Black</span></span></p>
+			</td>
+		</tr>
+		<tr>
+			<td style="white-space:nowrap"><span style="font-family:tahoma,geneva,sans-serif">Company Income Virtual</span></td>
+			<td>
+			<p><span style="font-family:tahoma,geneva,sans-serif">&gt; 0: in <span style="color:rgb(255, 0, 0)">Red</span></span></p>
+
+			<p><span style="font-family:tahoma,geneva,sans-serif">&lt;= 0: in <span style="color:rgb(0, 0, 0)">Black</span></span></p>
+			</td>
+		</tr>
+		<tr>
+			<td style="white-space:nowrap"><span style="font-family:tahoma,geneva,sans-serif">Company Turnover Real</span></td>
+			<td>
+			<p><span style="font-family:tahoma,geneva,sans-serif"><strong>Racing</strong>: company does not take PT (Position Taking) on this product at the moment (PT = 0), thus we cannot get the TO and so the Margin value. <strong>Displayed as 0.00</strong><br>
+			<strong>Casino, Bingo</strong>: the PT on casino individual tickets varies widely, hence we cannot compute the TO accurately at the end of the date, so the Margin value. Displayed as N/A</span></p>
+			</td>
+		</tr>
+		<tr>
+			<td style="white-space:nowrap"><span style="font-family:tahoma,geneva,sans-serif">Company Turnover Virtual</span></td>
+			<td>
+			<p><span style="font-family:tahoma,geneva,sans-serif">- Only applied for SportsBook, Number Game, Virtual Sports, and LiveCasino</span></p>
+
+			<p><span style="font-family:tahoma,geneva,sans-serif">- Racing, Bingo, RnG Casino: displayed as N/A</span></p>
+
+			<p><span style="font-family:tahoma,geneva,sans-serif">- bettype = 29: System Parlay</span></p>
+			</td>
+		</tr>
+		<tr>
+			<td style="white-space:nowrap"><span style="font-family:tahoma,geneva,sans-serif">Margin Real</span></td>
+			<td>
+			<p><span style="font-family:tahoma,geneva,sans-serif">When Turnover = 0 =&gt; Margin = N/A and in Black</span></p>
+
+			<p><span style="font-family:tahoma,geneva,sans-serif">&gt; 0: in <span style="color:rgb(255, 0, 0)">Red</span></span></p>
+
+			<p><span style="font-family:tahoma,geneva,sans-serif">&lt;= 0: in <span style="color:rgb(0, 0, 0)">Black</span></span></p>
+			</td>
+		</tr>
+		<tr>
+			<td style="white-space:nowrap"><span style="font-family:tahoma,geneva,sans-serif">Margin Virtual</span></td>
+			<td>
+			<p><span style="font-family:tahoma,geneva,sans-serif">When Turnover = 0 =&gt; Margin = N/A and in Black</span></p>
+
+			<p><span style="font-family:tahoma,geneva,sans-serif">&gt; 0: in <span style="color:rgb(255, 0, 0)">Red</span></span></p>
+
+			<p><span style="font-family:tahoma,geneva,sans-serif">&lt;= 0: in <span style="color:rgb(0, 0, 0)">Black</span></span></p>
+			</td>
+		</tr>
+		<tr>
+			<td style="white-space:nowrap"><span style="font-family:tahoma,geneva,sans-serif">8RM</span></td>
+			<td><span style="font-family:tahoma,geneva,sans-serif">a special account (company account) for Credit system, applied for Agent, used to follow bet. Super &amp; Master are dummy accounts</span></td>
+		</tr>
+		<tr>
+			<td style="white-space:nowrap"><span style="font-family:tahoma,geneva,sans-serif">BARM</span></td>
+			<td>
+			<p><span style="font-family:tahoma,geneva,sans-serif">a special account (company account) for Deposit system, applied for Agent, used to follow bet. Super &amp; Master are dummy accounts</span></p>
+
+			<p><span style="font-family:tahoma,geneva,sans-serif">@WinLost_BARM: winlost for outsource (We use agent &#39;BARM&#39; to put all outsoucing transactions which follow BA danger customers)</span></p>
+			</td>
+		</tr>
+		<tr>
+			<td style="white-space:nowrap"><span style="font-family:tahoma,geneva,sans-serif">Hedge Match</span></td>
+			<td><span style="font-family:tahoma,geneva,sans-serif">Match is outsourced to External system and then recorded to internal system</span></td>
+		</tr>
+	</tbody>
+</table>
+
+<p><span style="font-family:tahoma,geneva,sans-serif"><a id="3. Parameter Selection" name="3. Parameter Selection"><span style="color:rgb(54, 95, 145); font-size:14px"><strong>3. Parameter Selection</strong></span></a></span></p>
+
+<ul>
+	<li><span style="font-family:tahoma,geneva,sans-serif">Date: date picker standards. Default is today. Support to view data 5 years up to current data, by daily view.</span></li>
+	<li><span style="font-family:tahoma,geneva,sans-serif">Quick select button for today and yesterday.</span></li>
+	<li><span style="font-family:tahoma,geneva,sans-serif">Export to excel function.</span></li>
+	<li><span style="font-family:tahoma,geneva,sans-serif">Expand/Collapse function allows users to adjust the view quickly.</span></li>
+	<li><span style="font-family:tahoma,geneva,sans-serif">Click on Generate button to display the results based on selected date.</span></li>
+</ul>
+
+<p><span style="font-family:tahoma,geneva,sans-serif"><img alt="" src="../files/2015/07/150703132220_content_daily_win_loss_2h_-_parameter.png" style="height:36px; width:554px"></span></p>
+
+<p><span style="font-family:tahoma,geneva,sans-serif"><a name="Report Structure"><span style="color:rgb(54, 95, 145); font-size:14px"><strong>4. Report Structure</strong></span></a></span></p>
+
+<p><span style="font-family:tahoma,geneva,sans-serif">The Daily Win Loss reports have following views:</span></p>
+
+<p><span style="font-family:tahoma,geneva,sans-serif"><img alt="" src="../files/2015/07/150703132228_content_xmind_-_dtaskdaily_win_loss_2h_-_diagram_aaa.png" style="height:457px; width:660px"></span></p>
+
+<table border="1" cellpadding="1" cellspacing="1">
+	<tbody>
+		<tr>
+			<td style="background-color:rgb(0, 149, 204); width:200px"><span style="font-family:tahoma,geneva,sans-serif"><strong><span style="color:rgb(255, 255, 255)">View Name</span></strong></span></td>
+			<td style="background-color:rgb(0, 149, 204); width:800px"><span style="font-family:tahoma,geneva,sans-serif"><strong><span style="color:rgb(255, 255, 255)">Description</span></strong></span></td>
+		</tr>
+		<tr>
+			<td style="white-space:nowrap"><span style="font-family:tahoma,geneva,sans-serif">Sports View</span></td>
+			<td>
+			<p><span style="font-family:tahoma,geneva,sans-serif">- Drill down for each sport (Soccer, Racing, Casino, etc.)</span></p>
+
+			<p><span style="font-family:tahoma,geneva,sans-serif">- Hedge rows will be at the bottom, sort on Client side</span></p>
+			</td>
+		</tr>
+		<tr>
+			<td style="white-space:nowrap"><span style="font-family:tahoma,geneva,sans-serif">Parlay View</span></td>
+			<td>
+			<p><span style="font-family:tahoma,geneva,sans-serif">- Drill down for System Parlay and Mixed Parlay</span></p>
+
+			<p><span style="font-family:tahoma,geneva,sans-serif">- In Mixed Parlay, users can have access to two different reports: Parlay Win Loss by Product and Parlay Combination Win Loss</span></p>
+			</td>
+		</tr>
+		<tr>
+			<td style="white-space:nowrap"><span style="font-family:tahoma,geneva,sans-serif">Bettype View</span></td>
+			<td>
+			<p><span style="font-family:tahoma,geneva,sans-serif">- Drill down for each bettype</span></p>
+
+			<p><span style="font-family:tahoma,geneva,sans-serif">- League with * will be on top</span></p>
+
+			<p><span style="font-family:tahoma,geneva,sans-serif">- If only 1 row info =&gt; no need to display total</span></p>
+
+			<p><span style="font-family:tahoma,geneva,sans-serif">- Display Real &amp; Virtual columns</span></p>
+			</td>
+		</tr>
+		<tr>
+			<td style="white-space:nowrap"><span style="font-family:tahoma,geneva,sans-serif">Match/Game Detail View</span></td>
+			<td>&nbsp;</td>
+		</tr>
+		<tr>
+			<td style="white-space:nowrap"><span style="font-family:tahoma,geneva,sans-serif">Score Information View</span></td>
+			<td>
+			<p><span style="font-family:tahoma,geneva,sans-serif">- Popup in Match/Game Detail View</span></p>
+
+			<p><span style="font-family:tahoma,geneva,sans-serif">- Trader information: Trader : &laquo;Trader&rsquo;s Username&raquo;.<br>
+			- If the bettype is NON-LIVE or there is no trader assigned to a match with a specific bet type, the system displays &ldquo;Trader : Unassigned&rdquo;.</span></p>
+			</td>
+		</tr>
+		<tr>
+			<td style="white-space:nowrap"><span style="font-family:tahoma,geneva,sans-serif">Credit View</span></td>
+			<td>
+			<p><span style="font-family:tahoma,geneva,sans-serif">- Drill down from bettype view</span></p>
+
+			<p><span style="font-family:tahoma,geneva,sans-serif">- Display Real &amp; Virtual columns</span></p>
+			</td>
+		</tr>
+		<tr>
+			<td style="white-space:nowrap"><span style="font-family:tahoma,geneva,sans-serif">Deposit View</span></td>
+			<td>
+			<p><span style="font-family:tahoma,geneva,sans-serif">- Drill down from bettype view</span></p>
+
+			<p><span style="font-family:tahoma,geneva,sans-serif">- Display Real &amp; Virtual columns</span></p>
+			</td>
+		</tr>
+	</tbody>
+</table>
+
+<p><span style="font-family:tahoma,geneva,sans-serif"><a id="8RM and BARM" name="8RM and BARM"><span style="color:rgb(54, 95, 145); font-size:14px"><strong>5. 8RM and BARM</strong></span></a></span></p>
+
+<ul>
+	<li><span style="font-family:tahoma,geneva,sans-serif">Data for 8RM and BARM tickets are based on ibc flag as followed:</span>
+
+	<ul>
+		<li><span style="font-family:tahoma,geneva,sans-serif">ibc = 0 indicates the ticket does not belong to 8RM and BARM</span></li>
+		<li><span style="font-family:tahoma,geneva,sans-serif">ibc = 1 indicates the ticket belongs to 8RM ticket</span></li>
+		<li><span style="font-family:tahoma,geneva,sans-serif">ibc = 2 indicates the ticket belongs to BARM ticket</span></li>
+	</ul>
+	</li>
+</ul>
+
+<p><span style="font-family:tahoma,geneva,sans-serif"><a id="Hedge Match" name="Hedge Match"><span style="color:rgb(54, 95, 145); font-size:14px"><strong>6. Hedge Match</strong></span></a></span></p>
+
+<ul>
+	<li><span style="font-family:tahoma,geneva,sans-serif">Data for Hedge Match tickets are based on is Hedge flag as followed:</span>
+
+	<ul>
+		<li><span style="font-family:tahoma,geneva,sans-serif">isHedge = 1 indicates the ticket is Hedge</span></li>
+		<li><span style="font-family:tahoma,geneva,sans-serif">isHedge = 0 indicates the ticket is not Hedge</span></li>
+	</ul>
+	</li>
+</ul>
+
+<p><span style="font-family:tahoma,geneva,sans-serif"><a id="Actual Rate and Virtual Rate" name="Actual Rate and Virtual Rate"><span style="color:rgb(54, 95, 145); font-size:14px"><strong>7. Actual Rate and Virtual Rate</strong></span></a></span></p>
+
+<p><span style="font-family:tahoma,geneva,sans-serif"><span style="color:rgb(0, 0, 255)"><strong>7.1 For Sportbook</strong></span></span></p>
+
+<p><span style="font-family:tahoma,geneva,sans-serif">Following bettypes will be applied virtual rate:</span></p>
+
+<table border="1" cellpadding="1" cellspacing="1">
+	<tbody>
+		<tr>
+			<td style="background-color:rgb(0, 149, 204); width:100px"><span style="font-family:tahoma,geneva,sans-serif"><strong><span style="color:rgb(255, 255, 255)">Product</span></strong></span></td>
+			<td style="background-color:rgb(0, 149, 204); width:150px"><span style="font-family:tahoma,geneva,sans-serif"><strong><span style="color:rgb(255, 255, 255)">Bettype</span></strong></span></td>
+			<td style="background-color:rgb(0, 149, 204); width:100px"><span style="font-family:tahoma,geneva,sans-serif"><strong><span style="color:rgb(255, 255, 255)">Rate</span></strong></span></td>
+		</tr>
+		<tr>
+			<td colspan="1" rowspan="7" style="white-space:nowrap"><span style="font-family:tahoma,geneva,sans-serif">Sportbook</span><br>
+			&nbsp;</td>
+			<td><span style="font-family:tahoma,geneva,sans-serif">Handicap</span></td>
+			<td><span style="font-family:tahoma,geneva,sans-serif">virtual</span></td>
+		</tr>
+		<tr>
+			<td><span style="font-family:tahoma,geneva,sans-serif">Over/Under</span></td>
+			<td><span style="font-family:tahoma,geneva,sans-serif">virtual</span></td>
+		</tr>
+		<tr>
+			<td><span style="font-family:tahoma,geneva,sans-serif">Odd/Even</span></td>
+			<td><span style="font-family:tahoma,geneva,sans-serif">virtual</span></td>
+		</tr>
+		<tr>
+			<td><span style="font-family:tahoma,geneva,sans-serif">1st Handicap</span></td>
+			<td><span style="font-family:tahoma,geneva,sans-serif">virtual</span></td>
+		</tr>
+		<tr>
+			<td><span style="font-family:tahoma,geneva,sans-serif">1st Over/Under</span></td>
+			<td><span style="font-family:tahoma,geneva,sans-serif">virtual</span></td>
+		</tr>
+		<tr>
+			<td><span style="font-family:tahoma,geneva,sans-serif">1st Odd/Even</span></td>
+			<td><span style="font-family:tahoma,geneva,sans-serif">virtual</span></td>
+		</tr>
+		<tr>
+			<td><span style="font-family:tahoma,geneva,sans-serif">the rest of bettypes</span></td>
+			<td><span style="font-family:tahoma,geneva,sans-serif">actual</span></td>
+		</tr>
+	</tbody>
+</table>
+
+<p><span style="font-family:tahoma,geneva,sans-serif"><span style="color:rgb(0, 0, 255)"><strong>7.2 For Gaming</strong></span></span></p>
+
+<table border="1" cellpadding="1" cellspacing="1">
+	<tbody>
+		<tr>
+			<td style="background-color:rgb(0, 149, 204); width:100px"><span style="font-family:tahoma,geneva,sans-serif"><strong><span style="color:rgb(255, 255, 255)">Product</span></strong></span></td>
+			<td style="background-color:rgb(0, 149, 204); width:150px"><span style="font-family:tahoma,geneva,sans-serif"><strong><span style="color:rgb(255, 255, 255)">Bettype</span></strong></span></td>
+			<td style="background-color:rgb(0, 149, 204); width:100px"><span style="font-family:tahoma,geneva,sans-serif"><strong><span style="color:rgb(255, 255, 255)">Rate</span></strong></span></td>
+		</tr>
+		<tr>
+			<td colspan="1" style="white-space:nowrap"><span style="font-family:tahoma,geneva,sans-serif">Number Game</span></td>
+			<td colspan="1" rowspan="3"><span style="font-family:tahoma,geneva,sans-serif">all bettypes</span></td>
+			<td rowspan="3"><span style="font-family:tahoma,geneva,sans-serif">actual</span></td>
+		</tr>
+		<tr>
+			<td><span style="font-family:tahoma,geneva,sans-serif">Virtual Sports</span></td>
+		</tr>
+		<tr>
+			<td><span style="font-family:tahoma,geneva,sans-serif">Live Casino</span></td>
+		</tr>
+		<tr>
+			<td colspan="1" rowspan="4" style="white-space:nowrap"><span style="font-family:tahoma,geneva,sans-serif">RNG Casino</span></td>
+			<td><span style="font-family:tahoma,geneva,sans-serif">71</span></td>
+			<td><span style="font-family:tahoma,geneva,sans-serif">actual</span></td>
+		</tr>
+		<tr>
+			<td><span style="font-family:tahoma,geneva,sans-serif">72</span></td>
+			<td><span style="font-family:tahoma,geneva,sans-serif">actual</span></td>
+		</tr>
+		<tr>
+			<td><span style="font-family:tahoma,geneva,sans-serif">23001</span></td>
+			<td><span style="font-family:tahoma,geneva,sans-serif">0</span></td>
+		</tr>
+		<tr>
+			<td><span style="font-family:tahoma,geneva,sans-serif">23002</span></td>
+			<td><span style="font-family:tahoma,geneva,sans-serif">0</span></td>
+		</tr>
+		<tr>
+			<td colspan="1" rowspan="3" style="white-space:nowrap"><span style="font-family:tahoma,geneva,sans-serif">Bingo</span></td>
+			<td><span style="font-family:tahoma,geneva,sans-serif">73</span></td>
+			<td><span style="font-family:tahoma,geneva,sans-serif">actual</span></td>
+		</tr>
+		<tr>
+			<td><span style="font-family:tahoma,geneva,sans-serif">23201</span></td>
+			<td><span style="font-family:tahoma,geneva,sans-serif">0</span></td>
+		</tr>
+		<tr>
+			<td><span style="font-family:tahoma,geneva,sans-serif">23202</span></td>
+			<td><span style="font-family:tahoma,geneva,sans-serif">0</span></td>
+		</tr>
+	</tbody>
+</table>
+
+<p><span style="font-family:tahoma,geneva,sans-serif"><span style="color:rgb(0, 0, 255)"><strong>7.3 For Racing</strong></span></span></p>
+
+<ul>
+	<li><span style="font-family:tahoma,geneva,sans-serif">Virtualrate is exchanged rate of pool currency so when calculating with racing, use column actualrate instead.</span></li>
+</ul>
+
+<p><span style="font-family:tahoma,geneva,sans-serif"><a id="Main Reports" name="Main Reports"><span style="color:rgb(54, 95, 145); font-size:14px"><strong>8. Main Reports</strong></span></a></span></p>
+
+<p><a id="8.1" name="8.1"><span style="font-family:tahoma,geneva,sans-serif"><span style="color:rgb(0, 0, 255)"><strong>8.1 Sport View Report - Overview</strong></span></span></a></p>
+
+<ul>
+	<li><span style="font-family:tahoma,geneva,sans-serif">This view is grouped by Sport Type</span></li>
+	<li><span style="font-family:tahoma,geneva,sans-serif">Expand Sport Type name to check the data for credit and deposit</span></li>
+</ul>
+
+<p><span style="font-family:tahoma,geneva,sans-serif"><img alt="" src="../files/2015/07/150703132753_content_daily_win_loss_2h_-_main_report.png" style="height:446px; width:800px"></span></p>
+
+<table border="1" cellpadding="1" cellspacing="1">
+	<tbody>
+		<tr>
+			<td style="background-color:rgb(0, 149, 204); width:100px"><span style="font-family:tahoma,geneva,sans-serif"><strong><span style="color:rgb(255, 255, 255)">Item name</span></strong></span></td>
+			<td style="background-color:rgb(0, 149, 204); width:450px"><span style="font-family:tahoma,geneva,sans-serif"><strong><span style="color:rgb(255, 255, 255)">Formula/descriptions</span></strong></span></td>
+			<td style="background-color:rgb(0, 149, 204); width:250px"><span style="font-family:tahoma,geneva,sans-serif"><strong><span style="color:rgb(255, 255, 255)">Comments</span></strong></span></td>
+		</tr>
+		<tr>
+			<td style="white-space:nowrap"><span style="font-family:tahoma,geneva,sans-serif">Sports Type</span></td>
+			<td><span style="font-family:tahoma,geneva,sans-serif">- List out all available Sport Types for Daily Win Loss (2h) reports</span></td>
+			<td>&nbsp;</td>
+		</tr>
+		<tr>
+			<td style="white-space:nowrap"><span style="font-family:tahoma,geneva,sans-serif">Member Win Loss</span></td>
+			<td><span style="font-family:tahoma,geneva,sans-serif">= SUM((winlost-actual_stake)*rate)</span></td>
+			<td><span style="font-family:tahoma,geneva,sans-serif">Gross member winloss (without commission). For Sporbook section, the rate is virtual rate. For 3rd products, the rate is actual rate. </span></td>
+		</tr>
+		<tr>
+			<td style="white-space:nowrap"><span style="font-family:tahoma,geneva,sans-serif">SMA Win Loss</span></td>
+			<td><span style="font-family:tahoma,geneva,sans-serif">= SUM((awinlost+mwinlost+swinlost)* rate)</span></td>
+			<td><span style="font-family:tahoma,geneva,sans-serif">Gross winloss of SMA. For Sporbook section, the rate is virtual rate. For 3rd products, the rate is actual rate. </span></td>
+		</tr>
+		<tr>
+			<td style="white-space:nowrap"><span style="font-family:tahoma,geneva,sans-serif">Commission</span></td>
+			<td><span style="font-family:tahoma,geneva,sans-serif">= SUM(scomm*rate)</span></td>
+			<td><span style="font-family:tahoma,geneva,sans-serif">It is the super commission or commission which company need to pay. For Sporbook section, the rate is virtual rate. For 3rd products, the rate is actual rate. </span></td>
+		</tr>
+		<tr>
+			<td style="white-space:nowrap"><span style="font-family:tahoma,geneva,sans-serif">Company Income Real</span></td>
+			<td><span style="font-family:tahoma,geneva,sans-serif">= SUM((winlost - actual_stake + awinlost + mwinlost + swinlost + scomm)*actualrate)</span></td>
+			<td><span style="font-family:tahoma,geneva,sans-serif">The company net winloss (including super commission) based on actual rate</span></td>
+		</tr>
+		<tr>
+			<td style="white-space:nowrap"><span style="font-family:tahoma,geneva,sans-serif">Company Income Virtual</span></td>
+			<td><span style="font-family:tahoma,geneva,sans-serif">= SUM((winlost -actual_stake + awinlost + mwinlost + swinlost + scomm)*virtualrate)</span></td>
+			<td><span style="font-family:tahoma,geneva,sans-serif">The company net winloss (including super commission) based on virtual rate</span></td>
+		</tr>
+		<tr>
+			<td style="white-space:nowrap"><span style="font-family:tahoma,geneva,sans-serif">Variance</span></td>
+			<td><span style="font-family:tahoma,geneva,sans-serif">= (Line Total Real - Line Total Virtual)</span></td>
+			<td>
+			<p><span style="font-family:tahoma,geneva,sans-serif">The difference between Line Total Real and Line Total Virtual.</span></p>
+
+			<p><span style="font-family:tahoma,geneva,sans-serif">&gt; 0: in <span style="color:rgb(255, 0, 0)">Red</span></span></p>
+
+			<p><span style="font-family:tahoma,geneva,sans-serif">&lt;= 0: in <span style="color:rgb(0, 0, 0)">Black</span></span></p>
+			</td>
+		</tr>
+		<tr>
+			<td style="white-space:nowrap"><span style="font-family:tahoma,geneva,sans-serif">Company Turnover Real</span></td>
+			<td><span style="font-family:tahoma,geneva,sans-serif">= SUM((1-tpositiontaking)*ABS(stake)*actualrate)</span></td>
+			<td><span style="font-family:tahoma,geneva,sans-serif">Company&#39;s Turnover after PT based on actual rate</span></td>
+		</tr>
+		<tr>
+			<td style="white-space:nowrap"><span style="font-family:tahoma,geneva,sans-serif">Company Turnover Virtual</span></td>
+			<td><span style="font-family:tahoma,geneva,sans-serif">= SUM((1-tpositiontaking)*ABS(CASE WHEN bettype = 29 AND betid &gt; 0 THEN actual_stake ELSE stake END)*virtualrate)</span></td>
+			<td><span style="font-family:tahoma,geneva,sans-serif">Company&#39;s Turnover after PT based on virtual rate</span></td>
+		</tr>
+		<tr>
+			<td style="white-space:nowrap"><span style="font-family:tahoma,geneva,sans-serif">Margin Real</span></td>
+			<td><span style="font-family:tahoma,geneva,sans-serif">= (Line Total Real/Company Turnover Real)*100%</span></td>
+			<td><span style="font-family:tahoma,geneva,sans-serif">It is ratio % of company income and company turnover based on actual rate</span></td>
+		</tr>
+		<tr>
+			<td style="white-space:nowrap"><span style="font-family:tahoma,geneva,sans-serif">Margin Virtual</span></td>
+			<td><span style="font-family:tahoma,geneva,sans-serif">= (Line Total Virtual/Company Turnover Virtual)*100%</span></td>
+			<td><span style="font-family:tahoma,geneva,sans-serif">It is ratio % of company income and company turnover based on virtual rate</span></td>
+		</tr>
+		<tr>
+			<td style="white-space:nowrap"><span style="font-family:tahoma,geneva,sans-serif">Credit</span></td>
+			<td><span style="font-family:tahoma,geneva,sans-serif">= SUM(C1, C2, C3, ..., 8RM)</span></td>
+			<td><span style="font-family:tahoma,geneva,sans-serif">C1, C2, C3, ...: Credit customers</span></td>
+		</tr>
+		<tr>
+			<td style="white-space:nowrap"><span style="font-family:tahoma,geneva,sans-serif">Deposit</span></td>
+			<td><span style="font-family:tahoma,geneva,sans-serif">= SUM(D1, D2, D3, ..., BARM)</span></td>
+			<td><span style="font-family:tahoma,geneva,sans-serif">D1, D2, D3, ...: Deposit customers</span></td>
+		</tr>
+	</tbody>
+</table>
+
+<p><span style="font-family:tahoma,geneva,sans-serif"><span style="color:rgb(0, 0, 255)"><strong>8.2 Soccer Major Bet Types Report</strong></span></span></p>
+
+<p><span style="font-family:tahoma,geneva,sans-serif"><span style="color:rgb(73, 68, 41)"><strong>8.2.1 Bet Type View</strong></span></span></p>
+
+<ul>
+	<li><span style="font-family:tahoma,geneva,sans-serif">This view is grouped by Bet Type</span></li>
+	<li><span style="font-family:tahoma,geneva,sans-serif">Major bet types are 1, 2, 3, 5, 6, 7, 8, 12, 15, 24, 25, 28, 121, 122, 123, 126 and 151.</span></li>
+	<li><span style="font-family:tahoma,geneva,sans-serif">Main Bet Types Total consists of 1, 3, 7, 8.</span></li>
+	<li><span style="font-family:tahoma,geneva,sans-serif">Click on bet type name to open the Match/Game Detail View</span></li>
+	<li><span style="font-family:tahoma,geneva,sans-serif">Same formulas from <a href="#8.1">section 8.1</a> for all columns</span></li>
+</ul>
+
+<p><span style="font-family:tahoma,geneva,sans-serif"><img alt="" src="../files/2015/07/150703132848_content_daily_win_loss_2h_-_soccer_major_bet_types_live_and_non_live.png" style="height:577px; width:800px"></span></p>
+
+<p><a id="8.2.2 Match/Game Detail Level View" name="8.2.2 Match/Game Detail Level View"><span style="font-family:tahoma,geneva,sans-serif"><span style="color:rgb(73, 68, 41)"><strong>8.2.2 Match/Game Detail View</strong></span></span></a></p>
+
+<ul>
+	<li><span style="font-family:tahoma,geneva,sans-serif">This view is grouped by Match/League</span></li>
+	<li><span style="font-family:tahoma,geneva,sans-serif">Same formulas from <a href="#8.1">section 8.1</a> for all other columns</span></li>
+	<li><span style="font-family:tahoma,geneva,sans-serif">Only allow to view data details for this view from BalanceUpDay&nbsp;up to current time</span></li>
+	<li><span style="font-family:tahoma,geneva,sans-serif">Allows user to view details even if selected date is mixed between bettrans and bettrans14</span></li>
+	<li><span style="font-family:tahoma,geneva,sans-serif">If there is no information, ​the r<span style="background-color:rgb(255, 255, 255)">eport&nbsp;needs&nbsp;to show message: &quot;</span><span style="color:rgb(255, 0, 0)"><strong>There is no information available.</strong></span><span style="background-color:rgb(255, 255, 255)">&quot; in bold red color</span></span></li>
+</ul>
+
+<p><span style="font-family:tahoma,geneva,sans-serif"><img alt="" src="../files/2015/07/150703133056_cf9e7590306af16503b3500c95af9867.png" style="height:433px; width:771px"></span></p>
+
+<table border="1" cellpadding="1" cellspacing="1">
+	<tbody>
+		<tr>
+			<td style="background-color:rgb(0, 149, 204); width:100px"><span style="font-family:tahoma,geneva,sans-serif"><strong><span style="color:rgb(255, 255, 255)">Item name</span></strong></span></td>
+			<td style="background-color:rgb(0, 149, 204); width:450px"><span style="font-family:tahoma,geneva,sans-serif"><strong><span style="color:rgb(255, 255, 255)">Formula/descriptions</span></strong></span></td>
+			<td style="background-color:rgb(0, 149, 204); width:250px"><span style="font-family:tahoma,geneva,sans-serif"><strong><span style="color:rgb(255, 255, 255)">Comments</span></strong></span></td>
+		</tr>
+		<tr>
+			<td style="white-space:nowrap"><span style="font-family:tahoma,geneva,sans-serif">Code</span></td>
+			<td><span style="font-family:tahoma,geneva,sans-serif">Show bet type and match code based on Live or Non-Live group</span></td>
+			<td>
+			<p><span style="font-family:tahoma,geneva,sans-serif"><strong>Name for Live:</strong> <strong>!Live</strong> &ndash; Bettype &amp;</span></p>
+
+			<p><span style="font-family:tahoma,geneva,sans-serif">Match Code</span></p>
+
+			<p><span style="font-family:tahoma,geneva,sans-serif"><strong>Name for Non-Live:</strong> Bettype &amp;Match Code</span></p>
+
+			<p><span style="font-family:tahoma,geneva,sans-serif">E.g:</span></p>
+
+			<p><span style="font-family:tahoma,geneva,sans-serif"><strong>!Live</strong> - FT.1X2 5793*A</span></p>
+
+			<p><span style="font-family:tahoma,geneva,sans-serif">First Goal/Last Goal 4904</span></p>
+
+			<p>&nbsp;</p>
+
+			<p><span style="font-family:tahoma,geneva,sans-serif">- Selected From date &gt; MoveBetsDay: match.matchcode</span></p>
+
+			<p><span style="font-family:tahoma,geneva,sans-serif">- BalanceUpDay &lt;= Selected From date &lt; MoveBetsDay: match14.matchcode</span></p>
+			</td>
+		</tr>
+		<tr>
+			<td style="white-space:nowrap"><span style="font-family:tahoma,geneva,sans-serif">Event</span></td>
+			<td><span style="font-family:tahoma,geneva,sans-serif">Show League name / Home team name vs Away team name</span></td>
+			<td>
+			<p><span style="font-family:tahoma,geneva,sans-serif"><strong>Format:</strong></span></p>
+
+			<p><span style="font-family:tahoma,geneva,sans-serif">Home team name | -vs- | Away team name</span></p>
+
+			<p><span style="font-family:tahoma,geneva,sans-serif"><strong>E.g:</strong></span></p>
+
+			<p><span style="font-family:tahoma,geneva,sans-serif">Winnipeg Jets | -vs- |&nbsp; Toronto Maple Leafs</span></p>
+
+			<p>&nbsp;</p>
+
+			<p><span style="font-family:tahoma,geneva,sans-serif">- Selected From date &gt; MoveBetsDay: match.homeid/ match.awayid</span></p>
+
+			<p><span style="font-family:tahoma,geneva,sans-serif">- BalanceUpDay &lt;= Selected From date &lt; MoveBetsDay: match14.homeid/ match14.awayid</span></p>
+			</td>
+		</tr>
+	</tbody>
+</table>
+
+<p><a id="8.2.3 Score Information View" name="8.2.3 Score Information View"><span style="font-family:tahoma,geneva,sans-serif"><span style="color:rgb(73, 68, 41)"><strong>8.2.3 Score Information View</strong></span></span></a></p>
+
+<ul>
+	<li><span style="font-family:tahoma,geneva,sans-serif">When user clicks on a <span style="color:rgb(0, 0, 205)">Code </span>hyperlink of a match, the system displays the &#39;Score Information&#39;&nbsp;pop-up window showing score information and associated trader of the selected match.</span></li>
+	<li><span style="font-family:tahoma,geneva,sans-serif">According to the sport type of the selected match, the system displays the corresponding template of &#39;Score Information&#39;&nbsp;pop-up window. However, all templates show the same following information:</span></li>
+</ul>
+
+<table border="1" cellpadding="1" cellspacing="1">
+	<tbody>
+		<tr>
+			<td style="background-color:rgb(0, 149, 204); width:100px"><span style="font-family:tahoma,geneva,sans-serif"><strong><span style="color:rgb(255, 255, 255)">Item name</span></strong></span></td>
+			<td style="background-color:rgb(0, 149, 204); width:450px"><span style="font-family:tahoma,geneva,sans-serif"><strong><span style="color:rgb(255, 255, 255)">Formula/descriptions</span></strong></span></td>
+			<td style="background-color:rgb(0, 149, 204); width:250px"><span style="font-family:tahoma,geneva,sans-serif"><strong><span style="color:rgb(255, 255, 255)">Comments</span></strong></span></td>
+		</tr>
+		<tr>
+			<td style="white-space:nowrap"><span style="font-family:tahoma,geneva,sans-serif">Title</span></td>
+			<td><span style="font-family:tahoma,geneva,sans-serif">&laquo;Sport Type Name&raquo; - &laquo;League Name&raquo; with Sport Type Name shows in <span style="color:rgb(0, 0, 205)">Blue, </span>League shows in Black</span></td>
+			<td>
+			<p><span style="font-family:tahoma,geneva,sans-serif">Example: <span style="color:rgb(0, 0, 205)">Soccer </span>- SUMMER UNIVERSIADE MEN FOOTBALL (IN KOREA REPUBLIC)</span></p>
+			</td>
+		</tr>
+		<tr>
+			<td style="white-space:nowrap"><span style="font-family:tahoma,geneva,sans-serif">Bet type information</span></td>
+			<td><span style="font-family:tahoma,geneva,sans-serif">Bettype : &laquo;<span style="color:rgb(255, 0, 0)">Live!</span>/NON-LIVE&raquo; &laquo;Bettype Name&raquo;&nbsp;with Live! shows in&nbsp;<span style="color:rgb(255, 0, 0)">Red</span>, Non-Live shows in Black, Bettype shows in Black</span></td>
+			<td>
+			<p><span style="font-family:tahoma,geneva,sans-serif">Example:&nbsp;<span style="color:rgb(255, 0, 0)">Live! </span>Handicap</span></p>
+			</td>
+		</tr>
+		<tr>
+			<td style="white-space:nowrap"><span style="font-family:tahoma,geneva,sans-serif">Trader information</span></td>
+			<td><span style="font-family:tahoma,geneva,sans-serif">Trader : &laquo;Trader&rsquo;s Username&raquo;</span></td>
+			<td><span style="font-family:tahoma,geneva,sans-serif">If the bettype is NON-LIVE or there is no trader assigned to a match with a specific bet type, the system displays &ldquo;Trader : Unassigned&rdquo;.</span></td>
+		</tr>
+		<tr>
+			<td style="white-space:nowrap"><span style="font-family:tahoma,geneva,sans-serif">Kick-off Time</span></td>
+			<td>&nbsp;</td>
+			<td><span style="font-family:tahoma,geneva,sans-serif">kick-off time of the match</span></td>
+		</tr>
+		<tr>
+			<td style="white-space:nowrap"><span style="font-family:tahoma,geneva,sans-serif">Team</span></td>
+			<td>&nbsp;</td>
+			<td><span style="font-family:tahoma,geneva,sans-serif">names of Home team and Away team</span></td>
+		</tr>
+	</tbody>
+</table>
+
+<ul>
+	<li><span style="font-family:tahoma,geneva,sans-serif">For the Score columns of a match/game, it will be determined by the sport type of that match/game as followed:</span></li>
+</ul>
+
+<table border="1" cellpadding="1" cellspacing="1" style="height:208px; width:810px">
+	<tbody>
+		<tr>
+			<td style="background-color:rgb(0, 149, 204); width:10px"><span style="font-family:tahoma,geneva,sans-serif"><strong><span style="color:rgb(255, 255, 255)">No</span></strong></span></td>
+			<td style="background-color:rgb(0, 149, 204); width:50px"><span style="font-family:tahoma,geneva,sans-serif"><strong><span style="color:rgb(255, 255, 255)">Sport Types</span></strong></span></td>
+			<td style="background-color:rgb(0, 149, 204); width:100px"><span style="font-family:tahoma,geneva,sans-serif"><strong><span style="color:rgb(255, 255, 255)">Score columns</span></strong></span></td>
+		</tr>
+		<tr>
+			<td><span style="font-family:tahoma,geneva,sans-serif">1</span></td>
+			<td><span style="font-family:tahoma,geneva,sans-serif">Soccer</span></td>
+			<td>
+			<p><span style="font-family:tahoma,geneva,sans-serif">HT Score/Final Score</span></p>
+			</td>
+		</tr>
+		<tr>
+			<td><span style="font-family:tahoma,geneva,sans-serif">2</span></td>
+			<td><span style="font-family:tahoma,geneva,sans-serif">Tennis</span></td>
+			<td>
+			<p><span style="font-family:tahoma,geneva,sans-serif">1S/2S/3S/4S/5S/Total Games/Total Set</span></p>
+			</td>
+		</tr>
+		<tr>
+			<td><span style="font-family:tahoma,geneva,sans-serif">3</span></td>
+			<td><span style="font-family:tahoma,geneva,sans-serif">Baseball</span></td>
+			<td>
+			<p><span style="font-family:tahoma,geneva,sans-serif">1/2/3/4//5/6/7/8/9/E.I/HT Score/Final Score</span></p>
+			</td>
+		</tr>
+		<tr>
+			<td><span style="font-family:tahoma,geneva,sans-serif">4</span></td>
+			<td>
+			<p><span style="font-family:tahoma,geneva,sans-serif">Ice Hockey</span></p>
+
+			<p><span style="font-family:tahoma,geneva,sans-serif">Field Hockey</span></p>
+			</td>
+			<td><span style="font-family:tahoma,geneva,sans-serif">1P/2P/3P/OT/Final Score</span></td>
+		</tr>
+		<tr>
+			<td><span style="font-family:tahoma,geneva,sans-serif">5</span></td>
+			<td>
+			<p><span style="font-family:tahoma,geneva,sans-serif">Volleyball</span></p>
+
+			<p><span style="font-family:tahoma,geneva,sans-serif">Badminton</span></p>
+
+			<p><span style="font-family:tahoma,geneva,sans-serif">Squash</span></p>
+			</td>
+			<td>
+			<p><span style="font-family:tahoma,geneva,sans-serif">1S/2S/3S/4S/5S/Total Points/Total Set</span></p>
+			</td>
+		</tr>
+		<tr>
+			<td><span style="font-family:tahoma,geneva,sans-serif">6</span></td>
+			<td>
+			<p><span style="font-family:tahoma,geneva,sans-serif">Basketball</span></p>
+
+			<p><span style="font-family:tahoma,geneva,sans-serif">Football</span></p>
+
+			<p><span style="font-family:tahoma,geneva,sans-serif">Rugby</span></p>
+
+			<p><span style="font-family:tahoma,geneva,sans-serif">Netball</span></p>
+			</td>
+			<td><span style="font-family:tahoma,geneva,sans-serif">1Q/2Q/3Q/4Q/OT/HT Score/Final Score</span></td>
+		</tr>
+		<tr>
+			<td><span style="font-family:tahoma,geneva,sans-serif">7</span></td>
+			<td>
+			<p><span style="font-family:tahoma,geneva,sans-serif">Billiard</span></p>
+
+			<p><span style="font-family:tahoma,geneva,sans-serif">Golf</span></p>
+
+			<p><span style="font-family:tahoma,geneva,sans-serif">Motorsports</span></p>
+
+			<p><span style="font-family:tahoma,geneva,sans-serif">Winter Sport</span></p>
+
+			<p><span style="font-family:tahoma,geneva,sans-serif">Cycling</span></p>
+
+			<p><span style="font-family:tahoma,geneva,sans-serif">Fencing</span></p>
+
+			<p><span style="font-family:tahoma,geneva,sans-serif">Judo</span></p>
+
+			<p><span style="font-family:tahoma,geneva,sans-serif">Modern Pentathlon</span></p>
+
+			<p><span style="font-family:tahoma,geneva,sans-serif">Rowing</span></p>
+
+			<p><span style="font-family:tahoma,geneva,sans-serif">Sailing</span></p>
+
+			<p><span style="font-family:tahoma,geneva,sans-serif">Shooting</span></p>
+
+			<p><span style="font-family:tahoma,geneva,sans-serif">Taekwondo</span></p>
+
+			<p><span style="font-family:tahoma,geneva,sans-serif">Triathlon</span></p>
+
+			<p><span style="font-family:tahoma,geneva,sans-serif">Wrestling</span></p>
+			</td>
+			<td><span style="font-family:tahoma,geneva,sans-serif">Final Score</span></td>
+		</tr>
+		<tr>
+			<td><span style="font-family:tahoma,geneva,sans-serif">8</span></td>
+			<td><span style="font-family:tahoma,geneva,sans-serif">Other Sports</span></td>
+			<td><span style="font-family:tahoma,geneva,sans-serif">HT Score/Final Score</span></td>
+		</tr>
+	</tbody>
+</table>
+
+<p><span style="font-family:tahoma,geneva,sans-serif"><img alt="" src="../files/2015/07/150703133115_d77a2d8e5decf16930f8681b5b447629.png" style="height:153px; width:595px"></span></p>
+
+<p><span style="font-family:tahoma,geneva,sans-serif"><span style="color:rgb(73, 68, 41)"><strong>8.2.4 Credit View</strong></span></span></p>
+
+<ul>
+	<li><span style="font-family:tahoma,geneva,sans-serif">This view is grouped by Credit Site</span></li>
+	<li><span style="font-family:tahoma,geneva,sans-serif">Same formulas from <a href="#8.1">section 8.1</a> for all other columns</span></li>
+</ul>
+
+<p><span style="font-family:tahoma,geneva,sans-serif"><img alt="" src="../files/2015/07/150703132926_content_daily_win_loss_2h_-_credit_view_soccer_major_bet_type.png" style="height:191px; width:800px"></span></p>
+
+<table border="1" cellpadding="1" cellspacing="1">
+	<tbody>
+		<tr>
+			<td style="background-color:rgb(0, 149, 204); width:100px"><span style="font-family:tahoma,geneva,sans-serif"><strong><span style="color:rgb(255, 255, 255)">Item name</span></strong></span></td>
+			<td style="background-color:rgb(0, 149, 204); width:450px"><span style="font-family:tahoma,geneva,sans-serif"><strong><span style="color:rgb(255, 255, 255)">Formula/descriptions</span></strong></span></td>
+			<td style="background-color:rgb(0, 149, 204); width:250px"><span style="font-family:tahoma,geneva,sans-serif"><strong><span style="color:rgb(255, 255, 255)">Comments</span></strong></span></td>
+		</tr>
+		<tr>
+			<td style="white-space:nowrap"><span style="font-family:tahoma,geneva,sans-serif">Site/Credit Site</span></td>
+			<td><span style="font-family:tahoma,geneva,sans-serif">List all credit sites available in reported date range</span></td>
+			<td>&nbsp;</td>
+		</tr>
+	</tbody>
+</table>
+
+<p><span style="font-family:tahoma,geneva,sans-serif"><span style="color:rgb(73, 68, 41)"><strong>8.2.5 Deposit View</strong></span></span></p>
+
+<ul>
+	<li><span style="font-family:tahoma,geneva,sans-serif">This view is grouped by Deposit Site</span></li>
+	<li><span style="font-family:tahoma,geneva,sans-serif">Same formulas from <a href="#8.1">section 8.1 </a>for all other columns</span></li>
+</ul>
+
+<p><span style="font-family:tahoma,geneva,sans-serif"><img alt="" src="../files/2015/07/150703132946_content_daily_win_loss_2h_-_deposit_site_soccer_major_bet_type.png"></span></p>
+
+<table border="1" cellpadding="1" cellspacing="1">
+	<tbody>
+		<tr>
+			<td style="background-color:rgb(0, 149, 204); width:100px"><span style="font-family:tahoma,geneva,sans-serif"><strong><span style="color:rgb(255, 255, 255)">Item name</span></strong></span></td>
+			<td style="background-color:rgb(0, 149, 204); width:450px"><span style="font-family:tahoma,geneva,sans-serif"><strong><span style="color:rgb(255, 255, 255)">Formula/descriptions</span></strong></span></td>
+			<td style="background-color:rgb(0, 149, 204); width:250px"><span style="font-family:tahoma,geneva,sans-serif"><strong><span style="color:rgb(255, 255, 255)">Comments</span></strong></span></td>
+		</tr>
+		<tr>
+			<td style="white-space:nowrap"><span style="font-family:tahoma,geneva,sans-serif">Site/Deposit Site</span></td>
+			<td><span style="font-family:tahoma,geneva,sans-serif">List all deposit sites available in reported date range</span></td>
+			<td>&nbsp;</td>
+		</tr>
+	</tbody>
+</table>
+
+<p><span style="font-family:tahoma,geneva,sans-serif"><span style="color:rgb(0, 0, 255)"><strong>8.3 Soccer Minor Bet Types Report</strong></span></span></p>
+
+<p><span style="font-family:tahoma,geneva,sans-serif"><span style="color:rgb(73, 68, 41)"><strong>8.3.1 Bet Type View</strong></span></span></p>
+
+<ul>
+	<li><span style="font-family:tahoma,geneva,sans-serif">This view is grouped by Bet Type</span></li>
+	<li><span style="font-family:tahoma,geneva,sans-serif">If the bet type is not in the major group then it will be in minor group for this report</span></li>
+	<li><span style="font-family:tahoma,geneva,sans-serif">Click on bet type name to open the Match/Game Detail View</span></li>
+	<li><span style="font-family:tahoma,geneva,sans-serif">Same formulas from <a href="#8.1">section 8.1</a> for all columns</span></li>
+</ul>
+
+<p><span style="font-family:tahoma,geneva,sans-serif"><img alt="" src="../files/2015/07/150703133552_content_daily_win_loss_2h_-_soccer_minor_bet_types_live_and_non_live.png" style="height:587px; width:800px"></span></p>
+
+<p><span style="font-family:tahoma,geneva,sans-serif"><span style="color:rgb(73, 68, 41)"><strong>8.3.2 Match/Game Detail View</strong></span></span></p>
+
+<ul>
+	<li><span style="font-family:tahoma,geneva,sans-serif">This view is grouped by Match/League</span></li>
+	<li><span style="font-family:tahoma,geneva,sans-serif">The detail for this view is the same as <a href="#8.2.2 Match/Game Detail Level View">section 8.2.2</a></span></li>
+</ul>
+
+<p><span style="font-family:tahoma,geneva,sans-serif"><img alt="" src="../files/2015/07/150703133716_fd09c05ce86926019eef0e9b3cde709a.png" style="height:359px; width:672px"></span></p>
+
+<p><span style="font-family:tahoma,geneva,sans-serif"><span style="color:rgb(73, 68, 41)"><strong>8.3.3 </strong></span><strong>Score Information View</strong></span></p>
+
+<ul>
+	<li><span style="font-family:tahoma,geneva,sans-serif">The detail for this view is the same as <a href="#8.2.3 Score Information View">section 8.2.3</a></span></li>
+</ul>
+
+<p><span style="font-family:tahoma,geneva,sans-serif"><img alt="" src="../files/2015/07/150703133115_d77a2d8e5decf16930f8681b5b447629.png" style="height:137px; width:530px"></span></p>
+
+<p><span style="font-family:tahoma,geneva,sans-serif"><span style="color:rgb(73, 68, 41)"><strong>8.3.4 </strong></span><strong>Credit View</strong></span></p>
+
+<ul>
+	<li><span style="font-family:tahoma,geneva,sans-serif">This view is grouped by Credit Site</span></li>
+</ul>
+
+<p><span style="font-family:tahoma,geneva,sans-serif"><img alt="" src="../files/2015/07/150703133739_content_daily_win_loss_2h_-_soccer_minor_credit.png" style="height:175px; width:800px"></span></p>
+
+<p><span style="font-family:tahoma,geneva,sans-serif"><span style="color:rgb(73, 68, 41)"><strong>8.3.5 Deposit View</strong></span></span></p>
+
+<ul>
+	<li><span style="font-family:tahoma,geneva,sans-serif">This view is grouped by Deposit View</span></li>
+</ul>
+
+<p><span style="font-family:tahoma,geneva,sans-serif"><img alt="" src="../files/2015/07/150703133742_content_daily_win_loss_2h_-_soccer_minor_deposit.png"></span></p>
+
+<p><span style="font-family:tahoma,geneva,sans-serif"><span style="color:rgb(0, 0, 255)"><strong>8.4 Other Sports</strong></span></span></p>
+
+<p><span style="font-family:tahoma,geneva,sans-serif"><span style="color:rgb(73, 68, 41)"><strong>8.4.1 Sport View</strong></span></span></p>
+
+<ul>
+	<li><span style="font-family:tahoma,geneva,sans-serif">This view is grouped by Sport Type</span></li>
+	<li><span style="font-family:tahoma,geneva,sans-serif">Expand Sport Type name to check data for Credit and Deposit</span></li>
+	<li><span style="font-family:tahoma,geneva,sans-serif">Click on Sport Type name to open Bet Type View</span></li>
+	<li><span style="font-family:tahoma,geneva,sans-serif">Same formulas from <a href="#8.1">section 8.1</a> for all columns</span></li>
+</ul>
+
+<p><span style="font-family:tahoma,geneva,sans-serif"><img alt="" src="../files/2015/07/150703134135_content_daily_win_loss_2h_-_other_sports_sport_view.png"></span></p>
+
+<p><span style="font-family:tahoma,geneva,sans-serif"><span style="color:rgb(73, 68, 41)"><strong>8.4.2 Bet Type View</strong></span></span></p>
+
+<ul>
+	<li><span style="font-family:tahoma,geneva,sans-serif">This view is grouped by Bet Type</span></li>
+	<li><span style="font-family:tahoma,geneva,sans-serif">Expand Bet Type Name to drill down to Credit and Deposit View</span></li>
+</ul>
+
+<p><span style="font-family:tahoma,geneva,sans-serif"><img alt="" src="../files/2015/07/150703134206_content_daily_win_loss_2h_-_other_sports_bet_type_view.png" style="height:266px; width:800px"></span></p>
+
+<p><span style="font-family:tahoma,geneva,sans-serif"><span style="color:rgb(73, 68, 41)"><strong>8.4.3 Match/Game Detail View</strong></span></span></p>
+
+<ul>
+	<li><span style="font-family:tahoma,geneva,sans-serif">This view is grouped by Match/League</span></li>
+	<li><span style="font-family:tahoma,geneva,sans-serif">The detail for this view is the same as <a href="#8.2.2 Match/Game Detail Level View">section 8.2.2</a></span></li>
+</ul>
+
+<p><span style="font-family:tahoma,geneva,sans-serif"><img alt="" src="../files/2015/07/150703134339_caf0b3424d6f99c4236222ee154099d2.png" style="height:379px; width:740px"></span></p>
+
+<p><span style="font-family:tahoma,geneva,sans-serif"><span style="color:rgb(73, 68, 41)"><strong>8.4.4 </strong></span><strong>Score Information View</strong></span></p>
+
+<ul>
+	<li><span style="font-family:tahoma,geneva,sans-serif">The detail for this view is the same as <a href="#8.2.3 Score Information View">section 8.2.3</a></span></li>
+</ul>
+
+<p><span style="font-family:tahoma,geneva,sans-serif"><img alt="" src="../files/2015/07/150703134343_7779974482236a2f39766b47e8d7cde9.png" style="height:145px; width:655px"></span></p>
+
+<p><span style="font-family:tahoma,geneva,sans-serif"><span style="color:rgb(73, 68, 41)"><strong>8.4.5 Credit View</strong></span></span></p>
+
+<ul>
+	<li><span style="font-family:tahoma,geneva,sans-serif">This view is grouped by Credit Site</span></li>
+</ul>
+
+<p><span style="font-family:tahoma,geneva,sans-serif"><img alt="" src="../files/2015/07/150703134357_content_daily_win_loss_2h_-_other_sports_credit_view.png"></span></p>
+
+<p><span style="font-family:tahoma,geneva,sans-serif"><span style="color:rgb(73, 68, 41)"><strong>8.4.6 Deposit View</strong></span></span></p>
+
+<ul>
+	<li><span style="font-family:tahoma,geneva,sans-serif">This view is grouped by Deposit Site</span></li>
+</ul>
+
+<p><span style="font-family:tahoma,geneva,sans-serif"><img alt="" src="../files/2015/07/150703134354_content_daily_win_loss_2h_-_other_sports_deposit_view.png" style="height:122px; width:800px"></span></p>
+
+<p><span style="font-family:tahoma,geneva,sans-serif"><span style="color:rgb(0, 0, 255)"><strong>8.5 Parlay</strong></span></span></p>
+
+<p><span style="font-family:tahoma,geneva,sans-serif"><strong>8.5.1 Parlay View</strong></span></p>
+
+<ul>
+	<li><span style="font-family:tahoma,geneva,sans-serif">This view is grouped by Sport Type</span></li>
+	<li><span style="font-family:tahoma,geneva,sans-serif">Expand the Sport Type name to check the data for credit and deposit</span></li>
+	<li><span style="font-family:tahoma,geneva,sans-serif">Same formulas from Sport View Report - Overview for all columns</span></li>
+	<li><span style="font-family:tahoma,geneva,sans-serif">Click on Mix Parlay to access two other different reports which can be located <a href="https://nexdev.net/projects/ba-team/wiki/Match Win Loss">here</a>:</span>
+	<ul>
+		<li><span style="font-family:tahoma,geneva,sans-serif">Parlay Combination Win Loss Report</span></li>
+		<li><span style="font-family:tahoma,geneva,sans-serif">Parlay Win Loss by Product Report</span></li>
+	</ul>
+	</li>
+	<li><span style="font-family:tahoma,geneva,sans-serif">Click on System Parlay to access System Parlay Win/Loss Reports by All Sites report:</span>
+	<ul>
+		<li><span style="font-family:tahoma,geneva,sans-serif">This report is grouped by Bet Type as followed: Soccer only, Other Sports and mixed between Soccer and Other Sports</span></li>
+		<li><span style="font-family:tahoma,geneva,sans-serif">No Virtual columns and Variance column on this report</span></li>
+		<li><span style="font-family:tahoma,geneva,sans-serif">Same formulas from Sport View Report - Overview for all other columns</span></li>
+	</ul>
+	</li>
+</ul>
+
+<p><span style="font-family:tahoma,geneva,sans-serif"><img alt="" src="../files/2015/07/150703134525_d96e1e19f2877fe6b8d303700826483d.png" style="height:163px; width:685px"></span></p>
+
+<p>&nbsp;</p>
+
+<p>&nbsp;</p>
+
+<p><span style="font-family:tahoma,geneva,sans-serif"><img alt="" src="../files/2015/07/150703134531_fc5c5a983a0fe9e3c6c8414c8844d98f.png" style="height:288px; width:703px"></span></p>
+
+<p>&nbsp;</p>
+
+<p>&nbsp;</p>
+
+<p><span style="font-family:tahoma,geneva,sans-serif"><span style="color:rgb(0, 0, 255)"><strong>8.6 Number Game</strong></span></span></p>
+
+<p><span style="font-family:tahoma,geneva,sans-serif"><span style="color:rgb(73, 68, 41)"><strong>8.6.1 Bet Type View</strong></span></span></p>
+
+<ul>
+	<li><span style="font-family:tahoma,geneva,sans-serif">This view is grouped by Bet Type</span></li>
+	<li><span style="font-family:tahoma,geneva,sans-serif">The bet type range is between 81 and 120</span></li>
+	<li><span style="font-family:tahoma,geneva,sans-serif">Click on Bet Type name to open Match/Game Detail View</span></li>
+	<li><span style="font-family:tahoma,geneva,sans-serif">Expand the Bet Type name to drill down to Credit and Deposit view</span></li>
+	<li><span style="font-family:tahoma,geneva,sans-serif">Same formulas from <a href="#8.1">section 8.1</a> for all columns</span></li>
+</ul>
+
+<p><span style="font-family:tahoma,geneva,sans-serif"><img alt="" src="../files/2015/07/150703134635_content_daily_win_loss_2h_-_number_game_bet_type_view.png" style="height:294px; width:800px"></span></p>
+
+<p><span style="font-family:tahoma,geneva,sans-serif"><span style="color:rgb(73, 68, 41)"><strong>8.6.2 Match/Game Detail View</strong></span></span></p>
+
+<ul>
+	<li><span style="font-family:tahoma,geneva,sans-serif">Same formulas from <a href="#8.1">section 8.1</a> for all columns</span></li>
+</ul>
+
+<p><span style="font-family:tahoma,geneva,sans-serif"><img alt="" src="../files/2015/07/150703134737_f3a87ffaf206ef309ad96da9dcbce5b7.png" style="height:380px; width:731px"></span></p>
+
+<p><span style="font-family:tahoma,geneva,sans-serif"><span style="color:rgb(73, 68, 41)"><strong>8.6.3 Credit View</strong></span></span></p>
+
+<ul>
+	<li><span style="font-family:tahoma,geneva,sans-serif">This view is grouped by Credit Site</span></li>
+</ul>
+
+<p><span style="font-family:tahoma,geneva,sans-serif"><img alt="" src="../files/2015/07/150703134639_content_daily_win_loss_2h_-_number_game_credit_view.png"></span></p>
+
+<p><span style="font-family:tahoma,geneva,sans-serif"><span style="color:rgb(73, 68, 41)"><strong>8.6.4 Deposit View</strong></span></span></p>
+
+<ul>
+	<li><span style="font-family:tahoma,geneva,sans-serif">This view is grouped by Deposit Site</span></li>
+</ul>
+
+<p><span style="font-family:tahoma,geneva,sans-serif"><img alt="" src="../files/2015/07/150703134639_content_daily_win_loss_2h_-_number_game_deposit_view.png" style="height:126px; width:800px"></span></p>
+
+<p><span style="font-family:tahoma,geneva,sans-serif"><span style="color:rgb(0, 0, 255)"><strong>8.7 Live Casino</strong></span></span></p>
+
+<p><span style="font-family:tahoma,geneva,sans-serif"><span style="color:rgb(73, 68, 41)"><strong>8.7.1 Sport Type View</strong></span></span></p>
+
+<ul>
+	<li><span style="font-family:tahoma,geneva,sans-serif">This view is grouped by Sport Type</span></li>
+	<li><span style="font-family:tahoma,geneva,sans-serif">No Virtual columns and Variance column on this view</span></li>
+	<li><span style="font-family:tahoma,geneva,sans-serif">Currently use for product 4 and 12 (Live Casino and Gold Deluxe)</span></li>
+	<li><span style="font-family:tahoma,geneva,sans-serif">Same formulas from <a href="#8.1">section 8.1</a> for all other columns</span></li>
+</ul>
+
+<p><span style="font-family:tahoma,geneva,sans-serif"><img alt="" src="../files/2015/07/150703134700_ea2cb31348b393e2493d32131c6ac144.png" style="height:238px; width:929px"></span></p>
+
+<p><span style="font-family:tahoma,geneva,sans-serif"><span style="color:rgb(73, 68, 41)"><strong>8.7.2 Bet Type View</strong></span></span></p>
+
+<ul>
+	<li><span style="font-family:tahoma,geneva,sans-serif">This view is grouped by Bet Type</span></li>
+	<li><span style="font-family:tahoma,geneva,sans-serif">Expand the Bet Type name to drill down to Credit and Deposit view</span></li>
+	<li><span style="font-family:tahoma,geneva,sans-serif">No Virtual columns and Variance column on this view</span></li>
+	<li><span style="font-family:tahoma,geneva,sans-serif">Same formulas from <a href="#8.1">section 8.1</a> for all other columns</span></li>
+</ul>
+
+<p><span style="font-family:tahoma,geneva,sans-serif"><img alt="" src="../files/2015/07/150703134700_750aa6704bc41c5d135957fedfcfd88a.PNG" style="height:229px; width:782px"></span></p>
+
+<p><span style="font-family:tahoma,geneva,sans-serif"><img alt="" src="../files/2015/07/150703134700_a644ad087357e51c55579c29a9d5c833.PNG" style="height:275px; width:759px"></span></p>
+
+<p><span style="font-family:tahoma,geneva,sans-serif"><span style="color:rgb(73, 68, 41)"><strong>8.7.3 Credit View</strong></span></span></p>
+
+<ul>
+	<li><span style="font-family:tahoma,geneva,sans-serif">This view is grouped by Credit Site</span></li>
+</ul>
+
+<p><span style="font-family:tahoma,geneva,sans-serif"><img alt="" src="../files/2015/07/150703134700_2e225eccd821253d2ce3027b71c1160e.PNG" style="height:191px; width:671px"></span></p>
+
+<p><span style="font-family:tahoma,geneva,sans-serif"><img alt="" src="../files/2015/07/150703134700_4bf34bcd525844ee5a13903f8c274e19.PNG" style="height:203px; width:708px"></span></p>
+
+<p><span style="font-family:tahoma,geneva,sans-serif"><span style="color:rgb(73, 68, 41)"><strong>8.7.4 Deposit View</strong></span></span></p>
+
+<ul>
+	<li><span style="font-family:tahoma,geneva,sans-serif">This view is grouped by Deposit Site</span></li>
+</ul>
+
+<p><span style="font-family:tahoma,geneva,sans-serif"><span style="color:rgb(0, 0, 255)"><strong>8.8 Casino</strong></span></span></p>
+
+<p><span style="font-family:tahoma,geneva,sans-serif"><span style="color:rgb(73, 68, 41)"><strong>8.8.1 Bet Type View</strong></span></span></p>
+
+<ul>
+	<li><span style="font-family:tahoma,geneva,sans-serif">This view is grouped by Bet Type</span></li>
+	<li><span style="font-family:tahoma,geneva,sans-serif">Expand the Bet Type name to drill down to Credit and Deposit view</span></li>
+	<li><span style="font-family:tahoma,geneva,sans-serif">No Virtual columns and Variance column on this view</span></li>
+	<li><span style="font-family:tahoma,geneva,sans-serif">Same formulas from <a href="#8.1">section 8.1</a> for all other columns</span></li>
+</ul>
+
+<p><span style="font-family:tahoma,geneva,sans-serif"><img alt="" src="../files/2015/07/150703135856_content_daily_win_loss_2h_-_casino_bet_type_view.png" style="height:151px; width:800px"></span></p>
+
+<p><span style="font-family:tahoma,geneva,sans-serif"><span style="color:rgb(73, 68, 41)"><strong>8.8.2 Credit </strong></span><span style="color:rgb(73, 68, 41)"><strong>View</strong></span></span></p>
+
+<ul>
+	<li><span style="font-family:tahoma,geneva,sans-serif">This view is grouped by Credit Site</span></li>
+</ul>
+
+<p><span style="font-family:tahoma,geneva,sans-serif"><img alt="" src="../files/2015/07/150703135906_content_daily_win_loss_2h_-_casino_credit_view.png" style="height:131px; width:800px"></span></p>
+
+<p><span style="font-family:tahoma,geneva,sans-serif"><span style="color:rgb(73, 68, 41)"><strong>8.8.3 Deposit </strong></span><span style="color:rgb(73, 68, 41)"><strong>View</strong></span></span></p>
+
+<ul>
+	<li><span style="font-family:tahoma,geneva,sans-serif">This view is grouped by Deposit Site</span></li>
+</ul>
+
+<p><span style="font-family:tahoma,geneva,sans-serif"><img alt="" src="../files/2015/07/150703135906_content_daily_win_loss_2h_-_casino_deposit_view.png" style="height:192px; width:800px"></span></p>
+
+<p><span style="font-family:tahoma,geneva,sans-serif"><span style="color:rgb(0, 0, 255)"><strong>8.9 Virtual Sports</strong></span></span></p>
+
+<p><span style="font-family:tahoma,geneva,sans-serif"><span style="color:rgb(73, 68, 41)"><strong>8.9.1 Sport Type View</strong></span></span></p>
+
+<ul>
+	<li><span style="font-family:tahoma,geneva,sans-serif">This view is grouped by Sport Type</span></li>
+	<li><span style="font-family:tahoma,geneva,sans-serif">Divided into 2 categories with 2 different Match/Game Detail View:</span>
+	<ul>
+		<li><span style="font-family:tahoma,geneva,sans-serif">Sportbook Match/Game Detail View: Virtual Soccer (180) and Virtual Tennis (186)</span></li>
+		<li><span style="font-family:tahoma,geneva,sans-serif">Racing Match/Game View: Virtual Horse Racing (181), Virtual Greyhounds (182), Virtual Speedwaay (183), Virtual Motorsports (184) and Virtual Cycling (185)</span></li>
+	</ul>
+	</li>
+	<li><span style="font-family:tahoma,geneva,sans-serif">Click on Sport Type name to go to Bet Type view</span></li>
+	<li><span style="font-family:tahoma,geneva,sans-serif">Expand Sport Type name to check data for credit and deposit</span></li>
+	<li><span style="font-family:tahoma,geneva,sans-serif">No Virtual columns and Variance column</span></li>
+	<li><span style="font-family:tahoma,geneva,sans-serif">Same formulas from <a href="#8.1">section 8.1</a> for all other columns</span></li>
+</ul>
+
+<p><span style="font-family:tahoma,geneva,sans-serif"><img alt="" src="../files/2015/07/150703140029_content_daily_win_loss_2h_-_virtual_sport_sport_type_view.png" style="height:536px; width:800px"></span></p>
+
+<p><span style="font-family:tahoma,geneva,sans-serif"><span style="color:rgb(73, 68, 41)"><strong>8.9.2 Bet Type View</strong></span></span></p>
+
+<ul>
+	<li><span style="font-family:tahoma,geneva,sans-serif">This view is grouped by Bet Type</span></li>
+	<li><span style="font-family:tahoma,geneva,sans-serif">No Virtual columns and Variance column</span></li>
+	<li><span style="font-family:tahoma,geneva,sans-serif">Click on Bet Type Name to go to Match/Game Detail View</span></li>
+	<li><span style="font-family:tahoma,geneva,sans-serif">Expand Bet Type name to drill down to Credit and Deposit view</span></li>
+	<li><span style="font-family:tahoma,geneva,sans-serif">Same formulas from Sport View Report - Overview for all other columns</span></li>
+</ul>
+
+<p><span style="font-family:tahoma,geneva,sans-serif"><img alt="" src="../files/2015/07/150703140028_content_daily_win_loss_2h_-_virtual_sport_bet_type_view.png" style="height:261px; width:800px"></span></p>
+
+<p><span style="font-family:tahoma,geneva,sans-serif"><span style="color:rgb(73, 68, 41)"><strong>8.9.3 Spotbook Match/Game Detail View</strong></span></span></p>
+
+<ul>
+	<li><span style="font-family:tahoma,geneva,sans-serif">No Virtual columns and Variance columns</span></li>
+	<li><span style="font-family:tahoma,geneva,sans-serif">Same formulas from <a href="#8.1">section 8.1</a> for all other columns</span></li>
+	<li><span style="font-family:tahoma,geneva,sans-serif">For Code and Event columns, the details are the same as section 8.2.3</span></li>
+</ul>
+
+<p><span style="font-family:tahoma,geneva,sans-serif"><img alt="" src="../files/2015/07/150703140029_49268a0e9d6955a01d915e233d972513.png" style="height:372px; width:735px"></span></p>
+
+<p><span style="font-family:tahoma,geneva,sans-serif"><span style="color:rgb(73, 68, 41)"><strong>8.9.4 Racing Match/Game Detail View</strong></span></span></p>
+
+<ul>
+	<li><span style="font-family:tahoma,geneva,sans-serif">No Virtual columns and Variance columns</span></li>
+	<li><span style="font-family:tahoma,geneva,sans-serif">Same formulas from <a href="#8.1">section 8.1</a> for all other columns</span></li>
+</ul>
+
+<p><span style="font-family:tahoma,geneva,sans-serif"><img alt="" src="../files/2015/07/150703140029_content_daily_win_loss_2h_-_virtual_sport_score_info_view_racing.png"></span></p>
+
+<p><span style="font-family:tahoma,geneva,sans-serif"><span style="color:rgb(73, 68, 41)"><strong>8.9.5 </strong></span><strong>Credit View</strong></span></p>
+
+<ul>
+	<li><span style="font-family:tahoma,geneva,sans-serif">This view is grouped by Credit Site</span></li>
+</ul>
+
+<p><span style="font-family:tahoma,geneva,sans-serif"><img alt="" src="../files/2015/07/150703140029_content_daily_win_loss_2h_-_virtual_sports_credit_view.png" style="height:101px; width:800px"></span></p>
+
+<p><span style="font-family:tahoma,geneva,sans-serif"><span style="color:rgb(73, 68, 41)"><strong>8.9.6 Deposit View</strong></span></span></p>
+
+<ul>
+	<li><span style="font-family:tahoma,geneva,sans-serif">This view is grouped by Deposit Site</span></li>
+</ul>
+
+<p><span style="font-family:tahoma,geneva,sans-serif"><img alt="" src="../files/2015/07/150703140028_content_daily_win_loss_2h_-_virtual_sport_deposit_view.png" style="height:117px; width:800px"></span></p>
+
+<p><span style="font-family:tahoma,geneva,sans-serif"><span style="color:rgb(0, 0, 255)"><strong>8.10 Keno</strong></span></span></p>
+
+<p><span style="font-family:tahoma,geneva,sans-serif"><span style="color:rgb(73, 68, 41)"><strong>8.10.1 Bet Type View</strong></span></span></p>
+
+<ul>
+	<li><span style="font-family:tahoma,geneva,sans-serif">This view is grouped by Bet Type</span></li>
+	<li><span style="font-family:tahoma,geneva,sans-serif">Consist of bet type from 1501 to 1599</span></li>
+	<li><span style="font-family:tahoma,geneva,sans-serif">No Virtual columns and Variance column</span></li>
+	<li><span style="font-family:tahoma,geneva,sans-serif">Same formulas from Sport View Report - Overview for all other columns</span></li>
+	<li><span style="font-family:tahoma,geneva,sans-serif">Expand the Bet Type name to check data for credit and deposit as well as go to Credit and Deposit view</span></li>
+</ul>
+
+<p><span style="font-family:tahoma,geneva,sans-serif"><img alt="" src="../files/2015/07/150703140421_content_daily_win_loss_2h_-_keno_bet_type_view.png" style="height:375px; width:800px"></span></p>
+
+<p><span style="font-family:tahoma,geneva,sans-serif"><span style="color:rgb(73, 68, 41)"><strong>8.10.2 Credit View</strong></span></span></p>
+
+<ul>
+	<li><span style="font-family:tahoma,geneva,sans-serif">This view is grouped by Credit Site</span></li>
+</ul>
+
+<p><span style="font-family:tahoma,geneva,sans-serif"><img alt="" src="../files/2015/07/150703140421_content_daily_win_loss_2h_-_keno_credit_view.png" style="height:131px; width:800px"></span></p>
+
+<p><span style="font-family:tahoma,geneva,sans-serif"><span style="color:rgb(73, 68, 41)"><strong>8.10.3 Deposit View</strong></span></span></p>
+
+<ul>
+	<li><span style="font-family:tahoma,geneva,sans-serif">This view is grouped by Deposit Site</span></li>
+</ul>
+
+<p><span style="font-family:tahoma,geneva,sans-serif"><img alt="" src="../files/2015/07/150703140421_content_daily_win_loss_2h_-_keno_deposit_view.png" style="height:90px; width:800px"></span></p>
+
+<p><span style="font-family:tahoma,geneva,sans-serif"><span style="color:rgb(0, 0, 255)"><strong>8.11 Racing</strong></span></span></p>
+
+<p><span style="font-family:tahoma,geneva,sans-serif"><span style="color:rgb(73, 68, 41)"><strong>8.11.1 Sport Type View</strong></span></span></p>
+
+<ul>
+	<li><span style="font-family:tahoma,geneva,sans-serif">Current consist of 3 Sport Type: Horse Racing (151), Greyhounds (152) and Harness (153)</span></li>
+	<li><span style="font-family:tahoma,geneva,sans-serif">This view is grouped by Sport Type</span></li>
+	<li><span style="font-family:tahoma,geneva,sans-serif">Click on Sport Type name to access the Bet Type View</span></li>
+	<li><span style="font-family:tahoma,geneva,sans-serif">Expand the Sport Type name to check the data for credit and deposit</span></li>
+	<li><span style="font-family:tahoma,geneva,sans-serif">No Virtual columns and Variance columns</span></li>
+	<li><span style="font-family:tahoma,geneva,sans-serif">Same formulas from Sport View Report - Overview for all other columns</span></li>
+</ul>
+
+<p><span style="font-family:tahoma,geneva,sans-serif"><img alt="" src="../files/2015/07/150703140440_content_daily_win_loss_2h_-_racing_sport_type_view.png" style="height:293px; width:800px"></span></p>
+
+<p><span style="font-family:tahoma,geneva,sans-serif"><span style="color:rgb(73, 68, 41)"><strong>8.11.2 Bet Type View</strong></span></span></p>
+
+<ul>
+	<li><span style="font-family:tahoma,geneva,sans-serif">This view is grouped by Bet Type with 3 bet types: 31, 32, 33</span></li>
+	<li><span style="font-family:tahoma,geneva,sans-serif">Click on Bet Type name to access the Racing Match/Game Detail View</span></li>
+	<li><span style="font-family:tahoma,geneva,sans-serif">Expand the Bet Type name to check data for credit and deposit as well as drill down to the Credit and Deposit view</span></li>
+	<li><span style="font-family:tahoma,geneva,sans-serif">No Virtual columns and Variance column</span></li>
+	<li><span style="font-family:tahoma,geneva,sans-serif">Same formulas from Sport View Report - Overview for all other columns</span></li>
+</ul>
+
+<p><span style="font-family:tahoma,geneva,sans-serif"><img alt="" src="../files/2015/07/150703140440_content_daily_win_loss_2h_-_racing_bet_type_view.png" style="height:283px; width:800px"></span></p>
+
+<p><span style="font-family:tahoma,geneva,sans-serif"><span style="color:rgb(73, 68, 41)"><strong>8.11.3 Racing Match/Game Detail View</strong></span></span></p>
+
+<ul>
+	<li><span style="font-family:tahoma,geneva,sans-serif">This view is grouped by Tote name</span></li>
+	<li><span style="font-family:tahoma,geneva,sans-serif">Display the event and the result of the event in column Bet Type. E.g: in the race Balaklava (AUS-NSW), the horse number 2, 4, 8 and 9 have won respectively.</span></li>
+	<li><span style="font-family:tahoma,geneva,sans-serif">No Virtual columns and Variance column</span></li>
+	<li><span style="font-family:tahoma,geneva,sans-serif">Same formulas from Sport View Report - Overview for all other columns</span></li>
+	<li><span style="font-family:tahoma,geneva,sans-serif">Totaling level for each event is displayed</span></li>
+</ul>
+
+<p><span style="font-family:tahoma,geneva,sans-serif"><img alt="" src="../files/2015/07/150703140440_content_daily_win_loss_2h_-_racing_score_info_view.png" style="height:381px; width:800px"></span></p>
+
+<p><span style="font-family:tahoma,geneva,sans-serif"><span style="color:rgb(73, 68, 41)"><strong>8.11.4 Credit View</strong></span></span></p>
+
+<ul>
+	<li><span style="font-family:tahoma,geneva,sans-serif">This view is grouped by Credit Site</span></li>
+</ul>
+
+<p><span style="font-family:tahoma,geneva,sans-serif"><img alt="" src="../files/2015/07/150703140440_content_daily_win_loss_2h_-_racing_credit_view.png"></span></p>
+
+<p><span style="font-family:tahoma,geneva,sans-serif"><span style="color:rgb(73, 68, 41)"><strong>8.11.5 Deposit View</strong></span></span></p>
+
+<ul>
+	<li><span style="font-family:tahoma,geneva,sans-serif">This view is grouped by Deposit site</span></li>
+</ul>
+
+<p><span style="font-family:tahoma,geneva,sans-serif"><img alt="" src="../files/2015/07/150703140440_content_daily_win_loss_2h_-_racing_deposit_view.png" style="height:91px; width:800px"></span></p>
+
+<p><span style="font-family:tahoma,geneva,sans-serif"><span style="color:rgb(0, 0, 255)"><strong>8.12 Bingo</strong></span></span></p>
+
+<p><span style="font-family:tahoma,geneva,sans-serif"><span style="color:rgb(73, 68, 41)"><strong>8.12.1 Bet Type View</strong></span></span></p>
+
+<ul>
+	<li><span style="font-family:tahoma,geneva,sans-serif">This view is grouped by Bet Type (73)</span></li>
+	<li><span style="font-family:tahoma,geneva,sans-serif">Expand the Bet Type name to check data for credit and deposit as well as drill down to Credit and Deposit view</span></li>
+	<li><span style="font-family:tahoma,geneva,sans-serif">No Virtual columns and Variance columns</span></li>
+	<li><span style="font-family:tahoma,geneva,sans-serif">Same formulas from Sport View Report - Overview for all other columns</span></li>
+</ul>
+
+<p><span style="font-family:tahoma,geneva,sans-serif"><img alt="" src="../files/2015/07/150703141110_content_daily_win_loss_2h_-_bingo_bet_type_view.png" style="height:148px; width:800px"></span></p>
+
+<p><span style="font-family:tahoma,geneva,sans-serif"><span style="color:rgb(73, 68, 41)"><strong>8.12.2 Credit View</strong></span></span></p>
+
+<ul>
+	<li><span style="font-family:tahoma,geneva,sans-serif">This view is grouped by Credit Site</span></li>
+</ul>
+
+<p><span style="font-family:tahoma,geneva,sans-serif"><img alt="" src="../files/2015/07/150703141110_content_daily_win_loss_2h_-_bingo_credit_view.png"></span></p>
+
+<p><span style="font-family:tahoma,geneva,sans-serif"><span style="color:rgb(73, 68, 41)"><strong>8.12.3 Deposit View</strong></span></span></p>
+
+<ul>
+	<li><span style="font-family:tahoma,geneva,sans-serif">This view is grouped by Deposit Site</span></li>
+</ul>
+
+<p><span style="font-family:tahoma,geneva,sans-serif"><img alt="" src="../files/2015/07/150703141318_content_daily_win_loss_2h_-_bingo_deposit_view.png" style="height:61px; width:800px"></span></p>
+
+<p><span style="font-family:tahoma,geneva,sans-serif"><a id="III. Database structure &amp; SPs" name="III. Database structure &amp; SPs"><span style="font-size:14px"><span style="color:rgb(178, 34, 34)"><strong>III. Database structure &amp; SPs</strong></span></span></a></span></p>
+
+<p><span style="font-family:tahoma,geneva,sans-serif">There are three time ranges which affect the SPs used to generate the Daily Win Loss (2h) reports:</span></p>
+
+<ul>
+	<li><span style="font-family:tahoma,geneva,sans-serif">&nbsp;If the selected date is after MoveBetsDay: data is pulled from bettrans table with following SPs:</span></li>
+</ul>
+
+<table border="1" cellpadding="1" cellspacing="1">
+	<tbody>
+		<tr>
+			<td style="background-color:rgb(0, 149, 204); width:500px"><span style="font-family:tahoma,geneva,sans-serif"><strong><span style="color:rgb(255, 255, 255)">SP Name</span></strong></span></td>
+			<td style="background-color:rgb(0, 149, 204); width:100px"><span style="font-family:tahoma,geneva,sans-serif"><strong><span style="color:rgb(255, 255, 255)">Server Name</span></strong></span></td>
+			<td style="background-color:rgb(0, 149, 204); width:100px"><span style="font-family:tahoma,geneva,sans-serif"><strong><span style="color:rgb(255, 255, 255)">DB Name</span></strong></span></td>
+		</tr>
+		<tr>
+			<td style="white-space:nowrap"><span style="font-family:tahoma,geneva,sans-serif">Acc_Rpt_DailyWLDirect_Sporttype</span></td>
+			<td colspan="1" rowspan="22"><span style="font-family:tahoma,geneva,sans-serif">DBACC</span></td>
+			<td colspan="1" rowspan="22"><span style="font-family:tahoma,geneva,sans-serif">bodb02</span></td>
+		</tr>
+		<tr>
+			<td style="white-space:nowrap"><span style="font-family:tahoma,geneva,sans-serif">Acc_Rpt_DailyWLDirect_Sporttype_Soccer</span></td>
+		</tr>
+		<tr>
+			<td style="white-space:nowrap"><span style="font-family:tahoma,geneva,sans-serif">Acc_Rpt_DailyWLDirect_Sporttype_OtherSports</span></td>
+		</tr>
+		<tr>
+			<td style="white-space:nowrap"><span style="font-family:tahoma,geneva,sans-serif">Acc_Rpt_DailyWLDirect_MixParlay</span></td>
+		</tr>
+		<tr>
+			<td style="white-space:nowrap"><span style="font-family:tahoma,geneva,sans-serif">Acc_Rpt_DailyWLDirect_Racing</span></td>
+		</tr>
+		<tr>
+			<td style="white-space:nowrap"><span style="font-family:tahoma,geneva,sans-serif">Acc_Rpt_DailyWLDirect_RacingBySport</span></td>
+		</tr>
+		<tr>
+			<td style="white-space:nowrap"><span style="font-family:tahoma,geneva,sans-serif">Acc_Rpt_DailyWLDirect_RacingBySport_Details</span></td>
+		</tr>
+		<tr>
+			<td style="white-space:nowrap"><span style="font-family:tahoma,geneva,sans-serif">Acc_Rpt_DailyWLDirect_Soccer_Bettype</span></td>
+		</tr>
+		<tr>
+			<td style="white-space:nowrap"><span style="font-family:tahoma,geneva,sans-serif">Acc_Rpt_DailyWLDirect_Details</span></td>
+		</tr>
+		<tr>
+			<td style="white-space:nowrap"><span style="font-family:tahoma,geneva,sans-serif">Acc_Rpt_DailyWLDirect_NumberGame</span></td>
+		</tr>
+		<tr>
+			<td style="white-space:nowrap"><span style="font-family:tahoma,geneva,sans-serif">Acc_Rpt_DailyWLDirect_Casino</span></td>
+		</tr>
+		<tr>
+			<td style="white-space:nowrap"><span style="font-family:tahoma,geneva,sans-serif">Acc_Rpt_DailyWLDirect_Bingo</span></td>
+		</tr>
+		<tr>
+			<td style="white-space:nowrap"><span style="font-family:tahoma,geneva,sans-serif">Acc_Rpt_DailyWLDirect_Finance_Details</span></td>
+		</tr>
+		<tr>
+			<td style="white-space:nowrap"><span style="font-family:tahoma,geneva,sans-serif">Acc_Rpt_DailyWLDirect_LiveCasino</span></td>
+		</tr>
+		<tr>
+			<td style="white-space:nowrap"><span style="font-family:tahoma,geneva,sans-serif">Acc_Rpt_MixParlay_Advance</span></td>
+		</tr>
+		<tr>
+			<td style="white-space:nowrap"><span style="font-family:tahoma,geneva,sans-serif">Acc_Rpt_DailyWLDirect_OtherSport</span></td>
+		</tr>
+		<tr>
+			<td style="white-space:nowrap"><span style="font-family:tahoma,geneva,sans-serif">Acc_Rpt_DailyWLDirect_OtherSport_Bettype</span></td>
+		</tr>
+		<tr>
+			<td style="white-space:nowrap"><span style="font-family:tahoma,geneva,sans-serif">Acc_Rpt_DailyWLDirect_VirtualSports</span></td>
+		</tr>
+		<tr>
+			<td style="white-space:nowrap"><span style="font-family:tahoma,geneva,sans-serif">Acc_Rpt_DailyWLDirect_VirtualSports_Bettype</span></td>
+		</tr>
+		<tr>
+			<td style="white-space:nowrap"><span style="font-family:tahoma,geneva,sans-serif">Acc_Rpt_DailyWLDirect_VirtualHR_Details</span></td>
+		</tr>
+		<tr>
+			<td style="white-space:nowrap"><span style="font-family:tahoma,geneva,sans-serif">Acc_Rpt_DailyWLDirect_Keno_Bettype</span></td>
+		</tr>
+		<tr>
+			<td style="white-space:nowrap"><span style="font-family:tahoma,geneva,sans-serif">Acc_Rpt_DailyWLDirect_Keno_Bettype_Site</span></td>
+		</tr>
+	</tbody>
+</table>
+
+<ul>
+	<li><span style="font-family:tahoma,geneva,sans-serif">If the selected date is between BalanceUpDay and MoveBetsDay: data is pulled from bettrans14 table with following SPs:</span></li>
+</ul>
+
+<table border="1" cellpadding="1" cellspacing="1">
+	<tbody>
+		<tr>
+			<td style="background-color:rgb(0, 149, 204); width:500px"><span style="font-family:tahoma,geneva,sans-serif"><strong><span style="color:rgb(255, 255, 255)">SP Name</span></strong></span></td>
+			<td style="background-color:rgb(0, 149, 204); width:100px"><span style="font-family:tahoma,geneva,sans-serif"><strong><span style="color:rgb(255, 255, 255)">Server Name</span></strong></span></td>
+			<td style="background-color:rgb(0, 149, 204); width:100px"><span style="font-family:tahoma,geneva,sans-serif"><strong><span style="color:rgb(255, 255, 255)">DB Name</span></strong></span></td>
+		</tr>
+		<tr>
+			<td style="white-space:nowrap"><span style="font-family:tahoma,geneva,sans-serif">Acc_Rpt_DailyWLDirect_Sporttype14</span></td>
+			<td colspan="1" rowspan="22" style="white-space:nowrap"><span style="font-family:tahoma,geneva,sans-serif">DBACC</span></td>
+			<td colspan="1" rowspan="22" style="white-space:nowrap"><span style="font-family:tahoma,geneva,sans-serif">bodb02</span></td>
+		</tr>
+		<tr>
+			<td style="white-space:nowrap"><span style="font-family:tahoma,geneva,sans-serif">Acc_Rpt_DailyWLDirect_Sporttype_Soccer14</span></td>
+		</tr>
+		<tr>
+			<td style="white-space:nowrap"><span style="font-family:tahoma,geneva,sans-serif">Acc_Rpt_DailyWLDirect_Sporttype_OtherSports14</span></td>
+		</tr>
+		<tr>
+			<td style="white-space:nowrap"><span style="font-family:tahoma,geneva,sans-serif">Acc_Rpt_DailyWLDirect_MixParlay14</span></td>
+		</tr>
+		<tr>
+			<td style="white-space:nowrap"><span style="font-family:tahoma,geneva,sans-serif">Acc_Rpt_DailyWLDirect_Racing14</span></td>
+		</tr>
+		<tr>
+			<td style="white-space:nowrap"><span style="font-family:tahoma,geneva,sans-serif">Acc_Rpt_DailyWLDirect_RacingBySport14</span></td>
+		</tr>
+		<tr>
+			<td style="white-space:nowrap"><span style="font-family:tahoma,geneva,sans-serif">Acc_Rpt_DailyWLDirect_RacingBySport_Details14</span></td>
+		</tr>
+		<tr>
+			<td style="white-space:nowrap"><span style="font-family:tahoma,geneva,sans-serif">Acc_Rpt_DailyWLDirect_Soccer_Bettype14</span></td>
+		</tr>
+		<tr>
+			<td style="white-space:nowrap"><span style="font-family:tahoma,geneva,sans-serif">Acc_Rpt_DailyWLDirect_Details14</span></td>
+		</tr>
+		<tr>
+			<td style="white-space:nowrap"><span style="font-family:tahoma,geneva,sans-serif">Acc_Rpt_DailyWLDirect_NumberGame14</span></td>
+		</tr>
+		<tr>
+			<td style="white-space:nowrap"><span style="font-family:tahoma,geneva,sans-serif">Acc_Rpt_DailyWLDirect_Casino14</span></td>
+		</tr>
+		<tr>
+			<td style="white-space:nowrap"><span style="font-family:tahoma,geneva,sans-serif">Acc_Rpt_DailyWLDirect_Bingo14</span></td>
+		</tr>
+		<tr>
+			<td style="white-space:nowrap"><span style="font-family:tahoma,geneva,sans-serif">Acc_Rpt_DailyWLDirect_Finance_Details14</span></td>
+		</tr>
+		<tr>
+			<td style="white-space:nowrap"><span style="font-family:tahoma,geneva,sans-serif">Acc_Rpt_DailyWLDirect_LiveCasino14</span></td>
+		</tr>
+		<tr>
+			<td style="white-space:nowrap"><span style="font-family:tahoma,geneva,sans-serif">Acc_Rpt_MixParlay_Advance14</span></td>
+		</tr>
+		<tr>
+			<td style="white-space:nowrap"><span style="font-family:tahoma,geneva,sans-serif">Acc_Rpt_DailyWLDirect_OtherSport14</span></td>
+		</tr>
+		<tr>
+			<td style="white-space:nowrap"><span style="font-family:tahoma,geneva,sans-serif">Acc_Rpt_DailyWLDirect_OtherSport_Bettype14</span></td>
+		</tr>
+		<tr>
+			<td style="white-space:nowrap"><span style="font-family:tahoma,geneva,sans-serif">Acc_Rpt_DailyWLDirect_VirtualSports14</span></td>
+		</tr>
+		<tr>
+			<td style="white-space:nowrap"><span style="font-family:tahoma,geneva,sans-serif">Acc_Rpt_DailyWLDirect_VirtualSports_Bettype14</span></td>
+		</tr>
+		<tr>
+			<td style="white-space:nowrap"><span style="font-family:tahoma,geneva,sans-serif">Acc_Rpt_DailyWLDirect_VirtualHR_Details14</span></td>
+		</tr>
+		<tr>
+			<td style="white-space:nowrap"><span style="font-family:tahoma,geneva,sans-serif">Acc_Rpt_DailyWLDirect_Keno_Bettype14</span></td>
+		</tr>
+		<tr>
+			<td style="white-space:nowrap"><span style="font-family:tahoma,geneva,sans-serif">Acc_Rpt_DailyWLDirect_Keno_Bettype_Site14</span></td>
+		</tr>
+	</tbody>
+</table>
+
+<ul>
+	<li><span style="font-family:tahoma,geneva,sans-serif">If the selected date is before BalanceUpDay: data is pulled from bettransbk and/or DW table with following SPs:</span></li>
+</ul>
+
+<table border="1" cellpadding="1" cellspacing="1">
+	<tbody>
+		<tr>
+			<td style="background-color:rgb(0, 149, 204); width:500px"><span style="font-family:tahoma,geneva,sans-serif"><strong><span style="color:rgb(255, 255, 255)">SP Name</span></strong></span></td>
+			<td style="background-color:rgb(0, 149, 204); width:100px"><span style="font-family:tahoma,geneva,sans-serif"><strong><span style="color:rgb(255, 255, 255)">Server Name</span></strong></span></td>
+			<td style="background-color:rgb(0, 149, 204); width:100px"><span style="font-family:tahoma,geneva,sans-serif"><strong><span style="color:rgb(255, 255, 255)">DB Name</span></strong></span></td>
+		</tr>
+		<tr>
+			<td style="white-space:nowrap"><span style="font-family:tahoma,geneva,sans-serif">Acc_Rpt_DailyWLDirect_Sporttype_Old</span></td>
+			<td style="white-space:nowrap"><span style="font-family:tahoma,geneva,sans-serif">DBDW2</span></td>
+			<td colspan="1" rowspan="27" style="white-space:nowrap"><span style="font-family:tahoma,geneva,sans-serif">bodb_dwrs</span></td>
+		</tr>
+		<tr>
+			<td style="white-space:nowrap"><span style="font-family:tahoma,geneva,sans-serif">Acc_Rpt_DailyWLDirect_Sporttype_Soccer_Old</span></td>
+			<td style="white-space:nowrap"><span style="font-family:tahoma,geneva,sans-serif">DBDW</span></td>
+		</tr>
+		<tr>
+			<td style="white-space:nowrap"><span style="font-family:tahoma,geneva,sans-serif">Acc_Rpt_DailyWLDirect_Sporttype_OtherSports_Old</span></td>
+			<td style="white-space:nowrap"><span style="font-family:tahoma,geneva,sans-serif">DBDW</span></td>
+		</tr>
+		<tr>
+			<td style="white-space:nowrap"><span style="font-family:tahoma,geneva,sans-serif">Acc_Rpt_DailyWLDirect_MixParlay</span></td>
+			<td style="white-space:nowrap"><span style="font-family:tahoma,geneva,sans-serif">DBDW</span></td>
+		</tr>
+		<tr>
+			<td style="white-space:nowrap"><span style="font-family:tahoma,geneva,sans-serif">Acc_Rpt_DailyWLDirect_Racing</span></td>
+			<td style="white-space:nowrap"><span style="font-family:tahoma,geneva,sans-serif">DBDW</span></td>
+		</tr>
+		<tr>
+			<td style="white-space:nowrap"><span style="font-family:tahoma,geneva,sans-serif">Acc_Rpt_DailyWLDirect_RacingBySport</span></td>
+			<td style="white-space:nowrap"><span style="font-family:tahoma,geneva,sans-serif">DBDW</span></td>
+		</tr>
+		<tr>
+			<td style="white-space:nowrap"><span style="font-family:tahoma,geneva,sans-serif">Acc_Rpt_DailyWLDirect_RacingBySport_Details</span></td>
+			<td style="white-space:nowrap"><span style="font-family:tahoma,geneva,sans-serif">DBDW</span></td>
+		</tr>
+		<tr>
+			<td style="white-space:nowrap"><span style="font-family:tahoma,geneva,sans-serif">Acc_Rpt_DailyWLDirect_Soccer_Bettype</span></td>
+			<td style="white-space:nowrap"><span style="font-family:tahoma,geneva,sans-serif">DBDW</span></td>
+		</tr>
+		<tr>
+			<td style="white-space:nowrap"><span style="font-family:tahoma,geneva,sans-serif">Acc_Rpt_DailyWLDirect_Details</span></td>
+			<td style="white-space:nowrap"><span style="font-family:tahoma,geneva,sans-serif">DBDW</span></td>
+		</tr>
+		<tr>
+			<td style="white-space:nowrap"><span style="font-family:tahoma,geneva,sans-serif">Acc_Rpt_DailyWLDirect_NumberGame</span></td>
+			<td style="white-space:nowrap"><span style="font-family:tahoma,geneva,sans-serif">DBDW</span></td>
+		</tr>
+		<tr>
+			<td style="white-space:nowrap"><span style="font-family:tahoma,geneva,sans-serif">Acc_Rpt_DailyWLDirect_Casino</span></td>
+			<td style="white-space:nowrap"><span style="font-family:tahoma,geneva,sans-serif">DBDW</span></td>
+		</tr>
+		<tr>
+			<td style="white-space:nowrap"><span style="font-family:tahoma,geneva,sans-serif">Acc_Rpt_DailyWLDirect_Bingo</span></td>
+			<td style="white-space:nowrap"><span style="font-family:tahoma,geneva,sans-serif">DBDW</span></td>
+		</tr>
+		<tr>
+			<td style="white-space:nowrap"><span style="font-family:tahoma,geneva,sans-serif">Acc_Rpt_DailyWLDirect_Finance_Details</span></td>
+			<td style="white-space:nowrap"><span style="font-family:tahoma,geneva,sans-serif">DBDW</span></td>
+		</tr>
+		<tr>
+			<td style="white-space:nowrap"><span style="font-family:tahoma,geneva,sans-serif">Acc_Rpt_DailyWLDirect_LiveCasino</span></td>
+			<td style="white-space:nowrap"><span style="font-family:tahoma,geneva,sans-serif">DBDW</span></td>
+		</tr>
+		<tr>
+			<td style="white-space:nowrap"><span style="font-family:tahoma,geneva,sans-serif">Acc_Rpt_MixParlay_Advance_DW</span></td>
+			<td style="white-space:nowrap"><span style="font-family:tahoma,geneva,sans-serif">DBDW</span></td>
+		</tr>
+		<tr>
+			<td style="white-space:nowrap"><span style="font-family:tahoma,geneva,sans-serif">Acc_Rpt_DailyWLDirect_OtherSport</span></td>
+			<td style="white-space:nowrap"><span style="font-family:tahoma,geneva,sans-serif">DBDW</span></td>
+		</tr>
+		<tr>
+			<td style="white-space:nowrap"><span style="font-family:tahoma,geneva,sans-serif">Acc_Rpt_DailyWLDirect_OtherSport_Bettype</span></td>
+			<td style="white-space:nowrap"><span style="font-family:tahoma,geneva,sans-serif">DBDW</span></td>
+		</tr>
+		<tr>
+			<td style="white-space:nowrap"><span style="font-family:tahoma,geneva,sans-serif">Acc_Rpt_DailyWLDirect_VirtualSports_Old</span></td>
+			<td style="white-space:nowrap"><span style="font-family:tahoma,geneva,sans-serif">DBDW2</span></td>
+		</tr>
+		<tr>
+			<td style="white-space:nowrap"><span style="font-family:tahoma,geneva,sans-serif">Acc_Rpt_DailyWLDirect_VirtualSports_Bettype_Old</span></td>
+			<td style="white-space:nowrap"><span style="font-family:tahoma,geneva,sans-serif">DBDW2</span></td>
+		</tr>
+		<tr>
+			<td style="white-space:nowrap"><span style="font-family:tahoma,geneva,sans-serif">Acc_Rpt_DailyWLDirect_VirtualHR_Details</span></td>
+			<td style="white-space:nowrap"><span style="font-family:tahoma,geneva,sans-serif">DBDW</span></td>
+		</tr>
+		<tr>
+			<td style="white-space:nowrap"><span style="font-family:tahoma,geneva,sans-serif">Acc_Rpt_DailyWLDirect_Result_Old</span></td>
+			<td style="white-space:nowrap"><span style="font-family:tahoma,geneva,sans-serif">DBDW2</span></td>
+		</tr>
+		<tr>
+			<td style="white-space:nowrap"><span style="font-family:tahoma,geneva,sans-serif">Acc_Rpt_DailyWLDirect_HorseRacing</span></td>
+			<td style="white-space:nowrap"><span style="font-family:tahoma,geneva,sans-serif">DBDW</span></td>
+		</tr>
+		<tr>
+			<td style="white-space:nowrap"><span style="font-family:tahoma,geneva,sans-serif">Acc_Rpt_DailyWLDirect_HorseRacing_Details</span></td>
+			<td style="white-space:nowrap"><span style="font-family:tahoma,geneva,sans-serif">DBDW</span></td>
+		</tr>
+		<tr>
+			<td style="white-space:nowrap"><span style="font-family:tahoma,geneva,sans-serif">Acc_Rpt_DailyWLDirect_Finance</span></td>
+			<td style="white-space:nowrap"><span style="font-family:tahoma,geneva,sans-serif">DBDW</span></td>
+		</tr>
+		<tr>
+			<td style="white-space:nowrap"><span style="font-family:tahoma,geneva,sans-serif">Acc_Rpt_DailyWLDirect_LiveCasino</span></td>
+			<td style="white-space:nowrap"><span style="font-family:tahoma,geneva,sans-serif">DBDW</span></td>
+		</tr>
+		<tr>
+			<td style="white-space:nowrap"><span style="font-family:tahoma,geneva,sans-serif">Acc_Rpt_DailyWLDirect_Bettype_Site_Old</span></td>
+			<td style="white-space:nowrap"><span style="font-family:tahoma,geneva,sans-serif">DBDW</span></td>
+		</tr>
+		<tr>
+			<td style="white-space:nowrap"><span style="font-family:tahoma,geneva,sans-serif">Acc_Rpt_DailyWLDirect_Keno</span></td>
+			<td style="white-space:nowrap"><span style="font-family:tahoma,geneva,sans-serif">DBDW</span></td>
+		</tr>
+	</tbody>
+</table>
+</div>
+            <div class="attachments">
+                            <p>
+    <a class="icon icon-attachment" href="../files/2013/04/130416153544_Popup_copyall_PT.jpg">Popup_copyall_PT.jpg</a>
+    <span class="author">Anna Le, 2013-04-16</span>
+</p>
+<p>
+    <a class="icon icon-attachment" href="../files/2015/07/150703132017_content_daily_win_loss_2h_-_collection.png">content_daily_win_loss_2h_-_collection.png</a>
+    <span class="author">Kai Nguyen, 2015-07-03</span>
+</p>
+<p>
+    <a class="icon icon-attachment" href="../files/2015/07/150703132220_content_daily_win_loss_2h_-_parameter.png">content_daily_win_loss_2h_-_parameter.png</a>
+    <span class="author">Kai Nguyen, 2015-07-03</span>
+</p>
+<p>
+    <a class="icon icon-attachment" href="../files/2015/07/150703132228_content_xmind_-_dtaskdaily_win_loss_2h_-_diagram_aaa.png">content_xmind_-_dtaskdaily_win_loss_2h_-_diagram_aaa.png</a>
+    <span class="author">Kai Nguyen, 2015-07-03</span>
+</p>
+<p>
+    <a class="icon icon-attachment" href="../files/2015/07/150703132753_content_daily_win_loss_2h_-_main_report.png">content_daily_win_loss_2h_-_main_report.png</a>
+    <span class="author">Kai Nguyen, 2015-07-03</span>
+</p>
+<p>
+    <a class="icon icon-attachment" href="../files/2015/07/150703132848_content_daily_win_loss_2h_-_soccer_major_bet_types_live_and_non_live.png">content_daily_win_loss_2h_-_soccer_major_bet_types_live_and_non_live.png</a>
+    <span class="author">Kai Nguyen, 2015-07-03</span>
+</p>
+<p>
+    <a class="icon icon-attachment" href="../files/2015/07/150703132926_content_daily_win_loss_2h_-_credit_view_soccer_major_bet_type.png">content_daily_win_loss_2h_-_credit_view_soccer_major_bet_type.png</a>
+    <span class="author">Kai Nguyen, 2015-07-03</span>
+</p>
+<p>
+    <a class="icon icon-attachment" href="../files/2015/07/150703132946_content_daily_win_loss_2h_-_deposit_site_soccer_major_bet_type.png">content_daily_win_loss_2h_-_deposit_site_soccer_major_bet_type.png</a>
+    <span class="author">Kai Nguyen, 2015-07-03</span>
+</p>
+<p>
+    <a class="icon icon-attachment" href="../files/2015/07/150703133056_cf9e7590306af16503b3500c95af9867.png">Soccer Major Bet Type - Match Game Detail View.png</a>
+    <span class="author">Kai Nguyen, 2015-07-03</span>
+</p>
+<p>
+    <a class="icon icon-attachment" href="../files/2015/07/150703133115_d77a2d8e5decf16930f8681b5b447629.png">Soccer Major Bet Type_Score Information View.png</a>
+    <span class="author">Kai Nguyen, 2015-07-03</span>
+</p>
+<p>
+    <a class="icon icon-attachment" href="../files/2015/07/150703133552_content_daily_win_loss_2h_-_soccer_minor_bet_types_live_and_non_live.png">content_daily_win_loss_2h_-_soccer_minor_bet_types_live_and_non_live.png</a>
+    <span class="author">Kai Nguyen, 2015-07-03</span>
+</p>
+<p>
+    <a class="icon icon-attachment" href="../files/2015/07/150703133716_fd09c05ce86926019eef0e9b3cde709a.png">Soccer Minor Bet Type_Match Game Detail View.png</a>
+    <span class="author">Kai Nguyen, 2015-07-03</span>
+</p>
+<p>
+    <a class="icon icon-attachment" href="../files/2015/07/150703133739_content_daily_win_loss_2h_-_soccer_minor_credit.png">content_daily_win_loss_2h_-_soccer_minor_credit.png</a>
+    <span class="author">Kai Nguyen, 2015-07-03</span>
+</p>
+<p>
+    <a class="icon icon-attachment" href="../files/2015/07/150703133742_content_daily_win_loss_2h_-_soccer_minor_deposit.png">content_daily_win_loss_2h_-_soccer_minor_deposit.png</a>
+    <span class="author">Kai Nguyen, 2015-07-03</span>
+</p>
+<p>
+    <a class="icon icon-attachment" href="../files/2015/07/150703134135_content_daily_win_loss_2h_-_other_sports_sport_view.png">content_daily_win_loss_2h_-_other_sports_sport_view.png</a>
+    <span class="author">Kai Nguyen, 2015-07-03</span>
+</p>
+<p>
+    <a class="icon icon-attachment" href="../files/2015/07/150703134206_content_daily_win_loss_2h_-_other_sports_bet_type_view.png">content_daily_win_loss_2h_-_other_sports_bet_type_view.png</a>
+    <span class="author">Kai Nguyen, 2015-07-03</span>
+</p>
+<p>
+    <a class="icon icon-attachment" href="../files/2015/07/150703134339_caf0b3424d6f99c4236222ee154099d2.png">Other Sports_Match Game Detail View.png</a>
+    <span class="author">Kai Nguyen, 2015-07-03</span>
+</p>
+<p>
+    <a class="icon icon-attachment" href="../files/2015/07/150703134343_7779974482236a2f39766b47e8d7cde9.png">Other Sports_Score Infomation View.png</a>
+    <span class="author">Kai Nguyen, 2015-07-03</span>
+</p>
+<p>
+    <a class="icon icon-attachment" href="../files/2015/07/150703134354_content_daily_win_loss_2h_-_other_sports_deposit_view.png">content_daily_win_loss_2h_-_other_sports_deposit_view.png</a>
+    <span class="author">Kai Nguyen, 2015-07-03</span>
+</p>
+<p>
+    <a class="icon icon-attachment" href="../files/2015/07/150703134357_content_daily_win_loss_2h_-_other_sports_credit_view.png">content_daily_win_loss_2h_-_other_sports_credit_view.png</a>
+    <span class="author">Kai Nguyen, 2015-07-03</span>
+</p>
+<p>
+    <a class="icon icon-attachment" href="../files/2015/07/150703134525_d96e1e19f2877fe6b8d303700826483d.png">Parlay View Revised.png</a>
+    <span class="author">Kai Nguyen, 2015-07-03</span>
+</p>
+<p>
+    <a class="icon icon-attachment" href="../files/2015/07/150703134531_fc5c5a983a0fe9e3c6c8414c8844d98f.png">System Parlay Product Win Loss Reports by All Sites.png</a>
+    <span class="author">Kai Nguyen, 2015-07-03</span>
+</p>
+<p>
+    <a class="icon icon-attachment" href="../files/2015/07/150703134635_content_daily_win_loss_2h_-_number_game_bet_type_view.png">content_daily_win_loss_2h_-_number_game_bet_type_view.png</a>
+    <span class="author">Kai Nguyen, 2015-07-03</span>
+</p>
+<p>
+    <a class="icon icon-attachment" href="../files/2015/07/150703134639_content_daily_win_loss_2h_-_number_game_credit_view.png">content_daily_win_loss_2h_-_number_game_credit_view.png</a>
+    <span class="author">Kai Nguyen, 2015-07-03</span>
+</p>
+<p>
+    <a class="icon icon-attachment" href="../files/2015/07/150703134639_content_daily_win_loss_2h_-_number_game_deposit_view.png">content_daily_win_loss_2h_-_number_game_deposit_view.png</a>
+    <span class="author">Kai Nguyen, 2015-07-03</span>
+</p>
+<p>
+    <a class="icon icon-attachment" href="../files/2015/07/150703134700_2e225eccd821253d2ce3027b71c1160e.PNG">Live Casino_Credit and Deposit of SLI.PNG</a>
+    <span class="author">Kai Nguyen, 2015-07-03</span>
+</p>
+<p>
+    <a class="icon icon-attachment" href="../files/2015/07/150703134700_4bf34bcd525844ee5a13903f8c274e19.PNG">Live Casino_Credit and Deposit of Gold Deluxe.PNG</a>
+    <span class="author">Kai Nguyen, 2015-07-03</span>
+</p>
+<p>
+    <a class="icon icon-attachment" href="../files/2015/07/150703134700_ea2cb31348b393e2493d32131c6ac144.png">Live Casino_Down from Main.png</a>
+    <span class="author">Kai Nguyen, 2015-07-03</span>
+</p>
+<p>
+    <a class="icon icon-attachment" href="../files/2015/07/150703134700_750aa6704bc41c5d135957fedfcfd88a.PNG">Live Casino_Down from SLI.PNG</a>
+    <span class="author">Kai Nguyen, 2015-07-03</span>
+</p>
+<p>
+    <a class="icon icon-attachment" href="../files/2015/07/150703134700_a644ad087357e51c55579c29a9d5c833.PNG">Live Casino_Gold Deluxe down from Main.PNG</a>
+    <span class="author">Kai Nguyen, 2015-07-03</span>
+</p>
+<p>
+    <a class="icon icon-attachment" href="../files/2015/07/150703134737_f3a87ffaf206ef309ad96da9dcbce5b7.png">Number Game - Match Game Detail View.png</a>
+    <span class="author">Kai Nguyen, 2015-07-03</span>
+</p>
+<p>
+    <a class="icon icon-attachment" href="../files/2015/07/150703135856_content_daily_win_loss_2h_-_casino_bet_type_view.png">content_daily_win_loss_2h_-_casino_bet_type_view.png</a>
+    <span class="author">Kai Nguyen, 2015-07-03</span>
+</p>
+<p>
+    <a class="icon icon-attachment" href="../files/2015/07/150703135906_content_daily_win_loss_2h_-_casino_deposit_view.png">content_daily_win_loss_2h_-_casino_deposit_view.png</a>
+    <span class="author">Kai Nguyen, 2015-07-03</span>
+</p>
+<p>
+    <a class="icon icon-attachment" href="../files/2015/07/150703135906_content_daily_win_loss_2h_-_casino_credit_view.png">content_daily_win_loss_2h_-_casino_credit_view.png</a>
+    <span class="author">Kai Nguyen, 2015-07-03</span>
+</p>
+<p>
+    <a class="icon icon-attachment" href="../files/2015/07/150703140028_content_daily_win_loss_2h_-_virtual_sport_bet_type_view.png">content_daily_win_loss_2h_-_virtual_sport_bet_type_view.png</a>
+    <span class="author">Kai Nguyen, 2015-07-03</span>
+</p>
+<p>
+    <a class="icon icon-attachment" href="../files/2015/07/150703140028_content_daily_win_loss_2h_-_virtual_sport_deposit_view.png">content_daily_win_loss_2h_-_virtual_sport_deposit_view.png</a>
+    <span class="author">Kai Nguyen, 2015-07-03</span>
+</p>
+<p>
+    <a class="icon icon-attachment" href="../files/2015/07/150703140029_content_daily_win_loss_2h_-_virtual_sport_sport_type_view.png">content_daily_win_loss_2h_-_virtual_sport_sport_type_view.png</a>
+    <span class="author">Kai Nguyen, 2015-07-03</span>
+</p>
+<p>
+    <a class="icon icon-attachment" href="../files/2015/07/150703140029_content_daily_win_loss_2h_-_virtual_sport_score_info_view_racing.png">content_daily_win_loss_2h_-_virtual_sport_score_info_view_racing.png</a>
+    <span class="author">Kai Nguyen, 2015-07-03</span>
+</p>
+<p>
+    <a class="icon icon-attachment" href="../files/2015/07/150703140029_content_daily_win_loss_2h_-_virtual_sports_credit_view.png">content_daily_win_loss_2h_-_virtual_sports_credit_view.png</a>
+    <span class="author">Kai Nguyen, 2015-07-03</span>
+</p>
+<p>
+    <a class="icon icon-attachment" href="../files/2015/07/150703140029_49268a0e9d6955a01d915e233d972513.png">Virtual Sport_Sportbook Match Game Detail View.png</a>
+    <span class="author">Kai Nguyen, 2015-07-03</span>
+</p>
+<p>
+    <a class="icon icon-attachment" href="../files/2015/07/150703140421_content_daily_win_loss_2h_-_keno_credit_view.png">content_daily_win_loss_2h_-_keno_credit_view.png</a>
+    <span class="author">Kai Nguyen, 2015-07-03</span>
+</p>
+<p>
+    <a class="icon icon-attachment" href="../files/2015/07/150703140421_content_daily_win_loss_2h_-_keno_bet_type_view.png">content_daily_win_loss_2h_-_keno_bet_type_view.png</a>
+    <span class="author">Kai Nguyen, 2015-07-03</span>
+</p>
+<p>
+    <a class="icon icon-attachment" href="../files/2015/07/150703140421_content_daily_win_loss_2h_-_keno_deposit_view.png">content_daily_win_loss_2h_-_keno_deposit_view.png</a>
+    <span class="author">Kai Nguyen, 2015-07-03</span>
+</p>
+<p>
+    <a class="icon icon-attachment" href="../files/2015/07/150703140440_content_daily_win_loss_2h_-_racing_credit_view.png">content_daily_win_loss_2h_-_racing_credit_view.png</a>
+    <span class="author">Kai Nguyen, 2015-07-03</span>
+</p>
+<p>
+    <a class="icon icon-attachment" href="../files/2015/07/150703140440_content_daily_win_loss_2h_-_racing_bet_type_view.png">content_daily_win_loss_2h_-_racing_bet_type_view.png</a>
+    <span class="author">Kai Nguyen, 2015-07-03</span>
+</p>
+<p>
+    <a class="icon icon-attachment" href="../files/2015/07/150703140440_content_daily_win_loss_2h_-_racing_deposit_view.png">content_daily_win_loss_2h_-_racing_deposit_view.png</a>
+    <span class="author">Kai Nguyen, 2015-07-03</span>
+</p>
+<p>
+    <a class="icon icon-attachment" href="../files/2015/07/150703140440_content_daily_win_loss_2h_-_racing_score_info_view.png">content_daily_win_loss_2h_-_racing_score_info_view.png</a>
+    <span class="author">Kai Nguyen, 2015-07-03</span>
+</p>
+<p>
+    <a class="icon icon-attachment" href="../files/2015/07/150703140440_content_daily_win_loss_2h_-_racing_sport_type_view.png">content_daily_win_loss_2h_-_racing_sport_type_view.png</a>
+    <span class="author">Kai Nguyen, 2015-07-03</span>
+</p>
+<p>
+    <a class="icon icon-attachment" href="../files/2015/07/150703141110_content_daily_win_loss_2h_-_bingo_credit_view.png">content_daily_win_loss_2h_-_bingo_credit_view.png</a>
+    <span class="author">Kai Nguyen, 2015-07-03</span>
+</p>
+<p>
+    <a class="icon icon-attachment" href="../files/2015/07/150703141110_content_daily_win_loss_2h_-_bingo_bet_type_view.png">content_daily_win_loss_2h_-_bingo_bet_type_view.png</a>
+    <span class="author">Kai Nguyen, 2015-07-03</span>
+</p>
+<p>
+    <a class="icon icon-attachment" href="../files/2015/07/150703141318_content_daily_win_loss_2h_-_bingo_deposit_view.png">content_daily_win_loss_2h_-_bingo_deposit_view.png</a>
+    <span class="author">Kai Nguyen, 2015-07-03</span>
+</p>
+
+                        </div>
+
+
+
+            <div id="wiki_add_attachment">
+              <p><a onclick="$(&#39;#add_attachment_form&#39;).show(); return false;" id="attach_files_link"
+                  href="https://nexdev.net/projects/nap-accounting-report/wiki/House_Win_Loss_by_Products">New file</a>
+              </p>
+              <form id="add_attachment_form" style="display:none;" enctype="multipart/form-data"
+                action="https://nexdev.net/projects/nap-accounting-report/wiki/House_Win_Loss_by_Products/add_attachment"
+                accept-charset="UTF-8" method="post"><input name="utf8" type="hidden" value="✓"><input type="hidden"
+                  name="authenticity_token"
+                  value="6VGqJ1DwTdNlPFfWjbVHp3cM8z2L3QlWaqr+CAtMGHlPI9swJCBiWra6pk19aSlTqL+fGuMHLTiFFubgsCN0ZQ==">
+                <div class="box">
+                  <p><span id="attachments_fields">
+                    </span>
+                    <span class="add_attachment">
+                      <input type="file" name="attachments[dummy][file]" class="file_selector" multiple="multiple"
+                        onchange="addInputFiles(this);" data-max-file-size="15728640"
+                        data-max-file-size-message="This file cannot be uploaded because it exceeds the maximum allowed file size (15 MB)"
+                        data-max-concurrent-uploads="2" data-upload-path="/uploads.js"
+                        data-description-placeholder="Optional description">
+                      (Maximum size: 15 MB)
+                    </span><span id="cbp_images_form">
+                      <span id="cbp_image_fields"></span>
+                      <span class="add_attachment"><a
+                          href="https://nexdev.net/projects/nap-accounting-report/wiki/House_Win_Loss_by_Products#"
+                          onclick="cbImagePaste.showPasteDialog(); return false;; return false;"
+                          class="add_attachment">Add picture from clipboard</a>
+                        (Maximum size: 15 MB)</span>
+                    </span>
+
+                  </p>
+                </div>
+                <input type="submit" name="commit" value="Add">
+                <a onclick="$(&#39;#add_attachment_form&#39;).hide(); return false;"
+                  href="https://nexdev.net/projects/nap-accounting-report/wiki/House_Win_Loss_by_Products">Cancel</a>
+              </form>
+            </div>
+
+            <p class="other-formats">Also available in: <span><a class="pdf" rel="nofollow"
+                  href="https://nexdev.net/projects/nap-accounting-report/wiki/House_Win_Loss_by_Products.pdf">PDF</a></span>
+              <span><a class="html" rel="nofollow"
+                  href="https://nexdev.net/projects/nap-accounting-report/wiki/House_Win_Loss_by_Products.html">HTML</a></span>
+              <span><a class="txt" rel="nofollow"
+                  href="https://nexdev.net/projects/nap-accounting-report/wiki/House_Win_Loss_by_Products.txt">TXT</a></span>
+            </p>
+
+
+            <div id="sidebarHandler">
+              <div id="hideSidebarButton" onclick="hideSideBar()"></div>
+            </div>
+
+            <div style="clear:both;"></div>
+          </div>
+        </div>
+      </div>
+
+      <div id="ajax-indicator" style="display:none;"><span>Loading...</span></div>
+      <div id="ajax-modal" style="display:none;"></div>
+
+      <div id="footer">
+        <div class="bgl">
+          <div class="bgr">
+            Powered by <a href="https://www.redmine.org/">Redmine</a> © 2006-2017 Jean-Philippe Lang
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div style="display: none" id="custom_queries">
+    <h3>My custom queries</h3>
+    <ul class="queries">
+      <li><a class="query" href="https://nexdev.net/issues?query_id=193">My Features</a></li>
+      <li><a class="query" href="https://nexdev.net/issues?query_id=1364">Wabi Sabi Query</a></li>
+    </ul>
+    <h3>Custom queries</h3>
+    <ul class="queries">
+      <li><a class="query" href="https://nexdev.net/issues?query_id=742">All hotfixes_LastMonth</a></li>
+      <li><a class="query" href="https://nexdev.net/issues?query_id=138">All Projects - Deployment Tickets</a></li>
+      <li><a class="query" href="https://nexdev.net/issues?query_id=777">Alpha, NAP, ExtNAP: Closed Features &amp;
+          Hotfixes last week</a></li>
+      <li><a class="query" href="https://nexdev.net/issues?query_id=774">Alpha, NAP, ExtNAP: Open Features &amp; Hotfix
+          - Other PMs</a></li>
+      <li><a class="query" href="https://nexdev.net/issues?query_id=1501">Alpha, NAP, ExtNAP: Release in the next 30
+          days</a></li>
+      <li><a class="query" href="https://nexdev.net/issues?query_id=776">Alpha, NAP, ExtNAP: Release Plan in a month</a>
+      </li>
+      <li><a class="query" href="https://nexdev.net/issues?query_id=1833">Audit: Orphaned Trackers</a></li>
+      <li><a class="query" href="https://nexdev.net/issues?query_id=1613">Ben Deploying Schedule</a></li>
+      <li><a class="query" href="https://nexdev.net/issues?query_id=1854">BU Assignment</a></li>
+      <li><a class="query" href="https://nexdev.net/issues?query_id=809">Bug, Hotfix are Wont Fix or Fixed Later</a>
+      </li>
+      <li><a class="query" href="https://nexdev.net/issues?query_id=822">Business Request - Last 30 Days</a></li>
+      <li><a class="query" href="https://nexdev.net/issues?query_id=824">Business Request: Open Features</a></li>
+      <li><a class="query" href="https://nexdev.net/issues?query_id=1614">Candy - Deploying Schedule</a></li>
+      <li><a class="query" href="https://nexdev.net/issues?query_id=1498">Candy's Reports</a></li>
+      <li><a class="query" href="https://nexdev.net/issues?query_id=817">CSD Request - Last 30 days Report</a></li>
+      <li><a class="query" href="https://nexdev.net/issues?query_id=803">CSD Request - Open Issues</a></li>
+      <li><a class="query" href="https://nexdev.net/issues?query_id=858">Design Team - Open Tasks</a></li>
+      <li><a class="query" href="https://nexdev.net/issues?query_id=44">Group By Projects</a></li>
+      <li><a class="query" href="https://nexdev.net/issues?query_id=631">Hotfix - Updated Last Week</a></li>
+      <li><a class="query" href="https://nexdev.net/issues?query_id=812">Hotfix for Alpha, NAP, ExtNAP</a></li>
+      <li><a class="query" href="https://nexdev.net/issues?query_id=732">Incidents_LastMonth</a></li>
+      <li><a class="query" href="https://nexdev.net/issues?query_id=863">Iris Team - Open Tasks</a></li>
+      <li><a class="query" href="https://nexdev.net/issues?query_id=1679">Julien - Upcoming Release</a></li>
+      <li><a class="query" href="https://nexdev.net/issues?query_id=1391">Monthly - Feature/Hotfix/Support - Data
+          Epic</a></li>
+      <li><a class="query" href="https://nexdev.net/issues?query_id=902">NSD - Open Features</a></li>
+      <li><a class="query" href="https://nexdev.net/issues?query_id=859">Olympus Team - Open Tasks</a></li>
+      <li><a class="query" href="https://nexdev.net/issues?query_id=804">OPS Request - Open Issues</a></li>
+      <li><a class="query" href="https://nexdev.net/issues?query_id=1853">Orphaned Trackers</a></li>
+      <li><a class="query" href="https://nexdev.net/issues?query_id=1738">Pioneers - Task Management by Assignee</a>
+      </li>
+      <li><a class="query" href="https://nexdev.net/issues?query_id=1739">Pioneers Task Management by Project</a></li>
+      <li><a class="query" href="https://nexdev.net/issues?query_id=1845">Pioneers – BU Assignment Review</a></li>
+      <li><a class="query" href="https://nexdev.net/issues?query_id=1021">PMO - Open Features without Release Date</a>
+      </li>
+      <li><a class="query" href="https://nexdev.net/issues?query_id=802">Request list - Group by Department (CSD, OPS,
+          Finance, etc.)</a></li>
+      <li><a class="query" href="https://nexdev.net/issues?query_id=1865">Sprint Meeting</a></li>
+      <li><a class="query" href="https://nexdev.net/issues?query_id=1360">Task Management</a></li>
+      <li><a class="query" href="https://nexdev.net/issues?query_id=1798">Weekly Report</a></li>
+    </ul>
+
+  </div>
+
+  <link rel="stylesheet" media="all" href="../assets/dropit.css">
+  <script src="../assets/dropit.js"></script>
+  <script src="../assets/jquery.cookie.js"></script>
+  <script src="../assets/top_menu.js"></script>
+  <script>
+    var relative_url_root = '';
+  </script>
+
+  <div style="display: none" id="spent_time_queries">
+
+
+    <a
+      href="https://nexdev.net/time_entries?utf8=%E2%9C%93&amp;f[]=spent_on&amp;op[spent_on]=%3Et-&amp;v[spent_on][]=14&amp;f[]=&amp;c[]=project&amp;c[]=spent_on&amp;c[]=user&amp;c[]=activity&amp;c[]=issue&amp;c[]=comments&amp;c[]=hours&amp;query[group_by]=project&amp;v[query]=last%202%20weeks%20spent%20time%20group%20by%20project">
+      Last 2 weeks spent time group by project
+    </a>
+    <a
+      href="https://nexdev.net/time_entries?utf8=%E2%9C%93&amp;f[]=spent_on&amp;op[spent_on]=w&amp;f[]=user_id&amp;op[user_id]==&amp;v[user_id][]=me&amp;f[]=&amp;c[]=project&amp;c[]=spent_on&amp;c[]=user&amp;c[]=activity&amp;c[]=issue&amp;c[]=comments&amp;c[]=hours&amp;query[group_by]=user&amp;v[query]=Candy%20Spenttime">
+      Your spent time this week
+    </a>
+    <a
+      href="https://nexdev.net/time_entries?f[]=spent_on&amp;op[spent_on]=m&amp;f[]=user_id&amp;op[user_id]==&amp;v[user_id][]=me&amp;f[]=&amp;c[]=project&amp;c[]=spent_on&amp;c[]=user&amp;c[]=activity&amp;c[]=issue&amp;c[]=comments&amp;c[]=hours&amp;query[group_by]=spent_on&amp;v[query]=Your%20spent%20time%20this%20month">
+      Your spent time this month
+    </a>
+    <a
+      href="https://nexdev.net/time_entries?f[]=spent_on&amp;op[spent_on]=lm&amp;f[]=user_id&amp;op[user_id]==&amp;v[user_id][]=me&amp;f[]=&amp;c[]=project&amp;c[]=spent_on&amp;c[]=user&amp;c[]=activity&amp;c[]=issue&amp;c[]=comments&amp;c[]=hours&amp;query[group_by]=spent_on&amp;v[query]=Your%20spent%20time%20last%20month">
+      Your spent time last month
+    </a>
+    <a
+      href="https://nexdev.net/time_entries/report?criteria[]=user&amp;f[]=spent_on&amp;op[spent_on]=lm&amp;f[]=user_id&amp;op[user_id]=*&amp;f[]=&amp;c[]=project&amp;c[]=spent_on&amp;c[]=user&amp;c[]=activity&amp;c[]=issue&amp;c[]=comments&amp;c[]=hours&amp;query[group_by]=&amp;columns=day&amp;criteria[]=&amp;v[query]=Spent%20Time%20of%20All">
+      Spent Time of All
+    </a>
+
+
+  </div>
+
+  <link rel="stylesheet" media="all" href="../assets/dropit(1).css">
+  <script src="../assets/dropit(1).js"></script>
+  <script src="../assets/save_spent_time_queries.js"></script>
+  <script>
+    //<![CDATA[
+    setSelect2Filter('issue_tags', { "url": "https://nexdev.net/auto_completes/redmine_tags" });
+    //]]>
+  </script>
+
+
+
+  <!-- input field span inspired by redmine/app/views/attachments/_form.html.erb -->
+
+
+  <!-- clipboard paste dialog -->
+  <div id="cbp_paste_dlg" title="Add picture from clipboard" style="display:none">
+    <script type="text/javascript">
+      // translated labels go here (inside namespace)
+      (function (cbImagePaste, $, undefined) {
+        cbImagePaste.cbp_txt_crop_box = "crop box:  x={1}  y={2}  width={3}  height={4}";
+        cbImagePaste.cbp_txt_print = "Use PrintScreen key and then Ctrl+V.";
+        cbImagePaste.cbp_txt_select = "Use mouse to select specific part of the image.";
+        cbImagePaste.cbp_txt_deselect = "Click outside selection to deselect.";
+        cbImagePaste.cbp_txt_empty_cb = "The clipboard is empty. Try PrintScreen key again.";
+        cbImagePaste.cbp_txt_no_image_cb = "No image found in the clipboard. Try PrintScreen key again.";
+        cbImagePaste.cbp_txt_no_image_pst = "No image has been pasted yet. Insert some first.";
+        cbImagePaste.cbp_txt_too_many_files = "Cannot add another attachment. Number of file attachments allowed for one update is limited to 10.";
+        cbImagePaste.cbp_txt_wrong_browser = "Your current browser cannot paste pictures. Please use Mozilla Firefox ver. >= 5, Google Chrome ver. >= 13 or Internet Explorer ver. >= 11.";
+        cbImagePaste.cbp_txt_btn_ok = "Ok";
+        cbImagePaste.cbp_txt_btn_cancel = "Cancel";
+        cbImagePaste.cbp_txt_too_big_image = "This file cannot be uploaded because it exceeds the maximum allowed file size (15 MB)";
+        cbImagePaste.cbp_max_attach_size = 15728640;
+        cbImagePaste.cbp_max_attachments = 10;
+        cbImagePaste.cbp_min_chrome_ver = 535;
+        cbImagePaste.cbp_min_firefox_ver = 5;
+        cbImagePaste.cbp_min_ie_ver = 11;
+        cbImagePaste.cbp_act_update_id = 244;
+      }(window.cbImagePaste = window.cbImagePaste || {}, j$cbp));
+    </script>
+
+    <div id="cbp_header_box">
+      <!-- canvas id="cbp_thumbnail" width="60" height="60"></canvas -->
+      <div id="cbp_instructions">&nbsp;</div>
+    </div>
+    <div id="cbp_panel_box">
+      <!-- place for pasted image editor -->
+    </div>
+  </div>
+
+  <!-- dialog to copy image link for wiki -->
+  <div id="cbp_link_dlg" title="Copy image and thumbnail link" style="display:none">
+    <input type="text" id="cbp_image_link" readonly="">
+    <p></p>
+    <input type="text" id="cbp_thumbnail_link" readonly="">
+  </div>
+
+  <script type="text/javascript">
+    if (field_formats === undefined) {
+      var field_formats = ['people']
+      var contact_filter_urls = { 'people': "/people/new/autocomplete_for_manager" };
+    } else {
+      field_formats.push('people');
+      contact_filter_urls['people'] = "/people/new/autocomplete_for_manager";
+    }
+  </script>
+
+
+
+
+</body>
+
+</html>

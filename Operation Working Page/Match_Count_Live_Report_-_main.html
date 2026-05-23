@@ -1,0 +1,1345 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <title>Match_Count_Live_Report_-_main</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+  <meta name="description" content="Redmine">
+  <meta name="keywords" content="issue,bug,tracker">
+  <meta name="csrf-param" content="authenticity_token">
+  <meta name="csrf-token"
+    content="6VGqJ1DwTdNlPFfWjbVHp3cM8z2L3QlWaqr+CAtMGHlPI9swJCBiWra6pk19aSlTqL+fGuMHLTiFFubgsCN0ZQ==">
+  <link rel="shortcut icon" href="https://nexdev.net/favicon.ico">
+  <link rel="stylesheet" media="all" href="../assets/jquery-ui-1.11.0.css">
+  <link rel="stylesheet" media="all" href="../assets/application.css">
+  <link rel="stylesheet" media="all" href="../assets/responsive.css">
+
+  <script src="../assets/jquery-1.11.1-ui-1.11.0-ujs-3.1.4.js"></script>
+  <script src="../assets/application.js"></script>
+  <script src="../assets/responsive.js"></script>
+  <script>
+    //<![CDATA[
+    $(window).load(function () { warnLeavingUnsaved('The current page contains unsaved text that will be lost if you leave this page.'); });
+    //]]>
+  </script>
+  <script src="../assets/theme.js"></script>
+
+  <link rel="stylesheet" media="screen" href="../assets/hint.css">
+  <link rel="stylesheet" media="screen" href="../assets/a_common_styles.css">
+  <link rel="stylesheet" media="screen" href="../assets/rmp_settings.css">
+  <script src="../assets/utils.js"></script>
+
+
+
+
+
+
+  <script src="../assets/select2.js"></script>
+  <link rel="stylesheet" media="screen" href="../assets/select2.css">
+  <script src="../assets/a_common_libs.js"></script>
+  <script src="../assets/select2_extentions.js"></script>
+
+
+
+
+
+
+  <script type="text/javascript">
+    RMPlus.Utils = (function (my) {
+      var my = my || {};
+
+      my.combobox_placeholder = 'Please, enter or select data';
+      my.combobox_404 = '404 error, URL not found';
+      my.combobox_error = 'Server error, please try again later';
+      my.relative_url_root = '';
+      my.redmine_version = '3.3.3.stable';
+      my.mobile = false
+
+      my.locale = {
+        clearButton: 'Clear',
+        closeButton: 'Close',
+        monthNames: ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"],
+        quarterNames: ["I qr.", "II qr.", "III qr.", "IV qr."]
+      };
+
+      return my;
+    })(RMPlus.Utils || {});
+  </script>
+
+
+
+
+  <script src="../assets/layout_enhance.js"></script>
+  <link rel="stylesheet" media="screen" href="../assets/layout_enhance.css">
+  <link rel="stylesheet" media="screen" href="../assets/redmine_agile.css">
+  <link rel="stylesheet" media="screen" href="../assets/redmine_dmsf.css">
+  <link rel="stylesheet" media="screen" href="../assets/select2.min.css">
+  <script src="../assets/select2.min.js"></script>
+  <script src="../assets/redmine_dmsf.js"></script>
+  <script src="../assets/attachments_dmsf.js"></script>
+  <link rel="stylesheet" media="screen" href="../assets/vs.css">
+  <link rel="stylesheet" media="screen" href="../assets/fixes.css">
+  <script src="../assets/highlight.pack.min.js"></script>
+  <script src="../assets/loader.js"></script>
+  <script src="../assets/issue-history-tabs.js"></script>
+  <link rel="stylesheet" media="screen" href="../assets/issue_templates.css">
+  <link rel="stylesheet" media="screen" href="../assets/questions.css">
+  <link rel="stylesheet" media="screen" href="../assets/spent_time_query.css">
+  <script src="../assets/slides.js"></script>
+  <link rel="stylesheet" media="screen" href="../assets/style.css">
+  <link rel="stylesheet" media="all" href="../assets/sidebar_hide.css">
+  <script src="../assets/sidebar_hide.js"></script>
+  <link rel="stylesheet" media="all" href="../assets/jquery.Jcrop-0.9.12.min.css">
+  <link rel="stylesheet" media="all" href="../assets/clipboard_image_paste.css">
+  <script src="../assets/jcrop-0.9.12-p1.min.js"></script>
+  <script src="../assets/clipboard_image_paste.js"></script>
+  <script type="text/javascript">
+    var j$cbp = $;
+  </script>
+  <script src="../assets/checklists.js"></script>
+  <link rel="stylesheet" media="screen" href="../assets/checklists.css">
+  <link rel="stylesheet" media="screen" href="../assets/redmine_people.css">
+  <script src="../assets/people_select2.js"></script>
+  <!-- page specific tags -->
+  <script src="../assets/attachments.js"></script>
+  <link rel="stylesheet" media="screen" href="../assets/redmine_tags.css">
+  <script src="../assets/redmine_tags.js"></script>
+  <script src="../assets/select2(1).js"></script>
+  <link rel="stylesheet" media="screen" href="../assets/select2(1).css">
+  <script src="../assets/select2_helpers.js"></script>
+</head>
+
+<body class="theme-A1 project-nap-accounting-report controller-wiki action-show">
+
+  <div id="wrapper">
+
+    <div class="flyout-menu js-flyout-menu">
+
+
+      <div class="flyout-menu__search">
+        <form action="https://nexdev.net/projects/nap-accounting-report/search" accept-charset="UTF-8" method="get">
+          <input name="utf8" type="hidden" value="✓">
+          <input type="hidden" name="wiki_pages" value="1">
+          <label class="search-magnifier search-magnifier--flyout" for="flyout-search">⚲</label>
+          <input type="text" name="q" id="flyout-search" class="small js-search-input" placeholder="Search">
+        </form>
+      </div>
+
+      <div class="flyout-menu__avatar ">
+        <a href="https://nexdev.net/users/17"><img default="default" rating="PG" alt="" title="" class="gravatar"
+            ssl="false" width="80" height="80" src="../assets/ronny.nguyen.jpg"></a>
+        <a href="https://nexdev.net/people/17">ronny.nguyen</a>
+      </div>
+
+      <h3>Project</h3>
+      <span class="js-project-menu"></span>
+
+      <h3>General</h3>
+      <span class="js-general-menu"></span>
+
+      <span class="js-sidebar flyout-menu__sidebar"></span>
+
+      <h3>Profile</h3>
+      <span class="js-profile-menu"></span>
+
+    </div>
+
+    <div id="wrapper2">
+      <div id="wrapper3">
+        <div id="top-menu" style="visibility: visible;">
+          <div id="account">
+            <ul class="dropit">
+              <li><a class="my-account" href="https://nexdev.net/my/account">My account</a></li>
+              <li><a class="logout" rel="nofollow" data-method="post" href="https://nexdev.net/logout">Sign out</a></li>
+            </ul>
+          </div>
+          <div id="loggedas"><img id="toggle_img" src="../assets/navigation-up.png"
+              style="     position: absolute;     z-index: 99999;     right: 310px;     top: -3px;     width: 30px;     cursor: pointer 	">Logged
+            in as <a href="https://nexdev.net/people/17">ronny.nguyen</a></div>
+          <ul class="dropit">
+            <li><a class="home" href="https://nexdev.net/welcome">Home</a></li>
+            <li><a class="my-page" href="https://nexdev.net/my/page">My page</a></li>
+            <li><a class="projects" href="https://nexdev.net/projects">Projects</a></li>
+            <li class="dropit-trigger"><a class="custom-queries-menu"
+                href="https://nexdev.net/projects/nap-accounting-report/wiki/House_Win_Loss_by_Products#">Custom queries
+                ▽</a>
+              <ul class="queries dropit-submenu dropit" style="display: none;">
+                <li><a class="query" href="https://nexdev.net/issues?query_id=742">All hotfixes_LastMonth</a></li>
+                <li><a class="query" href="https://nexdev.net/issues?query_id=138">All Projects - Deployment Tickets</a>
+                </li>
+                <li><a class="query" href="https://nexdev.net/issues?query_id=777">Alpha, NAP, ExtNAP: Closed Features
+                    &amp; Hotfixes last week</a></li>
+                <li><a class="query" href="https://nexdev.net/issues?query_id=774">Alpha, NAP, ExtNAP: Open Features
+                    &amp; Hotfix - Other PMs</a></li>
+                <li><a class="query" href="https://nexdev.net/issues?query_id=1501">Alpha, NAP, ExtNAP: Release in the
+                    next 30 days</a></li>
+                <li><a class="query" href="https://nexdev.net/issues?query_id=776">Alpha, NAP, ExtNAP: Release Plan in a
+                    month</a></li>
+                <li><a class="query" href="https://nexdev.net/issues?query_id=1833">Audit: Orphaned Trackers</a></li>
+                <li><a class="query" href="https://nexdev.net/issues?query_id=1613">Ben Deploying Schedule</a></li>
+                <li><a class="query" href="https://nexdev.net/issues?query_id=1854">BU Assignment</a></li>
+                <li><a class="query" href="https://nexdev.net/issues?query_id=809">Bug, Hotfix are Wont Fix or Fixed
+                    Later</a></li>
+                <li><a class="query" href="https://nexdev.net/issues?query_id=822">Business Request - Last 30 Days</a>
+                </li>
+                <li><a class="query" href="https://nexdev.net/issues?query_id=824">Business Request: Open Features</a>
+                </li>
+                <li><a class="query" href="https://nexdev.net/issues?query_id=1614">Candy - Deploying Schedule</a></li>
+                <li><a class="query" href="https://nexdev.net/issues?query_id=1498">Candy's Reports</a></li>
+                <li><a class="query" href="https://nexdev.net/issues?query_id=817">CSD Request - Last 30 days Report</a>
+                </li>
+                <li><a class="query" href="https://nexdev.net/issues?query_id=803">CSD Request - Open Issues</a></li>
+                <li><a class="query" href="https://nexdev.net/issues?query_id=858">Design Team - Open Tasks</a></li>
+                <li><a class="query" href="https://nexdev.net/issues?query_id=44">Group By Projects</a></li>
+                <li><a class="query" href="https://nexdev.net/issues?query_id=631">Hotfix - Updated Last Week</a></li>
+                <li><a class="query" href="https://nexdev.net/issues?query_id=812">Hotfix for Alpha, NAP, ExtNAP</a>
+                </li>
+                <li><a class="query" href="https://nexdev.net/issues?query_id=732">Incidents_LastMonth</a></li>
+                <li><a class="query" href="https://nexdev.net/issues?query_id=863">Iris Team - Open Tasks</a></li>
+                <li><a class="query" href="https://nexdev.net/issues?query_id=1679">Julien - Upcoming Release</a></li>
+                <li><a class="query" href="https://nexdev.net/issues?query_id=1391">Monthly - Feature/Hotfix/Support -
+                    Data Epic</a></li>
+                <li><a class="query" href="https://nexdev.net/issues?query_id=902">NSD - Open Features</a></li>
+                <li><a class="query" href="https://nexdev.net/issues?query_id=859">Olympus Team - Open Tasks</a></li>
+                <li><a class="query" href="https://nexdev.net/issues?query_id=804">OPS Request - Open Issues</a></li>
+                <li><a class="query" href="https://nexdev.net/issues?query_id=1853">Orphaned Trackers</a></li>
+                <li><a class="query" href="https://nexdev.net/issues?query_id=1738">Pioneers - Task Management by
+                    Assignee</a></li>
+                <li><a class="query" href="https://nexdev.net/issues?query_id=1739">Pioneers Task Management by
+                    Project</a></li>
+                <li><a class="query" href="https://nexdev.net/issues?query_id=1845">Pioneers – BU Assignment Review</a>
+                </li>
+                <li><a class="query" href="https://nexdev.net/issues?query_id=1021">PMO - Open Features without Release
+                    Date</a></li>
+                <li><a class="query" href="https://nexdev.net/issues?query_id=802">Request list - Group by Department
+                    (CSD, OPS, Finance, etc.)</a></li>
+                <li><a class="query" href="https://nexdev.net/issues?query_id=1865">Sprint Meeting</a></li>
+                <li><a class="query" href="https://nexdev.net/issues?query_id=1360">Task Management</a></li>
+                <li><a class="query" href="https://nexdev.net/issues?query_id=1798">Weekly Report</a></li>
+              </ul>
+            </li>
+            <li class="dropit-trigger"><a class="my-queries-menu"
+                href="https://nexdev.net/projects/nap-accounting-report/wiki/House_Win_Loss_by_Products#">My queries
+                ▽</a>
+              <ul class="queries dropit-submenu dropit" style="display: none;">
+                <li><a class="query" href="https://nexdev.net/issues?query_id=193">My Features</a></li>
+                <li><a class="query" href="https://nexdev.net/issues?query_id=1364">Wabi Sabi Query</a></li>
+              </ul>
+            </li>
+            <li><a class="people" href="https://nexdev.net/people">People</a></li>
+            <li class="dropit-trigger"><a class="spent-time-query"
+                href="https://nexdev.net/projects/House_Win_Loss_by_Products/spent_time_query">Spent time queries ▽</a>
+              <ul class="dropit-submenu dropit" style="display: none;">
+                <li><a
+                    href="https://nexdev.net/time_entries?utf8=%E2%9C%93&amp;f[]=spent_on&amp;op[spent_on]=%3Et-&amp;v[spent_on][]=14&amp;f[]=&amp;c[]=project&amp;c[]=spent_on&amp;c[]=user&amp;c[]=activity&amp;c[]=issue&amp;c[]=comments&amp;c[]=hours&amp;query[group_by]=project&amp;v[query]=last%202%20weeks%20spent%20time%20group%20by%20project">
+                    Last 2 weeks spent time group by project
+                  </a></li>
+                <li><a
+                    href="https://nexdev.net/time_entries?utf8=%E2%9C%93&amp;f[]=spent_on&amp;op[spent_on]=w&amp;f[]=user_id&amp;op[user_id]==&amp;v[user_id][]=me&amp;f[]=&amp;c[]=project&amp;c[]=spent_on&amp;c[]=user&amp;c[]=activity&amp;c[]=issue&amp;c[]=comments&amp;c[]=hours&amp;query[group_by]=user&amp;v[query]=Candy%20Spenttime">
+                    Your spent time this week
+                  </a></li>
+                <li><a
+                    href="https://nexdev.net/time_entries?f[]=spent_on&amp;op[spent_on]=m&amp;f[]=user_id&amp;op[user_id]==&amp;v[user_id][]=me&amp;f[]=&amp;c[]=project&amp;c[]=spent_on&amp;c[]=user&amp;c[]=activity&amp;c[]=issue&amp;c[]=comments&amp;c[]=hours&amp;query[group_by]=spent_on&amp;v[query]=Your%20spent%20time%20this%20month">
+                    Your spent time this month
+                  </a></li>
+                <li><a
+                    href="https://nexdev.net/time_entries?f[]=spent_on&amp;op[spent_on]=lm&amp;f[]=user_id&amp;op[user_id]==&amp;v[user_id][]=me&amp;f[]=&amp;c[]=project&amp;c[]=spent_on&amp;c[]=user&amp;c[]=activity&amp;c[]=issue&amp;c[]=comments&amp;c[]=hours&amp;query[group_by]=spent_on&amp;v[query]=Your%20spent%20time%20last%20month">
+                    Your spent time last month
+                  </a></li>
+                <li><a
+                    href="https://nexdev.net/time_entries/report?criteria[]=user&amp;f[]=spent_on&amp;op[spent_on]=lm&amp;f[]=user_id&amp;op[user_id]=*&amp;f[]=&amp;c[]=project&amp;c[]=spent_on&amp;c[]=user&amp;c[]=activity&amp;c[]=issue&amp;c[]=comments&amp;c[]=hours&amp;query[group_by]=&amp;columns=day&amp;criteria[]=&amp;v[query]=Spent%20Time%20of%20All">
+                    Spent Time of All
+                  </a></li>
+              </ul>
+            </li>
+            <li><a class="WorkLoad" href="https://nexdev.net/work_load/show">Workload</a></li>
+            <li><a class="questions" href="https://nexdev.net/questions">Help &amp; Support</a></li>
+          </ul>
+        </div>
+
+        <div id="header">
+
+          <a href="https://nexdev.net/projects/nap-accounting-report/wiki/House_Win_Loss_by_Products#"
+            class="mobile-toggle-button js-flyout-menu-toggle-button"></a>
+
+          <div id="main-menu" class="tabs">
+            <ul>
+              <li><a class="overview" href="https://nexdev.net/projects/nap-accounting-report">Overview</a></li>
+              <li><a class="activity" href="https://nexdev.net/projects/nap-accounting-report/activity">Activity</a>
+              </li>
+              <li><a class="s2b-lists"
+                  href="https://nexdev.net/lists/index?project_id=nap-accounting-report">Taskboard</a></li>
+              <li><a class="roadmap" href="https://nexdev.net/projects/nap-accounting-report/roadmap">Roadmap</a></li>
+              <li><a class="issues" href="https://nexdev.net/projects/nap-accounting-report/issues">Issues</a></li>
+              <li><a accesskey="7" class="new-issue"
+                  href="https://nexdev.net/projects/nap-accounting-report/issues/new">New issue</a></li>
+              <li><a class="gantt" href="https://nexdev.net/projects/nap-accounting-report/issues/gantt">Gantt</a></li>
+              <li><a class="agile" href="https://nexdev.net/projects/nap-accounting-report/agile/board">Agile</a></li>
+              <li><a class="agile-backlog"
+                  href="https://nexdev.net/projects/nap-accounting-report/agile_versions">Backlog</a></li>
+              <li><a class="calendar"
+                  href="https://nexdev.net/projects/nap-accounting-report/issues/calendar">Calendar</a></li>
+              <li><a class="news" href="https://nexdev.net/projects/nap-accounting-report/news">News</a></li>
+              <li><a class="dmsf" href="https://nexdev.net/projects/nap-accounting-report/dmsf">DMSF</a></li>
+              <li><a class="documents" href="https://nexdev.net/projects/nap-accounting-report/documents">Documents</a>
+              </li>
+              <li><a class="wiki selected" href="https://nexdev.net/projects/nap-accounting-report/wiki">Wiki</a></li>
+              <li><a class="settings" href="https://nexdev.net/projects/nap-accounting-report/settings">Settings</a>
+              </li>
+            </ul>
+            <div class="tabs-buttons" style="display:none;">
+              <button class="tab-left" onclick="moveTabLeft(this); return false;"></button>
+              <button class="tab-right" onclick="moveTabRight(this); return false;"></button>
+            </div>
+          </div>
+        </div>
+
+        <div id="main" class="" style="visibility: visible;">
+          <div id="sidebar">
+
+            <h3>Wiki</h3>
+            <ul>
+              <li><a href="https://nexdev.net/projects/nap-accounting-report/wiki">Start page</a></li>
+              <li><a href="https://nexdev.net/projects/nap-accounting-report/wiki/index">Index by title</a></li>
+              <li><a href="https://nexdev.net/projects/nap-accounting-report/wiki/date_index">Index by date</a></li>
+            </ul>
+
+
+
+          </div>
+
+          <div id="content">
+
+            <div class="contextual">
+              <a class="icon icon-add" data-remote="true"
+                href="https://nexdev.net/projects/nap-accounting-report/wiki/new">New wiki page</a>
+              <a class="icon icon-edit" accesskey="e"
+                href="https://nexdev.net/projects/nap-accounting-report/wiki/House_Win_Loss_by_Products/edit">Edit</a>
+              <a class="wiki_page-1840-watcher icon icon-fav-off" data-remote="true" rel="nofollow" data-method="post"
+                href="https://nexdev.net/watchers/watch?object_id=1840&amp;object_type=wiki_page">Watch</a>
+              <a class="icon icon-lock" rel="nofollow" data-method="post"
+                href="https://nexdev.net/projects/nap-accounting-report/wiki/House_Win_Loss_by_Products/protect?protected=1">Lock</a>
+
+              <a class="icon icon-move"
+                href="https://nexdev.net/projects/nap-accounting-report/wiki/House_Win_Loss_by_Products/rename">Rename</a>
+
+              <a class="icon icon-history"
+                href="https://nexdev.net/projects/nap-accounting-report/wiki/House_Win_Loss_by_Products/history">History</a>
+            </div>
+
+
+
+            <div class="wiki wiki-page"><h1 style="text-align: center;">&nbsp;</h1>
+
+<h1 style="text-align: center;"><span style="font-family:Arial,Helvetica,sans-serif;"><span style="font-size:24px;">Match Count Live Report - main</span></span></h1>
+
+<p>&nbsp;</p>
+
+<hr style="width:1831px; height:1px; background:#cccccc; border:0px; color:#333333; font-family:&quot;Lucida Grande&quot;, verdana, arial, helvetica, sans-serif; font-size:12px; font-style:normal; font-variant-ligatures:normal; font-variant-caps:normal; font-weight:400; letter-spacing:normal; orphans:2; text-align:start; text-transform:none; white-space:normal; widows:2; word-spacing:0px; -webkit-text-stroke-width:0px; text-decoration-thickness:initial; text-decoration-style:initial; text-decoration-color:initial">
+<p style="text-align:start; -webkit-text-stroke-width:0px"><span style="font-family:Arial,Helvetica,sans-serif;"><span style="font-size:12px;"><span style="color:#333333"><span style="font-style:normal"><span style="font-variant-ligatures:normal"><span style="font-variant-caps:normal"><span style="font-weight:400"><span style="letter-spacing:normal"><span style="orphans:2"><span style="text-transform:none"><span style="white-space:normal"><span style="widows:2"><span style="word-spacing:0px"><span style="background-color:#ffffff"><span style="text-decoration-thickness:initial"><span style="text-decoration-style:initial"><span style="text-decoration-color:initial">&nbsp;</span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></p>
+
+<p style="text-align:start; -webkit-text-stroke-width:0px"><span style="font-family:Arial,Helvetica,sans-serif;"><span style="font-size:12px;"><span style="color:#333333"><span style="font-style:normal"><span style="font-variant-ligatures:normal"><span style="font-variant-caps:normal"><span style="font-weight:400"><span style="letter-spacing:normal"><span style="orphans:2"><span style="text-transform:none"><span style="white-space:normal"><span style="widows:2"><span style="word-spacing:0px"><span style="background-color:#ffffff"><span style="text-decoration-thickness:initial"><span style="text-decoration-style:initial"><span style="text-decoration-color:initial"><strong>Revision History</strong></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></p>
+
+<table style="border-collapse:collapse; margin-bottom:1em; border:1px solid #bbbbbb; padding:4px; color:#333333; font-family:&quot;Lucida Grande&quot;, verdana, arial, helvetica, sans-serif; font-size:12px; font-style:normal; font-variant-ligatures:normal; font-variant-caps:normal; font-weight:400; letter-spacing:normal; orphans:2; text-align:start; text-transform:none; white-space:normal; widows:2; word-spacing:0px; -webkit-text-stroke-width:0px; background-color:#ffffff; text-decoration-thickness:initial; text-decoration-style:initial; text-decoration-color:initial">
+	<tbody>
+		<tr>
+			<td style="border:1px solid #bbbbbb; padding:4px; background-color:#0095cc; text-align:center; width:90px">
+			<p style="margin:0px"><span style="font-family:Arial,Helvetica,sans-serif;"><span style="font-size:12px;"><span style="color:#ffffff">Date</span></span></span></p>
+			</td>
+			<td style="border:1px solid #bbbbbb; padding:4px; background-color:#0095cc; text-align:center; width:90px">
+			<p style="margin:0px"><span style="font-family:Arial,Helvetica,sans-serif;"><span style="font-size:12px;"><span style="color:#ffffff">Version</span></span></span></p>
+			</td>
+			<td style="border:1px solid #bbbbbb; padding:4px; background-color:#0095cc; text-align:center; width:400px">
+			<p style="margin:0px"><span style="font-family:Arial,Helvetica,sans-serif;"><span style="font-size:12px;"><span style="color:#ffffff">Description</span></span></span></p>
+			</td>
+			<td style="border:1px solid #bbbbbb; padding:4px; background-color:#0095cc; text-align:center; width:90px">
+			<p style="margin:0px"><span style="font-family:Arial,Helvetica,sans-serif;"><span style="font-size:12px;"><span style="color:#ffffff">Feature #</span></span></span></p>
+			</td>
+			<td style="border:1px solid #bbbbbb; padding:4px; background-color:#0095cc; text-align:center; width:120px">
+			<p style="margin:0px"><span style="font-family:Arial,Helvetica,sans-serif;"><span style="font-size:12px;"><span style="color:#ffffff">BA</span></span></span></p>
+			</td>
+			<td style="border:1px solid #bbbbbb; padding:4px; background-color:#0095cc; text-align:center; width:120px">
+			<p style="margin:0px"><span style="font-family:Arial,Helvetica,sans-serif;"><span style="font-size:12px;"><span style="color:#ffffff">PM</span></span></span></p>
+			</td>
+		</tr>
+		<tr>
+			<td style="border:1px solid #bbbbbb; padding:4px; text-align:center; background-color:#ffffff">
+			<p style="margin:0px"><span style="font-family:Arial,Helvetica,sans-serif;"><span style="font-size:12px;">Jan 15, 2022</span></span></p>
+			</td>
+			<td style="border:1px solid #bbbbbb; padding:4px; text-align:center; background-color:#ffffff">
+			<p style="margin:0px"><span style="font-family:Arial,Helvetica,sans-serif;"><span style="font-size:12px;">0.1</span></span></p>
+			</td>
+			<td style="border:1px solid #bbbbbb; padding:4px; background-color:#ffffff">
+			<p style="margin:0px"><span style="font-family:Arial,Helvetica,sans-serif;"><span style="font-size:12px;">Init</span></span></p>
+			</td>
+			<td style="border:1px solid #bbbbbb; padding:4px; text-align:center; background-color:#ffffff">
+			<p style="margin:0px"><span style="font-family:Arial,Helvetica,sans-serif;"><span style="font-size:12px;"><a href="https://nexdev.net/issues/170737">170737</a></span></span></p>
+			</td>
+			<td style="border:1px solid #bbbbbb; padding:4px; text-align:center; background-color:#ffffff">
+			<p style="margin:0px"><span style="font-family:Arial,Helvetica,sans-serif;"><span style="font-size:12px;">Blair</span></span></p>
+			</td>
+			<td style="border:1px solid #bbbbbb; padding:4px; text-align:center; background-color:#ffffff">
+			<p style="margin:0px"><span style="font-family:Arial,Helvetica,sans-serif;"><span style="font-size:12px;">Julien Le</span></span></p>
+			</td>
+		</tr>
+		<tr>
+			<td style="border:1px solid #bbbbbb; padding:4px; text-align:center; background-color:#ffffff">
+			<p style="margin:0px"><span style="font-family:Arial,Helvetica,sans-serif;"><span style="font-size:12px;">Apr 29, 2022</span></span></p>
+			</td>
+			<td style="border:1px solid #bbbbbb; padding:4px; text-align:center; background-color:#ffffff"><span style="font-family:Arial,Helvetica,sans-serif;"><span style="font-size:12px;">0.1</span></span></td>
+			<td style="border:1px solid #bbbbbb; padding:4px; background-color:#ffffff"><span style="font-family:Arial,Helvetica,sans-serif;"><span style="color: rgb(51, 51, 51); font-size: 12px; font-style: normal; font-variant-ligatures: normal; font-variant-caps: normal; font-weight: 400; letter-spacing: normal; orphans: 2; text-align: start; text-indent: 0px; text-transform: none; white-space: normal; widows: 2; word-spacing: 0px; -webkit-text-stroke-width: 0px; background-color: rgb(255, 255, 255); text-decoration-thickness: initial; text-decoration-style: initial; text-decoration-color: initial; float: none; display: inline !important;">Add&nbsp;8 new league groups:&nbsp;<br>
+			MJ.T1&nbsp; &nbsp; (Major Tournament 1)<br>
+			MJ.T2&nbsp; &nbsp; (Major Tournament 2)<br>
+			CL.MJ.Q&nbsp; &nbsp; (Club Major Qualifier)<br>
+			CL.MN.Q&nbsp; &nbsp; (Club Minor Qualifier)<br>
+			INT.MJ&nbsp; &nbsp; (International Major)<br>
+			INT.MN&nbsp; &nbsp; (International Minor)<br>
+			World Cup&nbsp;&nbsp; &nbsp;&nbsp;<br>
+			EURO</span></span></td>
+			<td style="border:1px solid #bbbbbb; padding:4px; text-align:center; background-color:#ffffff"><span style="font-family:Arial,Helvetica,sans-serif;"><a href="https://nexdev.net/issues/172331">172331</a></span></td>
+			<td style="border:1px solid #bbbbbb; padding:4px; text-align:center; background-color:#ffffff">
+			<p style="margin:0px"><span style="font-family:Arial,Helvetica,sans-serif;"><span style="font-size:12px;">Blair</span></span></p>
+			</td>
+			<td style="border:1px solid #bbbbbb; padding:4px; text-align:center; background-color:#ffffff">
+			<p style="margin:0px"><span style="font-family:Arial,Helvetica,sans-serif;"><span style="font-size:12px;">Julien Le</span></span></p>
+			</td>
+		</tr>
+		<tr>
+			<td style="border:1px solid #bbbbbb; padding:4px; text-align:center; background-color:#ffffff">
+			<p style="margin:0px"><span style="font-family:Arial,Helvetica,sans-serif;"><span style="font-size:12px;">May 11, 2022</span></span></p>
+			</td>
+			<td style="border:1px solid #bbbbbb; padding:4px; text-align:center; background-color:#ffffff"><span style="font-family:Arial,Helvetica,sans-serif;"><span style="font-size:12px;">0.1</span></span></td>
+			<td style="border:1px solid #bbbbbb; padding:4px; background-color:#ffffff"><a href="#Group SABB 5 mins matches"><span style="font-family:Arial,Helvetica,sans-serif;">Grouping a SABA 5 mins match&#39;s all sub-matches into ONE group by the new rule and each group is counted as 1</span></a></td>
+			<td style="border:1px solid #bbbbbb; padding:4px; text-align:center; background-color:#ffffff">&nbsp;</td>
+			<td style="border:1px solid #bbbbbb; padding:4px; text-align:center; background-color:#ffffff">
+			<p style="margin:0px"><span style="font-family:Arial,Helvetica,sans-serif;"><span style="font-size:12px;">Blair</span></span></p>
+			</td>
+			<td style="border:1px solid #bbbbbb; padding:4px; text-align:center; background-color:#ffffff">
+			<p style="margin:0px"><span style="font-family:Arial,Helvetica,sans-serif;"><span style="font-size:12px;">Julien Le</span></span></p>
+			</td>
+		</tr>
+		<tr>
+			<td style="border:1px solid #bbbbbb; padding:4px; text-align:center; background-color:#ffffff">May 17 2024</td>
+			<td style="border:1px solid #bbbbbb; padding:4px; text-align:center; background-color:#ffffff"><span style="font-family:Arial,Helvetica,sans-serif;"><span style="font-size:12px;">0.1</span></span></td>
+			<td style="border:1px solid #bbbbbb; padding:4px; background-color:#ffffff">Add new saba type SABA ELITE FRIENDLY Virtual PES 23 - PENALTY SHOOTOUTS</td>
+			<td style="border:1px solid #bbbbbb; padding:4px; text-align:center; background-color:#ffffff">&nbsp;</td>
+			<td style="border:1px solid #bbbbbb; padding:4px; text-align:center; background-color:#ffffff">Dion</td>
+			<td style="border:1px solid #bbbbbb; padding:4px; text-align:center; background-color:#ffffff">Julien Le</td>
+		</tr>
+	</tbody>
+</table>
+
+<p style="text-align:start; -webkit-text-stroke-width:0px"><span style="font-family:Arial,Helvetica,sans-serif;"><span style="font-size:12px;"><span style="color:#333333"><span style="font-style:normal"><span style="font-variant-ligatures:normal"><span style="font-variant-caps:normal"><span style="font-weight:400"><span style="letter-spacing:normal"><span style="orphans:2"><span style="text-transform:none"><span style="white-space:normal"><span style="widows:2"><span style="word-spacing:0px"><span style="background-color:#ffffff"><span style="text-decoration-thickness:initial"><span style="text-decoration-style:initial"><span style="text-decoration-color:initial">&nbsp;</span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></p>
+
+<p style="text-align:start; -webkit-text-stroke-width:0px"><span style="font-family:Arial,Helvetica,sans-serif;"><span style="font-size:12px;"><span style="color:#333333"><span style="font-style:normal"><span style="font-variant-ligatures:normal"><span style="font-variant-caps:normal"><span style="font-weight:400"><span style="letter-spacing:normal"><span style="orphans:2"><span style="text-transform:none"><span style="white-space:normal"><span style="widows:2"><span style="word-spacing:0px"><span style="background-color:#ffffff"><span style="text-decoration-thickness:initial"><span style="text-decoration-style:initial"><span style="text-decoration-color:initial"><strong>Contents</strong></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></p>
+
+<p style="text-align:start; -webkit-text-stroke-width:0px"><span style="font-family:Arial,Helvetica,sans-serif;"><span style="font-size:12px;"><span style="color:#333333"><span style="font-style:normal"><span style="font-variant-ligatures:normal"><span style="font-variant-caps:normal"><span style="font-weight:400"><span style="letter-spacing:normal"><span style="orphans:2"><span style="text-transform:none"><span style="white-space:normal"><span style="widows:2"><span style="word-spacing:0px"><span style="background-color:#ffffff"><span style="text-decoration-thickness:initial"><span style="text-decoration-style:initial"><span style="text-decoration-color:initial"><a href="#Proposal" style="color:#005782; text-decoration:none; overflow-wrap:break-word">I. Introduction</a></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></p>
+
+<p style="text-align:start; -webkit-text-stroke-width:0px"><span style="font-family:Arial,Helvetica,sans-serif;"><span style="font-size:12px;"><span style="color:#333333"><span style="font-style:normal"><span style="font-variant-ligatures:normal"><span style="font-variant-caps:normal"><span style="font-weight:400"><span style="letter-spacing:normal"><span style="orphans:2"><span style="text-transform:none"><span style="white-space:normal"><span style="widows:2"><span style="word-spacing:0px"><span style="background-color:#ffffff"><span style="text-decoration-thickness:initial"><span style="text-decoration-style:initial"><span style="text-decoration-color:initial"><a href="#Solution" style="color:#005782; text-decoration:none; overflow-wrap:break-word">II. Specification Requirement</a></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></p>
+
+<p style="text-align:start; -webkit-text-stroke-width:0px"><span style="font-family:Arial,Helvetica,sans-serif;"><span style="font-size:12px;"><span style="color:#333333"><span style="font-style:normal"><span style="font-variant-ligatures:normal"><span style="font-variant-caps:normal"><span style="font-weight:400"><span style="letter-spacing:normal"><span style="orphans:2"><span style="text-transform:none"><span style="white-space:normal"><span style="widows:2"><span style="word-spacing:0px"><span style="background-color:#ffffff"><span style="text-decoration-thickness:initial"><span style="text-decoration-style:initial"><span style="text-decoration-color:initial"><a href="#Implementation" style="color:#005782; text-decoration:none; overflow-wrap:break-word">III. Implementation</a>&nbsp;</span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></p>
+
+<hr style="width:1831px; height:1px; background:#cccccc; border:0px; color:#333333; font-family:&quot;Lucida Grande&quot;, verdana, arial, helvetica, sans-serif; font-size:12px; font-style:normal; font-variant-ligatures:normal; font-variant-caps:normal; font-weight:400; letter-spacing:normal; orphans:2; text-align:start; text-transform:none; white-space:normal; widows:2; word-spacing:0px; -webkit-text-stroke-width:0px; text-decoration-thickness:initial; text-decoration-style:initial; text-decoration-color:initial">
+<p style="text-align:start; -webkit-text-stroke-width:0px"><span style="font-family:Arial,Helvetica,sans-serif;"><span style="font-size:12px;"><span style="color:#333333"><span style="font-style:normal"><span style="font-variant-ligatures:normal"><span style="font-variant-caps:normal"><span style="font-weight:400"><span style="letter-spacing:normal"><span style="orphans:2"><span style="text-transform:none"><span style="white-space:normal"><span style="widows:2"><span style="word-spacing:0px"><span style="background-color:#ffffff"><span style="text-decoration-thickness:initial"><span style="text-decoration-style:initial"><span style="text-decoration-color:initial">&nbsp;</span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></p>
+
+<p style="text-align:start; -webkit-text-stroke-width:0px"><span style="font-family:Arial,Helvetica,sans-serif;"><img alt="" data-rich-file-id="22646" src="../rich_files/000/022/646/original/Match%20Count%20Live%20Report%20%285%29.png"></span></p>
+
+<p style="-webkit-text-stroke-width: 0px;"><span style="font-family:Arial,Helvetica,sans-serif;"><span style="font-size:12px;"><em>Figure: Match Count Live Report</em></span></span></p>
+
+<p><span style="font-family:Arial,Helvetica,sans-serif;"><span style="font-size:12px;"><span style="color:#333333"><span style="font-style:normal"><span style="font-variant-ligatures:normal"><span style="font-variant-caps:normal"><span style="font-weight:400"><span style="letter-spacing:normal"><span style="orphans:2"><span style="text-transform:none"><span style="white-space:normal"><span style="widows:2"><span style="word-spacing:0px"><span style="background-color:#ffffff"><span style="text-decoration-thickness:initial"><span style="text-decoration-style:initial"><span style="text-decoration-color:initial"><span style="color:#b22222"><strong>I. Introduction</strong></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></p>
+
+<p style="margin-left: 40px;"><span style="font-family:Arial,Helvetica,sans-serif;"><span style="font-size:12px;"><span style="color:#a52a2a;"><strong>1. The objective of this feature:&nbsp;</strong></span>is to report the number of matches counted by each kind of bettype and league group in a chosen period that helps managers easily track the progress of each kind of bettype&nbsp;&nbsp;</span></span></p>
+
+<p style="margin-left: 40px;"><span style="font-family:Arial,Helvetica,sans-serif;"><span style="font-size:12px;"><span style="color:#a52a2a;"><strong>2. Scope</strong></span></span></span></p>
+
+<ul>
+	<li style="margin-left: 40px;"><span style="font-family:Arial,Helvetica,sans-serif;"><span style="font-size:12px;">Live Game Assignment | Real Soccer (Main Match and Special Product) and SABA</span></span></li>
+	<li style="margin-left: 40px;"><span style="font-family:Arial,Helvetica,sans-serif;"><span style="font-size:12px;"><span style="color:#000000;">League Management | League Group (MJ, M1, M2, M3, M4, Other, Other 1, Other 2, Other 3, Other 4, Other 5, Unknown)</span></span></span></li>
+</ul>
+
+<p style="margin-left: 40px;"><span style="font-family:Arial,Helvetica,sans-serif;"><span style="font-size:12px;"><span style="color:#a52a2a;"><strong>3. Design</strong></span></span></span></p>
+
+<ul>
+	<li style="margin-left: 40px;"><span style="font-family:Arial,Helvetica,sans-serif;"><span style="font-size:12px;">Match Count Live Report:&nbsp;<a href="https://www.figma.com/file/Oo0xr40g5J5o9yGY2qWqPy/Blair-OWP?node-id=1369%3A1360">https://www.figma.com/file/Oo0xr40g5J5o9yGY2qWqPy/Blair-OWP?node-id=1369%3A1360</a></span></span></li>
+	<li style="margin-left: 40px;"><span style="font-family:Arial,Helvetica,sans-serif;"><span style="font-size:12px;">Side navigation bar:&nbsp;<a href="https://www.figma.com/file/Oo0xr40g5J5o9yGY2qWqPy/Blair-OWP?node-id=1378%3A2202">https://www.figma.com/file/Oo0xr40g5J5o9yGY2qWqPy/Blair-OWP?node-id=1378%3A2202</a></span></span></li>
+</ul>
+
+<p style="margin-left: 40px;"><span style="font-family:Arial,Helvetica,sans-serif;"><span style="font-size:12px;"><span style="color:#a52a2a;"><strong>4. Permission</strong></span></span></span></p>
+
+<p style="margin-left: 40px;"><span style="font-family:Arial,Helvetica,sans-serif;"><span style="font-size:12px;">Read: Grant permission to be able to&nbsp;view and export&nbsp;Report&nbsp;<a href="https://nexdev.net/projects/operation-electronic-records/wiki/20190923_OWP_Permission">https://nexdev.net/projects/operation-electronic-records/wiki/20190923_OWP_Permission</a></span></span></p>
+
+<p style="margin-left: 40px;"><span style="font-family:Arial,Helvetica,sans-serif;"><span style="font-size:12px;"><span style="color:#a52a2a;"><strong>5. Timezone</strong></span></span></span></p>
+
+<p style="margin-left: 40px;"><span style="font-family:Arial,Helvetica,sans-serif;"><span style="font-size:12px;">The data on Report is counted by GMT+8</span></span></p>
+
+<p><span style="font-family:Arial,Helvetica,sans-serif;"><span style="font-size:12px;"><span style="color:#333333"><span style="font-style:normal"><span style="font-variant-ligatures:normal"><span style="font-variant-caps:normal"><span style="font-weight:400"><span style="letter-spacing:normal"><span style="orphans:2"><span style="text-transform:none"><span style="white-space:normal"><span style="widows:2"><span style="word-spacing:0px"><span style="background-color:#ffffff"><span style="text-decoration-thickness:initial"><span style="text-decoration-style:initial"><span style="text-decoration-color:initial"><span style="color:#b22222"><strong>II. Specification Requirement</strong></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></p>
+
+<ul>
+	<li style="margin: 0px; color: rgb(51, 51, 51); font-family: &quot;lucida grande&quot;, verdana, arial, helvetica, sans-serif; font-size: 12px; font-style: normal; font-variant-ligatures: normal; font-variant-caps: normal; font-weight: 400; letter-spacing: normal; orphans: 2; text-align: left; text-indent: 0px; text-transform: none; white-space: normal; widows: 2; word-spacing: 0px; -webkit-text-stroke-width: 0px; text-decoration-thickness: initial; text-decoration-style: initial; text-decoration-color: initial;"><span style="font-family:Arial,Helvetica,sans-serif;"><span style="font-size:12px;">To avoid the performance issue, we will create a background service. This service will run&nbsp;<strong>once/day</strong>, at&nbsp;<strong>14:00 GMT+8</strong>, to:</span></span></li>
+</ul>
+
+<ol>
+	<li style="margin: 0px; color: rgb(51, 51, 51); font-family: &quot;lucida grande&quot;, verdana, arial, helvetica, sans-serif; font-size: 12px; font-style: normal; font-variant-ligatures: normal; font-variant-caps: normal; font-weight: 400; letter-spacing: normal; orphans: 2; text-align: left; text-indent: 0px; text-transform: none; white-space: normal; widows: 2; word-spacing: 0px; -webkit-text-stroke-width: 0px; text-decoration-thickness: initial; text-decoration-style: initial; text-decoration-color: initial;"><span style="font-family:Arial,Helvetica,sans-serif;"><span style="font-size:12px;">Calculate the data&nbsp;for yesterday and the day before&nbsp;(in case users make some updates on Live Game Assignment)<br>
+	For example, today is Oct 8th; we need to run the service to re-calculate the data of Oct 7th and Oct 6th</span></span></li>
+	<li style="margin: 0px; color: rgb(51, 51, 51); font-family: &quot;lucida grande&quot;, verdana, arial, helvetica, sans-serif; font-size: 12px; font-style: normal; font-variant-ligatures: normal; font-variant-caps: normal; font-weight: 400; letter-spacing: normal; orphans: 2; text-align: left; text-indent: 0px; text-transform: none; white-space: normal; widows: 2; word-spacing: 0px; -webkit-text-stroke-width: 0px; text-decoration-thickness: initial; text-decoration-style: initial; text-decoration-color: initial;"><span style="font-family:Arial,Helvetica,sans-serif;"><span style="font-size:12px;">Save the result into our DB in advance</span></span></li>
+</ol>
+
+<p style="margin: 0px; color: rgb(51, 51, 51); font-family: &quot;lucida grande&quot;, verdana, arial, helvetica, sans-serif; font-size: 12px; font-style: normal; font-variant-ligatures: normal; font-variant-caps: normal; font-weight: 400; letter-spacing: normal; orphans: 2; text-align: left; text-indent: 0px; text-transform: none; white-space: normal; widows: 2; word-spacing: 0px; -webkit-text-stroke-width: 0px; text-decoration-thickness: initial; text-decoration-style: initial; text-decoration-color: initial;">&nbsp;</p>
+
+<ul>
+	<li style="margin: 0px; color: rgb(51, 51, 51); font-family: &quot;lucida grande&quot;, verdana, arial, helvetica, sans-serif; font-size: 12px; font-style: normal; font-variant-ligatures: normal; font-variant-caps: normal; font-weight: 400; letter-spacing: normal; orphans: 2; text-align: left; text-indent: 0px; text-transform: none; white-space: normal; widows: 2; word-spacing: 0px; -webkit-text-stroke-width: 0px; text-decoration-thickness: initial; text-decoration-style: initial; text-decoration-color: initial;"><span style="font-family:Arial,Helvetica,sans-serif;"><span style="font-size:12px;">Support data since 1 Jan 2020</span></span></li>
+</ul>
+
+<p style="text-align:start; -webkit-text-stroke-width:0px; margin-left:40px"><span style="font-family:Arial,Helvetica,sans-serif;"><span style="font-size:12px;"><span style="color:#a52a2a;"><span style="font-style:normal"><span style="font-variant-ligatures:normal"><span style="font-variant-caps:normal"><span style="font-weight:400"><span style="letter-spacing:normal"><span style="orphans:2"><span style="text-transform:none"><span style="white-space:normal"><span style="widows:2"><span style="word-spacing:0px"><span style="background-color:#ffffff"><span style="text-decoration-thickness:initial"><span style="text-decoration-style:initial"><span style="text-decoration-color:initial"><strong>1.&nbsp;Side navigation bar</strong></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></p>
+
+<ul>
+	<li style="text-align: start; -webkit-text-stroke-width: 0px; margin-left: 40px;"><span style="font-family:Arial,Helvetica,sans-serif;"><span style="font-size:12px;"><span style="font-style:normal"><span style="font-variant-ligatures:normal"><span style="font-variant-caps:normal"><span style="font-weight:400"><span style="letter-spacing:normal"><span style="orphans:2"><span style="text-transform:none"><span style="white-space:normal"><span style="widows:2"><span style="word-spacing:0px"><span style="background-color:#ffffff"><span style="text-decoration-thickness:initial"><span style="text-decoration-style:initial"><span style="text-decoration-color:initial">Add&nbsp;a item&nbsp;to the menu side&nbsp;bar:&nbsp;Match Count Live Report (place under Overtime Report item)</span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span>
+
+	<ul>
+		<li style="text-align: start; -webkit-text-stroke-width: 0px; margin-left: 40px;"><span style="font-family:Arial,Helvetica,sans-serif;"><span style="font-size:12px;"><span style="font-style:normal"><span style="font-variant-ligatures:normal"><span style="font-variant-caps:normal"><span style="font-weight:400"><span style="letter-spacing:normal"><span style="orphans:2"><span style="text-transform:none"><span style="white-space:normal"><span style="widows:2"><span style="word-spacing:0px"><span style="background-color:#ffffff"><span style="text-decoration-thickness:initial"><span style="text-decoration-style:initial"><span style="text-decoration-color:initial">Click on this item to open Prematch Report page</span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></li>
+	</ul>
+	</li>
+</ul>
+
+<p style="text-align:start; -webkit-text-stroke-width:0px; margin-left:40px"><span style="font-family:Arial,Helvetica,sans-serif;"><span style="font-size:12px;"><img alt="" data-rich-file-id="21728" src="../rich_files/000/021/728/original/Frame%207.png"></span></span></p>
+
+<p style="text-align:start; -webkit-text-stroke-width:0px; margin-left:40px"><span style="font-family:Arial,Helvetica,sans-serif;"><span style="font-size:12px;"><em>Figure: Side bar menu</em></span></span></p>
+
+<p style="text-align:start; -webkit-text-stroke-width:0px; margin-left:40px"><span style="font-family:Arial,Helvetica,sans-serif;"><span style="font-size:12px;"><span style="color:#a52a2a;"><span style="font-style:normal"><span style="font-variant-ligatures:normal"><span style="font-variant-caps:normal"><span style="font-weight:400"><span style="letter-spacing:normal"><span style="orphans:2"><span style="text-transform:none"><span style="white-space:normal"><span style="widows:2"><span style="word-spacing:0px"><span style="background-color:#ffffff"><span style="text-decoration-thickness:initial"><span style="text-decoration-style:initial"><span style="text-decoration-color:initial"><strong>2.&nbsp;Filter Area</strong></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></p>
+
+<table border="1" cellpadding="1" cellspacing="0" style="-webkit-text-stroke-width: 0px; background-color: rgb(255, 255, 255); border-collapse: collapse; border: 1px solid rgb(187, 187, 187); color: rgb(51, 51, 51); font-family: &quot;lucida grande&quot;, verdana, arial, helvetica, sans-serif; font-size: 12px; font-style: normal; font-variant-caps: normal; font-variant-ligatures: normal; font-weight: 400; letter-spacing: normal; margin-bottom: 1em; orphans: 2; padding: 4px; text-align: left; text-decoration-color: initial; text-decoration-style: initial; text-decoration-thickness: initial; text-transform: none; white-space: normal; widows: 2; width: 1100px; word-spacing: 0px;">
+	<tbody>
+		<tr>
+			<td style="padding: 4px; border: 1px solid rgb(187, 187, 187); background-color: rgb(0, 153, 204); text-align: center; width: 30px;"><span style="font-family:Arial,Helvetica,sans-serif;"><span style="font-size:12px;"><span style="color: rgb(255, 240, 245);">#</span></span></span></td>
+			<td style="padding: 4px; border: 1px solid rgb(187, 187, 187); background-color: rgb(0, 153, 204); text-align: center; width: 130px;"><span style="font-family:Arial,Helvetica,sans-serif;"><span style="font-size:12px;"><span style="color: rgb(255, 240, 245);">Label</span></span></span></td>
+			<td style="padding: 4px; border: 1px solid rgb(187, 187, 187); background-color: rgb(0, 153, 204); text-align: center; width: 100px;"><span style="font-family:Arial,Helvetica,sans-serif;"><span style="font-size:12px;"><span style="color: rgb(255, 240, 245);">Control Type</span></span></span></td>
+			<td style="padding: 4px; border: 1px solid rgb(187, 187, 187); background-color: rgb(0, 153, 204); text-align: center; width: 30%;"><span style="font-family:Arial,Helvetica,sans-serif;"><span style="font-size:12px;"><span style="color: rgb(255, 240, 245);">Default value</span></span></span></td>
+			<td style="padding: 4px; border: 1px solid rgb(187, 187, 187); background-color: rgb(0, 153, 204); text-align: center;"><span style="font-family:Arial,Helvetica,sans-serif;"><span style="font-size:12px;"><font color="#fff0f5">Contrainst</font></span></span></td>
+		</tr>
+		<tr>
+			<td style="padding: 4px; border: 1px solid rgb(187, 187, 187); text-align: center;"><span style="font-family:Arial,Helvetica,sans-serif;"><span style="font-size:12px;">1</span></span></td>
+			<td style="padding: 4px; border: 1px solid rgb(187, 187, 187);"><span style="font-family:Arial,Helvetica,sans-serif;"><span style="font-size:12px;">From</span></span></td>
+			<td colspan="1" rowspan="2" style="padding: 4px; border: 1px solid rgb(187, 187, 187);"><span style="font-family:Arial,Helvetica,sans-serif;"><span style="font-size:12px;">Dropdown date picker</span></span></td>
+			<td colspan="1" rowspan="2" style="padding: 4px; border: 1px solid rgb(187, 187, 187); width: 30%;">
+			<ul>
+				<li><span style="font-family:Arial,Helvetica,sans-serif;"><span style="font-size:12px;">Latest 180 days - the final day yesterday</span></span></li>
+			</ul>
+			</td>
+			<td colspan="1" rowspan="2" style="padding: 4px; border: 1px solid rgb(187, 187, 187);">
+			<ul>
+				<li><span style="font-family:Arial,Helvetica,sans-serif;"><span style="font-size:12px;">Allow to choose the maximum of range time: the last 365 days (the final day is yesterday)</span></span></li>
+				<li><span style="font-family:Arial,Helvetica,sans-serif;"><span style="font-size:12px;">If choose the out-of-range 365 days, display&nbsp;the error&nbsp;&quot;Please select date range within 365 days&quot;</span></span></li>
+				<li><span style="font-family:Arial,Helvetica,sans-serif;"><span style="font-size:12px;">Allow to select the same date in date range picker</span></span></li>
+			</ul>
+			</td>
+		</tr>
+		<tr>
+			<td style="padding: 4px; border: 1px solid rgb(187, 187, 187); text-align: center;"><span style="font-family:Arial,Helvetica,sans-serif;"><span style="font-size:12px;">2</span></span></td>
+			<td style="padding: 4px; border: 1px solid rgb(187, 187, 187);"><span style="font-family:Arial,Helvetica,sans-serif;"><span style="font-size:12px;">To</span></span></td>
+		</tr>
+	</tbody>
+</table>
+
+<p style="text-align: start; -webkit-text-stroke-width: 0px; margin-left: 40px;"><span style="font-family:Arial,Helvetica,sans-serif;"><span style="font-size:12px;"><span style="color:#a52a2a;"><span style="font-style:normal"><span style="font-variant-ligatures:normal"><span style="font-variant-caps:normal"><span style="font-weight:400"><span style="letter-spacing:normal"><span style="orphans:2"><span style="text-transform:none"><span style="white-space:normal"><span style="widows:2"><span style="word-spacing:0px"><span style="background-color:#ffffff"><span style="text-decoration-thickness:initial"><span style="text-decoration-style:initial"><span style="text-decoration-color:initial"><strong>3.&nbsp;Data Area</strong></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></p>
+
+<p style="text-align: start; -webkit-text-stroke-width: 0px; margin-left: 80px;"><span style="font-family:Arial,Helvetica,sans-serif;"><span style="font-size:12px;"><span style="color:#a52a2a;"><span style="font-style:normal"><span style="font-variant-ligatures:normal"><span style="font-variant-caps:normal"><span style="font-weight:400"><span style="letter-spacing:normal"><span style="orphans:2"><span style="text-transform:none"><span style="white-space:normal"><span style="widows:2"><span style="word-spacing:0px"><span style="background-color:#ffffff"><span style="text-decoration-thickness:initial"><span style="text-decoration-style:initial"><span style="text-decoration-color:initial"><strong>3.1 Business Rule</strong></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></p>
+
+<ul style="margin-bottom: 0px; color: rgb(51, 51, 51); font-family: &quot;Lucida Grande&quot;, verdana, arial, helvetica, sans-serif; font-size: 12px; font-style: normal; font-variant-ligatures: normal; font-variant-caps: normal; font-weight: 400; letter-spacing: normal; orphans: 2; text-align: start; text-indent: 0px; text-transform: none; white-space: normal; widows: 2; word-spacing: 0px; -webkit-text-stroke-width: 0px; background-color: rgb(255, 255, 255); text-decoration-thickness: initial; text-decoration-style: initial; text-decoration-color: initial;">
+	<li style="margin-top: 0px;"><span style="font-family:Arial,Helvetica,sans-serif;"><span style="font-size:12px;">The data&nbsp;shall show when users click &quot;Search&quot;&nbsp;</span></span><br>
+	&nbsp;</li>
+</ul>
+
+<table style="-webkit-text-stroke-width: 0px; background-color: rgb(255, 255, 255); border-collapse: collapse; border: 1px solid rgb(187, 187, 187); color: rgb(51, 51, 51); font-family: &quot;lucida grande&quot;, verdana, arial, helvetica, sans-serif; font-size: 12px; font-style: normal; font-variant-caps: normal; font-variant-ligatures: normal; font-weight: 400; letter-spacing: normal; margin-bottom: 1em; orphans: 2; padding: 4px; text-align: left; text-decoration-color: initial; text-decoration-style: initial; text-decoration-thickness: initial; text-transform: none; white-space: normal; widows: 2; width: 1700px; word-spacing: 0px;">
+	<tbody>
+		<tr>
+			<td style="padding: 4px; border: 1px solid rgb(187, 187, 187); background-color: rgb(0, 153, 204); text-align: center; width: 30px;"><span style="font-family:Arial,Helvetica,sans-serif;"><span style="font-size:12px;"><span style="color: rgb(255, 240, 245);">#</span></span></span></td>
+			<td style="padding: 4px; border: 1px solid rgb(187, 187, 187); background-color: rgb(0, 153, 204); text-align: center; width: 130px;"><span style="font-family:Arial,Helvetica,sans-serif;"><span style="font-size:12px;"><span style="color: rgb(255, 240, 245);">Items</span></span></span></td>
+			<td style="padding: 4px; border: 1px solid rgb(187, 187, 187); background-color: rgb(0, 153, 204); text-align: center; width: 130px;">&nbsp;</td>
+			<td style="padding: 4px; border: 1px solid rgb(187, 187, 187); background-color: rgb(0, 153, 204); text-align: center;"><span style="font-family:Arial,Helvetica,sans-serif;"><span style="font-size:12px;"><span style="color: rgb(255, 240, 245);">Description</span></span></span></td>
+			<td style="padding: 4px; border: 1px solid rgb(187, 187, 187); background-color: rgb(0, 153, 204); text-align: center;"><span style="font-family:Arial,Helvetica,sans-serif;"><span style="font-size:12px;"><span style="color: rgb(255, 255, 255);">Note</span></span></span></td>
+		</tr>
+		<tr>
+			<td style="padding: 4px; border: 1px solid rgb(187, 187, 187); text-align: center; background-color: rgb(255, 255, 255);"><span style="font-family:Arial,Helvetica,sans-serif;"><span style="font-size:12px;">1</span></span></td>
+			<td style="padding: 4px; border: 1px solid rgb(187, 187, 187); background-color: rgb(255, 255, 255);"><span style="font-family:Arial,Helvetica,sans-serif;"><span style="font-size:12px;">No.</span></span></td>
+			<td style="padding: 4px; border: 1px solid rgb(187, 187, 187); background-color: rgb(255, 255, 255);">&nbsp;</td>
+			<td style="padding: 4px; border: 1px solid rgb(187, 187, 187); background-color: rgb(255, 255, 255);">
+			<p><span style="font-family:Arial,Helvetica,sans-serif;"><span style="font-size:12px;">The number of each bettype</span></span></p>
+			</td>
+			<td style="padding: 4px; border: 1px solid rgb(187, 187, 187); background-color: rgb(255, 255, 255);">&nbsp;</td>
+		</tr>
+		<tr>
+			<td style="padding: 4px; border: 1px solid rgb(187, 187, 187); text-align: center; background-color: rgb(255, 255, 255);"><span style="font-family:Arial,Helvetica,sans-serif;"><span style="font-size:12px;">2</span></span></td>
+			<td style="padding: 4px; border: 1px solid rgb(187, 187, 187); background-color: rgb(255, 255, 255);"><span style="font-family:Arial,Helvetica,sans-serif;"><span style="font-size:12px;">Bettype</span></span></td>
+			<td style="padding: 4px; border: 1px solid rgb(187, 187, 187); background-color: rgb(255, 255, 255);">&nbsp;</td>
+			<td style="padding: 4px; border: 1px solid rgb(187, 187, 187); background-color: rgb(255, 255, 255);">
+			<ul>
+				<li><span style="font-family:Arial,Helvetica,sans-serif;"><span style="font-size:12px;">The list of data is sorted by the list of bettype in the following link:&nbsp;<a href="https://docs.google.com/spreadsheets/d/1e6k-MQp0rOjVIdB2Bboy_N18D56-PPK2zATFVCcSZB0/edit#gid=1858397376">https://docs.google.com/spreadsheets/d/1e6k-MQp0rOjVIdB2Bboy_N18D56-PPK2zATFVCcSZB0/edit#gid=1858397376</a></span></span><br>
+				&nbsp;</li>
+				<li><span style="font-family:Arial,Helvetica,sans-serif;"><span style="font-size:12px;">How to determine which type of the match is:</span></span></li>
+			</ul>
+
+			<table style="border-collapse: collapse; margin-bottom: 1em; border: 1px solid rgb(187, 187, 187); padding: 4px; color: rgb(51, 51, 51); font-size: 12px; font-style: normal; font-variant-ligatures: normal; font-variant-caps: normal; font-weight: 400; letter-spacing: normal; orphans: 2; text-align: left; text-transform: none; white-space: normal; widows: 2; word-spacing: 0px; -webkit-text-stroke-width: 0px; text-decoration-thickness: initial; text-decoration-style: initial; text-decoration-color: initial; font-family: &quot;lucida grande&quot;, verdana, arial, helvetica, sans-serif; background-color: rgb(255, 255, 255); width: 1040.98px;">
+				<tbody>
+					<tr>
+						<td data-sheets-value="{&quot;1&quot;:2,&quot;2&quot;:&quot;SABA CLUB FRIENDLY Virtual PES 21 - 15 Mins Play&quot;}" style="padding: 2px 3px; border-width: 1px; border-style: solid; border-color: rgb(0, 0, 0) rgb(187, 187, 187) rgb(187, 187, 187) rgb(0, 0, 0); border-image: initial; vertical-align: bottom; background-color: rgb(255, 255, 255);"><span style="font-family:Arial,Helvetica,sans-serif;"><span style="font-size:12px;">Fantasy Match</span></span></td>
+						<td data-sheets-value="{&quot;1&quot;:2,&quot;2&quot;:&quot;like %SABA % and like %PES % and like %15 Mins %&quot;}" style="padding: 2px 3px; border-width: 1px; border-style: solid; border-color: rgb(0, 0, 0) rgb(0, 0, 0) rgb(187, 187, 187) rgb(187, 187, 187); border-image: initial; vertical-align: bottom; background-color: rgb(255, 255, 255);"><span style="font-family:Arial,Helvetica,sans-serif;"><span style="font-size:12px;">check the league name like &#39;%FANTASY %&#39;</span></span></td>
+					</tr>
+					<tr>
+						<td data-sheets-value="{&quot;1&quot;:2,&quot;2&quot;:&quot;SABA CLUB FRIENDLY Virtual PES 21 - 15 Mins Play&quot;}" style="padding: 2px 3px; border-width: 1px; border-style: solid; border-color: rgb(0, 0, 0) rgb(187, 187, 187) rgb(187, 187, 187) rgb(0, 0, 0); border-image: initial; vertical-align: bottom; background-color: rgb(255, 255, 255);"><span style="font-family:Arial,Helvetica,sans-serif;"><span style="font-size:12px;">Which team to kick off (ET)</span></span></td>
+						<td data-sheets-value="{&quot;1&quot;:2,&quot;2&quot;:&quot;like %SABA % and like %PES % and like %15 Mins %&quot;}" style="padding: 2px 3px; border-width: 1px; border-style: solid; border-color: rgb(0, 0, 0) rgb(0, 0, 0) rgb(187, 187, 187) rgb(187, 187, 187); border-image: initial; vertical-align: bottom; background-color: rgb(255, 255, 255);"><span style="font-family:Arial,Helvetica,sans-serif;"><span style="font-size:12px;">check the league name like &#39;%WHICH TEAM TO KICK OFF&#39;</span></span></td>
+					</tr>
+					<tr>
+						<td data-sheets-value="{&quot;1&quot;:2,&quot;2&quot;:&quot;SABA ELITE FRIENDLY Virtual PES 21 - 5 Mins Play&quot;}" style="padding: 2px 3px; border-width: 1px; border-style: solid; border-color: rgb(187, 187, 187) rgb(187, 187, 187) rgb(187, 187, 187) rgb(0, 0, 0); border-image: initial; vertical-align: bottom; background-color: rgb(255, 255, 255);"><span style="font-family:Arial,Helvetica,sans-serif;"><span style="font-size:12px;">Special Products</span></span></td>
+						<td data-sheets-value="{&quot;1&quot;:2,&quot;2&quot;:&quot;like %SABA % and like %PES 21 %&quot;}" style="padding: 2px 3px; border-width: 1px; border-style: solid; border-color: rgb(187, 187, 187) rgb(0, 0, 0) rgb(187, 187, 187) rgb(187, 187, 187); border-image: initial; vertical-align: bottom; background-color: rgb(255, 255, 255);"><span style="font-family:Arial,Helvetica,sans-serif;"><span style="font-size:12px;"><span style="color: rgb(51, 51, 51); font-style: normal; font-variant-ligatures: normal; font-variant-caps: normal; font-weight: 400; letter-spacing: normal; orphans: 2; text-align: start; text-indent: 0px; text-transform: none; white-space: normal; widows: 2; word-spacing: 0px; -webkit-text-stroke-width: 0px; background-color: rgb(255, 255, 255); text-decoration-thickness: initial; text-decoration-style: initial; text-decoration-color: initial;">Refer to this&nbsp;</span><a href="https://docs.google.com/spreadsheets/d/1e6k-MQp0rOjVIdB2Bboy_N18D56-PPK2zATFVCcSZB0/edit#gid=833067144" style="color: rgb(0, 87, 130); text-decoration: underline; overflow-wrap: break-word; font-family: &quot;Lucida Grande&quot;, verdana, arial, helvetica, sans-serif; font-size: 12px; font-style: normal; font-variant-ligatures: normal; font-variant-caps: normal; font-weight: 400; letter-spacing: normal; orphans: 2; text-align: start; text-indent: 0px; text-transform: none; white-space: normal; widows: 2; word-spacing: 0px; -webkit-text-stroke-width: 0px; background-color: rgb(255, 255, 255);">Special Product Identification - Google Sheet link</a><span style="color: rgb(51, 51, 51); font-style: normal; font-variant-ligatures: normal; font-variant-caps: normal; font-weight: 400; letter-spacing: normal; orphans: 2; text-align: start; text-indent: 0px; text-transform: none; white-space: normal; widows: 2; word-spacing: 0px; -webkit-text-stroke-width: 0px; background-color: rgb(255, 255, 255); text-decoration-thickness: initial; text-decoration-style: initial; text-decoration-color: initial;">&nbsp;for further details</span></span></span></td>
+					</tr>
+					<tr>
+						<td data-sheets-value="{&quot;1&quot;:2,&quot;2&quot;:&quot;SABA CLUB FRIENDLY Virtual PES 21 - 15 Mins Play&quot;}" style="padding: 2px 3px; border-width: 1px; border-style: solid; border-color: rgb(0, 0, 0) rgb(187, 187, 187) rgb(187, 187, 187) rgb(0, 0, 0); border-image: initial; vertical-align: bottom; background-color: rgb(255, 255, 255);"><span style="font-family:Arial,Helvetica,sans-serif;"><span style="font-size:12px;"><span style="overflow: hidden;"><span style="font-weight: normal;"><span style="color: rgb(51, 51, 51);">SABA CLUB FRIENDLY Virtual PES 21 - 15 Mins Play</span></span></span></span></span></td>
+						<td colspan="1" data-sheets-value="{&quot;1&quot;:2,&quot;2&quot;:&quot;like %SABA % and like %PES % and like %15 Mins %&quot;}" rowspan="6" style="padding: 2px 3px; border-width: 1px; border-style: solid; border-color: rgb(0, 0, 0) rgb(0, 0, 0) rgb(187, 187, 187) rgb(187, 187, 187); border-image: initial; vertical-align: bottom; background-color: rgb(255, 255, 255);"><a href="https://docs.google.com/spreadsheets/d/13iAzKFZjEyi-ry9a_zqvLAgSu2zDJ4aWcXH4cQoj-q8/edit#gid=929023709" style="color: rgb(0, 87, 130); text-decoration: underline; overflow-wrap: break-word; font-family: &quot;Lucida Grande&quot;, verdana, arial, helvetica, sans-serif; font-size: 12px; font-style: normal; font-variant-ligatures: normal; font-variant-caps: normal; font-weight: 400; letter-spacing: normal; orphans: 2; text-align: start; text-indent: 0px; text-transform: none; widows: 2; word-spacing: 0px; -webkit-text-stroke-width: 0px; white-space: normal; background-color: rgb(255, 255, 255);">Saba type identification</a></td>
+					</tr>
+					<tr>
+						<td data-sheets-value="{&quot;1&quot;:2,&quot;2&quot;:&quot;SABA INTERNATIONAL FRIENDLY Virtual PES 21 - 20 Mins Play&quot;}" style="padding: 2px 3px; border-width: 1px; border-style: solid; border-color: rgb(187, 187, 187) rgb(187, 187, 187) rgb(187, 187, 187) rgb(0, 0, 0); border-image: initial; vertical-align: bottom; background-color: rgb(255, 255, 255);"><span style="font-family:Arial,Helvetica,sans-serif;"><span style="font-size:12px;"><span style="overflow: hidden;"><span style="font-weight: normal;"><span style="color: rgb(51, 51, 51);">SABA INTERNATIONAL FRIENDLY Virtual PES 21 - 20 Mins Play</span></span></span></span></span></td>
+					</tr>
+					<tr>
+						<td data-sheets-value="{&quot;1&quot;:2,&quot;2&quot;:&quot;SABA CLUB FRIENDLY Virtual FIFA 21 - 16 Mins Play&quot;}" style="padding: 2px 3px; border-width: 1px; border-style: solid; border-color: rgb(187, 187, 187) rgb(187, 187, 187) rgb(187, 187, 187) rgb(0, 0, 0); border-image: initial; vertical-align: bottom; background-color: rgb(255, 255, 255);"><span style="font-family:Arial,Helvetica,sans-serif;"><span style="font-size:12px;"><span style="overflow: hidden;"><span style="font-weight: normal;">SABA CLUB FRIENDLY Virtual FIFA 21 - 16 Mins Play</span></span></span></span></td>
+					</tr>
+					<tr>
+						<td data-sheets-value="{&quot;1&quot;:2,&quot;2&quot;:&quot;SABA CLUB FRIENDLY Virtual FIFA 20 FUTSAL - 6 Mins Play&quot;}" style="padding: 2px 3px; border-width: 1px; border-style: solid; border-color: rgb(187, 187, 187) rgb(187, 187, 187) rgb(187, 187, 187) rgb(0, 0, 0); border-image: initial; vertical-align: bottom; background-color: rgb(255, 255, 255);"><span style="font-family:Arial,Helvetica,sans-serif;"><span style="font-size:12px;"><span style="overflow: hidden;"><span style="font-weight: normal;">SABA CLUB FRIENDLY Virtual FIFA 20 FUTSAL - 6 Mins Play</span></span></span></span></td>
+					</tr>
+					<tr>
+						<td data-sheets-value="{&quot;1&quot;:2,&quot;2&quot;:&quot;M88 SABA SPANISH LEAGUE Virtual FIFA 21 Season n - 16 Mins Play\n(n: numeric)&quot;}" style="padding: 2px 3px; border-width: 1px; border-style: solid; border-color: rgb(187, 187, 187) rgb(187, 187, 187) rgb(187, 187, 187) rgb(0, 0, 0); border-image: initial; vertical-align: bottom; background-color: rgb(255, 255, 255);"><span style="font-family:Arial,Helvetica,sans-serif;"><span style="font-size:12px;"><span style="overflow: hidden;"><span style="font-weight: normal;">M88 SABA SPANISH LEAGUE Virtual FIFA 21 Season n - 16 Mins Play<br>
+						(n: numeric)</span></span></span></span></td>
+					</tr>
+					<tr>
+						<td data-sheets-value="{&quot;1&quot;:2,&quot;2&quot;:&quot;M88 SABA SPANISH LEAGUE Virtual FIFA 21 Season n - 16 Mins Play\n(n: numeric)&quot;}" style="padding: 2px 3px; border-width: 1px; border-style: solid; border-color: rgb(187, 187, 187) rgb(187, 187, 187) rgb(187, 187, 187) rgb(0, 0, 0); border-image: initial; vertical-align: bottom; background-color: rgb(255, 255, 255);">SABA ELITE FRIENDLY Virtual PES 23 - PENALTY SHOOTOUTS</td>
+					</tr>
+					<tr>
+						<td colspan="2" data-sheets-value="{&quot;1&quot;:2,&quot;2&quot;:&quot;SABA ELITE FRIENDLY Virtual PES 21 - 5 Mins Play&quot;}" style="padding: 2px 3px; border-width: 1px; border-style: solid; border-color: rgb(187, 187, 187) rgb(187, 187, 187) rgb(187, 187, 187) rgb(0, 0, 0); border-image: initial; vertical-align: bottom; background-color: rgb(255, 255, 255);">
+						<p><span style="font-family:Arial,Helvetica,sans-serif;"><span style="font-size:12px;"><span style="overflow: hidden;"><span style="font-weight: normal;">SABA ELITE FRIENDLY Virtual PES 21 - 5 Mins Play<a id="Group SABB 5 mins matches" name="Group SABB 5 mins matches"></a></span></span></span></span></p>
+
+						<ul>
+							<li><span style="font-family:Arial,Helvetica,sans-serif;"><span style="color: rgb(51, 51, 51); font-size: 12px; font-style: normal; font-variant-ligatures: normal; font-variant-caps: normal; font-weight: 400; letter-spacing: normal; orphans: 2; text-align: left; text-indent: 0px; text-transform: none; white-space: normal; widows: 2; word-spacing: 0px; -webkit-text-stroke-width: 0px; background-color: rgb(255, 255, 255); text-decoration-thickness: initial; text-decoration-style: initial; text-decoration-color: initial; float: none; display: inline !important;">A SABA 5Mins is&nbsp;divided into several sub-matches with any number&nbsp;corresponding to the different timestamps of&nbsp;KO times with the same information (League, Home, Away)&nbsp;</span> </span></li>
+							<li><span style="font-family:Arial,Helvetica,sans-serif;">Thus,&nbsp;<span style="background-color:#00ff00;">all sub-matches should be grouped&nbsp;into ONE group</span> <a href="https://nexdev.net/projects/operation-electronic-records/wiki/SABA_5_Mins">by a rule in this link</a>&nbsp;and each group is counted as 1</span></li>
+							<li><span style="font-family:Arial,Helvetica,sans-serif;">Support to re-run the data since 28 Mar 2022</span></li>
+						</ul>
+						</td>
+					</tr>
+				</tbody>
+			</table>
+			</td>
+			<td style="padding: 4px; border: 1px solid rgb(187, 187, 187); background-color: rgb(255, 255, 255);">&nbsp;</td>
+		</tr>
+		<tr>
+			<td style="padding: 4px; border: 1px solid rgb(187, 187, 187); text-align: center; background-color: rgb(255, 255, 255);"><span style="font-family:Arial,Helvetica,sans-serif;"><span style="font-size:12px;">3</span></span></td>
+			<td colspan="4" rowspan="1" style="padding: 4px; border: 1px solid rgb(187, 187, 187); background-color: rgb(255, 255, 255);">&nbsp;</td>
+		</tr>
+		<tr>
+			<td style="padding: 4px; border: 1px solid rgb(187, 187, 187); text-align: center; background-color: rgb(255, 255, 255);"><span style="font-family:Arial,Helvetica,sans-serif;"><span style="font-size:12px;">3.1</span></span></td>
+			<td colspan="1" style="padding: 4px; border: 1px solid rgb(187, 187, 187); background-color: rgb(255, 255, 255);">&nbsp;</td>
+			<td style="padding: 4px; border: 1px solid rgb(187, 187, 187); background-color: rgb(255, 255, 255);"><span style="font-family:Arial,Helvetica,sans-serif;"><span style="font-size:12px;">Total</span></span></td>
+			<td style="padding: 4px; border: 1px solid rgb(187, 187, 187); background-color: rgb(255, 255, 255);"><span style="font-family:Arial,Helvetica,sans-serif;"><span style="font-size:12px;">Sum of all values from 3.2 to 3.21 columns</span></span></td>
+			<td colspan="1" style="padding: 4px; border: 1px solid rgb(187, 187, 187); background-color: rgb(255, 255, 255);">&nbsp;</td>
+		</tr>
+		<tr>
+			<td style="padding: 4px; border: 1px solid rgb(187, 187, 187); text-align: center; background-color: rgb(255, 255, 255);"><span style="font-family:Arial,Helvetica,sans-serif;"><span style="font-size:12px;">3.2</span></span></td>
+			<td colspan="1" rowspan="20" style="padding: 4px; border: 1px solid rgb(187, 187, 187); background-color: rgb(255, 255, 255);"><span style="font-family:Arial,Helvetica,sans-serif;"><span style="font-size:12px;">Total Matches</span></span></td>
+			<td style="padding: 4px; border: 1px solid rgb(187, 187, 187); background-color: rgb(255, 255, 255);"><span style="font-family:Arial,Helvetica,sans-serif;"><span style="font-size:12px;">MJ</span></span></td>
+			<td style="padding: 4px; border: 1px solid rgb(187, 187, 187); background-color: rgb(255, 255, 255);">
+			<ul>
+				<li><span style="font-family:Arial,Helvetica,sans-serif;"><span style="font-size:12px;"><span style="background-color:#ffffff;">For each bettype:</span></span></span></li>
+			</ul>
+
+			<p><span style="font-family:Arial,Helvetica,sans-serif;"><span style="font-size:12px;">Sum of the number of matches belonging to that bettype under <span style="background-color:#ffff00;">MJ</span> league group where <span style="color:#0000ff;">there is at least ONE assignee</span> and <span style="color:#0000ff;">the match status is Completed (dodb_OWP.MatchInfo.MatchStatus = Live)</span> in the selected range of time</span></span></p>
+
+			<p>&nbsp;</p>
+
+			<ul>
+				<li><span style="font-family:Arial,Helvetica,sans-serif;"><span style="font-size:12px;"><span style="background-color:#ffffff;">For Real Soccer, MJ = Sum of the number of matches belonging to all Real Soccer&#39;s bettypes&nbsp;under </span><span style="background-color:#ffff00;">MJ</span><span style="background-color:#ffffff;"> league group&nbsp;</span></span></span></li>
+				<li><span style="font-family:Arial,Helvetica,sans-serif;"><span style="font-size:12px;"><span style="background-color:#ffffff;">For SABA, MJ = Sum of the number of matches belonging to all SABA&#39;s bettypes&nbsp;under </span><span style="background-color:#ffff00;">MJ</span><span style="background-color:#ffffff;">&nbsp;league group&nbsp;</span></span></span></li>
+			</ul>
+			</td>
+			<td colspan="1" rowspan="20" style="padding: 4px; border: 1px solid rgb(187, 187, 187); background-color: rgb(255, 255, 255);">
+			<ul>
+				<li><span style="font-family:Arial,Helvetica,sans-serif;"><span style="font-size:12px;">Consider the match whether there is assignee based&nbsp;on HDP bettype or&nbsp;LA</span></span><br>
+				&nbsp;</li>
+				<li><span style="font-family:Arial,Helvetica,sans-serif;"><span style="font-size:12px;">For Main: </span></span>
+				<ul>
+					<li><span style="font-family:Arial,Helvetica,sans-serif;"><span style="font-size:12px;">count the number of the main&nbsp;match excluding:</span></span>
+					<ul>
+						<li><span style="font-family:Arial,Helvetica,sans-serif;"><span style="font-size:12px;">Fantasy Match</span></span></li>
+						<li><span style="font-family:Arial,Helvetica,sans-serif;"><span style="font-size:12px;">Which team to kick off (ET)</span></span></li>
+					</ul>
+					</li>
+					<li><span style="font-family:Arial,Helvetica,sans-serif;"><span style="font-size:12px;">Main Match&#39;s league group is followed by settings in League Management</span></span></li>
+					<li><span style="font-family:Arial,Helvetica,sans-serif;"><span style="font-size:12px;">A completed match having the assignee(s) in HDP or LA&nbsp;is counted as 1</span></span><br>
+					&nbsp;</li>
+				</ul>
+				</li>
+				<li><span style="font-family:Arial,Helvetica,sans-serif;"><span style="font-size:12px;">For Special Products:</span></span>
+				<ul>
+					<li><span style="font-family:Arial,Helvetica,sans-serif;"><span style="font-size:12px;">Special Products&#39;s league group is followed by its Main Match&#39;s one</span></span><br>
+					&nbsp;</li>
+				</ul>
+				</li>
+				<li><span style="font-family:Arial,Helvetica,sans-serif;"><span style="font-size:12px;">For PENALTY SHOOUT-OUT and SINGLE GOAL, <span style="color:#0000ff;">Total Matches = round (Sum/2)</span></span></span></li>
+				<li><span style="font-family:Arial,Helvetica,sans-serif;"><span style="font-size:12px;">E.g. Total Matches = 99/2 = 49.5 ~ 50</span></span><br>
+				&nbsp;</li>
+				<li><span style="font-family:Arial,Helvetica,sans-serif;"><span style="font-size:12px;">Click on the Sort icon, the list of data results shall be sorted by the ascending or descending order</span></span><br>
+				&nbsp;</li>
+				<li><span style="font-family:Arial,Helvetica,sans-serif;"><span style="font-size:12px;">If there is no data, show &#39;-&#39;</span></span><br>
+				&nbsp;</li>
+				<li><span style="font-family:Arial,Helvetica,sans-serif;"><span style="font-size:12px;">The number format for the unit thousand: <span style="color:#0000ff;">#,###</span><br>
+				E.g 2,379</span></span></li>
+			</ul>
+			</td>
+		</tr>
+		<tr>
+			<td style="padding: 4px; border: 1px solid rgb(187, 187, 187); text-align: center; background-color: rgb(255, 255, 255);"><span style="font-family:Arial,Helvetica,sans-serif;"><span style="font-size:12px;">3.3</span></span></td>
+			<td style="padding: 4px; border: 1px solid rgb(187, 187, 187); background-color: rgb(255, 255, 255);"><span style="font-family:Arial,Helvetica,sans-serif;"><span style="font-size:12px;">M1</span></span></td>
+			<td style="padding: 4px; border: 1px solid rgb(187, 187, 187); background-color: rgb(255, 255, 255);">
+			<ul>
+				<li><span style="font-family:Arial,Helvetica,sans-serif;"><span style="font-size:12px;"><span style="background-color:#ffffff;">For each bettype:</span></span></span></li>
+			</ul>
+
+			<p><span style="font-family:Arial,Helvetica,sans-serif;"><span style="font-size:12px;"><span style="background-color:#ffffff;">Sum of the number of matches belonging to that bettype under </span><span style="background-color:#ffff00;">M1</span><span style="background-color:#ffffff;"> league group where there is at least ONE assignee and the match status is Completed&nbsp;(dodb_OWPMatchStatus.MatchInfo = Live) in the selected range of time</span></span></span></p>
+
+			<ul>
+				<li><span style="font-family:Arial,Helvetica,sans-serif;"><span style="font-size:12px;"><span style="background-color:#ffffff;">For Real Soccer, M1 = Sum of the number of matches belonging to all Real Soccer&#39;s bettypes&nbsp;under </span><span style="background-color:#ffff00;">M1</span><span style="background-color:#ffffff;"> league group&nbsp;</span></span></span></li>
+				<li><span style="font-family:Arial,Helvetica,sans-serif;"><span style="font-size:12px;"><span style="background-color:#ffffff;">For SABA, M1 = Sum of the number of matches belonging to all SABA&#39;s bettypes&nbsp;under </span><span style="background-color:#ffff00;">M1</span><span style="background-color:#ffffff;"> league group&nbsp;</span></span></span></li>
+			</ul>
+			</td>
+		</tr>
+		<tr>
+			<td style="padding: 4px; border: 1px solid rgb(187, 187, 187); text-align: center; background-color: rgb(255, 255, 255);"><span style="font-family:Arial,Helvetica,sans-serif;"><span style="font-size:12px;">3.4</span></span></td>
+			<td style="padding: 4px; border: 1px solid rgb(187, 187, 187); background-color: rgb(255, 255, 255);"><span style="font-family:Arial,Helvetica,sans-serif;"><span style="font-size:12px;">M2</span></span></td>
+			<td style="padding: 4px; border: 1px solid rgb(187, 187, 187); background-color: rgb(255, 255, 255);">
+			<ul>
+				<li><span style="font-family:Arial,Helvetica,sans-serif;"><span style="font-size:12px;"><span style="background-color:#ffffff;">For each bettype:</span></span></span></li>
+			</ul>
+
+			<p><span style="font-family:Arial,Helvetica,sans-serif;"><span style="font-size:12px;">Sum of the number of matches belonging to&nbsp;that bettype under <span style="background-color:#ffff00;">M2</span> league group where there is at least ONE assignee and the match status is Completed (dodb_OWPMatchStatus.MatchInfo = Live) in the selected range of time</span></span></p>
+
+			<p>&nbsp;</p>
+
+			<ul>
+				<li><span style="font-family:Arial,Helvetica,sans-serif;"><span style="font-size:12px;"><span style="background-color:#ffffff;">For Real Soccer, M2 = Sum of the number of matches belonging to all Real Soccer&#39;s bettypes&nbsp;under </span><span style="background-color:#ffff00;">M2</span><span style="background-color:#ffffff;"> league group&nbsp;</span></span></span></li>
+				<li><span style="font-family:Arial,Helvetica,sans-serif;"><span style="font-size:12px;"><span style="background-color:#ffffff;">For SABA, M2 = Sum of the number of matches belonging to all SABA&#39;s bettypes&nbsp;under </span><span style="background-color:#ffff00;">M2</span><span style="background-color:#ffffff;"> league group&nbsp;</span></span></span></li>
+			</ul>
+			</td>
+		</tr>
+		<tr>
+			<td style="padding: 4px; border: 1px solid rgb(187, 187, 187); text-align: center; background-color: rgb(255, 255, 255);"><span style="font-family:Arial,Helvetica,sans-serif;"><span style="font-size:12px;">3.5</span></span></td>
+			<td style="padding: 4px; border: 1px solid rgb(187, 187, 187); background-color: rgb(255, 255, 255);"><span style="font-family:Arial,Helvetica,sans-serif;"><span style="font-size:12px;">M3</span></span></td>
+			<td style="padding: 4px; border: 1px solid rgb(187, 187, 187); background-color: rgb(255, 255, 255);">
+			<ul>
+				<li><span style="font-family:Arial,Helvetica,sans-serif;"><span style="font-size:12px;"><span style="background-color:#ffffff;">For each bettype:</span></span></span></li>
+			</ul>
+
+			<p><span style="font-family:Arial,Helvetica,sans-serif;"><span style="font-size:12px;">Sum of the number of matches belonging to that bettype under <span style="background-color:#ffff00;">M3</span> league group where there is at least ONE assignee and the match status is Completed (dodb_OWPMatchStatus.MatchInfo = Live) in the selected range of time</span></span></p>
+
+			<p>&nbsp;</p>
+
+			<ul>
+				<li><span style="font-family:Arial,Helvetica,sans-serif;"><span style="font-size:12px;"><span style="background-color:#ffffff;">For Real Soccer, M3 = Sum of the number of matches belonging to all Real Soccer&#39;s bettypes&nbsp;under </span><span style="background-color:#ffff00;">M3</span><span style="background-color:#ffffff;"> league group&nbsp;</span></span></span></li>
+				<li><span style="font-family:Arial,Helvetica,sans-serif;"><span style="font-size:12px;"><span style="background-color:#ffffff;">For SABA, M3 = Sum of the number of matches belonging to all SABA&#39;s bettypes&nbsp;under </span><span style="background-color:#ffff00;">M3</span><span style="background-color:#ffffff;"> league group&nbsp;</span></span></span></li>
+			</ul>
+			</td>
+		</tr>
+		<tr>
+			<td style="padding: 4px; border: 1px solid rgb(187, 187, 187); text-align: center; background-color: rgb(255, 255, 255);"><span style="font-family:Arial,Helvetica,sans-serif;"><span style="font-size:12px;">3.6</span></span></td>
+			<td style="padding: 4px; border: 1px solid rgb(187, 187, 187); background-color: rgb(255, 255, 255);"><span style="font-family:Arial,Helvetica,sans-serif;"><span style="font-size:12px;">M4</span></span></td>
+			<td style="padding: 4px; border: 1px solid rgb(187, 187, 187); background-color: rgb(255, 255, 255);">
+			<ul>
+				<li><span style="font-family:Arial,Helvetica,sans-serif;"><span style="font-size:12px;"><span style="background-color:#ffffff;">For each bettype:</span></span></span></li>
+			</ul>
+
+			<p><span style="font-family:Arial,Helvetica,sans-serif;"><span style="font-size:12px;">Sum of the number of matches belonging to that bettype under <span style="background-color:#ffff00;">M4</span> league group where there is at least ONE assignee and the match status is Completed (dodb_OWPMatchStatus.MatchInfo = Live) in the selected range of time</span></span></p>
+
+			<ul>
+				<li><span style="font-family:Arial,Helvetica,sans-serif;"><span style="font-size:12px;"><span style="background-color:#ffffff;">For Real Soccer, M4 = Sum of the number of matches belonging to all Real Soccer&#39;s bettypes&nbsp;under </span><span style="background-color:#ffff00;">M4</span><span style="background-color:#ffffff;"> league group&nbsp;</span></span></span></li>
+				<li><span style="font-family:Arial,Helvetica,sans-serif;"><span style="font-size:12px;"><span style="background-color:#ffffff;">For SABA, M4 = Sum of the number of matches belonging to all SABA&#39;s bettypes&nbsp;under </span><span style="background-color:#ffff00;">M4&nbsp;</span><span style="background-color:#ffffff;">league group&nbsp;</span></span></span></li>
+			</ul>
+			</td>
+		</tr>
+		<tr>
+			<td style="padding: 4px; border: 1px solid rgb(187, 187, 187); text-align: center; background-color: rgb(255, 255, 255);"><span style="font-family:Arial,Helvetica,sans-serif;"><span style="font-size:12px;">3.7</span></span></td>
+			<td style="padding: 4px; border: 1px solid rgb(187, 187, 187); background-color: rgb(255, 255, 255);"><span style="font-family:Arial,Helvetica,sans-serif;"><span style="font-size:12px;">Others</span></span></td>
+			<td style="padding: 4px; border: 1px solid rgb(187, 187, 187); background-color: rgb(255, 255, 255);">
+			<ul>
+				<li><span style="font-family:Arial,Helvetica,sans-serif;"><span style="font-size:12px;"><span style="background-color:#ffffff;">For each bettype:</span></span></span></li>
+			</ul>
+
+			<p><span style="font-family:Arial,Helvetica,sans-serif;"><span style="font-size:12px;">Sum of the number of matches belonging to that bettype under <span style="background-color:#ffff00;">Others</span> league group where there is at least ONE assignee and the match status is Completed (dodb_OWPMatchStatus.MatchInfo = Live) in the selected range of time</span></span></p>
+
+			<p>&nbsp;</p>
+
+			<ul>
+				<li><span style="font-family:Arial,Helvetica,sans-serif;"><span style="font-size:12px;"><span style="background-color:#ffffff;">For Real Soccer, Others&nbsp;= Sum of the number of matches belonging to all Real Soccer&#39;s bettypes&nbsp;under </span><span style="background-color:#ffff00;">Others</span><span style="background-color:#ffffff;"> league group&nbsp;</span></span></span></li>
+				<li><span style="font-family:Arial,Helvetica,sans-serif;"><span style="font-size:12px;"><span style="background-color:#ffffff;">For SABA, Others = Sum of the number of matches belonging to all SABA&#39;s bettypes&nbsp;under </span><span style="background-color:#ffff00;">Others</span><span style="background-color:#ffffff;"> league group&nbsp;</span></span></span></li>
+			</ul>
+			</td>
+		</tr>
+		<tr>
+			<td style="padding: 4px; border: 1px solid rgb(187, 187, 187); text-align: center; background-color: rgb(255, 255, 255);"><span style="font-family:Arial,Helvetica,sans-serif;"><span style="font-size:12px;">3.8</span></span></td>
+			<td style="padding: 4px; border: 1px solid rgb(187, 187, 187); background-color: rgb(255, 255, 255);"><span style="font-family:Arial,Helvetica,sans-serif;"><span style="font-size:12px;">Others 1</span></span></td>
+			<td style="padding: 4px; border: 1px solid rgb(187, 187, 187); background-color: rgb(255, 255, 255);">
+			<ul>
+				<li><span style="font-family:Arial,Helvetica,sans-serif;"><span style="font-size:12px;"><span style="background-color:#ffffff;">For each bettype:</span></span></span></li>
+			</ul>
+
+			<p><span style="font-family:Arial,Helvetica,sans-serif;"><span style="font-size:12px;">Sum of the number of matches belonging to that bettype under <span style="background-color:#ffff00;">Others&nbsp;1</span> league group where there is at least ONE assignee and the match status is Completed (dodb_OWPMatchStatus.MatchInfo = Live) in the selected range of time</span></span></p>
+
+			<p>&nbsp;</p>
+
+			<ul>
+				<li><span style="font-family:Arial,Helvetica,sans-serif;"><span style="font-size:12px;"><span style="background-color:#ffffff;">For Real Soccer, </span>Others 1<span style="background-color:#ffffff;"> = Sum of the number of matches belonging to all Real Soccer&#39;s bettypes&nbsp;under </span><span style="background-color:#ffff00;">Others&nbsp;1</span><span style="background-color:#ffffff;"> league group&nbsp;</span></span></span></li>
+				<li><span style="font-family:Arial,Helvetica,sans-serif;"><span style="font-size:12px;"><span style="background-color:#ffffff;">For SABA, </span>Others 1<span style="background-color:#ffffff;"> = Sum of the number of matches belonging to all SABA&#39;s bettypes&nbsp;under </span><span style="background-color:#ffff00;">Others&nbsp;1</span><span style="background-color:#ffffff;"> league group&nbsp;</span></span></span></li>
+			</ul>
+			</td>
+		</tr>
+		<tr>
+			<td style="padding: 4px; border: 1px solid rgb(187, 187, 187); text-align: center; background-color: rgb(255, 255, 255);"><span style="font-family:Arial,Helvetica,sans-serif;"><span style="font-size:12px;">3.9</span></span></td>
+			<td style="padding: 4px; border: 1px solid rgb(187, 187, 187); background-color: rgb(255, 255, 255);"><span style="font-family:Arial,Helvetica,sans-serif;"><span style="font-size:12px;">Others 2</span></span></td>
+			<td style="padding: 4px; border: 1px solid rgb(187, 187, 187); background-color: rgb(255, 255, 255);">
+			<ul>
+				<li><span style="font-family:Arial,Helvetica,sans-serif;"><span style="font-size:12px;"><span style="background-color:#ffffff;">For each bettype:</span></span></span></li>
+			</ul>
+
+			<p><span style="font-family:Arial,Helvetica,sans-serif;"><span style="font-size:12px;">Sum of the number of matches belonging to that bettype under <span style="background-color:#ffff00;">Others 2</span> league group where there is at least ONE assignee and the match status is Completed (dodb_OWPMatchStatus.MatchInfo = Live) in the selected range of time</span></span></p>
+
+			<p>&nbsp;</p>
+
+			<ul>
+				<li><span style="font-family:Arial,Helvetica,sans-serif;"><span style="font-size:12px;"><span style="background-color:#ffffff;">For Real Soccer, </span>Others 2<span style="background-color:#ffffff;"> = Sum of the number of matches belonging to all Real Soccer&#39;s bettypes&nbsp;under </span><span style="background-color:#ffff00;">Others 2</span><span style="background-color:#ffffff;"> league group&nbsp;</span></span></span></li>
+				<li><span style="font-family:Arial,Helvetica,sans-serif;"><span style="font-size:12px;"><span style="background-color:#ffffff;">For SABA, </span>Others 2<span style="background-color:#ffffff;"> = Sum of the number of matches belonging to all SABA&#39;s bettypes&nbsp;under </span><span style="background-color:#ffff00;">Others 2</span><span style="background-color:#ffffff;"> league group&nbsp;</span></span></span></li>
+			</ul>
+			</td>
+		</tr>
+		<tr>
+			<td style="padding: 4px; border: 1px solid rgb(187, 187, 187); text-align: center; background-color: rgb(255, 255, 255);"><span style="font-family:Arial,Helvetica,sans-serif;"><span style="font-size:12px;">3.10</span></span></td>
+			<td style="padding: 4px; border: 1px solid rgb(187, 187, 187); background-color: rgb(255, 255, 255);"><span style="font-family:Arial,Helvetica,sans-serif;"><span style="font-size:12px;">Others 3</span></span></td>
+			<td style="padding: 4px; border: 1px solid rgb(187, 187, 187); background-color: rgb(255, 255, 255);">
+			<ul>
+				<li><span style="font-family:Arial,Helvetica,sans-serif;"><span style="font-size:12px;"><span style="background-color:#ffffff;">For each bettype:</span></span></span></li>
+			</ul>
+
+			<p><span style="font-family:Arial,Helvetica,sans-serif;"><span style="font-size:12px;">Sum of the number of matches belonging to that bettype under <span style="background-color:#ffff00;">Others 3</span> league group where there is at least ONE assignee and the match status is Completed (dodb_OWPMatchStatus.MatchInfo = Live) in the selected range of time</span></span></p>
+
+			<p>&nbsp;</p>
+
+			<ul>
+				<li><span style="font-family:Arial,Helvetica,sans-serif;"><span style="font-size:12px;"><span style="background-color:#ffffff;">For Real Soccer, </span>Others 3<span style="background-color:#ffffff;"> = Sum of the number of matches belonging to all Real Soccer&#39;s bettypes&nbsp;under </span><span style="background-color:#ffff00;">Others&nbsp;3</span><span style="background-color:#ffffff;"> league group&nbsp;</span></span></span></li>
+				<li><span style="font-family:Arial,Helvetica,sans-serif;"><span style="font-size:12px;"><span style="background-color:#ffffff;">For SABA, </span>Others 3<span style="background-color:#ffffff;"> = Sum of the number of matches belonging to all SABA&#39;s bettypes&nbsp;under </span><span style="background-color:#ffff00;">Others&nbsp;3</span><span style="background-color:#ffffff;"> league group&nbsp;</span></span></span></li>
+			</ul>
+			</td>
+		</tr>
+		<tr>
+			<td style="padding: 4px; border: 1px solid rgb(187, 187, 187); text-align: center; background-color: rgb(255, 255, 255);"><span style="font-family:Arial,Helvetica,sans-serif;"><span style="font-size:12px;">3.11</span></span></td>
+			<td style="padding: 4px; border: 1px solid rgb(187, 187, 187); background-color: rgb(255, 255, 255);"><span style="font-family:Arial,Helvetica,sans-serif;"><span style="font-size:12px;">Others 4</span></span></td>
+			<td style="padding: 4px; border: 1px solid rgb(187, 187, 187); background-color: rgb(255, 255, 255);">
+			<ul>
+				<li><span style="font-family:Arial,Helvetica,sans-serif;"><span style="font-size:12px;"><span style="background-color:#ffffff;">For each bettype:</span></span></span></li>
+			</ul>
+
+			<p><span style="font-family:Arial,Helvetica,sans-serif;"><span style="font-size:12px;">Sum of the number of matches belonging to that bettype under <span style="background-color:#ffff00;">Others 4</span> league group where there is at least ONE assignee and the match status is Completed (dodb_OWPMatchStatus.MatchInfo = Live) in the selected range of time</span></span></p>
+
+			<p>&nbsp;</p>
+
+			<ul>
+				<li><span style="font-family:Arial,Helvetica,sans-serif;"><span style="font-size:12px;"><span style="background-color:#ffffff;">For Real Soccer, </span>Others 4<span style="background-color:#ffffff;"> = Sum of the number of matches belonging to all Real Soccer&#39;s bettypes&nbsp;under </span><span style="background-color:#ffff00;">Others 4</span><span style="background-color:#ffffff;"> league group&nbsp;</span></span></span></li>
+				<li><span style="font-family:Arial,Helvetica,sans-serif;"><span style="font-size:12px;"><span style="background-color:#ffffff;">For SABA, </span>Others 4<span style="background-color:#ffffff;"> = Sum of the number of matches belonging to all SABA&#39;s bettypes&nbsp;under </span><span style="background-color:#ffff00;">Others 4</span><span style="background-color:#ffffff;"> league group&nbsp;</span></span></span></li>
+			</ul>
+			</td>
+		</tr>
+		<tr>
+			<td style="padding: 4px; border: 1px solid rgb(187, 187, 187); text-align: center; background-color: rgb(255, 255, 255);"><span style="font-family:Arial,Helvetica,sans-serif;"><span style="font-size:12px;">3.12</span></span></td>
+			<td style="padding: 4px; border: 1px solid rgb(187, 187, 187); background-color: rgb(255, 255, 255);"><span style="font-family:Arial,Helvetica,sans-serif;"><span style="font-size:12px;">Others 5</span></span></td>
+			<td style="padding: 4px; border: 1px solid rgb(187, 187, 187); background-color: rgb(255, 255, 255);">
+			<ul>
+				<li><span style="font-family:Arial,Helvetica,sans-serif;"><span style="font-size:12px;"><span style="background-color:#ffffff;">For each bettype:</span></span></span></li>
+			</ul>
+
+			<p><span style="font-family:Arial,Helvetica,sans-serif;"><span style="font-size:12px;">Sum of the number of matches belonging to that bettype under <span style="background-color:#ffff00;">Others 5</span> league group where&nbsp;there is at least ONE assignee and the match status is Completed (dodb_OWPMatchStatus.MatchInfo = Live) in the selected range of time</span></span></p>
+
+			<p>&nbsp;</p>
+
+			<ul>
+				<li><span style="font-family:Arial,Helvetica,sans-serif;"><span style="font-size:12px;"><span style="background-color:#ffffff;">For Real Soccer, </span>Others 5<span style="background-color:#ffffff;"> = Sum of the number of matches belonging to all Real Soccer&#39;s bettypes&nbsp;under </span><span style="background-color:#ffff00;">Others 5</span><span style="background-color:#ffffff;"> league group&nbsp;</span></span></span></li>
+				<li><span style="font-family:Arial,Helvetica,sans-serif;"><span style="font-size:12px;"><span style="background-color:#ffffff;">For SABA, </span>Others 5<span style="background-color:#ffffff;"> = Sum of the number of matches belonging to all SABA&#39;s bettypes&nbsp;under </span><span style="background-color:#ffff00;">Others 5</span><span style="background-color:#ffffff;"> league group&nbsp;</span></span></span></li>
+			</ul>
+			</td>
+		</tr>
+		<tr>
+			<td style="padding: 4px; border: 1px solid rgb(187, 187, 187); text-align: center; background-color: rgb(255, 255, 255);"><span style="font-family:Arial,Helvetica,sans-serif;"><span style="font-size:12px;">3.13</span></span></td>
+			<td style="padding: 4px; border: 1px solid rgb(187, 187, 187); background-color: rgb(255, 255, 255);"><span style="font-family:Arial,Helvetica,sans-serif;"><span style="font-size:12px;"><span style="background-color:#ffffff;">MJ.T1</span></span></span></td>
+			<td style="padding: 4px; border: 1px solid rgb(187, 187, 187); background-color: rgb(255, 255, 255);">
+			<ul>
+				<li><span style="font-family:Arial,Helvetica,sans-serif;"><span style="font-size:12px;"><span style="background-color:#ffffff;">For each bettype:</span></span></span></li>
+			</ul>
+
+			<p><span style="font-family:Arial,Helvetica,sans-serif;"><span style="font-size:12px;">Sum of the number of matches belonging to that bettype under <span style="background-color:#ffff00;">MJ.T1</span> league group where&nbsp;there is at least ONE assignee and the match status is Completed (dodb_OWPMatchStatus.MatchInfo = Live) in the selected range of time</span></span></p>
+
+			<p>&nbsp;</p>
+
+			<ul>
+				<li><span style="font-family:Arial,Helvetica,sans-serif;"><span style="font-size:12px;"><span style="background-color:#ffffff;">For Real Soccer, </span><span style="background-color:#ffff00;">MJ.T1</span><span style="background-color:#ffffff;"> = Sum of the number of matches belonging to all Real Soccer&#39;s bettypes&nbsp;under </span><span style="background-color:#ffff00;">MJ.T1</span><span style="background-color:#ffffff;"> league group&nbsp;</span></span></span></li>
+				<li><span style="font-family:Arial,Helvetica,sans-serif;"><span style="font-size:12px;"><span style="background-color:#ffffff;">For SABA, </span><span style="background-color:#ffff00;">MJ.T1</span><span style="background-color:#ffffff;"> = Sum of the number of matches belonging to all SABA&#39;s bettypes&nbsp;under </span><span style="background-color:#ffff00;">MJ.T1</span><span style="background-color:#ffffff;"> league group&nbsp;</span></span></span></li>
+			</ul>
+			</td>
+		</tr>
+		<tr>
+			<td style="padding: 4px; border: 1px solid rgb(187, 187, 187); text-align: center; background-color: rgb(255, 255, 255);"><span style="font-family:Arial,Helvetica,sans-serif;"><span style="font-size:12px;">3.14</span></span></td>
+			<td style="padding: 4px; border: 1px solid rgb(187, 187, 187); background-color: rgb(255, 255, 255);"><span style="font-family:Arial,Helvetica,sans-serif;"><span style="font-size:12px;"><span style="background-color:#ffffff;">MJ.T2</span></span></span></td>
+			<td style="padding: 4px; border: 1px solid rgb(187, 187, 187); background-color: rgb(255, 255, 255);">
+			<ul>
+				<li><span style="font-family:Arial,Helvetica,sans-serif;"><span style="font-size:12px;"><span style="background-color:#ffffff;">For each bettype:</span></span></span></li>
+			</ul>
+
+			<p><span style="font-family:Arial,Helvetica,sans-serif;"><span style="font-size:12px;">Sum of the number of matches belonging to that bettype under <span style="background-color:#ffff00;">MJ.T2</span> league group where&nbsp;there is at least ONE assignee and the match status is Completed (dodb_OWPMatchStatus.MatchInfo = Live) in the selected range of time</span></span></p>
+
+			<p>&nbsp;</p>
+
+			<ul>
+				<li><span style="font-family:Arial,Helvetica,sans-serif;"><span style="font-size:12px;"><span style="background-color:#ffffff;">For Real Soccer, </span><span style="background-color:#ffff00;">MJ.T2</span><span style="background-color:#ffffff;"> = Sum of the number of matches belonging to all Real Soccer&#39;s bettypes&nbsp;under </span><span style="background-color:#ffff00;">MJ.T2</span><span style="background-color:#ffffff;"> league group&nbsp;</span></span></span></li>
+				<li><span style="font-family:Arial,Helvetica,sans-serif;"><span style="font-size:12px;"><span style="background-color:#ffffff;">For SABA, </span><span style="background-color:#ffff00;">MJ.T2</span><span style="background-color:#ffffff;"> = Sum of the number of matches belonging to all SABA&#39;s bettypes&nbsp;under </span><span style="background-color:#ffff00;">MJ.T2</span><span style="background-color:#ffffff;"> league group&nbsp;</span></span></span></li>
+			</ul>
+			</td>
+		</tr>
+		<tr>
+			<td style="padding: 4px; border: 1px solid rgb(187, 187, 187); text-align: center; background-color: rgb(255, 255, 255);"><span style="font-family:Arial,Helvetica,sans-serif;"><span style="font-size:12px;">3.15</span></span></td>
+			<td style="padding: 4px; border: 1px solid rgb(187, 187, 187); background-color: rgb(255, 255, 255);"><span style="font-family:Arial,Helvetica,sans-serif;"><span style="font-size:12px;"><span style="color: rgb(51, 51, 51); font-style: normal; font-variant-ligatures: normal; font-variant-caps: normal; font-weight: 400; letter-spacing: normal; orphans: 2; text-align: start; text-indent: 0px; text-transform: none; white-space: normal; widows: 2; word-spacing: 0px; -webkit-text-stroke-width: 0px; text-decoration-thickness: initial; text-decoration-style: initial; text-decoration-color: initial; float: none; display: inline !important;"><span style="background-color:#ffffff;">CL.MJ.Q</span></span><span style="background-color:#ffffff;"> </span></span></span></td>
+			<td style="padding: 4px; border: 1px solid rgb(187, 187, 187); background-color: rgb(255, 255, 255);">
+			<ul>
+				<li><span style="font-family:Arial,Helvetica,sans-serif;"><span style="font-size:12px;"><span style="background-color:#ffffff;">For each bettype:</span></span></span></li>
+			</ul>
+
+			<p><span style="font-family:Arial,Helvetica,sans-serif;"><span style="font-size:12px;">Sum of the number of matches belonging to that bettype under <span style="color: rgb(51, 51, 51); font-style: normal; font-variant-ligatures: normal; font-variant-caps: normal; font-weight: 400; letter-spacing: normal; orphans: 2; text-align: start; text-indent: 0px; text-transform: none; white-space: normal; widows: 2; word-spacing: 0px; -webkit-text-stroke-width: 0px; background-color: rgb(255, 255, 0); text-decoration-thickness: initial; text-decoration-style: initial; text-decoration-color: initial; float: none; display: inline !important;">CL.MJ.Q</span><span style="color: rgb(51, 51, 51); font-style: normal; font-variant-ligatures: normal; font-variant-caps: normal; font-weight: 400; letter-spacing: normal; orphans: 2; text-align: start; text-indent: 0px; text-transform: none; white-space: normal; widows: 2; word-spacing: 0px; -webkit-text-stroke-width: 0px; background-color: rgb(255, 255, 0); text-decoration-thickness: initial; text-decoration-style: initial; text-decoration-color: initial; float: none; display: inline !important;">&nbsp;</span>league group where&nbsp;there is at least ONE assignee and the match status is Completed (dodb_OWPMatchStatus.MatchInfo = Live) in the selected range of time</span></span></p>
+
+			<p>&nbsp;</p>
+
+			<ul>
+				<li><span style="font-family:Arial,Helvetica,sans-serif;"><span style="font-size:12px;"><span style="background-color:#ffffff;">For Real Soccer, </span> <span style="color: rgb(51, 51, 51); font-style: normal; font-variant-ligatures: normal; font-variant-caps: normal; font-weight: 400; letter-spacing: normal; orphans: 2; text-align: start; text-indent: 0px; text-transform: none; white-space: normal; widows: 2; word-spacing: 0px; -webkit-text-stroke-width: 0px; background-color: rgb(255, 255, 0); text-decoration-thickness: initial; text-decoration-style: initial; text-decoration-color: initial; float: none; display: inline !important;">CL.MJ.Q</span><span style="color: rgb(51, 51, 51); font-style: normal; font-variant-ligatures: normal; font-variant-caps: normal; font-weight: 400; letter-spacing: normal; orphans: 2; text-align: start; text-indent: 0px; text-transform: none; white-space: normal; widows: 2; word-spacing: 0px; -webkit-text-stroke-width: 0px; background-color: rgb(255, 255, 0); text-decoration-thickness: initial; text-decoration-style: initial; text-decoration-color: initial; float: none; display: inline !important;">&nbsp;</span><span style="background-color:#ffffff;">= Sum of the number of matches belonging to all Real Soccer&#39;s bettypes&nbsp;under </span> <span style="color: rgb(51, 51, 51); font-style: normal; font-variant-ligatures: normal; font-variant-caps: normal; font-weight: 400; letter-spacing: normal; orphans: 2; text-align: start; text-indent: 0px; text-transform: none; white-space: normal; widows: 2; word-spacing: 0px; -webkit-text-stroke-width: 0px; background-color: rgb(255, 255, 0); text-decoration-thickness: initial; text-decoration-style: initial; text-decoration-color: initial; float: none; display: inline !important;">CL.MJ.Q</span><span style="color: rgb(51, 51, 51); font-style: normal; font-variant-ligatures: normal; font-variant-caps: normal; font-weight: 400; letter-spacing: normal; orphans: 2; text-align: start; text-indent: 0px; text-transform: none; white-space: normal; widows: 2; word-spacing: 0px; -webkit-text-stroke-width: 0px; background-color: rgb(255, 255, 0); text-decoration-thickness: initial; text-decoration-style: initial; text-decoration-color: initial; float: none; display: inline !important;">&nbsp;</span><span style="background-color:#ffffff;">league group&nbsp;</span></span></span></li>
+				<li><span style="font-family:Arial,Helvetica,sans-serif;"><span style="font-size:12px;"><span style="background-color:#ffffff;">For SABA, </span> <span style="color: rgb(51, 51, 51); font-style: normal; font-variant-ligatures: normal; font-variant-caps: normal; font-weight: 400; letter-spacing: normal; orphans: 2; text-align: start; text-indent: 0px; text-transform: none; white-space: normal; widows: 2; word-spacing: 0px; -webkit-text-stroke-width: 0px; background-color: rgb(255, 255, 0); text-decoration-thickness: initial; text-decoration-style: initial; text-decoration-color: initial; float: none; display: inline !important;">CL.MJ.Q</span><span style="color: rgb(51, 51, 51); font-style: normal; font-variant-ligatures: normal; font-variant-caps: normal; font-weight: 400; letter-spacing: normal; orphans: 2; text-align: start; text-indent: 0px; text-transform: none; white-space: normal; widows: 2; word-spacing: 0px; -webkit-text-stroke-width: 0px; background-color: rgb(255, 255, 0); text-decoration-thickness: initial; text-decoration-style: initial; text-decoration-color: initial; float: none; display: inline !important;">&nbsp;</span><span style="background-color:#ffffff;">= Sum of the number of matches belonging to all SABA&#39;s bettypes&nbsp;under </span> <span style="color: rgb(51, 51, 51); font-style: normal; font-variant-ligatures: normal; font-variant-caps: normal; font-weight: 400; letter-spacing: normal; orphans: 2; text-align: start; text-indent: 0px; text-transform: none; white-space: normal; widows: 2; word-spacing: 0px; -webkit-text-stroke-width: 0px; background-color: rgb(255, 255, 0); text-decoration-thickness: initial; text-decoration-style: initial; text-decoration-color: initial; float: none; display: inline !important;">CL.MJ.Q</span><span style="color: rgb(51, 51, 51); font-style: normal; font-variant-ligatures: normal; font-variant-caps: normal; font-weight: 400; letter-spacing: normal; orphans: 2; text-align: start; text-indent: 0px; text-transform: none; white-space: normal; widows: 2; word-spacing: 0px; -webkit-text-stroke-width: 0px; background-color: rgb(255, 255, 0); text-decoration-thickness: initial; text-decoration-style: initial; text-decoration-color: initial; float: none; display: inline !important;">&nbsp;</span><span style="background-color:#ffffff;">league group&nbsp;</span></span></span></li>
+			</ul>
+			</td>
+		</tr>
+		<tr>
+			<td style="padding: 4px; border: 1px solid rgb(187, 187, 187); text-align: center; background-color: rgb(255, 255, 255);"><span style="font-family:Arial,Helvetica,sans-serif;"><span style="font-size:12px;">3.16</span></span></td>
+			<td style="padding: 4px; border: 1px solid rgb(187, 187, 187); background-color: rgb(255, 255, 255);"><span style="font-family:Arial,Helvetica,sans-serif;"><span style="font-size:12px;"><span style="color: rgb(51, 51, 51); font-style: normal; font-variant-ligatures: normal; font-variant-caps: normal; font-weight: 400; letter-spacing: normal; orphans: 2; text-align: start; text-indent: 0px; text-transform: none; white-space: normal; widows: 2; word-spacing: 0px; -webkit-text-stroke-width: 0px; text-decoration-thickness: initial; text-decoration-style: initial; text-decoration-color: initial; float: none; display: inline !important;"><span style="background-color:#ffffff;">CL.MN.Q</span></span><span style="background-color:#ffffff;"> </span></span></span></td>
+			<td style="padding: 4px; border: 1px solid rgb(187, 187, 187); background-color: rgb(255, 255, 255);">
+			<ul>
+				<li><span style="font-family:Arial,Helvetica,sans-serif;"><span style="font-size:12px;"><span style="background-color:#ffffff;">For each bettype:</span></span></span></li>
+			</ul>
+
+			<p><span style="font-family:Arial,Helvetica,sans-serif;"><span style="font-size:12px;">Sum of the number of matches belonging to that bettype under <span style="color: rgb(51, 51, 51); font-style: normal; font-variant-ligatures: normal; font-variant-caps: normal; font-weight: 400; letter-spacing: normal; orphans: 2; text-align: start; text-indent: 0px; text-transform: none; white-space: normal; widows: 2; word-spacing: 0px; -webkit-text-stroke-width: 0px; background-color: rgb(255, 255, 0); text-decoration-thickness: initial; text-decoration-style: initial; text-decoration-color: initial; float: none; display: inline !important;">CL.MN.Q</span><span style="color: rgb(51, 51, 51); font-style: normal; font-variant-ligatures: normal; font-variant-caps: normal; font-weight: 400; letter-spacing: normal; orphans: 2; text-align: start; text-indent: 0px; text-transform: none; white-space: normal; widows: 2; word-spacing: 0px; -webkit-text-stroke-width: 0px; background-color: rgb(255, 255, 0); text-decoration-thickness: initial; text-decoration-style: initial; text-decoration-color: initial; float: none; display: inline !important;">&nbsp;</span>league group where&nbsp;there is at least ONE assignee and the match status is Completed (dodb_OWPMatchStatus.MatchInfo = Live) in the selected range of time</span></span></p>
+
+			<p>&nbsp;</p>
+
+			<ul>
+				<li><span style="font-family:Arial,Helvetica,sans-serif;"><span style="font-size:12px;"><span style="background-color:#ffffff;">For Real Soccer, </span> <span style="color: rgb(51, 51, 51); font-style: normal; font-variant-ligatures: normal; font-variant-caps: normal; font-weight: 400; letter-spacing: normal; orphans: 2; text-align: start; text-indent: 0px; text-transform: none; white-space: normal; widows: 2; word-spacing: 0px; -webkit-text-stroke-width: 0px; background-color: rgb(255, 255, 0); text-decoration-thickness: initial; text-decoration-style: initial; text-decoration-color: initial; float: none; display: inline !important;">CL.MN.Q</span><span style="color: rgb(51, 51, 51); font-style: normal; font-variant-ligatures: normal; font-variant-caps: normal; font-weight: 400; letter-spacing: normal; orphans: 2; text-align: start; text-indent: 0px; text-transform: none; white-space: normal; widows: 2; word-spacing: 0px; -webkit-text-stroke-width: 0px; background-color: rgb(255, 255, 0); text-decoration-thickness: initial; text-decoration-style: initial; text-decoration-color: initial; float: none; display: inline !important;">&nbsp;</span><span style="background-color:#ffffff;">= Sum of the number of matches belonging to all Real Soccer&#39;s bettypes&nbsp;under </span> <span style="color: rgb(51, 51, 51); font-style: normal; font-variant-ligatures: normal; font-variant-caps: normal; font-weight: 400; letter-spacing: normal; orphans: 2; text-align: start; text-indent: 0px; text-transform: none; white-space: normal; widows: 2; word-spacing: 0px; -webkit-text-stroke-width: 0px; background-color: rgb(255, 255, 0); text-decoration-thickness: initial; text-decoration-style: initial; text-decoration-color: initial; float: none; display: inline !important;">CL.MN.Q</span><span style="color: rgb(51, 51, 51); font-style: normal; font-variant-ligatures: normal; font-variant-caps: normal; font-weight: 400; letter-spacing: normal; orphans: 2; text-align: start; text-indent: 0px; text-transform: none; white-space: normal; widows: 2; word-spacing: 0px; -webkit-text-stroke-width: 0px; background-color: rgb(255, 255, 0); text-decoration-thickness: initial; text-decoration-style: initial; text-decoration-color: initial; float: none; display: inline !important;">&nbsp;</span><span style="background-color:#ffffff;">league group&nbsp;</span></span></span></li>
+				<li><span style="font-family:Arial,Helvetica,sans-serif;"><span style="font-size:12px;"><span style="background-color:#ffffff;">For SABA, </span> <span style="color: rgb(51, 51, 51); font-style: normal; font-variant-ligatures: normal; font-variant-caps: normal; font-weight: 400; letter-spacing: normal; orphans: 2; text-align: start; text-indent: 0px; text-transform: none; white-space: normal; widows: 2; word-spacing: 0px; -webkit-text-stroke-width: 0px; background-color: rgb(255, 255, 0); text-decoration-thickness: initial; text-decoration-style: initial; text-decoration-color: initial; float: none; display: inline !important;">CL.MN.Q</span><span style="color: rgb(51, 51, 51); font-style: normal; font-variant-ligatures: normal; font-variant-caps: normal; font-weight: 400; letter-spacing: normal; orphans: 2; text-align: start; text-indent: 0px; text-transform: none; white-space: normal; widows: 2; word-spacing: 0px; -webkit-text-stroke-width: 0px; background-color: rgb(255, 255, 0); text-decoration-thickness: initial; text-decoration-style: initial; text-decoration-color: initial; float: none; display: inline !important;">&nbsp;</span><span style="background-color:#ffffff;">= Sum of the number of matches belonging to all SABA&#39;s bettypes&nbsp;under </span> <span style="color: rgb(51, 51, 51); font-style: normal; font-variant-ligatures: normal; font-variant-caps: normal; font-weight: 400; letter-spacing: normal; orphans: 2; text-align: start; text-indent: 0px; text-transform: none; white-space: normal; widows: 2; word-spacing: 0px; -webkit-text-stroke-width: 0px; background-color: rgb(255, 255, 0); text-decoration-thickness: initial; text-decoration-style: initial; text-decoration-color: initial; float: none; display: inline !important;">CL.MN.Q</span><span style="color: rgb(51, 51, 51); font-style: normal; font-variant-ligatures: normal; font-variant-caps: normal; font-weight: 400; letter-spacing: normal; orphans: 2; text-align: start; text-indent: 0px; text-transform: none; white-space: normal; widows: 2; word-spacing: 0px; -webkit-text-stroke-width: 0px; background-color: rgb(255, 255, 0); text-decoration-thickness: initial; text-decoration-style: initial; text-decoration-color: initial; float: none; display: inline !important;">&nbsp;</span><span style="background-color:#ffffff;">league group&nbsp;</span></span></span></li>
+			</ul>
+			</td>
+		</tr>
+		<tr>
+			<td style="padding: 4px; border: 1px solid rgb(187, 187, 187); text-align: center; background-color: rgb(255, 255, 255);"><span style="font-family:Arial,Helvetica,sans-serif;"><span style="font-size:12px;">3.17</span></span></td>
+			<td style="padding: 4px; border: 1px solid rgb(187, 187, 187); background-color: rgb(255, 255, 255);"><span style="font-family:Arial,Helvetica,sans-serif;"><span style="font-size:12px;"><span style="color: rgb(51, 51, 51); font-style: normal; font-variant-ligatures: normal; font-variant-caps: normal; font-weight: 400; letter-spacing: normal; orphans: 2; text-align: start; text-indent: 0px; text-transform: none; white-space: normal; widows: 2; word-spacing: 0px; -webkit-text-stroke-width: 0px; text-decoration-thickness: initial; text-decoration-style: initial; text-decoration-color: initial; float: none; display: inline !important;"><span style="background-color:#ffffff;">INT.MJ</span></span></span></span></td>
+			<td style="padding: 4px; border: 1px solid rgb(187, 187, 187); background-color: rgb(255, 255, 255);">
+			<ul>
+				<li><span style="font-family:Arial,Helvetica,sans-serif;"><span style="font-size:12px;"><span style="background-color:#ffffff;">For each bettype:</span></span></span></li>
+			</ul>
+
+			<p><span style="font-family:Arial,Helvetica,sans-serif;"><span style="font-size:12px;">Sum of the number of matches belonging to that bettype under <span style="color: rgb(51, 51, 51); font-style: normal; font-variant-ligatures: normal; font-variant-caps: normal; font-weight: 400; letter-spacing: normal; orphans: 2; text-align: start; text-indent: 0px; text-transform: none; white-space: normal; widows: 2; word-spacing: 0px; -webkit-text-stroke-width: 0px; background-color: rgb(255, 255, 0); text-decoration-thickness: initial; text-decoration-style: initial; text-decoration-color: initial; float: none; display: inline !important;">INT.MJ</span><span style="color: rgb(51, 51, 51); font-style: normal; font-variant-ligatures: normal; font-variant-caps: normal; font-weight: 400; letter-spacing: normal; orphans: 2; text-align: start; text-indent: 0px; text-transform: none; white-space: normal; widows: 2; word-spacing: 0px; -webkit-text-stroke-width: 0px; background-color: rgb(255, 255, 0); text-decoration-thickness: initial; text-decoration-style: initial; text-decoration-color: initial; float: none; display: inline !important;">&nbsp;</span>league group where&nbsp;there is at least ONE assignee and the match status is Completed (dodb_OWPMatchStatus.MatchInfo = Live) in the selected range of time</span></span></p>
+
+			<p>&nbsp;</p>
+
+			<ul>
+				<li><span style="font-family:Arial,Helvetica,sans-serif;"><span style="font-size:12px;"><span style="background-color:#ffffff;">For Real Soccer, </span> <span style="color: rgb(51, 51, 51); font-style: normal; font-variant-ligatures: normal; font-variant-caps: normal; font-weight: 400; letter-spacing: normal; orphans: 2; text-align: start; text-indent: 0px; text-transform: none; white-space: normal; widows: 2; word-spacing: 0px; -webkit-text-stroke-width: 0px; background-color: rgb(255, 255, 0); text-decoration-thickness: initial; text-decoration-style: initial; text-decoration-color: initial; float: none; display: inline !important;">INT.MJ</span><span style="color: rgb(51, 51, 51); font-style: normal; font-variant-ligatures: normal; font-variant-caps: normal; font-weight: 400; letter-spacing: normal; orphans: 2; text-align: start; text-indent: 0px; text-transform: none; white-space: normal; widows: 2; word-spacing: 0px; -webkit-text-stroke-width: 0px; background-color: rgb(255, 255, 0); text-decoration-thickness: initial; text-decoration-style: initial; text-decoration-color: initial; float: none; display: inline !important;">&nbsp;</span><span style="background-color:#ffffff;">= Sum of the number of matches belonging to all Real Soccer&#39;s bettypes&nbsp;under </span> <span style="color: rgb(51, 51, 51); font-style: normal; font-variant-ligatures: normal; font-variant-caps: normal; font-weight: 400; letter-spacing: normal; orphans: 2; text-align: start; text-indent: 0px; text-transform: none; white-space: normal; widows: 2; word-spacing: 0px; -webkit-text-stroke-width: 0px; background-color: rgb(255, 255, 0); text-decoration-thickness: initial; text-decoration-style: initial; text-decoration-color: initial; float: none; display: inline !important;">INT.MJ</span><span style="color: rgb(51, 51, 51); font-style: normal; font-variant-ligatures: normal; font-variant-caps: normal; font-weight: 400; letter-spacing: normal; orphans: 2; text-align: start; text-indent: 0px; text-transform: none; white-space: normal; widows: 2; word-spacing: 0px; -webkit-text-stroke-width: 0px; background-color: rgb(255, 255, 0); text-decoration-thickness: initial; text-decoration-style: initial; text-decoration-color: initial; float: none; display: inline !important;">&nbsp;</span><span style="background-color:#ffffff;">league group&nbsp;</span></span></span></li>
+				<li><span style="font-family:Arial,Helvetica,sans-serif;"><span style="font-size:12px;"><span style="background-color:#ffffff;">For SABA, </span> <span style="color: rgb(51, 51, 51); font-style: normal; font-variant-ligatures: normal; font-variant-caps: normal; font-weight: 400; letter-spacing: normal; orphans: 2; text-align: start; text-indent: 0px; text-transform: none; white-space: normal; widows: 2; word-spacing: 0px; -webkit-text-stroke-width: 0px; background-color: rgb(255, 255, 0); text-decoration-thickness: initial; text-decoration-style: initial; text-decoration-color: initial; float: none; display: inline !important;">INT.MJ</span><span style="color: rgb(51, 51, 51); font-style: normal; font-variant-ligatures: normal; font-variant-caps: normal; font-weight: 400; letter-spacing: normal; orphans: 2; text-align: start; text-indent: 0px; text-transform: none; white-space: normal; widows: 2; word-spacing: 0px; -webkit-text-stroke-width: 0px; background-color: rgb(255, 255, 0); text-decoration-thickness: initial; text-decoration-style: initial; text-decoration-color: initial; float: none; display: inline !important;">&nbsp;</span><span style="background-color:#ffffff;">= Sum of the number of matches belonging to all SABA&#39;s bettypes&nbsp;under </span> <span style="color: rgb(51, 51, 51); font-style: normal; font-variant-ligatures: normal; font-variant-caps: normal; font-weight: 400; letter-spacing: normal; orphans: 2; text-align: start; text-indent: 0px; text-transform: none; white-space: normal; widows: 2; word-spacing: 0px; -webkit-text-stroke-width: 0px; background-color: rgb(255, 255, 0); text-decoration-thickness: initial; text-decoration-style: initial; text-decoration-color: initial; float: none; display: inline !important;">INT.MJ</span><span style="color: rgb(51, 51, 51); font-style: normal; font-variant-ligatures: normal; font-variant-caps: normal; font-weight: 400; letter-spacing: normal; orphans: 2; text-align: start; text-indent: 0px; text-transform: none; white-space: normal; widows: 2; word-spacing: 0px; -webkit-text-stroke-width: 0px; background-color: rgb(255, 255, 0); text-decoration-thickness: initial; text-decoration-style: initial; text-decoration-color: initial; float: none; display: inline !important;">&nbsp;</span><span style="background-color:#ffffff;">league group&nbsp;</span></span></span></li>
+			</ul>
+			</td>
+		</tr>
+		<tr>
+			<td style="padding: 4px; border: 1px solid rgb(187, 187, 187); text-align: center; background-color: rgb(255, 255, 255);"><span style="font-family:Arial,Helvetica,sans-serif;"><span style="font-size:12px;">3.18</span></span></td>
+			<td style="padding: 4px; border: 1px solid rgb(187, 187, 187); background-color: rgb(255, 255, 255);"><span style="font-family:Arial,Helvetica,sans-serif;"><span style="font-size:12px;"><span style="color: rgb(51, 51, 51); font-style: normal; font-variant-ligatures: normal; font-variant-caps: normal; font-weight: 400; letter-spacing: normal; orphans: 2; text-align: start; text-indent: 0px; text-transform: none; white-space: normal; widows: 2; word-spacing: 0px; -webkit-text-stroke-width: 0px; text-decoration-thickness: initial; text-decoration-style: initial; text-decoration-color: initial; float: none; display: inline !important;"><span style="background-color:#ffffff;">INT.MN</span></span><span style="background-color:#ffffff;"> </span></span></span></td>
+			<td style="padding: 4px; border: 1px solid rgb(187, 187, 187); background-color: rgb(255, 255, 255);">
+			<ul>
+				<li><span style="font-family:Arial,Helvetica,sans-serif;"><span style="font-size:12px;"><span style="background-color:#ffffff;">For each bettype:</span></span></span></li>
+			</ul>
+
+			<p><span style="font-family:Arial,Helvetica,sans-serif;"><span style="font-size:12px;">Sum of the number of matches belonging to that bettype under <span style="color: rgb(51, 51, 51); font-style: normal; font-variant-ligatures: normal; font-variant-caps: normal; font-weight: 400; letter-spacing: normal; orphans: 2; text-align: start; text-indent: 0px; text-transform: none; white-space: normal; widows: 2; word-spacing: 0px; -webkit-text-stroke-width: 0px; background-color: rgb(255, 255, 0); text-decoration-thickness: initial; text-decoration-style: initial; text-decoration-color: initial; float: none; display: inline !important;">INT.MN</span><span style="color: rgb(51, 51, 51); font-style: normal; font-variant-ligatures: normal; font-variant-caps: normal; font-weight: 400; letter-spacing: normal; orphans: 2; text-align: start; text-indent: 0px; text-transform: none; white-space: normal; widows: 2; word-spacing: 0px; -webkit-text-stroke-width: 0px; background-color: rgb(255, 255, 0); text-decoration-thickness: initial; text-decoration-style: initial; text-decoration-color: initial; float: none; display: inline !important;">&nbsp;</span>league group where&nbsp;there is at least ONE assignee and the match status is Completed (dodb_OWPMatchStatus.MatchInfo = Live) in the selected range of time</span></span></p>
+
+			<p>&nbsp;</p>
+
+			<ul>
+				<li><span style="font-family:Arial,Helvetica,sans-serif;"><span style="font-size:12px;"><span style="background-color:#ffffff;">For Real Soccer, </span> <span style="color: rgb(51, 51, 51); font-style: normal; font-variant-ligatures: normal; font-variant-caps: normal; font-weight: 400; letter-spacing: normal; orphans: 2; text-align: start; text-indent: 0px; text-transform: none; white-space: normal; widows: 2; word-spacing: 0px; -webkit-text-stroke-width: 0px; background-color: rgb(255, 255, 0); text-decoration-thickness: initial; text-decoration-style: initial; text-decoration-color: initial; float: none; display: inline !important;">INT.MN</span><span style="color: rgb(51, 51, 51); font-style: normal; font-variant-ligatures: normal; font-variant-caps: normal; font-weight: 400; letter-spacing: normal; orphans: 2; text-align: start; text-indent: 0px; text-transform: none; white-space: normal; widows: 2; word-spacing: 0px; -webkit-text-stroke-width: 0px; background-color: rgb(255, 255, 0); text-decoration-thickness: initial; text-decoration-style: initial; text-decoration-color: initial; float: none; display: inline !important;">&nbsp;</span><span style="background-color:#ffffff;">= Sum of the number of matches belonging to all Real Soccer&#39;s bettypes&nbsp;under </span> <span style="color: rgb(51, 51, 51); font-style: normal; font-variant-ligatures: normal; font-variant-caps: normal; font-weight: 400; letter-spacing: normal; orphans: 2; text-align: start; text-indent: 0px; text-transform: none; white-space: normal; widows: 2; word-spacing: 0px; -webkit-text-stroke-width: 0px; background-color: rgb(255, 255, 0); text-decoration-thickness: initial; text-decoration-style: initial; text-decoration-color: initial; float: none; display: inline !important;">INT.MN</span><span style="color: rgb(51, 51, 51); font-style: normal; font-variant-ligatures: normal; font-variant-caps: normal; font-weight: 400; letter-spacing: normal; orphans: 2; text-align: start; text-indent: 0px; text-transform: none; white-space: normal; widows: 2; word-spacing: 0px; -webkit-text-stroke-width: 0px; background-color: rgb(255, 255, 0); text-decoration-thickness: initial; text-decoration-style: initial; text-decoration-color: initial; float: none; display: inline !important;">&nbsp;</span><span style="background-color:#ffffff;">league group&nbsp;</span></span></span></li>
+				<li><span style="font-family:Arial,Helvetica,sans-serif;"><span style="font-size:12px;"><span style="background-color:#ffffff;">For SABA, </span> <span style="color: rgb(51, 51, 51); font-style: normal; font-variant-ligatures: normal; font-variant-caps: normal; font-weight: 400; letter-spacing: normal; orphans: 2; text-align: start; text-indent: 0px; text-transform: none; white-space: normal; widows: 2; word-spacing: 0px; -webkit-text-stroke-width: 0px; background-color: rgb(255, 255, 0); text-decoration-thickness: initial; text-decoration-style: initial; text-decoration-color: initial; float: none; display: inline !important;">INT.MN</span><span style="color: rgb(51, 51, 51); font-style: normal; font-variant-ligatures: normal; font-variant-caps: normal; font-weight: 400; letter-spacing: normal; orphans: 2; text-align: start; text-indent: 0px; text-transform: none; white-space: normal; widows: 2; word-spacing: 0px; -webkit-text-stroke-width: 0px; background-color: rgb(255, 255, 0); text-decoration-thickness: initial; text-decoration-style: initial; text-decoration-color: initial; float: none; display: inline !important;">&nbsp;</span><span style="background-color:#ffffff;">= Sum of the number of matches belonging to all SABA&#39;s bettypes&nbsp;under </span> <span style="color: rgb(51, 51, 51); font-style: normal; font-variant-ligatures: normal; font-variant-caps: normal; font-weight: 400; letter-spacing: normal; orphans: 2; text-align: start; text-indent: 0px; text-transform: none; white-space: normal; widows: 2; word-spacing: 0px; -webkit-text-stroke-width: 0px; background-color: rgb(255, 255, 0); text-decoration-thickness: initial; text-decoration-style: initial; text-decoration-color: initial; float: none; display: inline !important;">INT.MN</span><span style="color: rgb(51, 51, 51); font-style: normal; font-variant-ligatures: normal; font-variant-caps: normal; font-weight: 400; letter-spacing: normal; orphans: 2; text-align: start; text-indent: 0px; text-transform: none; white-space: normal; widows: 2; word-spacing: 0px; -webkit-text-stroke-width: 0px; background-color: rgb(255, 255, 0); text-decoration-thickness: initial; text-decoration-style: initial; text-decoration-color: initial; float: none; display: inline !important;">&nbsp;</span><span style="background-color:#ffffff;">league group&nbsp;</span></span></span></li>
+			</ul>
+			</td>
+		</tr>
+		<tr>
+			<td style="padding: 4px; border: 1px solid rgb(187, 187, 187); text-align: center; background-color: rgb(255, 255, 255);"><span style="font-family:Arial,Helvetica,sans-serif;"><span style="font-size:12px;">3.19</span></span></td>
+			<td style="padding: 4px; border: 1px solid rgb(187, 187, 187); background-color: rgb(255, 255, 255);"><span style="font-family:Arial,Helvetica,sans-serif;"><span style="font-size:12px;"><span style="color: rgb(51, 51, 51); font-style: normal; font-variant-ligatures: normal; font-variant-caps: normal; font-weight: 400; letter-spacing: normal; orphans: 2; text-align: start; text-indent: 0px; text-transform: none; white-space: normal; widows: 2; word-spacing: 0px; -webkit-text-stroke-width: 0px; text-decoration-thickness: initial; text-decoration-style: initial; text-decoration-color: initial; float: none; display: inline !important;"><span style="background-color:#ffffff;">World Cup</span></span><span style="background-color:#ffffff;"> </span></span></span></td>
+			<td style="padding: 4px; border: 1px solid rgb(187, 187, 187); background-color: rgb(255, 255, 255);">
+			<ul>
+				<li><span style="font-family:Arial,Helvetica,sans-serif;"><span style="font-size:12px;"><span style="background-color:#ffffff;">For each bettype:</span></span></span></li>
+			</ul>
+
+			<p><span style="font-family:Arial,Helvetica,sans-serif;"><span style="font-size:12px;">Sum of the number of matches belonging to that bettype under <span style="color: rgb(51, 51, 51); font-style: normal; font-variant-ligatures: normal; font-variant-caps: normal; font-weight: 400; letter-spacing: normal; orphans: 2; text-align: start; text-indent: 0px; text-transform: none; white-space: normal; widows: 2; word-spacing: 0px; -webkit-text-stroke-width: 0px; background-color: rgb(255, 255, 0); text-decoration-thickness: initial; text-decoration-style: initial; text-decoration-color: initial; float: none; display: inline !important;">World Cup</span><span style="color: rgb(51, 51, 51); font-style: normal; font-variant-ligatures: normal; font-variant-caps: normal; font-weight: 400; letter-spacing: normal; orphans: 2; text-align: start; text-indent: 0px; text-transform: none; white-space: normal; widows: 2; word-spacing: 0px; -webkit-text-stroke-width: 0px; background-color: rgb(255, 255, 0); text-decoration-thickness: initial; text-decoration-style: initial; text-decoration-color: initial; float: none; display: inline !important;">&nbsp;</span>league group where&nbsp;there is at least ONE assignee and the match status is Completed (dodb_OWPMatchStatus.MatchInfo = Live) in the selected range of time</span></span></p>
+
+			<p>&nbsp;</p>
+
+			<ul>
+				<li><span style="font-family:Arial,Helvetica,sans-serif;"><span style="font-size:12px;"><span style="background-color:#ffffff;">For Real Soccer, </span> <span style="color: rgb(51, 51, 51); font-style: normal; font-variant-ligatures: normal; font-variant-caps: normal; font-weight: 400; letter-spacing: normal; orphans: 2; text-align: start; text-indent: 0px; text-transform: none; white-space: normal; widows: 2; word-spacing: 0px; -webkit-text-stroke-width: 0px; background-color: rgb(255, 255, 0); text-decoration-thickness: initial; text-decoration-style: initial; text-decoration-color: initial; float: none; display: inline !important;">World Cup</span><span style="color: rgb(51, 51, 51); font-style: normal; font-variant-ligatures: normal; font-variant-caps: normal; font-weight: 400; letter-spacing: normal; orphans: 2; text-align: start; text-indent: 0px; text-transform: none; white-space: normal; widows: 2; word-spacing: 0px; -webkit-text-stroke-width: 0px; background-color: rgb(255, 255, 0); text-decoration-thickness: initial; text-decoration-style: initial; text-decoration-color: initial; float: none; display: inline !important;">&nbsp;</span><span style="background-color:#ffffff;">= Sum of the number of matches belonging to all Real Soccer&#39;s bettypes&nbsp;under </span> <span style="color: rgb(51, 51, 51); font-style: normal; font-variant-ligatures: normal; font-variant-caps: normal; font-weight: 400; letter-spacing: normal; orphans: 2; text-align: start; text-indent: 0px; text-transform: none; white-space: normal; widows: 2; word-spacing: 0px; -webkit-text-stroke-width: 0px; background-color: rgb(255, 255, 0); text-decoration-thickness: initial; text-decoration-style: initial; text-decoration-color: initial; float: none; display: inline !important;">World Cup</span><span style="color: rgb(51, 51, 51); font-style: normal; font-variant-ligatures: normal; font-variant-caps: normal; font-weight: 400; letter-spacing: normal; orphans: 2; text-align: start; text-indent: 0px; text-transform: none; white-space: normal; widows: 2; word-spacing: 0px; -webkit-text-stroke-width: 0px; background-color: rgb(255, 255, 0); text-decoration-thickness: initial; text-decoration-style: initial; text-decoration-color: initial; float: none; display: inline !important;">&nbsp;</span><span style="background-color:#ffffff;">league group&nbsp;</span></span></span></li>
+				<li><span style="font-family:Arial,Helvetica,sans-serif;"><span style="font-size:12px;"><span style="background-color:#ffffff;">For SABA, </span> <span style="color: rgb(51, 51, 51); font-style: normal; font-variant-ligatures: normal; font-variant-caps: normal; font-weight: 400; letter-spacing: normal; orphans: 2; text-align: start; text-indent: 0px; text-transform: none; white-space: normal; widows: 2; word-spacing: 0px; -webkit-text-stroke-width: 0px; background-color: rgb(255, 255, 0); text-decoration-thickness: initial; text-decoration-style: initial; text-decoration-color: initial; float: none; display: inline !important;">World Cup</span><span style="color: rgb(51, 51, 51); font-style: normal; font-variant-ligatures: normal; font-variant-caps: normal; font-weight: 400; letter-spacing: normal; orphans: 2; text-align: start; text-indent: 0px; text-transform: none; white-space: normal; widows: 2; word-spacing: 0px; -webkit-text-stroke-width: 0px; background-color: rgb(255, 255, 0); text-decoration-thickness: initial; text-decoration-style: initial; text-decoration-color: initial; float: none; display: inline !important;">&nbsp;</span><span style="background-color:#ffffff;">= Sum of the number of matches belonging to all SABA&#39;s bettypes&nbsp;under </span> <span style="color: rgb(51, 51, 51); font-style: normal; font-variant-ligatures: normal; font-variant-caps: normal; font-weight: 400; letter-spacing: normal; orphans: 2; text-align: start; text-indent: 0px; text-transform: none; white-space: normal; widows: 2; word-spacing: 0px; -webkit-text-stroke-width: 0px; background-color: rgb(255, 255, 0); text-decoration-thickness: initial; text-decoration-style: initial; text-decoration-color: initial; float: none; display: inline !important;">World Cup</span><span style="color: rgb(51, 51, 51); font-style: normal; font-variant-ligatures: normal; font-variant-caps: normal; font-weight: 400; letter-spacing: normal; orphans: 2; text-align: start; text-indent: 0px; text-transform: none; white-space: normal; widows: 2; word-spacing: 0px; -webkit-text-stroke-width: 0px; background-color: rgb(255, 255, 0); text-decoration-thickness: initial; text-decoration-style: initial; text-decoration-color: initial; float: none; display: inline !important;">&nbsp;</span><span style="background-color:#ffffff;">league group&nbsp;</span></span></span></li>
+			</ul>
+			</td>
+		</tr>
+		<tr>
+			<td style="padding: 4px; border: 1px solid rgb(187, 187, 187); text-align: center; background-color: rgb(255, 255, 255);"><span style="font-family:Arial,Helvetica,sans-serif;"><span style="font-size:12px;">3.20</span></span></td>
+			<td style="padding: 4px; border: 1px solid rgb(187, 187, 187); background-color: rgb(255, 255, 255);"><span style="font-family:Arial,Helvetica,sans-serif;"><span style="font-size:12px;"><span style="color: rgb(51, 51, 51); font-style: normal; font-variant-ligatures: normal; font-variant-caps: normal; font-weight: 400; letter-spacing: normal; orphans: 2; text-align: start; text-indent: 0px; text-transform: none; white-space: normal; widows: 2; word-spacing: 0px; -webkit-text-stroke-width: 0px; text-decoration-thickness: initial; text-decoration-style: initial; text-decoration-color: initial; float: none; display: inline !important;"><span style="background-color:#ffffff;">EURO</span></span></span></span></td>
+			<td style="padding: 4px; border: 1px solid rgb(187, 187, 187); background-color: rgb(255, 255, 255);">
+			<ul>
+				<li><span style="font-family:Arial,Helvetica,sans-serif;"><span style="font-size:12px;"><span style="background-color:#ffffff;">For each bettype:</span></span></span></li>
+			</ul>
+
+			<p><span style="font-family:Arial,Helvetica,sans-serif;"><span style="font-size:12px;">Sum of the number of matches belonging to that bettype under <span style="color: rgb(51, 51, 51); font-style: normal; font-variant-ligatures: normal; font-variant-caps: normal; font-weight: 400; letter-spacing: normal; orphans: 2; text-align: start; text-indent: 0px; text-transform: none; white-space: normal; widows: 2; word-spacing: 0px; -webkit-text-stroke-width: 0px; background-color: rgb(255, 255, 0); text-decoration-thickness: initial; text-decoration-style: initial; text-decoration-color: initial; float: none; display: inline !important;">EURO</span><span style="color: rgb(51, 51, 51); font-style: normal; font-variant-ligatures: normal; font-variant-caps: normal; font-weight: 400; letter-spacing: normal; orphans: 2; text-align: start; text-indent: 0px; text-transform: none; white-space: normal; widows: 2; word-spacing: 0px; -webkit-text-stroke-width: 0px; background-color: rgb(255, 255, 0); text-decoration-thickness: initial; text-decoration-style: initial; text-decoration-color: initial; float: none; display: inline !important;">&nbsp;</span>league group where&nbsp;there is at least ONE assignee and the match status is Completed (dodb_OWPMatchStatus.MatchInfo = Live) in the selected range of time</span></span></p>
+
+			<p>&nbsp;</p>
+
+			<ul>
+				<li><span style="font-family:Arial,Helvetica,sans-serif;"><span style="font-size:12px;"><span style="background-color:#ffffff;">For Real Soccer, </span> <span style="color: rgb(51, 51, 51); font-style: normal; font-variant-ligatures: normal; font-variant-caps: normal; font-weight: 400; letter-spacing: normal; orphans: 2; text-align: start; text-indent: 0px; text-transform: none; white-space: normal; widows: 2; word-spacing: 0px; -webkit-text-stroke-width: 0px; background-color: rgb(255, 255, 0); text-decoration-thickness: initial; text-decoration-style: initial; text-decoration-color: initial; float: none; display: inline !important;">EURO</span><span style="color: rgb(51, 51, 51); font-style: normal; font-variant-ligatures: normal; font-variant-caps: normal; font-weight: 400; letter-spacing: normal; orphans: 2; text-align: start; text-indent: 0px; text-transform: none; white-space: normal; widows: 2; word-spacing: 0px; -webkit-text-stroke-width: 0px; background-color: rgb(255, 255, 0); text-decoration-thickness: initial; text-decoration-style: initial; text-decoration-color: initial; float: none; display: inline !important;">&nbsp;</span><span style="background-color:#ffffff;">= Sum of the number of matches belonging to all Real Soccer&#39;s bettypes&nbsp;under </span> <span style="color: rgb(51, 51, 51); font-style: normal; font-variant-ligatures: normal; font-variant-caps: normal; font-weight: 400; letter-spacing: normal; orphans: 2; text-align: start; text-indent: 0px; text-transform: none; white-space: normal; widows: 2; word-spacing: 0px; -webkit-text-stroke-width: 0px; background-color: rgb(255, 255, 0); text-decoration-thickness: initial; text-decoration-style: initial; text-decoration-color: initial; float: none; display: inline !important;">EURO</span><span style="color: rgb(51, 51, 51); font-style: normal; font-variant-ligatures: normal; font-variant-caps: normal; font-weight: 400; letter-spacing: normal; orphans: 2; text-align: start; text-indent: 0px; text-transform: none; white-space: normal; widows: 2; word-spacing: 0px; -webkit-text-stroke-width: 0px; background-color: rgb(255, 255, 0); text-decoration-thickness: initial; text-decoration-style: initial; text-decoration-color: initial; float: none; display: inline !important;">&nbsp;</span><span style="background-color:#ffffff;">league group&nbsp;</span></span></span></li>
+				<li><span style="font-family:Arial,Helvetica,sans-serif;"><span style="font-size:12px;"><span style="background-color:#ffffff;">For SABA, </span> <span style="color: rgb(51, 51, 51); font-style: normal; font-variant-ligatures: normal; font-variant-caps: normal; font-weight: 400; letter-spacing: normal; orphans: 2; text-align: start; text-indent: 0px; text-transform: none; white-space: normal; widows: 2; word-spacing: 0px; -webkit-text-stroke-width: 0px; background-color: rgb(255, 255, 0); text-decoration-thickness: initial; text-decoration-style: initial; text-decoration-color: initial; float: none; display: inline !important;">EURO</span><span style="color: rgb(51, 51, 51); font-style: normal; font-variant-ligatures: normal; font-variant-caps: normal; font-weight: 400; letter-spacing: normal; orphans: 2; text-align: start; text-indent: 0px; text-transform: none; white-space: normal; widows: 2; word-spacing: 0px; -webkit-text-stroke-width: 0px; background-color: rgb(255, 255, 0); text-decoration-thickness: initial; text-decoration-style: initial; text-decoration-color: initial; float: none; display: inline !important;">&nbsp;</span><span style="background-color:#ffffff;">= Sum of the number of matches belonging to all SABA&#39;s bettypes&nbsp;under </span> <span style="color: rgb(51, 51, 51); font-style: normal; font-variant-ligatures: normal; font-variant-caps: normal; font-weight: 400; letter-spacing: normal; orphans: 2; text-align: start; text-indent: 0px; text-transform: none; white-space: normal; widows: 2; word-spacing: 0px; -webkit-text-stroke-width: 0px; background-color: rgb(255, 255, 0); text-decoration-thickness: initial; text-decoration-style: initial; text-decoration-color: initial; float: none; display: inline !important;">EURO</span><span style="color: rgb(51, 51, 51); font-style: normal; font-variant-ligatures: normal; font-variant-caps: normal; font-weight: 400; letter-spacing: normal; orphans: 2; text-align: start; text-indent: 0px; text-transform: none; white-space: normal; widows: 2; word-spacing: 0px; -webkit-text-stroke-width: 0px; background-color: rgb(255, 255, 0); text-decoration-thickness: initial; text-decoration-style: initial; text-decoration-color: initial; float: none; display: inline !important;">&nbsp;</span><span style="background-color:#ffffff;">league group&nbsp;</span></span></span></li>
+			</ul>
+			</td>
+		</tr>
+		<tr>
+			<td style="padding: 4px; border: 1px solid rgb(187, 187, 187); text-align: center; background-color: rgb(255, 255, 255);"><span style="font-family:Arial,Helvetica,sans-serif;"><span style="font-size:12px;">3.21</span></span></td>
+			<td style="padding: 4px; border: 1px solid rgb(187, 187, 187); background-color: rgb(255, 255, 255);"><span style="font-family:Arial,Helvetica,sans-serif;"><span style="font-size:12px;">Unknown</span></span></td>
+			<td style="padding: 4px; border: 1px solid rgb(187, 187, 187);">
+			<ul>
+				<li><span style="font-family:Arial,Helvetica,sans-serif;"><span style="font-size:12px;"><span style="background-color: rgb(255, 255, 255);">For each bettype:</span></span></span></li>
+			</ul>
+
+			<p><span style="font-family:Arial,Helvetica,sans-serif;"><span style="font-size:12px;"><span style="background-color: rgb(255, 255, 255);">Sum of the number of matches </span>belonging to<span style="background-color: rgb(255, 255, 255);"> that bettype under </span><span style="background-color: rgb(255, 255, 0);">Unknown</span><span style="background-color: rgb(255, 255, 255);">&nbsp;league group where </span>there is at least ONE assignee<span style="background-color: rgb(255, 255, 255);"> and the match status is Completed </span>(dodb_OWPMatchStatus.MatchInfo = Live) <span style="background-color: rgb(255, 255, 255);">in the selected range of time</span></span></span></p>
+
+			<p>&nbsp;</p>
+
+			<ul>
+				<li><span style="font-family:Arial,Helvetica,sans-serif;"><span style="font-size:12px;"><span style="background-color:#ffffff;">For Real Soccer, M3 = Sum of the number of matches belonging to all Real Soccer&#39;s bettypes&nbsp;under </span><span style="background-color:#ffff00;">Unknown</span><span style="background-color:#ffffff;"> league group&nbsp;</span></span></span></li>
+				<li><span style="font-family:Arial,Helvetica,sans-serif;"><span style="font-size:12px;"><span style="background-color:#ffffff;">For SABA, M3 = Sum of the number of matches belonging to all SABA&#39;s bettypes&nbsp;under </span><span style="background-color:#ffff00;">Unknown</span><span style="background-color:#ffffff;"> league group&nbsp;</span></span></span></li>
+			</ul>
+			</td>
+		</tr>
+	</tbody>
+</table>
+
+<p style="text-align: start; -webkit-text-stroke-width: 0px; margin-left: 80px;"><br>
+<span style="font-family:Arial,Helvetica,sans-serif;"><span style="font-size:12px;"><strong style="background-color: rgb(255, 255, 255); color: rgb(165, 42, 42);">4. Export Match Count Live&nbsp;Report</strong></span></span></p>
+
+<p style="text-align:start; -webkit-text-stroke-width:0px; margin-left:40px"><span style="font-family:Arial,Helvetica,sans-serif;"><a class="icon icon-attachment" href="https://nexdev.net/attachments/download/67657/Match%20Count%20Live%20Report%20Template%20v0.9.xlsx">Match Count Live Report Template v0.9.xlsx</a></span></p>
+
+<p style="text-align:start; -webkit-text-stroke-width:0px; margin-left:40px"><span style="font-family:Arial,Helvetica,sans-serif;"><span style="font-size:12px;">File name format:&nbsp;Match Count Live Report DDMmmYYYY-DDMmmYYYY</span></span></p>
+
+<ul>
+	<li><span style="font-family:Arial,Helvetica,sans-serif;"><span style="font-size:12px;">Date format: DD/MM/YYYY to&nbsp;DD/MM/YYYY E.g 26/01/2021</span></span></li>
+	<li><span style="font-family:Arial,Helvetica,sans-serif;"><span style="font-size:12px;">If From Date and To date is the same date, the file name format will be&nbsp;Match Count Live Report DDMmmYYYY</span></span></li>
+	<li><span style="font-family:Arial,Helvetica,sans-serif;"><span style="font-size:12px;">Other fields: follow the business rule in Data Area section</span></span></li>
+</ul>
+
+<p style="text-align: start; -webkit-text-stroke-width: 0px; margin-left: 80px;">&nbsp;</p>
+
+<p style="text-align:start; -webkit-text-stroke-width:0px"><span style="font-family:Arial,Helvetica,sans-serif;"><span style="font-size:12px;"><span style="color:#333333"><span style="font-style:normal"><span style="font-variant-ligatures:normal"><span style="font-variant-caps:normal"><span style="font-weight:400"><span style="letter-spacing:normal"><span style="orphans:2"><span style="text-transform:none"><span style="white-space:normal"><span style="widows:2"><span style="word-spacing:0px"><span style="background-color:#ffffff"><span style="text-decoration-thickness:initial"><span style="text-decoration-style:initial"><span style="text-decoration-color:initial"><span style="color:#b22222"><strong><a id="Implementation" name="Implementation" style="color:#005782; text-decoration:none; overflow-wrap:break-word"></a>III. Implementation&nbsp;</strong></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></p>
+
+<p style="text-align: start; -webkit-text-stroke-width: 0px; margin-left: 40px;"><span style="font-family:Arial,Helvetica,sans-serif;"><span style="font-size:12px;"><span style="color:#333333"><span style="font-style:normal"><span style="font-variant-ligatures:normal"><span style="font-variant-caps:normal"><span style="font-weight:400"><span style="letter-spacing:normal"><span style="orphans:2"><span style="text-transform:none"><span style="white-space:normal"><span style="widows:2"><span style="word-spacing:0px"><span style="background-color:#ffffff"><span style="text-decoration-thickness:initial"><span style="text-decoration-style:initial"><span style="text-decoration-color:initial"><span style="color:#b22222"><strong>1. Configuration</strong></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></p>
+
+<p style="margin-left: 40px;"><span style="font-family:Arial,Helvetica,sans-serif;"><span style="font-size:12px;">N/A</span></span></p>
+
+<p style="text-align: start; -webkit-text-stroke-width: 0px; margin-left: 40px;"><span style="font-family:Arial,Helvetica,sans-serif;"><span style="font-size:12px;"><span style="color:#333333"><span style="font-style:normal"><span style="font-variant-ligatures:normal"><span style="font-variant-caps:normal"><span style="font-weight:400"><span style="letter-spacing:normal"><span style="orphans:2"><span style="text-transform:none"><span style="white-space:normal"><span style="widows:2"><span style="word-spacing:0px"><span style="background-color:#ffffff"><span style="text-decoration-thickness:initial"><span style="text-decoration-style:initial"><span style="text-decoration-color:initial"><span style="color:#b22222"><strong>2. Impact List&nbsp;</strong></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></p>
+
+<p style="margin-left: 40px;"><span style="font-family:Arial,Helvetica,sans-serif;"><span style="font-size:12px;">N/A</span></span></p>
+
+<p style="text-align:start; -webkit-text-stroke-width:0px"><span style="font-family:Arial,Helvetica,sans-serif;"><span style="font-size:12px;"><span style="color:#333333"><span style="font-style:normal"><span style="font-variant-ligatures:normal"><span style="font-variant-caps:normal"><span style="font-weight:400"><span style="letter-spacing:normal"><span style="orphans:2"><span style="text-transform:none"><span style="white-space:normal"><span style="widows:2"><span style="word-spacing:0px"><span style="background-color:#ffffff"><span style="text-decoration-thickness:initial"><span style="text-decoration-style:initial"><span style="text-decoration-color:initial">&nbsp;</span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></p>
+
+<p style="text-align:start; -webkit-text-stroke-width:0px"><span style="font-family:Arial,Helvetica,sans-serif;"><span style="font-size:12px;"><span style="color:#333333"><span style="font-style:normal"><span style="font-variant-ligatures:normal"><span style="font-variant-caps:normal"><span style="font-weight:400"><span style="letter-spacing:normal"><span style="orphans:2"><span style="text-transform:none"><span style="white-space:normal"><span style="widows:2"><span style="word-spacing:0px"><span style="background-color:#ffffff"><span style="text-decoration-thickness:initial"><span style="text-decoration-style:initial"><span style="text-decoration-color:initial">&nbsp;</span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></p>
+
+<p style="text-align:start; -webkit-text-stroke-width:0px"><span style="font-family:Arial,Helvetica,sans-serif;"><span style="font-size:12px;"><span style="color:#333333"><span style="font-style:normal"><span style="font-variant-ligatures:normal"><span style="font-variant-caps:normal"><span style="font-weight:400"><span style="letter-spacing:normal"><span style="orphans:2"><span style="text-transform:none"><span style="white-space:normal"><span style="widows:2"><span style="word-spacing:0px"><span style="background-color:#ffffff"><span style="text-decoration-thickness:initial"><span style="text-decoration-style:initial"><span style="text-decoration-color:initial">&nbsp;</span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></p>
+</div>
+            <div class="attachments">
+                            <p>
+    <a class="icon icon-attachment" href="../files/2013/11/131116191448_Odds_Management.png">Odds_Management.png</a>
+    <span class="author">Phuong Doan, 2013-11-16</span>
+</p>
+<p>
+    <a class="icon icon-attachment" href="../files/2022/03/220330073611_3c49a311e4a56c01a1907f0d812ba326.xlsx">Match Count Live Report Template.xlsx</a>
+    <span class="author">Blair Ton, 2022-03-30</span>
+</p>
+<p>
+    <a class="icon icon-attachment" href="../files/2022/04/220401070056_3c49a311e4a56c01a1907f0d812ba326.xlsx">Match Count Live Report Template.xlsx</a>
+    <span class="author">Blair Ton, 2022-04-01</span>
+</p>
+<p>
+    <a class="icon icon-attachment" href="../files/2022/04/220412030305_3c49a311e4a56c01a1907f0d812ba326.xlsx">Match Count Live Report Template.xlsx</a>
+    <span class="author">Blair Ton, 2022-04-12</span>
+</p>
+<p>
+    <a class="icon icon-attachment" href="../files/2022/04/220412031128_3c49a311e4a56c01a1907f0d812ba326.xlsx">Match Count Live Report Template.xlsx</a>
+    <span class="author">Blair Ton, 2022-04-12</span>
+</p>
+<p>
+    <a class="icon icon-attachment" href="../files/2022/05/220504101038_41fe847764820bc18d37a90d48c1b584.xlsx">Match Count Live Report Template v0.5.xlsx</a>
+    <span class="author">Blair Ton, 2022-05-04</span>
+</p>
+<p>
+    <a class="icon icon-attachment" href="../files/2022/05/220505072537_99158e0ced3a869abc0ee619b86eca78.xlsx">Match Count Live Report Template v0.6.xlsx</a>
+    <span class="author">Blair Ton, 2022-05-05</span>
+</p>
+<p>
+    <a class="icon icon-attachment" href="../files/2022/05/220510103131_77951f49b4ce00261a62235c6a41fafa.xlsx">Match Count Live Report Template v0.7.xlsx</a>
+    <span class="author">Blair Ton, 2022-05-10</span>
+</p>
+<p>
+    <a class="icon icon-attachment" href="../files/2022/05/220510103517_39b79e2050555c70983baf640870c018.xlsx">Match Count Live Report Template v0.8.xlsx</a>
+    <span class="author">Blair Ton, 2022-05-10</span>
+</p>
+<p>
+    <a class="icon icon-attachment" href="../files/2022/05/220511025356_07535362c8a7eeba7d3acd6b1da0de3e.xlsx">Match Count Live Report Template v0.9.xlsx</a>
+    <span class="author">Blair Ton, 2022-05-11</span>
+</p>
+
+                        </div>
+
+
+
+            <div id="wiki_add_attachment">
+              <p><a onclick="$(&#39;#add_attachment_form&#39;).show(); return false;" id="attach_files_link"
+                  href="https://nexdev.net/projects/nap-accounting-report/wiki/House_Win_Loss_by_Products">New file</a>
+              </p>
+              <form id="add_attachment_form" style="display:none;" enctype="multipart/form-data"
+                action="https://nexdev.net/projects/nap-accounting-report/wiki/House_Win_Loss_by_Products/add_attachment"
+                accept-charset="UTF-8" method="post"><input name="utf8" type="hidden" value="✓"><input type="hidden"
+                  name="authenticity_token"
+                  value="6VGqJ1DwTdNlPFfWjbVHp3cM8z2L3QlWaqr+CAtMGHlPI9swJCBiWra6pk19aSlTqL+fGuMHLTiFFubgsCN0ZQ==">
+                <div class="box">
+                  <p><span id="attachments_fields">
+                    </span>
+                    <span class="add_attachment">
+                      <input type="file" name="attachments[dummy][file]" class="file_selector" multiple="multiple"
+                        onchange="addInputFiles(this);" data-max-file-size="15728640"
+                        data-max-file-size-message="This file cannot be uploaded because it exceeds the maximum allowed file size (15 MB)"
+                        data-max-concurrent-uploads="2" data-upload-path="/uploads.js"
+                        data-description-placeholder="Optional description">
+                      (Maximum size: 15 MB)
+                    </span><span id="cbp_images_form">
+                      <span id="cbp_image_fields"></span>
+                      <span class="add_attachment"><a
+                          href="https://nexdev.net/projects/nap-accounting-report/wiki/House_Win_Loss_by_Products#"
+                          onclick="cbImagePaste.showPasteDialog(); return false;; return false;"
+                          class="add_attachment">Add picture from clipboard</a>
+                        (Maximum size: 15 MB)</span>
+                    </span>
+
+                  </p>
+                </div>
+                <input type="submit" name="commit" value="Add">
+                <a onclick="$(&#39;#add_attachment_form&#39;).hide(); return false;"
+                  href="https://nexdev.net/projects/nap-accounting-report/wiki/House_Win_Loss_by_Products">Cancel</a>
+              </form>
+            </div>
+
+            <p class="other-formats">Also available in: <span><a class="pdf" rel="nofollow"
+                  href="https://nexdev.net/projects/nap-accounting-report/wiki/House_Win_Loss_by_Products.pdf">PDF</a></span>
+              <span><a class="html" rel="nofollow"
+                  href="https://nexdev.net/projects/nap-accounting-report/wiki/House_Win_Loss_by_Products.html">HTML</a></span>
+              <span><a class="txt" rel="nofollow"
+                  href="https://nexdev.net/projects/nap-accounting-report/wiki/House_Win_Loss_by_Products.txt">TXT</a></span>
+            </p>
+
+
+            <div id="sidebarHandler">
+              <div id="hideSidebarButton" onclick="hideSideBar()"></div>
+            </div>
+
+            <div style="clear:both;"></div>
+          </div>
+        </div>
+      </div>
+
+      <div id="ajax-indicator" style="display:none;"><span>Loading...</span></div>
+      <div id="ajax-modal" style="display:none;"></div>
+
+      <div id="footer">
+        <div class="bgl">
+          <div class="bgr">
+            Powered by <a href="https://www.redmine.org/">Redmine</a> © 2006-2017 Jean-Philippe Lang
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div style="display: none" id="custom_queries">
+    <h3>My custom queries</h3>
+    <ul class="queries">
+      <li><a class="query" href="https://nexdev.net/issues?query_id=193">My Features</a></li>
+      <li><a class="query" href="https://nexdev.net/issues?query_id=1364">Wabi Sabi Query</a></li>
+    </ul>
+    <h3>Custom queries</h3>
+    <ul class="queries">
+      <li><a class="query" href="https://nexdev.net/issues?query_id=742">All hotfixes_LastMonth</a></li>
+      <li><a class="query" href="https://nexdev.net/issues?query_id=138">All Projects - Deployment Tickets</a></li>
+      <li><a class="query" href="https://nexdev.net/issues?query_id=777">Alpha, NAP, ExtNAP: Closed Features &amp;
+          Hotfixes last week</a></li>
+      <li><a class="query" href="https://nexdev.net/issues?query_id=774">Alpha, NAP, ExtNAP: Open Features &amp; Hotfix
+          - Other PMs</a></li>
+      <li><a class="query" href="https://nexdev.net/issues?query_id=1501">Alpha, NAP, ExtNAP: Release in the next 30
+          days</a></li>
+      <li><a class="query" href="https://nexdev.net/issues?query_id=776">Alpha, NAP, ExtNAP: Release Plan in a month</a>
+      </li>
+      <li><a class="query" href="https://nexdev.net/issues?query_id=1833">Audit: Orphaned Trackers</a></li>
+      <li><a class="query" href="https://nexdev.net/issues?query_id=1613">Ben Deploying Schedule</a></li>
+      <li><a class="query" href="https://nexdev.net/issues?query_id=1854">BU Assignment</a></li>
+      <li><a class="query" href="https://nexdev.net/issues?query_id=809">Bug, Hotfix are Wont Fix or Fixed Later</a>
+      </li>
+      <li><a class="query" href="https://nexdev.net/issues?query_id=822">Business Request - Last 30 Days</a></li>
+      <li><a class="query" href="https://nexdev.net/issues?query_id=824">Business Request: Open Features</a></li>
+      <li><a class="query" href="https://nexdev.net/issues?query_id=1614">Candy - Deploying Schedule</a></li>
+      <li><a class="query" href="https://nexdev.net/issues?query_id=1498">Candy's Reports</a></li>
+      <li><a class="query" href="https://nexdev.net/issues?query_id=817">CSD Request - Last 30 days Report</a></li>
+      <li><a class="query" href="https://nexdev.net/issues?query_id=803">CSD Request - Open Issues</a></li>
+      <li><a class="query" href="https://nexdev.net/issues?query_id=858">Design Team - Open Tasks</a></li>
+      <li><a class="query" href="https://nexdev.net/issues?query_id=44">Group By Projects</a></li>
+      <li><a class="query" href="https://nexdev.net/issues?query_id=631">Hotfix - Updated Last Week</a></li>
+      <li><a class="query" href="https://nexdev.net/issues?query_id=812">Hotfix for Alpha, NAP, ExtNAP</a></li>
+      <li><a class="query" href="https://nexdev.net/issues?query_id=732">Incidents_LastMonth</a></li>
+      <li><a class="query" href="https://nexdev.net/issues?query_id=863">Iris Team - Open Tasks</a></li>
+      <li><a class="query" href="https://nexdev.net/issues?query_id=1679">Julien - Upcoming Release</a></li>
+      <li><a class="query" href="https://nexdev.net/issues?query_id=1391">Monthly - Feature/Hotfix/Support - Data
+          Epic</a></li>
+      <li><a class="query" href="https://nexdev.net/issues?query_id=902">NSD - Open Features</a></li>
+      <li><a class="query" href="https://nexdev.net/issues?query_id=859">Olympus Team - Open Tasks</a></li>
+      <li><a class="query" href="https://nexdev.net/issues?query_id=804">OPS Request - Open Issues</a></li>
+      <li><a class="query" href="https://nexdev.net/issues?query_id=1853">Orphaned Trackers</a></li>
+      <li><a class="query" href="https://nexdev.net/issues?query_id=1738">Pioneers - Task Management by Assignee</a>
+      </li>
+      <li><a class="query" href="https://nexdev.net/issues?query_id=1739">Pioneers Task Management by Project</a></li>
+      <li><a class="query" href="https://nexdev.net/issues?query_id=1845">Pioneers – BU Assignment Review</a></li>
+      <li><a class="query" href="https://nexdev.net/issues?query_id=1021">PMO - Open Features without Release Date</a>
+      </li>
+      <li><a class="query" href="https://nexdev.net/issues?query_id=802">Request list - Group by Department (CSD, OPS,
+          Finance, etc.)</a></li>
+      <li><a class="query" href="https://nexdev.net/issues?query_id=1865">Sprint Meeting</a></li>
+      <li><a class="query" href="https://nexdev.net/issues?query_id=1360">Task Management</a></li>
+      <li><a class="query" href="https://nexdev.net/issues?query_id=1798">Weekly Report</a></li>
+    </ul>
+
+  </div>
+
+  <link rel="stylesheet" media="all" href="../assets/dropit.css">
+  <script src="../assets/dropit.js"></script>
+  <script src="../assets/jquery.cookie.js"></script>
+  <script src="../assets/top_menu.js"></script>
+  <script>
+    var relative_url_root = '';
+  </script>
+
+  <div style="display: none" id="spent_time_queries">
+
+
+    <a
+      href="https://nexdev.net/time_entries?utf8=%E2%9C%93&amp;f[]=spent_on&amp;op[spent_on]=%3Et-&amp;v[spent_on][]=14&amp;f[]=&amp;c[]=project&amp;c[]=spent_on&amp;c[]=user&amp;c[]=activity&amp;c[]=issue&amp;c[]=comments&amp;c[]=hours&amp;query[group_by]=project&amp;v[query]=last%202%20weeks%20spent%20time%20group%20by%20project">
+      Last 2 weeks spent time group by project
+    </a>
+    <a
+      href="https://nexdev.net/time_entries?utf8=%E2%9C%93&amp;f[]=spent_on&amp;op[spent_on]=w&amp;f[]=user_id&amp;op[user_id]==&amp;v[user_id][]=me&amp;f[]=&amp;c[]=project&amp;c[]=spent_on&amp;c[]=user&amp;c[]=activity&amp;c[]=issue&amp;c[]=comments&amp;c[]=hours&amp;query[group_by]=user&amp;v[query]=Candy%20Spenttime">
+      Your spent time this week
+    </a>
+    <a
+      href="https://nexdev.net/time_entries?f[]=spent_on&amp;op[spent_on]=m&amp;f[]=user_id&amp;op[user_id]==&amp;v[user_id][]=me&amp;f[]=&amp;c[]=project&amp;c[]=spent_on&amp;c[]=user&amp;c[]=activity&amp;c[]=issue&amp;c[]=comments&amp;c[]=hours&amp;query[group_by]=spent_on&amp;v[query]=Your%20spent%20time%20this%20month">
+      Your spent time this month
+    </a>
+    <a
+      href="https://nexdev.net/time_entries?f[]=spent_on&amp;op[spent_on]=lm&amp;f[]=user_id&amp;op[user_id]==&amp;v[user_id][]=me&amp;f[]=&amp;c[]=project&amp;c[]=spent_on&amp;c[]=user&amp;c[]=activity&amp;c[]=issue&amp;c[]=comments&amp;c[]=hours&amp;query[group_by]=spent_on&amp;v[query]=Your%20spent%20time%20last%20month">
+      Your spent time last month
+    </a>
+    <a
+      href="https://nexdev.net/time_entries/report?criteria[]=user&amp;f[]=spent_on&amp;op[spent_on]=lm&amp;f[]=user_id&amp;op[user_id]=*&amp;f[]=&amp;c[]=project&amp;c[]=spent_on&amp;c[]=user&amp;c[]=activity&amp;c[]=issue&amp;c[]=comments&amp;c[]=hours&amp;query[group_by]=&amp;columns=day&amp;criteria[]=&amp;v[query]=Spent%20Time%20of%20All">
+      Spent Time of All
+    </a>
+
+
+  </div>
+
+  <link rel="stylesheet" media="all" href="../assets/dropit(1).css">
+  <script src="../assets/dropit(1).js"></script>
+  <script src="../assets/save_spent_time_queries.js"></script>
+  <script>
+    //<![CDATA[
+    setSelect2Filter('issue_tags', { "url": "https://nexdev.net/auto_completes/redmine_tags" });
+    //]]>
+  </script>
+
+
+
+  <!-- input field span inspired by redmine/app/views/attachments/_form.html.erb -->
+
+
+  <!-- clipboard paste dialog -->
+  <div id="cbp_paste_dlg" title="Add picture from clipboard" style="display:none">
+    <script type="text/javascript">
+      // translated labels go here (inside namespace)
+      (function (cbImagePaste, $, undefined) {
+        cbImagePaste.cbp_txt_crop_box = "crop box:  x={1}  y={2}  width={3}  height={4}";
+        cbImagePaste.cbp_txt_print = "Use PrintScreen key and then Ctrl+V.";
+        cbImagePaste.cbp_txt_select = "Use mouse to select specific part of the image.";
+        cbImagePaste.cbp_txt_deselect = "Click outside selection to deselect.";
+        cbImagePaste.cbp_txt_empty_cb = "The clipboard is empty. Try PrintScreen key again.";
+        cbImagePaste.cbp_txt_no_image_cb = "No image found in the clipboard. Try PrintScreen key again.";
+        cbImagePaste.cbp_txt_no_image_pst = "No image has been pasted yet. Insert some first.";
+        cbImagePaste.cbp_txt_too_many_files = "Cannot add another attachment. Number of file attachments allowed for one update is limited to 10.";
+        cbImagePaste.cbp_txt_wrong_browser = "Your current browser cannot paste pictures. Please use Mozilla Firefox ver. >= 5, Google Chrome ver. >= 13 or Internet Explorer ver. >= 11.";
+        cbImagePaste.cbp_txt_btn_ok = "Ok";
+        cbImagePaste.cbp_txt_btn_cancel = "Cancel";
+        cbImagePaste.cbp_txt_too_big_image = "This file cannot be uploaded because it exceeds the maximum allowed file size (15 MB)";
+        cbImagePaste.cbp_max_attach_size = 15728640;
+        cbImagePaste.cbp_max_attachments = 10;
+        cbImagePaste.cbp_min_chrome_ver = 535;
+        cbImagePaste.cbp_min_firefox_ver = 5;
+        cbImagePaste.cbp_min_ie_ver = 11;
+        cbImagePaste.cbp_act_update_id = 244;
+      }(window.cbImagePaste = window.cbImagePaste || {}, j$cbp));
+    </script>
+
+    <div id="cbp_header_box">
+      <!-- canvas id="cbp_thumbnail" width="60" height="60"></canvas -->
+      <div id="cbp_instructions">&nbsp;</div>
+    </div>
+    <div id="cbp_panel_box">
+      <!-- place for pasted image editor -->
+    </div>
+  </div>
+
+  <!-- dialog to copy image link for wiki -->
+  <div id="cbp_link_dlg" title="Copy image and thumbnail link" style="display:none">
+    <input type="text" id="cbp_image_link" readonly="">
+    <p></p>
+    <input type="text" id="cbp_thumbnail_link" readonly="">
+  </div>
+
+  <script type="text/javascript">
+    if (field_formats === undefined) {
+      var field_formats = ['people']
+      var contact_filter_urls = { 'people': "/people/new/autocomplete_for_manager" };
+    } else {
+      field_formats.push('people');
+      contact_filter_urls['people'] = "/people/new/autocomplete_for_manager";
+    }
+  </script>
+
+
+
+
+</body>
+
+</html>

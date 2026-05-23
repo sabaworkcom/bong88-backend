@@ -1,0 +1,1154 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <title>202001_ABReportFunction</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+  <meta name="description" content="Redmine">
+  <meta name="keywords" content="issue,bug,tracker">
+  <meta name="csrf-param" content="authenticity_token">
+  <meta name="csrf-token"
+    content="6VGqJ1DwTdNlPFfWjbVHp3cM8z2L3QlWaqr+CAtMGHlPI9swJCBiWra6pk19aSlTqL+fGuMHLTiFFubgsCN0ZQ==">
+  <link rel="shortcut icon" href="https://nexdev.net/favicon.ico">
+  <link rel="stylesheet" media="all" href="../assets/jquery-ui-1.11.0.css">
+  <link rel="stylesheet" media="all" href="../assets/application.css">
+  <link rel="stylesheet" media="all" href="../assets/responsive.css">
+
+  <script src="../assets/jquery-1.11.1-ui-1.11.0-ujs-3.1.4.js"></script>
+  <script src="../assets/application.js"></script>
+  <script src="../assets/responsive.js"></script>
+  <script>
+    //<![CDATA[
+    $(window).load(function () { warnLeavingUnsaved('The current page contains unsaved text that will be lost if you leave this page.'); });
+    //]]>
+  </script>
+  <script src="../assets/theme.js"></script>
+
+  <link rel="stylesheet" media="screen" href="../assets/hint.css">
+  <link rel="stylesheet" media="screen" href="../assets/a_common_styles.css">
+  <link rel="stylesheet" media="screen" href="../assets/rmp_settings.css">
+  <script src="../assets/utils.js"></script>
+
+
+
+
+
+
+  <script src="../assets/select2.js"></script>
+  <link rel="stylesheet" media="screen" href="../assets/select2.css">
+  <script src="../assets/a_common_libs.js"></script>
+  <script src="../assets/select2_extentions.js"></script>
+
+
+
+
+
+
+  <script type="text/javascript">
+    RMPlus.Utils = (function (my) {
+      var my = my || {};
+
+      my.combobox_placeholder = 'Please, enter or select data';
+      my.combobox_404 = '404 error, URL not found';
+      my.combobox_error = 'Server error, please try again later';
+      my.relative_url_root = '';
+      my.redmine_version = '3.3.3.stable';
+      my.mobile = false
+
+      my.locale = {
+        clearButton: 'Clear',
+        closeButton: 'Close',
+        monthNames: ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"],
+        quarterNames: ["I qr.", "II qr.", "III qr.", "IV qr."]
+      };
+
+      return my;
+    })(RMPlus.Utils || {});
+  </script>
+
+
+
+
+  <script src="../assets/layout_enhance.js"></script>
+  <link rel="stylesheet" media="screen" href="../assets/layout_enhance.css">
+  <link rel="stylesheet" media="screen" href="../assets/redmine_agile.css">
+  <link rel="stylesheet" media="screen" href="../assets/redmine_dmsf.css">
+  <link rel="stylesheet" media="screen" href="../assets/select2.min.css">
+  <script src="../assets/select2.min.js"></script>
+  <script src="../assets/redmine_dmsf.js"></script>
+  <script src="../assets/attachments_dmsf.js"></script>
+  <link rel="stylesheet" media="screen" href="../assets/vs.css">
+  <link rel="stylesheet" media="screen" href="../assets/fixes.css">
+  <script src="../assets/highlight.pack.min.js"></script>
+  <script src="../assets/loader.js"></script>
+  <script src="../assets/issue-history-tabs.js"></script>
+  <link rel="stylesheet" media="screen" href="../assets/issue_templates.css">
+  <link rel="stylesheet" media="screen" href="../assets/questions.css">
+  <link rel="stylesheet" media="screen" href="../assets/spent_time_query.css">
+  <script src="../assets/slides.js"></script>
+  <link rel="stylesheet" media="screen" href="../assets/style.css">
+  <link rel="stylesheet" media="all" href="../assets/sidebar_hide.css">
+  <script src="../assets/sidebar_hide.js"></script>
+  <link rel="stylesheet" media="all" href="../assets/jquery.Jcrop-0.9.12.min.css">
+  <link rel="stylesheet" media="all" href="../assets/clipboard_image_paste.css">
+  <script src="../assets/jcrop-0.9.12-p1.min.js"></script>
+  <script src="../assets/clipboard_image_paste.js"></script>
+  <script type="text/javascript">
+    var j$cbp = $;
+  </script>
+  <script src="../assets/checklists.js"></script>
+  <link rel="stylesheet" media="screen" href="../assets/checklists.css">
+  <link rel="stylesheet" media="screen" href="../assets/redmine_people.css">
+  <script src="../assets/people_select2.js"></script>
+  <!-- page specific tags -->
+  <script src="../assets/attachments.js"></script>
+  <link rel="stylesheet" media="screen" href="../assets/redmine_tags.css">
+  <script src="../assets/redmine_tags.js"></script>
+  <script src="../assets/select2(1).js"></script>
+  <link rel="stylesheet" media="screen" href="../assets/select2(1).css">
+  <script src="../assets/select2_helpers.js"></script>
+</head>
+
+<body class="theme-A1 project-nap-accounting-report controller-wiki action-show">
+
+  <div id="wrapper">
+
+    <div class="flyout-menu js-flyout-menu">
+
+
+      <div class="flyout-menu__search">
+        <form action="https://nexdev.net/projects/nap-accounting-report/search" accept-charset="UTF-8" method="get">
+          <input name="utf8" type="hidden" value="✓">
+          <input type="hidden" name="wiki_pages" value="1">
+          <label class="search-magnifier search-magnifier--flyout" for="flyout-search">⚲</label>
+          <input type="text" name="q" id="flyout-search" class="small js-search-input" placeholder="Search">
+        </form>
+      </div>
+
+      <div class="flyout-menu__avatar ">
+        <a href="https://nexdev.net/users/17"><img default="default" rating="PG" alt="" title="" class="gravatar"
+            ssl="false" width="80" height="80" src="../assets/ronny.nguyen.jpg"></a>
+        <a href="https://nexdev.net/people/17">ronny.nguyen</a>
+      </div>
+
+      <h3>Project</h3>
+      <span class="js-project-menu"></span>
+
+      <h3>General</h3>
+      <span class="js-general-menu"></span>
+
+      <span class="js-sidebar flyout-menu__sidebar"></span>
+
+      <h3>Profile</h3>
+      <span class="js-profile-menu"></span>
+
+    </div>
+
+    <div id="wrapper2">
+      <div id="wrapper3">
+        <div id="top-menu" style="visibility: visible;">
+          <div id="account">
+            <ul class="dropit">
+              <li><a class="my-account" href="https://nexdev.net/my/account">My account</a></li>
+              <li><a class="logout" rel="nofollow" data-method="post" href="https://nexdev.net/logout">Sign out</a></li>
+            </ul>
+          </div>
+          <div id="loggedas"><img id="toggle_img" src="../assets/navigation-up.png"
+              style="     position: absolute;     z-index: 99999;     right: 310px;     top: -3px;     width: 30px;     cursor: pointer 	">Logged
+            in as <a href="https://nexdev.net/people/17">ronny.nguyen</a></div>
+          <ul class="dropit">
+            <li><a class="home" href="https://nexdev.net/welcome">Home</a></li>
+            <li><a class="my-page" href="https://nexdev.net/my/page">My page</a></li>
+            <li><a class="projects" href="https://nexdev.net/projects">Projects</a></li>
+            <li class="dropit-trigger"><a class="custom-queries-menu"
+                href="https://nexdev.net/projects/nap-accounting-report/wiki/House_Win_Loss_by_Products#">Custom queries
+                ▽</a>
+              <ul class="queries dropit-submenu dropit" style="display: none;">
+                <li><a class="query" href="https://nexdev.net/issues?query_id=742">All hotfixes_LastMonth</a></li>
+                <li><a class="query" href="https://nexdev.net/issues?query_id=138">All Projects - Deployment Tickets</a>
+                </li>
+                <li><a class="query" href="https://nexdev.net/issues?query_id=777">Alpha, NAP, ExtNAP: Closed Features
+                    &amp; Hotfixes last week</a></li>
+                <li><a class="query" href="https://nexdev.net/issues?query_id=774">Alpha, NAP, ExtNAP: Open Features
+                    &amp; Hotfix - Other PMs</a></li>
+                <li><a class="query" href="https://nexdev.net/issues?query_id=1501">Alpha, NAP, ExtNAP: Release in the
+                    next 30 days</a></li>
+                <li><a class="query" href="https://nexdev.net/issues?query_id=776">Alpha, NAP, ExtNAP: Release Plan in a
+                    month</a></li>
+                <li><a class="query" href="https://nexdev.net/issues?query_id=1833">Audit: Orphaned Trackers</a></li>
+                <li><a class="query" href="https://nexdev.net/issues?query_id=1613">Ben Deploying Schedule</a></li>
+                <li><a class="query" href="https://nexdev.net/issues?query_id=1854">BU Assignment</a></li>
+                <li><a class="query" href="https://nexdev.net/issues?query_id=809">Bug, Hotfix are Wont Fix or Fixed
+                    Later</a></li>
+                <li><a class="query" href="https://nexdev.net/issues?query_id=822">Business Request - Last 30 Days</a>
+                </li>
+                <li><a class="query" href="https://nexdev.net/issues?query_id=824">Business Request: Open Features</a>
+                </li>
+                <li><a class="query" href="https://nexdev.net/issues?query_id=1614">Candy - Deploying Schedule</a></li>
+                <li><a class="query" href="https://nexdev.net/issues?query_id=1498">Candy's Reports</a></li>
+                <li><a class="query" href="https://nexdev.net/issues?query_id=817">CSD Request - Last 30 days Report</a>
+                </li>
+                <li><a class="query" href="https://nexdev.net/issues?query_id=803">CSD Request - Open Issues</a></li>
+                <li><a class="query" href="https://nexdev.net/issues?query_id=858">Design Team - Open Tasks</a></li>
+                <li><a class="query" href="https://nexdev.net/issues?query_id=44">Group By Projects</a></li>
+                <li><a class="query" href="https://nexdev.net/issues?query_id=631">Hotfix - Updated Last Week</a></li>
+                <li><a class="query" href="https://nexdev.net/issues?query_id=812">Hotfix for Alpha, NAP, ExtNAP</a>
+                </li>
+                <li><a class="query" href="https://nexdev.net/issues?query_id=732">Incidents_LastMonth</a></li>
+                <li><a class="query" href="https://nexdev.net/issues?query_id=863">Iris Team - Open Tasks</a></li>
+                <li><a class="query" href="https://nexdev.net/issues?query_id=1679">Julien - Upcoming Release</a></li>
+                <li><a class="query" href="https://nexdev.net/issues?query_id=1391">Monthly - Feature/Hotfix/Support -
+                    Data Epic</a></li>
+                <li><a class="query" href="https://nexdev.net/issues?query_id=902">NSD - Open Features</a></li>
+                <li><a class="query" href="https://nexdev.net/issues?query_id=859">Olympus Team - Open Tasks</a></li>
+                <li><a class="query" href="https://nexdev.net/issues?query_id=804">OPS Request - Open Issues</a></li>
+                <li><a class="query" href="https://nexdev.net/issues?query_id=1853">Orphaned Trackers</a></li>
+                <li><a class="query" href="https://nexdev.net/issues?query_id=1738">Pioneers - Task Management by
+                    Assignee</a></li>
+                <li><a class="query" href="https://nexdev.net/issues?query_id=1739">Pioneers Task Management by
+                    Project</a></li>
+                <li><a class="query" href="https://nexdev.net/issues?query_id=1845">Pioneers – BU Assignment Review</a>
+                </li>
+                <li><a class="query" href="https://nexdev.net/issues?query_id=1021">PMO - Open Features without Release
+                    Date</a></li>
+                <li><a class="query" href="https://nexdev.net/issues?query_id=802">Request list - Group by Department
+                    (CSD, OPS, Finance, etc.)</a></li>
+                <li><a class="query" href="https://nexdev.net/issues?query_id=1865">Sprint Meeting</a></li>
+                <li><a class="query" href="https://nexdev.net/issues?query_id=1360">Task Management</a></li>
+                <li><a class="query" href="https://nexdev.net/issues?query_id=1798">Weekly Report</a></li>
+              </ul>
+            </li>
+            <li class="dropit-trigger"><a class="my-queries-menu"
+                href="https://nexdev.net/projects/nap-accounting-report/wiki/House_Win_Loss_by_Products#">My queries
+                ▽</a>
+              <ul class="queries dropit-submenu dropit" style="display: none;">
+                <li><a class="query" href="https://nexdev.net/issues?query_id=193">My Features</a></li>
+                <li><a class="query" href="https://nexdev.net/issues?query_id=1364">Wabi Sabi Query</a></li>
+              </ul>
+            </li>
+            <li><a class="people" href="https://nexdev.net/people">People</a></li>
+            <li class="dropit-trigger"><a class="spent-time-query"
+                href="https://nexdev.net/projects/House_Win_Loss_by_Products/spent_time_query">Spent time queries ▽</a>
+              <ul class="dropit-submenu dropit" style="display: none;">
+                <li><a
+                    href="https://nexdev.net/time_entries?utf8=%E2%9C%93&amp;f[]=spent_on&amp;op[spent_on]=%3Et-&amp;v[spent_on][]=14&amp;f[]=&amp;c[]=project&amp;c[]=spent_on&amp;c[]=user&amp;c[]=activity&amp;c[]=issue&amp;c[]=comments&amp;c[]=hours&amp;query[group_by]=project&amp;v[query]=last%202%20weeks%20spent%20time%20group%20by%20project">
+                    Last 2 weeks spent time group by project
+                  </a></li>
+                <li><a
+                    href="https://nexdev.net/time_entries?utf8=%E2%9C%93&amp;f[]=spent_on&amp;op[spent_on]=w&amp;f[]=user_id&amp;op[user_id]==&amp;v[user_id][]=me&amp;f[]=&amp;c[]=project&amp;c[]=spent_on&amp;c[]=user&amp;c[]=activity&amp;c[]=issue&amp;c[]=comments&amp;c[]=hours&amp;query[group_by]=user&amp;v[query]=Candy%20Spenttime">
+                    Your spent time this week
+                  </a></li>
+                <li><a
+                    href="https://nexdev.net/time_entries?f[]=spent_on&amp;op[spent_on]=m&amp;f[]=user_id&amp;op[user_id]==&amp;v[user_id][]=me&amp;f[]=&amp;c[]=project&amp;c[]=spent_on&amp;c[]=user&amp;c[]=activity&amp;c[]=issue&amp;c[]=comments&amp;c[]=hours&amp;query[group_by]=spent_on&amp;v[query]=Your%20spent%20time%20this%20month">
+                    Your spent time this month
+                  </a></li>
+                <li><a
+                    href="https://nexdev.net/time_entries?f[]=spent_on&amp;op[spent_on]=lm&amp;f[]=user_id&amp;op[user_id]==&amp;v[user_id][]=me&amp;f[]=&amp;c[]=project&amp;c[]=spent_on&amp;c[]=user&amp;c[]=activity&amp;c[]=issue&amp;c[]=comments&amp;c[]=hours&amp;query[group_by]=spent_on&amp;v[query]=Your%20spent%20time%20last%20month">
+                    Your spent time last month
+                  </a></li>
+                <li><a
+                    href="https://nexdev.net/time_entries/report?criteria[]=user&amp;f[]=spent_on&amp;op[spent_on]=lm&amp;f[]=user_id&amp;op[user_id]=*&amp;f[]=&amp;c[]=project&amp;c[]=spent_on&amp;c[]=user&amp;c[]=activity&amp;c[]=issue&amp;c[]=comments&amp;c[]=hours&amp;query[group_by]=&amp;columns=day&amp;criteria[]=&amp;v[query]=Spent%20Time%20of%20All">
+                    Spent Time of All
+                  </a></li>
+              </ul>
+            </li>
+            <li><a class="WorkLoad" href="https://nexdev.net/work_load/show">Workload</a></li>
+            <li><a class="questions" href="https://nexdev.net/questions">Help &amp; Support</a></li>
+          </ul>
+        </div>
+
+        <div id="header">
+
+          <a href="https://nexdev.net/projects/nap-accounting-report/wiki/House_Win_Loss_by_Products#"
+            class="mobile-toggle-button js-flyout-menu-toggle-button"></a>
+
+          <div id="main-menu" class="tabs">
+            <ul>
+              <li><a class="overview" href="https://nexdev.net/projects/nap-accounting-report">Overview</a></li>
+              <li><a class="activity" href="https://nexdev.net/projects/nap-accounting-report/activity">Activity</a>
+              </li>
+              <li><a class="s2b-lists"
+                  href="https://nexdev.net/lists/index?project_id=nap-accounting-report">Taskboard</a></li>
+              <li><a class="roadmap" href="https://nexdev.net/projects/nap-accounting-report/roadmap">Roadmap</a></li>
+              <li><a class="issues" href="https://nexdev.net/projects/nap-accounting-report/issues">Issues</a></li>
+              <li><a accesskey="7" class="new-issue"
+                  href="https://nexdev.net/projects/nap-accounting-report/issues/new">New issue</a></li>
+              <li><a class="gantt" href="https://nexdev.net/projects/nap-accounting-report/issues/gantt">Gantt</a></li>
+              <li><a class="agile" href="https://nexdev.net/projects/nap-accounting-report/agile/board">Agile</a></li>
+              <li><a class="agile-backlog"
+                  href="https://nexdev.net/projects/nap-accounting-report/agile_versions">Backlog</a></li>
+              <li><a class="calendar"
+                  href="https://nexdev.net/projects/nap-accounting-report/issues/calendar">Calendar</a></li>
+              <li><a class="news" href="https://nexdev.net/projects/nap-accounting-report/news">News</a></li>
+              <li><a class="dmsf" href="https://nexdev.net/projects/nap-accounting-report/dmsf">DMSF</a></li>
+              <li><a class="documents" href="https://nexdev.net/projects/nap-accounting-report/documents">Documents</a>
+              </li>
+              <li><a class="wiki selected" href="https://nexdev.net/projects/nap-accounting-report/wiki">Wiki</a></li>
+              <li><a class="settings" href="https://nexdev.net/projects/nap-accounting-report/settings">Settings</a>
+              </li>
+            </ul>
+            <div class="tabs-buttons" style="display:none;">
+              <button class="tab-left" onclick="moveTabLeft(this); return false;"></button>
+              <button class="tab-right" onclick="moveTabRight(this); return false;"></button>
+            </div>
+          </div>
+        </div>
+
+        <div id="main" class="" style="visibility: visible;">
+          <div id="sidebar">
+
+            <h3>Wiki</h3>
+            <ul>
+              <li><a href="https://nexdev.net/projects/nap-accounting-report/wiki">Start page</a></li>
+              <li><a href="https://nexdev.net/projects/nap-accounting-report/wiki/index">Index by title</a></li>
+              <li><a href="https://nexdev.net/projects/nap-accounting-report/wiki/date_index">Index by date</a></li>
+            </ul>
+
+
+
+          </div>
+
+          <div id="content">
+
+            <div class="contextual">
+              <a class="icon icon-add" data-remote="true"
+                href="https://nexdev.net/projects/nap-accounting-report/wiki/new">New wiki page</a>
+              <a class="icon icon-edit" accesskey="e"
+                href="https://nexdev.net/projects/nap-accounting-report/wiki/House_Win_Loss_by_Products/edit">Edit</a>
+              <a class="wiki_page-1840-watcher icon icon-fav-off" data-remote="true" rel="nofollow" data-method="post"
+                href="https://nexdev.net/watchers/watch?object_id=1840&amp;object_type=wiki_page">Watch</a>
+              <a class="icon icon-lock" rel="nofollow" data-method="post"
+                href="https://nexdev.net/projects/nap-accounting-report/wiki/House_Win_Loss_by_Products/protect?protected=1">Lock</a>
+
+              <a class="icon icon-move"
+                href="https://nexdev.net/projects/nap-accounting-report/wiki/House_Win_Loss_by_Products/rename">Rename</a>
+
+              <a class="icon icon-history"
+                href="https://nexdev.net/projects/nap-accounting-report/wiki/House_Win_Loss_by_Products/history">History</a>
+            </div>
+
+
+
+            <div class="wiki wiki-page"><p style="text-align: center;"><span style="font-size:22px;"><span style="font-family:Tahoma,Geneva,sans-serif;"><strong>NAP Report &gt;&gt; Abnormal Bet Report</strong></span></span></p>
+
+<table border="1" cellpadding="0" cellspacing="0">
+	<tbody>
+		<tr>
+			<td style="background-color:#0095cc; width:50px">
+			<p style="text-align:center"><span style="font-size:12px"><span style="color:#ffffff; font-family:tahoma,geneva,sans-serif">Version</span></span></p>
+			</td>
+			<td style="background-color:#0095cc; width:90px">
+			<p style="text-align:center"><span style="font-size:12px"><span style="color:#ffffff; font-family:tahoma,geneva,sans-serif">Date</span></span></p>
+			</td>
+			<td style="background-color:#0095cc; width:350px">
+			<p style="text-align:center"><span style="font-size:12px"><span style="color:#ffffff; font-family:tahoma,geneva,sans-serif">Description</span></span></p>
+			</td>
+			<td style="background-color:#0095cc; width:90px">
+			<p style="text-align:center"><span style="font-size:12px"><span style="color:#ffffff; font-family:tahoma,geneva,sans-serif">Feature </span></span></p>
+			</td>
+			<td style="background-color:#0095cc; text-align:center; width:90px"><span style="color:#ffffff"><span style="font-family:tahoma,geneva,sans-serif">BA</span></span></td>
+			<td style="background-color:#0095cc; text-align:center; width:90px"><span style="color:#ffffff"><span style="font-family:tahoma,geneva,sans-serif">PM</span></span></td>
+		</tr>
+		<tr>
+			<td style="text-align:center">
+			<p>&nbsp;</p>
+			</td>
+			<td style="text-align:center">
+			<p><span style="font-size:12px"><span style="font-family:tahoma,geneva,sans-serif">2020-01-25</span></span></p>
+			</td>
+			<td>
+			<p><span style="font-size:12px"><span style="font-family:tahoma,geneva,sans-serif">Initiate</span></span></p>
+			</td>
+			<td style="text-align:center"><span style="font-size:12px;"><span style="font-family:Tahoma,Geneva,sans-serif;"><a href="https://nexdev.net/issues/127354">#127354</a></span></span></td>
+			<td style="text-align:center">
+			<p><span style="font-size:12px"><span style="font-family:tahoma,geneva,sans-serif">Clara Phan</span></span></p>
+			</td>
+			<td style="text-align:center"><span style="font-family:Tahoma,Geneva,sans-serif;">Rafael Nguyen</span></td>
+		</tr>
+		<tr>
+			<td style="text-align:center">&nbsp;</td>
+			<td style="text-align:center">&nbsp;</td>
+			<td><span style="font-family:Tahoma,Geneva,sans-serif;">KO meeting</span></td>
+			<td style="text-align:center">&nbsp;</td>
+			<td style="text-align:center">&nbsp;</td>
+			<td style="text-align:center">&nbsp;</td>
+		</tr>
+		<tr>
+			<td style="text-align:center">&nbsp;</td>
+			<td style="text-align:center"><span style="font-family:Tahoma,Geneva,sans-serif;">2020-03-10</span></td>
+			<td><span style="font-size:12px;"><span style="font-family:Tahoma,Geneva,sans-serif;">Update the order information of values on filter controls</span></span></td>
+			<td style="text-align:center"><span style="font-size:12px;"><span style="font-family:Tahoma,Geneva,sans-serif;"><a href="https://nexdev.net/issues/127354">#127354</a></span></span></td>
+			<td style="text-align:center"><span style="font-size:12px;"><span style="font-family:Tahoma,Geneva,sans-serif;">Rossa Nguyen</span></span></td>
+			<td style="text-align:center">&nbsp;</td>
+		</tr>
+		<tr>
+			<td style="text-align:center">&nbsp;</td>
+			<td style="text-align:center">2020-05-18</td>
+			<td>Add more columns</td>
+			<td style="text-align:center"><a href="https://nexdev.net/issues/134362">#134362</a></td>
+			<td style="text-align:center">&nbsp;</td>
+			<td style="text-align:center">&nbsp;</td>
+		</tr>
+	</tbody>
+</table>
+
+<p><span style="font-size:12px"><span style="font-family:tahoma,geneva,sans-serif"><span style="color:#b22222"><strong>Content</strong></span></span></span></p>
+
+<ul>
+	<li><span style="font-size:12px"><span style="font-family:tahoma,geneva,sans-serif">I. Introduction</span></span></li>
+	<li><span style="font-size:12px"><span style="font-family:tahoma,geneva,sans-serif">II. Functional Specification</span></span></li>
+	<li><span style="font-size:12px"><span style="font-family:tahoma,geneva,sans-serif">III. Database structure</span></span></li>
+</ul>
+
+<hr>
+<p><span style="font-size:12px"><span style="color:#b22222; font-family:tahoma,sans-serif"><strong>I. Introduction</strong></span><a id="I" name="I"></a></span></p>
+
+<p>As request from MTD (Foo), Shall add new report for Abnormal Bet on Nap Reports</p>
+
+<p><span style="font-size:12px"><span style="color:#b22222; font-family:tahoma,sans-serif"><strong>II. Functional Specification</strong></span></span></p>
+
+<p><span style="color:#0000ff;"><span style="font-size:12px"><span style="font-family: tahoma, sans-serif;"><strong>1. Report Access:</strong></span></span></span></p>
+
+<ul>
+	<li><span style="color:null;"><span style="font-size:12px"><span style="font-family: tahoma, sans-serif;"><strong>Menu Access: Misc &gt;&gt; Abnormal Bet Report</strong></span></span></span><br>
+	&nbsp;</li>
+	<li><strong>Permission</strong>:<span style="font-family:Tahoma,Geneva,sans-serif;"> new permission</span></li>
+</ul>
+
+<p><span style="color:#0000ff;"><strong><span style="font-family:Tahoma,Geneva,sans-serif">2. Report UI</span></strong></span><br>
+<img alt="" src="../files/2020/05/200504094642_es_Abnormal_Bet.png" style="width: 900px; height: 411px;"></p>
+
+<ul>
+	<li>
+	<p><span style="font-family:Tahoma,Geneva,sans-serif;">Reason: </span></p>
+
+	<ul>
+		<li>
+		<p><span style="font-family:Tahoma,Geneva,sans-serif;">all sub issue type of Abnormal bet issue&nbsp;</span></p>
+		</li>
+		<li>
+		<p><span style="font-family:Tahoma,Geneva,sans-serif;"><span style="background-color:#ffff00;">Sort by ReasonID in asc order</span></span></p>
+		</li>
+	</ul>
+	</li>
+	<li>
+	<p><span style="font-family:Tahoma,Geneva,sans-serif;">From, To:</span></p>
+
+	<ul>
+		<li>
+		<p><span style="font-family:Tahoma,Geneva,sans-serif;">From must be &lt; = To</span></p>
+		</li>
+		<li>
+		<p><span style="font-family:Tahoma,Geneva,sans-serif;">Default: yesterday </span></p>
+		</li>
+		<li>
+		<p><span style="font-family:Tahoma,Geneva,sans-serif;">Report range: <span style="color:#ff0000;">1 year</span></span></p>
+		</li>
+		<li>
+		<p><span style="color:null;"><span style="font-family:Tahoma,Geneva,sans-serif;">At one time, can only select within 4 months.</span></span></p>
+		</li>
+	</ul>
+	</li>
+	<li>
+	<p><span style="font-family:Tahoma,Geneva,sans-serif;">Sport: all sport types of Sportsbook. Default: All. Multiple selection.</span></p>
+
+	<ul>
+		<li>
+		<p><span style="font-family:Tahoma,Geneva,sans-serif;">If select one Sport, shall display the Bet type list of selected sport (base on sportbettypematrix). Support multiple selection.</span></p>
+		</li>
+		<li>
+		<p><span style="font-family:Tahoma,Geneva,sans-serif;"><span style="background-color:#ffff00;">Sort by SportID in asc order</span></span></p>
+		</li>
+	</ul>
+	</li>
+	<li>
+	<p><span style="font-family:Tahoma,Geneva,sans-serif;"><span style="background-color:#ffff00;">Bet Type:</span></span></p>
+
+	<ul>
+		<li>
+		<p><span style="font-family:Tahoma,Geneva,sans-serif;"><span style="background-color:#ffff00;">List out all bettypes of selected sport.</span></span></p>
+		</li>
+		<li>
+		<p><span style="font-family:Tahoma,Geneva,sans-serif;"><span style="background-color:#ffff00;">Support multiple selection.</span></span></p>
+		</li>
+		<li>
+		<p><span style="font-family:Tahoma,Geneva,sans-serif;"><span style="background-color:#ffff00;">Sort by Bet Type ID in asc order.</span></span></p>
+		</li>
+	</ul>
+	</li>
+	<li>
+	<p><span style="font-family:Tahoma,Geneva,sans-serif;">Licensee: </span></p>
+
+	<ul>
+		<li>
+		<p><span style="font-family:Tahoma,Geneva,sans-serif;">All, Nova88, CN88, 789y and all Licensee name (sort by Licensee Name in asc order)</span></p>
+		</li>
+		<li>
+		<p><span style="display: inline !important; float: none; background-color: rgb(255, 255, 0); color: rgb(51, 51, 51); font-family: Tahoma,Geneva,sans-serif; font-size: 12px; font-style: normal; font-variant: normal; font-weight: 400; letter-spacing: normal; orphans: 2; text-align: left; text-decoration: none; text-indent: 0px; text-transform: none; -webkit-text-stroke-width: 0px; white-space: normal; word-spacing: 0px;">Support multiple selection.</span></p>
+		</li>
+		<li>
+		<p><span style="font-family:Tahoma,Geneva,sans-serif;"><span style="background-color:#ffff00;">Order shall be All, Nova88, CN88, 789y and licensees shall be sorted by licensee name in asc order.</span></span></p>
+		</li>
+	</ul>
+	</li>
+	<li>
+	<p><span style="font-family:Tahoma,Geneva,sans-serif;">Member: default blank. Allow to search void report of one specific member username (search exactly). If input member username, shall disable Licensee control.</span></p>
+	</li>
+	<li>
+	<p><span style="font-family:Tahoma,Geneva,sans-serif;">Shall get tickets which are voided on report date.</span></p>
+	</li>
+	<li>
+	<p><span style="font-family:Tahoma,Geneva,sans-serif;">Report title: Abnormal Bet From Date To Date. Ex: Abnormal Bet </span>From Apr 18, 2020 To Apr 18, 2020</p>
+	</li>
+	<li>
+	<p><span style="background-color:#ffff00;">Only get the abnormal bets whose [TicketVoiding_IssueType].IssueTypeId&nbsp;= 11</span></p>
+	</li>
+	<li>
+	<p><span style="font-family:tahoma,geneva,sans-serif"><span style="font-size:13px"><span style="color:#365f91">Column Description:</span></span></span></p>
+
+	<table style="border-collapse:collapse; border:1px solid #bbbbbb; margin-bottom:1em; padding:4px; width:1000px">
+		<tbody>
+			<tr>
+				<td style="border:1px solid #bbbbbb; padding:4px; background-color:#336699; width:20px; text-align:center"><span style="font-family:Tahoma, Geneva, sans-serif"><span style="color:#ffffff">#</span></span></td>
+				<td style="border:1px solid #bbbbbb; padding:4px; background-color:#336699; width:120px; text-align:center"><span style="font-family:Tahoma, Geneva, sans-serif"><span style="color:#ffffff">Column</span></span></td>
+				<td style="border:1px solid #bbbbbb; padding:4px; background-color:#336699; width:150px; text-align:center"><span style="font-family:Tahoma, Geneva, sans-serif"><span style="color:#ffffff">Value</span></span></td>
+				<td style="border:1px solid #bbbbbb; padding:4px; background-color:#336699; text-align:center"><span style="font-family:Tahoma, Geneva, sans-serif"><span style="color:#ffffff">Description</span></span></td>
+				<td style="border:1px solid #bbbbbb; padding:4px; background-color:#336699; text-align:center; width:200px"><span style="font-family:Tahoma, Geneva, sans-serif"><span style="color:#ffffff">Format/Remark</span></span></td>
+			</tr>
+			<tr>
+				<td style="border:1px solid #bbbbbb; padding:4px; text-align:center">1</td>
+				<td style="border:1px solid #bbbbbb; padding:4px"><span style="font-family:Tahoma,Geneva,sans-serif">Date</span></td>
+				<td style="border:1px solid #bbbbbb; padding:4px"><span style="font-family:Tahoma,Geneva,sans-serif">Report date</span></td>
+				<td style="border:1px solid #bbbbbb; padding:4px">Voided date</td>
+				<td style="border:1px solid #bbbbbb; padding:4px">mmm dd,yyyy</td>
+			</tr>
+			<tr>
+				<td style="border:1px solid #bbbbbb; padding:4px; text-align:center"><span style="font-size:12px"><span style="font-family:Tahoma,Geneva,sans-serif">2</span></span></td>
+				<td style="border:1px solid #bbbbbb; padding:4px"><span style="font-family:Tahoma, Geneva, sans-serif">Licensee</span></td>
+				<td style="border:1px solid #bbbbbb; padding:4px"><span style="font-family:Tahoma,Geneva,sans-serif;">Nova88, CN88, 789y and all Licensees</span></td>
+				<td style="border:1px solid #bbbbbb; padding:4px"><span style="font-family:Tahoma,Geneva,sans-serif">The name Site</span></td>
+				<td style="border:1px solid #bbbbbb; padding:4px">
+				<p><span style="font-family:Tahoma,Geneva,sans-serif;">Licensee, CN88, 789y: display the site name</span></p>
+
+				<p><span style="font-family:Tahoma,Geneva,sans-serif;">- Other Credit site except CN88, 789y: Nova88</span></p>
+				</td>
+			</tr>
+			<tr>
+				<td style="border:1px solid #bbbbbb; padding:4px; text-align:center"><span style="font-family:Tahoma,Geneva,sans-serif;">3</span></td>
+				<td style="border:1px solid #bbbbbb; padding:4px"><span style="font-family:Tahoma,Geneva,sans-serif;">Currency</span></td>
+				<td style="border:1px solid #bbbbbb; padding:4px"><span style="font-family:Tahoma,Geneva,sans-serif;">Currency name</span></td>
+				<td style="border:1px solid #bbbbbb; padding:4px">&nbsp;</td>
+				<td style="border:1px solid #bbbbbb; padding:4px">&nbsp;</td>
+			</tr>
+			<tr>
+				<td style="border:1px solid #bbbbbb; padding:4px; text-align:center"><span style="font-size:12px"><span style="font-family:Tahoma,Geneva,sans-serif">4</span></span></td>
+				<td style="border:1px solid #bbbbbb; padding:4px"><span style="font-family:Tahoma,Geneva,sans-serif">League</span></td>
+				<td style="border:1px solid #bbbbbb; padding:4px"><span style="font-family:Tahoma,Geneva,sans-serif">[league.leaguename]</span></td>
+				<td style="border:1px solid #bbbbbb; padding:4px"><span style="font-family:Tahoma,Geneva,sans-serif">Display the league name.</span></td>
+				<td style="border:1px solid #bbbbbb; padding:4px">&nbsp;</td>
+			</tr>
+			<tr>
+				<td style="border:1px solid #bbbbbb; padding:4px; text-align:center"><span style="font-size:12px"><span style="font-family:Tahoma,Geneva,sans-serif">5</span></span></td>
+				<td style="border:1px solid #bbbbbb; padding:4px"><span style="font-family:Tahoma,Geneva,sans-serif">Match</span></td>
+				<td style="border:1px solid #bbbbbb; padding:4px">
+				<p><span style="font-family:Tahoma,Geneva,sans-serif">hometeam.teamname vs</span></p>
+
+				<p><span style="font-family:Tahoma,Geneva,sans-serif">awayteam.teamname </span></p>
+				</td>
+				<td style="border:1px solid #bbbbbb; padding:4px">
+				<p><span style="font-family:Tahoma,Geneva,sans-serif">Display [Home team name] - vs - [Away team name]</span></p>
+				</td>
+				<td style="border:1px solid #bbbbbb; padding:4px">&nbsp;</td>
+			</tr>
+			<tr>
+				<td style="border:1px solid #bbbbbb; padding:4px; text-align:center"><span style="font-size:12px"><span style="font-family:Tahoma,Geneva,sans-serif">6</span></span></td>
+				<td style="border:1px solid #bbbbbb; padding:4px"><span style="font-family:Tahoma,Geneva,sans-serif">Reason</span></td>
+				<td style="border:1px solid #bbbbbb; padding:4px"><font face="Tahoma, Geneva, sans-serif"><span style="background-color:null;">Sub Issue Type</span></font></td>
+				<td style="border:1px solid #bbbbbb; padding:4px">&nbsp;</td>
+				<td style="border:1px solid #bbbbbb; padding:4px">&nbsp;</td>
+			</tr>
+			<tr>
+				<td style="border:1px solid #bbbbbb; padding:4px; text-align:center"><span style="font-size:12px"><span style="font-family:Tahoma,Geneva,sans-serif">7</span></span></td>
+				<td style="border:1px solid #bbbbbb; padding:4px"><span style="font-family:Tahoma,Geneva,sans-serif">Live</span></td>
+				<td style="border:1px solid #bbbbbb; padding:4px"><span style="font-family:Tahoma,Geneva,sans-serif">bettrans.[liveindicator] = 1 -&gt; Live, else Non Live</span></td>
+				<td style="border:1px solid #bbbbbb; padding:4px">&nbsp;</td>
+				<td style="border:1px solid #bbbbbb; padding:4px">&nbsp;</td>
+			</tr>
+			<tr>
+				<td style="border:1px solid #bbbbbb; padding:4px; text-align:center"><span style="font-family:Tahoma,Geneva,sans-serif;">8</span></td>
+				<td style="border:1px solid #bbbbbb; padding:4px"><span style="font-family:Tahoma,Geneva,sans-serif;">Bet Type</span></td>
+				<td style="border:1px solid #bbbbbb; padding:4px"><span style="font-family:Tahoma,Geneva,sans-serif">bettrans.[bettype] </span></td>
+				<td style="border:1px solid #bbbbbb; padding:4px">&nbsp;</td>
+				<td style="border:1px solid #bbbbbb; padding:4px">&nbsp;</td>
+			</tr>
+			<tr>
+				<td style="border:1px solid #bbbbbb; padding:4px; text-align:center"><span style="font-family:Tahoma,Geneva,sans-serif">9</span></td>
+				<td style="border:1px solid #bbbbbb; padding:4px"><span style="font-family:Tahoma,Geneva,sans-serif">Choice</span></td>
+				<td style="border:1px solid #bbbbbb; padding:4px"><span style="font-family:Tahoma,Geneva,sans-serif">Betteam -&gt; Choice</span></td>
+				<td style="border:1px solid #bbbbbb; padding:4px">&nbsp;</td>
+				<td style="border:1px solid #bbbbbb; padding:4px">Please refer to the <a href="#choice">Choice list</a></td>
+			</tr>
+			<tr>
+				<td style="border:1px solid #bbbbbb; padding:4px; text-align:center">10</td>
+				<td style="border:1px solid #bbbbbb; padding:4px"><span style="font-family:Tahoma,Geneva,sans-serif">Betting Score</span></td>
+				<td style="border:1px solid #bbbbbb; padding:4px">livehomescore-liveawayscore</td>
+				<td style="border:1px solid #bbbbbb; padding:4px">&nbsp;</td>
+				<td style="border:1px solid #bbbbbb; padding:4px">&nbsp;</td>
+			</tr>
+			<tr>
+				<td style="border:1px solid #bbbbbb; padding:4px; text-align:center"><span style="font-size:12px"><span style="font-family:Tahoma,Geneva,sans-serif">11</span></span></td>
+				<td style="border:1px solid #bbbbbb; padding:4px"><span style="font-family:Tahoma,Geneva,sans-serif">HDP/OU</span></td>
+				<td style="border:1px solid #bbbbbb; padding:4px"><span style="color:#ff0000;"><span style="font-family:Tahoma,Geneva,sans-serif;">[bettrans.HPD1] - [bettrans.HPD2]</span></span></td>
+				<td style="border:1px solid #bbbbbb; padding:4px">&nbsp;</td>
+				<td style="border:1px solid #bbbbbb; padding:4px">&nbsp;</td>
+			</tr>
+			<tr>
+				<td style="border:1px solid #bbbbbb; padding:4px; text-align:center">12</td>
+				<td style="border:1px solid #bbbbbb; padding:4px"><span style="font-family:Tahoma,Geneva,sans-serif">HT Score</span></td>
+				<td style="border:1px solid #bbbbbb; padding:4px"><span style="font-family:Tahoma,Geneva,sans-serif">[match.hthomescore],[match.htlawayscore] </span></td>
+				<td style="border:1px solid #bbbbbb; padding:4px">&nbsp;</td>
+				<td style="border:1px solid #bbbbbb; padding:4px">&nbsp;</td>
+			</tr>
+			<tr>
+				<td style="border:1px solid #bbbbbb; padding:4px; text-align:center">13</td>
+				<td style="border:1px solid #bbbbbb; padding:4px"><span style="font-family:Tahoma,Geneva,sans-serif">Final Score</span></td>
+				<td style="border:1px solid #bbbbbb; padding:4px"><span style="font-family:Tahoma,Geneva,sans-serif">[match.finalhomescore],[match.finalawayscore] </span></td>
+				<td style="border:1px solid #bbbbbb; padding:4px">
+				<p style="margin:0px; text-align:left; -webkit-text-stroke-width:0px"><span style="font-size:12px"><span style="color:#333333"><span style="font-family:&quot;Lucida Grande&quot;, verdana, arial, helvetica, sans-serif"><span style="font-style:normal"><span style="font-variant-ligatures:normal"><span style="font-variant-caps:normal"><span style="font-weight:400"><span style="letter-spacing:normal"><span style="orphans:2"><span style="text-transform:none"><span style="white-space:normal"><span style="widows:2"><span style="word-spacing:0px"><span style="background-color:#ffffff"><span style="text-decoration-style:initial"><span style="text-decoration-color:initial"><span style="font-family:Tahoma, Geneva, sans-serif">Display score of match</span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></p>
+				</td>
+				<td style="border:1px solid #bbbbbb; padding:4px"><span style="font-family:Tahoma,Geneva,sans-serif">FT Home Score -&nbsp; FT Away Score</span></td>
+			</tr>
+			<tr>
+				<td style="border:1px solid #bbbbbb; padding:4px; text-align:center">14</td>
+				<td style="border:1px solid #bbbbbb; padding:4px"><span style="font-family:Tahoma,Geneva,sans-serif">Member TO</span></td>
+				<td style="border:1px solid #bbbbbb; padding:4px"><span style="color:null"><span style="font-family:Tahoma,Geneva,sans-serif">sum of </span></span><span style="color:#ff0000;"><span style="font-family:Tahoma,Geneva,sans-serif">bettrans.stake</span></span><span style="color:null"><span style="font-family:Tahoma,Geneva,sans-serif"> ? in original currency</span></span></td>
+				<td style="border:1px solid #bbbbbb; padding:4px">&nbsp;</td>
+				<td style="border:1px solid #bbbbbb; padding:4px">&nbsp;</td>
+			</tr>
+			<tr>
+				<td style="border:1px solid #bbbbbb; padding:4px; text-align:center"><span style="font-family:Tahoma,Geneva,sans-serif">15</span></td>
+				<td style="border:1px solid #bbbbbb; padding:4px"><span style="font-family:Tahoma,Geneva,sans-serif">Member TO (RM)</span></td>
+				<td style="border:1px solid #bbbbbb; padding:4px"><span style="font-family:Tahoma,Geneva,sans-serif;">Turnover in base currency (RM)</span></td>
+				<td style="border:1px solid #bbbbbb; padding:4px">&nbsp;</td>
+				<td style="border:1px solid #bbbbbb; padding:4px">
+				<p>&nbsp;</p>
+				</td>
+			</tr>
+		</tbody>
+	</table>
+
+	<p>&nbsp;</p>
+	</li>
+	<li>
+	<p><span style="font-family:Tahoma,Geneva,sans-serif">Sorting data: sort by Date, Licensee then League, Home team name in<span style="background-color:#ffff00;"> desc order</span>.</span></p>
+	</li>
+	<li>
+	<p><span style="font-family:Tahoma,Geneva,sans-serif">Export to excel:</span></p>
+
+	<ul>
+		<li>
+		<p><span style="font-family:Tahoma,Geneva,sans-serif">File Name: Abnormal_Bet_Void_Report_yyyymmdd_to_yyyymmdd</span></p>
+		</li>
+		<li>
+		<p><span style="font-family:Tahoma,Geneva,sans-serif;">Sheet name: Abnormal Bet Void</span></p>
+		</li>
+	</ul>
+	</li>
+	<li>
+	<p><span style="font-family:Tahoma,Geneva,sans-serif">If input username, shall display the ticket details:</span></p>
+	&nbsp;
+
+	<p><img alt="" src="../files/2020/02/200228094759_es_report_byusername.png" style="width: 1861px; height: 348px;"></p>
+	</li>
+	<li>Description:
+	<table style="border-collapse:collapse; border:1px solid #bbbbbb; margin-bottom:1em; padding:4px; width:1000px">
+		<tbody>
+			<tr>
+				<td style="border:1px solid #bbbbbb; padding:4px; background-color:#336699; width:20px; text-align:center"><span style="font-family:Tahoma, Geneva, sans-serif"><span style="color:#ffffff">#</span></span></td>
+				<td style="border:1px solid #bbbbbb; padding:4px; background-color:#336699; width:120px; text-align:center"><span style="font-family:Tahoma, Geneva, sans-serif"><span style="color:#ffffff">Column</span></span></td>
+				<td style="border:1px solid #bbbbbb; padding:4px; background-color:#336699; width:150px; text-align:center"><span style="font-family:Tahoma, Geneva, sans-serif"><span style="color:#ffffff">Value</span></span></td>
+				<td style="border:1px solid #bbbbbb; padding:4px; background-color:#336699; text-align:center"><span style="font-family:Tahoma, Geneva, sans-serif"><span style="color:#ffffff">Description</span></span></td>
+				<td style="border:1px solid #bbbbbb; padding:4px; background-color:#336699; text-align:center; width:200px"><span style="font-family:Tahoma, Geneva, sans-serif"><span style="color:#ffffff">Format/Remark</span></span></td>
+			</tr>
+			<tr>
+				<td style="border:1px solid #bbbbbb; padding:4px; text-align:center"><span style="font-size:12px"><span style="font-family:Tahoma,Geneva,sans-serif">1</span></span></td>
+				<td style="border:1px solid #bbbbbb; padding:4px"><span style="font-family:Tahoma, Geneva, sans-serif">Refno</span></td>
+				<td style="border:1px solid #bbbbbb; padding:4px"><span style="font-family:Tahoma, Geneva, sans-serif">[bettrans.transid]</span></td>
+				<td style="border:1px solid #bbbbbb; padding:4px"><span style="color:null"><span style="font-family:Tahoma, Geneva, sans-serif">ID of ticket</span></span></td>
+				<td style="border:1px solid #bbbbbb; padding:4px">&nbsp;</td>
+			</tr>
+			<tr>
+				<td style="border:1px solid #bbbbbb; padding:4px; text-align:center"><span style="font-size:12px"><span style="font-family:Tahoma,Geneva,sans-serif">2</span></span></td>
+				<td style="border:1px solid #bbbbbb; padding:4px"><span style="font-family:Tahoma, Geneva, sans-serif">Sport</span></td>
+				<td style="border:1px solid #bbbbbb; padding:4px"><span style="font-family:Tahoma,Geneva,sans-serif;">[sports.sportname]</span></td>
+				<td style="border:1px solid #bbbbbb; padding:4px"><span style="font-family:Tahoma,Geneva,sans-serif">Sport name</span></td>
+				<td style="border:1px solid #bbbbbb; padding:4px">
+				<p>&nbsp;</p>
+				</td>
+			</tr>
+			<tr>
+				<td style="border:1px solid #bbbbbb; padding:4px; text-align:center"><span style="font-size:12px"><span style="font-family:Tahoma,Geneva,sans-serif">3</span></span></td>
+				<td style="border:1px solid #bbbbbb; padding:4px"><span style="font-family:Tahoma,Geneva,sans-serif">League</span></td>
+				<td style="border:1px solid #bbbbbb; padding:4px"><span style="font-family:Tahoma,Geneva,sans-serif">[league.leaguename]</span></td>
+				<td style="border:1px solid #bbbbbb; padding:4px"><span style="font-family:Tahoma,Geneva,sans-serif">Currency name</span></td>
+				<td style="border:1px solid #bbbbbb; padding:4px">&nbsp;</td>
+			</tr>
+			<tr>
+				<td style="border:1px solid #bbbbbb; padding:4px; text-align:center">4</td>
+				<td style="border:1px solid #bbbbbb; padding:4px"><span style="font-family:Tahoma,Geneva,sans-serif;">Match</span></td>
+				<td style="border:1px solid #bbbbbb; padding:4px">
+				<p><span style="font-family:Tahoma,Geneva,sans-serif">hometeam.teamname vs</span></p>
+
+				<p><span style="font-family:Tahoma,Geneva,sans-serif">awayteam.teamname </span></p>
+				</td>
+				<td style="border:1px solid #bbbbbb; padding:4px">&nbsp;</td>
+				<td style="border:1px solid #bbbbbb; padding:4px">&nbsp;</td>
+			</tr>
+			<tr>
+				<td style="border:1px solid #bbbbbb; padding:4px; text-align:center">5</td>
+				<td style="border:1px solid #bbbbbb; padding:4px"><span style="font-family:Tahoma,Geneva,sans-serif;">Reason</span></td>
+				<td style="border:1px solid #bbbbbb; padding:4px"><font face="Tahoma, Geneva, sans-serif"><span style="background-color:null">Sub Issue Type</span></font></td>
+				<td style="border:1px solid #bbbbbb; padding:4px">&nbsp;</td>
+				<td style="border:1px solid #bbbbbb; padding:4px">&nbsp;</td>
+			</tr>
+			<tr>
+				<td style="border:1px solid #bbbbbb; padding:4px; text-align:center">6</td>
+				<td style="border:1px solid #bbbbbb; padding:4px"><span style="font-family:Tahoma,Geneva,sans-serif;">Odds</span></td>
+				<td style="border:1px solid #bbbbbb; padding:4px"><span style="font-family:Tahoma, Geneva, sans-serif">[bettrans.odds]</span></td>
+				<td style="border:1px solid #bbbbbb; padding:4px"><span style="font-family:Tahoma,Geneva,sans-serif;">Odds value </span></td>
+				<td style="border:1px solid #bbbbbb; padding:4px">
+				<p><span style="font-family:Tahoma,Geneva,sans-serif">Follow bet list.</span></p>
+
+				<p><span style="font-family:Tahoma,Geneva,sans-serif">Decimal odds type shall be &#39;[bettrans.odds]&#39; + 1</span></p>
+				</td>
+			</tr>
+			<tr>
+				<td style="border:1px solid #bbbbbb; padding:4px; text-align:center">7</td>
+				<td style="border:1px solid #bbbbbb; padding:4px"><span style="font-family:Tahoma,Geneva,sans-serif;">Cur</span></td>
+				<td style="border:1px solid #bbbbbb; padding:4px"><span style="font-family:Tahoma,Geneva,sans-serif;">[bettrans.currencyname]</span></td>
+				<td style="border:1px solid #bbbbbb; padding:4px"><span style="font-family:Tahoma,Geneva,sans-serif">Currency name of ticket</span></td>
+				<td style="border:1px solid #bbbbbb; padding:4px">&nbsp;</td>
+			</tr>
+			<tr>
+				<td style="border:1px solid #bbbbbb; padding:4px; text-align:center"><span style="font-size:12px"><span style="font-family:Tahoma,Geneva,sans-serif">8</span></span></td>
+				<td style="border:1px solid #bbbbbb; padding:4px"><span style="font-family:Tahoma,Geneva,sans-serif">Stake</span></td>
+				<td style="border:1px solid #bbbbbb; padding:4px"><span style="font-family:Tahoma,Geneva,sans-serif">[</span><font face="Tahoma, Geneva, sans-serif">bettrans</font><span style="font-family:Tahoma,Geneva,sans-serif">.stake]</span></td>
+				<td style="border:1px solid #bbbbbb; padding:4px"><span style="font-family:Tahoma,Geneva,sans-serif">Stake amount of ticket</span></td>
+				<td style="border:1px solid #bbbbbb; padding:4px">&nbsp;</td>
+			</tr>
+			<tr>
+				<td style="border:1px solid #bbbbbb; padding:4px; text-align:center"><span style="font-size:12px"><span style="font-family:Tahoma,Geneva,sans-serif">9</span></span></td>
+				<td style="border:1px solid #bbbbbb; padding:4px"><span style="font-family:Tahoma,Geneva,sans-serif">HDP</span></td>
+				<td style="border:1px solid #bbbbbb; padding:4px">[<span style="font-family:Tahoma,Geneva,sans-serif">bettrans.HPD1</span>] - [<span style="font-family:Tahoma,Geneva,sans-serif">bettrans.HPD2</span>]</td>
+				<td style="border:1px solid #bbbbbb; padding:4px">&nbsp;</td>
+				<td style="border:1px solid #bbbbbb; padding:4px">&nbsp;</td>
+			</tr>
+			<tr>
+				<td colspan="1" rowspan="2" style="border:1px solid #bbbbbb; padding:4px; text-align:center">10</td>
+				<td colspan="1" rowspan="2" style="border:1px solid #bbbbbb; padding:4px"><span style="font-family:Tahoma,Geneva,sans-serif">Score</span></td>
+				<td style="border:1px solid #bbbbbb; padding:4px"><font face="Tahoma, Geneva, sans-serif">[bettrans.livehomescore]&nbsp; </font></td>
+				<td style="border:1px solid #bbbbbb; padding:4px">&nbsp;</td>
+				<td style="border:1px solid #bbbbbb; padding:4px">&nbsp;</td>
+			</tr>
+			<tr>
+				<td style="border:1px solid #bbbbbb; padding:4px"><font face="Tahoma, Geneva, sans-serif">[bettrans.liveawayscore]</font></td>
+				<td style="border:1px solid #bbbbbb; padding:4px">&nbsp;</td>
+				<td style="border:1px solid #bbbbbb; padding:4px">&nbsp;</td>
+			</tr>
+			<tr>
+				<td style="border:1px solid #bbbbbb; padding:4px; text-align:center"><span style="font-size:12px"><span style="font-family:Tahoma,Geneva,sans-serif">11</span></span></td>
+				<td style="border:1px solid #bbbbbb; padding:4px"><span style="font-family:Tahoma,Geneva,sans-serif">Trans.Time</span></td>
+				<td style="border:1px solid #bbbbbb; padding:4px"><span style="font-family:Tahoma,Geneva,sans-serif">[bettrans.transdate]</span></td>
+				<td style="border:1px solid #bbbbbb; padding:4px"><span style="font-family:Tahoma,Geneva,sans-serif">Display the trans time of ticket</span></td>
+				<td style="border:1px solid #bbbbbb; padding:4px">
+				<p><span style="font-family:Tahoma,Geneva,sans-serif">in GMT - 4</span></p>
+
+				<p><span style="font-family:Tahoma,Geneva,sans-serif">mm/dd/yyyy hh:mm AM/PM</span></p>
+				</td>
+			</tr>
+			<tr>
+				<td style="border:1px solid #bbbbbb; padding:4px; text-align:center"><span style="font-family:Tahoma,Geneva,sans-serif;">12</span></td>
+				<td style="border:1px solid #bbbbbb; padding:4px"><span style="font-family:Tahoma,Geneva,sans-serif;">IP</span></td>
+				<td style="border:1px solid #bbbbbb; padding:4px"><span style="font-family:Tahoma,Geneva,sans-serif;">[bettrans.IP]</span></td>
+				<td style="border:1px solid #bbbbbb; padding:4px"><span style="font-family:Tahoma,Geneva,sans-serif;">IP of ticket</span></td>
+				<td style="border:1px solid #bbbbbb; padding:4px">&nbsp;</td>
+			</tr>
+			<tr>
+				<td style="border:1px solid #bbbbbb; padding:4px; text-align:center"><span style="font-family:Tahoma,Geneva,sans-serif;">13</span></td>
+				<td style="border:1px solid #bbbbbb; padding:4px"><span style="font-family:Tahoma,Geneva,sans-serif;">Location</span></td>
+				<td style="border:1px solid #bbbbbb; padding:4px">&nbsp;</td>
+				<td style="border:1px solid #bbbbbb; padding:4px"><span style="font-family:Tahoma,Geneva,sans-serif;">Shall get the Location from IP</span></td>
+				<td style="border:1px solid #bbbbbb; padding:4px"><span style="font-family:Tahoma,Geneva,sans-serif;">(Country, Region, City). Display &#39;N/A&#39; if have no data</span></td>
+			</tr>
+		</tbody>
+	</table>
+	</li>
+</ul>
+
+<p style="margin-left: 40px;">&nbsp;</p>
+
+<ul>
+	<li>Choice List:<a id="choice" name="choice"></a>
+
+	<table height="93" style="border-collapse: collapse; border: 1px solid rgb(187, 187, 187); margin-bottom: 1em; padding: 4px;" width="643">
+		<tbody>
+			<tr>
+				<td style="border:1px solid #bbbbbb; padding:4px; background-color:#336699; width:220px; text-align:center"><span style="font-family:Tahoma, Geneva, sans-serif"><span style="color:#ffffff">Bet type ID ID</span></span></td>
+				<td style="border:1px solid #bbbbbb; padding:4px; background-color:#336699; width:320px; text-align:center"><span style="font-family:Tahoma, Geneva, sans-serif"><span style="color:#ffffff">Bet type name</span></span></td>
+				<td style="border:1px solid #bbbbbb; padding:4px; background-color:#336699; width:50px; text-align:center"><span style="font-family:Tahoma, Geneva, sans-serif"><span style="color:#ffffff">betteam</span></span></td>
+				<td style="border:1px solid #bbbbbb; padding:4px; background-color:#336699; text-align:center" width:150px=""><span style="font-family:Tahoma, Geneva, sans-serif"><span style="color:#ffffff">Display</span></span></td>
+				<td style="border:1px solid #bbbbbb; padding:4px; background-color:#336699; text-align:center; width:100px"><span style="font-family:Tahoma, Geneva, sans-serif"><span style="color:#ffffff">Format/Remark</span></span></td>
+			</tr>
+			<tr>
+				<td style="border:1px solid #bbbbbb; padding:4px; text-align:center"><span style="font-size:12px"><span style="font-family:Tahoma,Geneva,sans-serif">1, 7, 153, 609, 9059, 20, 9001</span></span></td>
+				<td style="border:1px solid #bbbbbb; padding:4px"><span style="font-family:Tahoma, Geneva, sans-serif">Handicap, </span>1H Handicap, <span style="font-family:Tahoma,Geneva,sans-serif;">FT. Game HDP, Quarter X Handicap, Map X Rounds Handicap,Moneyline, Map X Moneyline</span></td>
+				<td style="border:1px solid #bbbbbb; padding:4px">a</td>
+				<td style="border:1px solid #bbbbbb; padding:4px"><span style="color:null"><span style="font-family:Tahoma, Geneva, sans-serif">Away</span></span></td>
+				<td style="border:1px solid #bbbbbb; padding:4px">&nbsp;</td>
+			</tr>
+			<tr>
+				<td style="border:1px solid #bbbbbb; padding:4px; text-align:center">&nbsp;</td>
+				<td style="border:1px solid #bbbbbb; padding:4px">&nbsp;</td>
+				<td style="border:1px solid #bbbbbb; padding:4px">h</td>
+				<td style="border:1px solid #bbbbbb; padding:4px"><span style="font-family:Tahoma,Geneva,sans-serif">Home</span></td>
+				<td style="border:1px solid #bbbbbb; padding:4px">
+				<p>&nbsp;</p>
+				</td>
+			</tr>
+			<tr>
+				<td style="border:1px solid #bbbbbb; padding:4px; text-align:center"><span style="font-size:12px"><span style="font-family:Tahoma,Geneva,sans-serif">3,8</span></span></td>
+				<td style="border:1px solid #bbbbbb; padding:4px"><span style="font-family:Tahoma,Geneva,sans-serif;">Over/Under, 1H Over/Under</span></td>
+				<td style="border:1px solid #bbbbbb; padding:4px"><span style="font-family:Tahoma,Geneva,sans-serif;">h</span></td>
+				<td style="border:1px solid #bbbbbb; padding:4px"><span style="font-family:Tahoma,Geneva,sans-serif;">Over</span></td>
+				<td style="border:1px solid #bbbbbb; padding:4px">&nbsp;</td>
+			</tr>
+			<tr>
+				<td style="border:1px solid #bbbbbb; padding:4px; text-align:center">&nbsp;</td>
+				<td style="border:1px solid #bbbbbb; padding:4px">&nbsp;</td>
+				<td style="border:1px solid #bbbbbb; padding:4px"><span style="font-family:Tahoma,Geneva,sans-serif;">a</span></td>
+				<td style="border:1px solid #bbbbbb; padding:4px"><span style="font-family:Tahoma,Geneva,sans-serif;">Under</span></td>
+				<td style="border:1px solid #bbbbbb; padding:4px">&nbsp;</td>
+			</tr>
+			<tr>
+				<td style="border:1px solid #bbbbbb; padding:4px; text-align:center">
+				<p><span style="font-family:Tahoma,Geneva,sans-serif;">401,402,403,404,</span></p>
+
+				<p><span style="font-family:Tahoma,Geneva,sans-serif;">610,615,616,9003</span></p>
+				</td>
+				<td style="border:1px solid #bbbbbb; padding:4px">
+				<p><span style="font-family:Tahoma,Geneva,sans-serif;">Home Team Over/Under, Away Team Over/Under,1H Home Team Over/Under,1H Away Team Over/Under</span></p>
+
+				<p><span style="font-family:Tahoma,Geneva,sans-serif;">Quarter X Over/Under, Quarter X Home Team Over/Under, Quarter X Away Team Over/Under, Map X Total Kills Over/Under</span></p>
+				</td>
+				<td style="border:1px solid #bbbbbb; padding:4px">o</td>
+				<td style="border:1px solid #bbbbbb; padding:4px">Over</td>
+				<td style="border:1px solid #bbbbbb; padding:4px">&nbsp;</td>
+			</tr>
+			<tr>
+				<td style="border:1px solid #bbbbbb; padding:4px; text-align:center">&nbsp;</td>
+				<td style="border:1px solid #bbbbbb; padding:4px">&nbsp;</td>
+				<td style="border:1px solid #bbbbbb; padding:4px">u</td>
+				<td style="border:1px solid #bbbbbb; padding:4px">Under</td>
+				<td style="border:1px solid #bbbbbb; padding:4px">&nbsp;</td>
+			</tr>
+			<tr>
+				<td style="border:1px solid #bbbbbb; padding:4px; text-align:center">Others</td>
+				<td style="border:1px solid #bbbbbb; padding:4px">Others</td>
+				<td style="border:1px solid #bbbbbb; padding:4px">Any</td>
+				<td style="border:1px solid #bbbbbb; padding:4px">Display betteam value</td>
+				<td style="border:1px solid #bbbbbb; padding:4px">&nbsp;</td>
+			</tr>
+		</tbody>
+	</table>
+	</li>
+</ul>
+
+<p>&nbsp;</p>
+
+<p>&nbsp;</p>
+
+<p>&nbsp;</p>
+</div>
+            <div class="attachments">
+                            <p>
+    <a class="icon icon-attachment" href="../files/2020/01/200115093425_es_menu.png">es_menu.png</a>
+    <span class="author">Clara Phan, 2020-01-15</span>
+</p>
+<p>
+    <a class="icon icon-attachment" href="../files/2020/01/200117040103_es_AB_Monthly_ReportOPS.png">es_AB_Monthly_ReportOPS.png</a>
+    <span class="author">Clara Phan, 2020-01-17</span>
+</p>
+<p>
+    <a class="icon icon-attachment" href="../files/2020/01/200117040103_es_AB_YearLy_ReportOPS.png">es_AB_YearLy_ReportOPS.png</a>
+    <span class="author">Clara Phan, 2020-01-17</span>
+</p>
+<p>
+    <a class="icon icon-attachment" href="../files/2020/01/200117040115_es_AB_DailyReportCSD.png">es_AB_DailyReportCSD.png</a>
+    <span class="author">Clara Phan, 2020-01-17</span>
+</p>
+<p>
+    <a class="icon icon-attachment" href="../files/2020/01/200117064327_es_AB_Monthly_ReportOPS.png">es_AB_Monthly_ReportOPS.png</a>
+    <span class="author">Clara Phan, 2020-01-17</span>
+</p>
+<p>
+    <a class="icon icon-attachment" href="../files/2020/01/200117064513_es_menu.png">es_menu.png</a>
+    <span class="author">Clara Phan, 2020-01-17</span>
+</p>
+<p>
+    <a class="icon icon-attachment" href="../files/2020/01/200117073219_es_AB_Monthly_ReportOPS.png">es_AB_Monthly_ReportOPS.png</a>
+    <span class="author">Clara Phan, 2020-01-17</span>
+</p>
+<p>
+    <a class="icon icon-attachment" href="../files/2020/01/200121021630_es_report_byusername.png">es_report_byusername.png</a>
+    <span class="author">Clara Phan, 2020-01-21</span>
+</p>
+<p>
+    <a class="icon icon-attachment" href="../files/2020/02/200203063849_es_Report_ByLicensee.png">es_Report_ByLicensee.png</a>
+    <span class="author">Clara Phan, 2020-02-03</span>
+</p>
+<p>
+    <a class="icon icon-attachment" href="../files/2020/02/200228094759_es_report_byusername.png">es_report_byusername.png</a>
+    <span class="author">Clara Phan, 2020-02-28</span>
+</p>
+<p>
+    <a class="icon icon-attachment" href="../files/2020/05/200504094642_es_Abnormal_Bet.png">es_Abnormal_Bet.png</a>
+    <span class="author">Clara Phan, 2020-05-04</span>
+</p>
+
+                        </div>
+
+
+
+            <div id="wiki_add_attachment">
+              <p><a onclick="$(&#39;#add_attachment_form&#39;).show(); return false;" id="attach_files_link"
+                  href="https://nexdev.net/projects/nap-accounting-report/wiki/House_Win_Loss_by_Products">New file</a>
+              </p>
+              <form id="add_attachment_form" style="display:none;" enctype="multipart/form-data"
+                action="https://nexdev.net/projects/nap-accounting-report/wiki/House_Win_Loss_by_Products/add_attachment"
+                accept-charset="UTF-8" method="post"><input name="utf8" type="hidden" value="✓"><input type="hidden"
+                  name="authenticity_token"
+                  value="6VGqJ1DwTdNlPFfWjbVHp3cM8z2L3QlWaqr+CAtMGHlPI9swJCBiWra6pk19aSlTqL+fGuMHLTiFFubgsCN0ZQ==">
+                <div class="box">
+                  <p><span id="attachments_fields">
+                    </span>
+                    <span class="add_attachment">
+                      <input type="file" name="attachments[dummy][file]" class="file_selector" multiple="multiple"
+                        onchange="addInputFiles(this);" data-max-file-size="15728640"
+                        data-max-file-size-message="This file cannot be uploaded because it exceeds the maximum allowed file size (15 MB)"
+                        data-max-concurrent-uploads="2" data-upload-path="/uploads.js"
+                        data-description-placeholder="Optional description">
+                      (Maximum size: 15 MB)
+                    </span><span id="cbp_images_form">
+                      <span id="cbp_image_fields"></span>
+                      <span class="add_attachment"><a
+                          href="https://nexdev.net/projects/nap-accounting-report/wiki/House_Win_Loss_by_Products#"
+                          onclick="cbImagePaste.showPasteDialog(); return false;; return false;"
+                          class="add_attachment">Add picture from clipboard</a>
+                        (Maximum size: 15 MB)</span>
+                    </span>
+
+                  </p>
+                </div>
+                <input type="submit" name="commit" value="Add">
+                <a onclick="$(&#39;#add_attachment_form&#39;).hide(); return false;"
+                  href="https://nexdev.net/projects/nap-accounting-report/wiki/House_Win_Loss_by_Products">Cancel</a>
+              </form>
+            </div>
+
+            <p class="other-formats">Also available in: <span><a class="pdf" rel="nofollow"
+                  href="https://nexdev.net/projects/nap-accounting-report/wiki/House_Win_Loss_by_Products.pdf">PDF</a></span>
+              <span><a class="html" rel="nofollow"
+                  href="https://nexdev.net/projects/nap-accounting-report/wiki/House_Win_Loss_by_Products.html">HTML</a></span>
+              <span><a class="txt" rel="nofollow"
+                  href="https://nexdev.net/projects/nap-accounting-report/wiki/House_Win_Loss_by_Products.txt">TXT</a></span>
+            </p>
+
+
+            <div id="sidebarHandler">
+              <div id="hideSidebarButton" onclick="hideSideBar()"></div>
+            </div>
+
+            <div style="clear:both;"></div>
+          </div>
+        </div>
+      </div>
+
+      <div id="ajax-indicator" style="display:none;"><span>Loading...</span></div>
+      <div id="ajax-modal" style="display:none;"></div>
+
+      <div id="footer">
+        <div class="bgl">
+          <div class="bgr">
+            Powered by <a href="https://www.redmine.org/">Redmine</a> © 2006-2017 Jean-Philippe Lang
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div style="display: none" id="custom_queries">
+    <h3>My custom queries</h3>
+    <ul class="queries">
+      <li><a class="query" href="https://nexdev.net/issues?query_id=193">My Features</a></li>
+      <li><a class="query" href="https://nexdev.net/issues?query_id=1364">Wabi Sabi Query</a></li>
+    </ul>
+    <h3>Custom queries</h3>
+    <ul class="queries">
+      <li><a class="query" href="https://nexdev.net/issues?query_id=742">All hotfixes_LastMonth</a></li>
+      <li><a class="query" href="https://nexdev.net/issues?query_id=138">All Projects - Deployment Tickets</a></li>
+      <li><a class="query" href="https://nexdev.net/issues?query_id=777">Alpha, NAP, ExtNAP: Closed Features &amp;
+          Hotfixes last week</a></li>
+      <li><a class="query" href="https://nexdev.net/issues?query_id=774">Alpha, NAP, ExtNAP: Open Features &amp; Hotfix
+          - Other PMs</a></li>
+      <li><a class="query" href="https://nexdev.net/issues?query_id=1501">Alpha, NAP, ExtNAP: Release in the next 30
+          days</a></li>
+      <li><a class="query" href="https://nexdev.net/issues?query_id=776">Alpha, NAP, ExtNAP: Release Plan in a month</a>
+      </li>
+      <li><a class="query" href="https://nexdev.net/issues?query_id=1833">Audit: Orphaned Trackers</a></li>
+      <li><a class="query" href="https://nexdev.net/issues?query_id=1613">Ben Deploying Schedule</a></li>
+      <li><a class="query" href="https://nexdev.net/issues?query_id=1854">BU Assignment</a></li>
+      <li><a class="query" href="https://nexdev.net/issues?query_id=809">Bug, Hotfix are Wont Fix or Fixed Later</a>
+      </li>
+      <li><a class="query" href="https://nexdev.net/issues?query_id=822">Business Request - Last 30 Days</a></li>
+      <li><a class="query" href="https://nexdev.net/issues?query_id=824">Business Request: Open Features</a></li>
+      <li><a class="query" href="https://nexdev.net/issues?query_id=1614">Candy - Deploying Schedule</a></li>
+      <li><a class="query" href="https://nexdev.net/issues?query_id=1498">Candy's Reports</a></li>
+      <li><a class="query" href="https://nexdev.net/issues?query_id=817">CSD Request - Last 30 days Report</a></li>
+      <li><a class="query" href="https://nexdev.net/issues?query_id=803">CSD Request - Open Issues</a></li>
+      <li><a class="query" href="https://nexdev.net/issues?query_id=858">Design Team - Open Tasks</a></li>
+      <li><a class="query" href="https://nexdev.net/issues?query_id=44">Group By Projects</a></li>
+      <li><a class="query" href="https://nexdev.net/issues?query_id=631">Hotfix - Updated Last Week</a></li>
+      <li><a class="query" href="https://nexdev.net/issues?query_id=812">Hotfix for Alpha, NAP, ExtNAP</a></li>
+      <li><a class="query" href="https://nexdev.net/issues?query_id=732">Incidents_LastMonth</a></li>
+      <li><a class="query" href="https://nexdev.net/issues?query_id=863">Iris Team - Open Tasks</a></li>
+      <li><a class="query" href="https://nexdev.net/issues?query_id=1679">Julien - Upcoming Release</a></li>
+      <li><a class="query" href="https://nexdev.net/issues?query_id=1391">Monthly - Feature/Hotfix/Support - Data
+          Epic</a></li>
+      <li><a class="query" href="https://nexdev.net/issues?query_id=902">NSD - Open Features</a></li>
+      <li><a class="query" href="https://nexdev.net/issues?query_id=859">Olympus Team - Open Tasks</a></li>
+      <li><a class="query" href="https://nexdev.net/issues?query_id=804">OPS Request - Open Issues</a></li>
+      <li><a class="query" href="https://nexdev.net/issues?query_id=1853">Orphaned Trackers</a></li>
+      <li><a class="query" href="https://nexdev.net/issues?query_id=1738">Pioneers - Task Management by Assignee</a>
+      </li>
+      <li><a class="query" href="https://nexdev.net/issues?query_id=1739">Pioneers Task Management by Project</a></li>
+      <li><a class="query" href="https://nexdev.net/issues?query_id=1845">Pioneers – BU Assignment Review</a></li>
+      <li><a class="query" href="https://nexdev.net/issues?query_id=1021">PMO - Open Features without Release Date</a>
+      </li>
+      <li><a class="query" href="https://nexdev.net/issues?query_id=802">Request list - Group by Department (CSD, OPS,
+          Finance, etc.)</a></li>
+      <li><a class="query" href="https://nexdev.net/issues?query_id=1865">Sprint Meeting</a></li>
+      <li><a class="query" href="https://nexdev.net/issues?query_id=1360">Task Management</a></li>
+      <li><a class="query" href="https://nexdev.net/issues?query_id=1798">Weekly Report</a></li>
+    </ul>
+
+  </div>
+
+  <link rel="stylesheet" media="all" href="../assets/dropit.css">
+  <script src="../assets/dropit.js"></script>
+  <script src="../assets/jquery.cookie.js"></script>
+  <script src="../assets/top_menu.js"></script>
+  <script>
+    var relative_url_root = '';
+  </script>
+
+  <div style="display: none" id="spent_time_queries">
+
+
+    <a
+      href="https://nexdev.net/time_entries?utf8=%E2%9C%93&amp;f[]=spent_on&amp;op[spent_on]=%3Et-&amp;v[spent_on][]=14&amp;f[]=&amp;c[]=project&amp;c[]=spent_on&amp;c[]=user&amp;c[]=activity&amp;c[]=issue&amp;c[]=comments&amp;c[]=hours&amp;query[group_by]=project&amp;v[query]=last%202%20weeks%20spent%20time%20group%20by%20project">
+      Last 2 weeks spent time group by project
+    </a>
+    <a
+      href="https://nexdev.net/time_entries?utf8=%E2%9C%93&amp;f[]=spent_on&amp;op[spent_on]=w&amp;f[]=user_id&amp;op[user_id]==&amp;v[user_id][]=me&amp;f[]=&amp;c[]=project&amp;c[]=spent_on&amp;c[]=user&amp;c[]=activity&amp;c[]=issue&amp;c[]=comments&amp;c[]=hours&amp;query[group_by]=user&amp;v[query]=Candy%20Spenttime">
+      Your spent time this week
+    </a>
+    <a
+      href="https://nexdev.net/time_entries?f[]=spent_on&amp;op[spent_on]=m&amp;f[]=user_id&amp;op[user_id]==&amp;v[user_id][]=me&amp;f[]=&amp;c[]=project&amp;c[]=spent_on&amp;c[]=user&amp;c[]=activity&amp;c[]=issue&amp;c[]=comments&amp;c[]=hours&amp;query[group_by]=spent_on&amp;v[query]=Your%20spent%20time%20this%20month">
+      Your spent time this month
+    </a>
+    <a
+      href="https://nexdev.net/time_entries?f[]=spent_on&amp;op[spent_on]=lm&amp;f[]=user_id&amp;op[user_id]==&amp;v[user_id][]=me&amp;f[]=&amp;c[]=project&amp;c[]=spent_on&amp;c[]=user&amp;c[]=activity&amp;c[]=issue&amp;c[]=comments&amp;c[]=hours&amp;query[group_by]=spent_on&amp;v[query]=Your%20spent%20time%20last%20month">
+      Your spent time last month
+    </a>
+    <a
+      href="https://nexdev.net/time_entries/report?criteria[]=user&amp;f[]=spent_on&amp;op[spent_on]=lm&amp;f[]=user_id&amp;op[user_id]=*&amp;f[]=&amp;c[]=project&amp;c[]=spent_on&amp;c[]=user&amp;c[]=activity&amp;c[]=issue&amp;c[]=comments&amp;c[]=hours&amp;query[group_by]=&amp;columns=day&amp;criteria[]=&amp;v[query]=Spent%20Time%20of%20All">
+      Spent Time of All
+    </a>
+
+
+  </div>
+
+  <link rel="stylesheet" media="all" href="../assets/dropit(1).css">
+  <script src="../assets/dropit(1).js"></script>
+  <script src="../assets/save_spent_time_queries.js"></script>
+  <script>
+    //<![CDATA[
+    setSelect2Filter('issue_tags', { "url": "https://nexdev.net/auto_completes/redmine_tags" });
+    //]]>
+  </script>
+
+
+
+  <!-- input field span inspired by redmine/app/views/attachments/_form.html.erb -->
+
+
+  <!-- clipboard paste dialog -->
+  <div id="cbp_paste_dlg" title="Add picture from clipboard" style="display:none">
+    <script type="text/javascript">
+      // translated labels go here (inside namespace)
+      (function (cbImagePaste, $, undefined) {
+        cbImagePaste.cbp_txt_crop_box = "crop box:  x={1}  y={2}  width={3}  height={4}";
+        cbImagePaste.cbp_txt_print = "Use PrintScreen key and then Ctrl+V.";
+        cbImagePaste.cbp_txt_select = "Use mouse to select specific part of the image.";
+        cbImagePaste.cbp_txt_deselect = "Click outside selection to deselect.";
+        cbImagePaste.cbp_txt_empty_cb = "The clipboard is empty. Try PrintScreen key again.";
+        cbImagePaste.cbp_txt_no_image_cb = "No image found in the clipboard. Try PrintScreen key again.";
+        cbImagePaste.cbp_txt_no_image_pst = "No image has been pasted yet. Insert some first.";
+        cbImagePaste.cbp_txt_too_many_files = "Cannot add another attachment. Number of file attachments allowed for one update is limited to 10.";
+        cbImagePaste.cbp_txt_wrong_browser = "Your current browser cannot paste pictures. Please use Mozilla Firefox ver. >= 5, Google Chrome ver. >= 13 or Internet Explorer ver. >= 11.";
+        cbImagePaste.cbp_txt_btn_ok = "Ok";
+        cbImagePaste.cbp_txt_btn_cancel = "Cancel";
+        cbImagePaste.cbp_txt_too_big_image = "This file cannot be uploaded because it exceeds the maximum allowed file size (15 MB)";
+        cbImagePaste.cbp_max_attach_size = 15728640;
+        cbImagePaste.cbp_max_attachments = 10;
+        cbImagePaste.cbp_min_chrome_ver = 535;
+        cbImagePaste.cbp_min_firefox_ver = 5;
+        cbImagePaste.cbp_min_ie_ver = 11;
+        cbImagePaste.cbp_act_update_id = 244;
+      }(window.cbImagePaste = window.cbImagePaste || {}, j$cbp));
+    </script>
+
+    <div id="cbp_header_box">
+      <!-- canvas id="cbp_thumbnail" width="60" height="60"></canvas -->
+      <div id="cbp_instructions">&nbsp;</div>
+    </div>
+    <div id="cbp_panel_box">
+      <!-- place for pasted image editor -->
+    </div>
+  </div>
+
+  <!-- dialog to copy image link for wiki -->
+  <div id="cbp_link_dlg" title="Copy image and thumbnail link" style="display:none">
+    <input type="text" id="cbp_image_link" readonly="">
+    <p></p>
+    <input type="text" id="cbp_thumbnail_link" readonly="">
+  </div>
+
+  <script type="text/javascript">
+    if (field_formats === undefined) {
+      var field_formats = ['people']
+      var contact_filter_urls = { 'people': "/people/new/autocomplete_for_manager" };
+    } else {
+      field_formats.push('people');
+      contact_filter_urls['people'] = "/people/new/autocomplete_for_manager";
+    }
+  </script>
+
+
+
+
+</body>
+
+</html>

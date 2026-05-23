@@ -1,0 +1,1654 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <title>Punter_Analysis_-_Export_excel_file</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+  <meta name="description" content="Redmine">
+  <meta name="keywords" content="issue,bug,tracker">
+  <meta name="csrf-param" content="authenticity_token">
+  <meta name="csrf-token"
+    content="6VGqJ1DwTdNlPFfWjbVHp3cM8z2L3QlWaqr+CAtMGHlPI9swJCBiWra6pk19aSlTqL+fGuMHLTiFFubgsCN0ZQ==">
+  <link rel="shortcut icon" href="https://nexdev.net/favicon.ico">
+  <link rel="stylesheet" media="all" href="../assets/jquery-ui-1.11.0.css">
+  <link rel="stylesheet" media="all" href="../assets/application.css">
+  <link rel="stylesheet" media="all" href="../assets/responsive.css">
+
+  <script src="../assets/jquery-1.11.1-ui-1.11.0-ujs-3.1.4.js"></script>
+  <script src="../assets/application.js"></script>
+  <script src="../assets/responsive.js"></script>
+  <script>
+    //<![CDATA[
+    $(window).load(function () { warnLeavingUnsaved('The current page contains unsaved text that will be lost if you leave this page.'); });
+    //]]>
+  </script>
+  <script src="../assets/theme.js"></script>
+
+  <link rel="stylesheet" media="screen" href="../assets/hint.css">
+  <link rel="stylesheet" media="screen" href="../assets/a_common_styles.css">
+  <link rel="stylesheet" media="screen" href="../assets/rmp_settings.css">
+  <script src="../assets/utils.js"></script>
+
+
+
+
+
+
+  <script src="../assets/select2.js"></script>
+  <link rel="stylesheet" media="screen" href="../assets/select2.css">
+  <script src="../assets/a_common_libs.js"></script>
+  <script src="../assets/select2_extentions.js"></script>
+
+
+
+
+
+
+  <script type="text/javascript">
+    RMPlus.Utils = (function (my) {
+      var my = my || {};
+
+      my.combobox_placeholder = 'Please, enter or select data';
+      my.combobox_404 = '404 error, URL not found';
+      my.combobox_error = 'Server error, please try again later';
+      my.relative_url_root = '';
+      my.redmine_version = '3.3.3.stable';
+      my.mobile = false
+
+      my.locale = {
+        clearButton: 'Clear',
+        closeButton: 'Close',
+        monthNames: ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"],
+        quarterNames: ["I qr.", "II qr.", "III qr.", "IV qr."]
+      };
+
+      return my;
+    })(RMPlus.Utils || {});
+  </script>
+
+
+
+
+  <script src="../assets/layout_enhance.js"></script>
+  <link rel="stylesheet" media="screen" href="../assets/layout_enhance.css">
+  <link rel="stylesheet" media="screen" href="../assets/redmine_agile.css">
+  <link rel="stylesheet" media="screen" href="../assets/redmine_dmsf.css">
+  <link rel="stylesheet" media="screen" href="../assets/select2.min.css">
+  <script src="../assets/select2.min.js"></script>
+  <script src="../assets/redmine_dmsf.js"></script>
+  <script src="../assets/attachments_dmsf.js"></script>
+  <link rel="stylesheet" media="screen" href="../assets/vs.css">
+  <link rel="stylesheet" media="screen" href="../assets/fixes.css">
+  <script src="../assets/highlight.pack.min.js"></script>
+  <script src="../assets/loader.js"></script>
+  <script src="../assets/issue-history-tabs.js"></script>
+  <link rel="stylesheet" media="screen" href="../assets/issue_templates.css">
+  <link rel="stylesheet" media="screen" href="../assets/questions.css">
+  <link rel="stylesheet" media="screen" href="../assets/spent_time_query.css">
+  <script src="../assets/slides.js"></script>
+  <link rel="stylesheet" media="screen" href="../assets/style.css">
+  <link rel="stylesheet" media="all" href="../assets/sidebar_hide.css">
+  <script src="../assets/sidebar_hide.js"></script>
+  <link rel="stylesheet" media="all" href="../assets/jquery.Jcrop-0.9.12.min.css">
+  <link rel="stylesheet" media="all" href="../assets/clipboard_image_paste.css">
+  <script src="../assets/jcrop-0.9.12-p1.min.js"></script>
+  <script src="../assets/clipboard_image_paste.js"></script>
+  <script type="text/javascript">
+    var j$cbp = $;
+  </script>
+  <script src="../assets/checklists.js"></script>
+  <link rel="stylesheet" media="screen" href="../assets/checklists.css">
+  <link rel="stylesheet" media="screen" href="../assets/redmine_people.css">
+  <script src="../assets/people_select2.js"></script>
+  <!-- page specific tags -->
+  <script src="../assets/attachments.js"></script>
+  <link rel="stylesheet" media="screen" href="../assets/redmine_tags.css">
+  <script src="../assets/redmine_tags.js"></script>
+  <script src="../assets/select2(1).js"></script>
+  <link rel="stylesheet" media="screen" href="../assets/select2(1).css">
+  <script src="../assets/select2_helpers.js"></script>
+</head>
+
+<body class="theme-A1 project-nap-accounting-report controller-wiki action-show">
+
+  <div id="wrapper">
+
+    <div class="flyout-menu js-flyout-menu">
+
+
+      <div class="flyout-menu__search">
+        <form action="https://nexdev.net/projects/nap-accounting-report/search" accept-charset="UTF-8" method="get">
+          <input name="utf8" type="hidden" value="✓">
+          <input type="hidden" name="wiki_pages" value="1">
+          <label class="search-magnifier search-magnifier--flyout" for="flyout-search">⚲</label>
+          <input type="text" name="q" id="flyout-search" class="small js-search-input" placeholder="Search">
+        </form>
+      </div>
+
+      <div class="flyout-menu__avatar ">
+        <a href="https://nexdev.net/users/17"><img default="default" rating="PG" alt="" title="" class="gravatar"
+            ssl="false" width="80" height="80" src="../assets/ronny.nguyen.jpg"></a>
+        <a href="https://nexdev.net/people/17">ronny.nguyen</a>
+      </div>
+
+      <h3>Project</h3>
+      <span class="js-project-menu"></span>
+
+      <h3>General</h3>
+      <span class="js-general-menu"></span>
+
+      <span class="js-sidebar flyout-menu__sidebar"></span>
+
+      <h3>Profile</h3>
+      <span class="js-profile-menu"></span>
+
+    </div>
+
+    <div id="wrapper2">
+      <div id="wrapper3">
+        <div id="top-menu" style="visibility: visible;">
+          <div id="account">
+            <ul class="dropit">
+              <li><a class="my-account" href="https://nexdev.net/my/account">My account</a></li>
+              <li><a class="logout" rel="nofollow" data-method="post" href="https://nexdev.net/logout">Sign out</a></li>
+            </ul>
+          </div>
+          <div id="loggedas"><img id="toggle_img" src="../assets/navigation-up.png"
+              style="     position: absolute;     z-index: 99999;     right: 310px;     top: -3px;     width: 30px;     cursor: pointer 	">Logged
+            in as <a href="https://nexdev.net/people/17">ronny.nguyen</a></div>
+          <ul class="dropit">
+            <li><a class="home" href="https://nexdev.net/welcome">Home</a></li>
+            <li><a class="my-page" href="https://nexdev.net/my/page">My page</a></li>
+            <li><a class="projects" href="https://nexdev.net/projects">Projects</a></li>
+            <li class="dropit-trigger"><a class="custom-queries-menu"
+                href="https://nexdev.net/projects/nap-accounting-report/wiki/House_Win_Loss_by_Products#">Custom queries
+                ▽</a>
+              <ul class="queries dropit-submenu dropit" style="display: none;">
+                <li><a class="query" href="https://nexdev.net/issues?query_id=742">All hotfixes_LastMonth</a></li>
+                <li><a class="query" href="https://nexdev.net/issues?query_id=138">All Projects - Deployment Tickets</a>
+                </li>
+                <li><a class="query" href="https://nexdev.net/issues?query_id=777">Alpha, NAP, ExtNAP: Closed Features
+                    &amp; Hotfixes last week</a></li>
+                <li><a class="query" href="https://nexdev.net/issues?query_id=774">Alpha, NAP, ExtNAP: Open Features
+                    &amp; Hotfix - Other PMs</a></li>
+                <li><a class="query" href="https://nexdev.net/issues?query_id=1501">Alpha, NAP, ExtNAP: Release in the
+                    next 30 days</a></li>
+                <li><a class="query" href="https://nexdev.net/issues?query_id=776">Alpha, NAP, ExtNAP: Release Plan in a
+                    month</a></li>
+                <li><a class="query" href="https://nexdev.net/issues?query_id=1833">Audit: Orphaned Trackers</a></li>
+                <li><a class="query" href="https://nexdev.net/issues?query_id=1613">Ben Deploying Schedule</a></li>
+                <li><a class="query" href="https://nexdev.net/issues?query_id=1854">BU Assignment</a></li>
+                <li><a class="query" href="https://nexdev.net/issues?query_id=809">Bug, Hotfix are Wont Fix or Fixed
+                    Later</a></li>
+                <li><a class="query" href="https://nexdev.net/issues?query_id=822">Business Request - Last 30 Days</a>
+                </li>
+                <li><a class="query" href="https://nexdev.net/issues?query_id=824">Business Request: Open Features</a>
+                </li>
+                <li><a class="query" href="https://nexdev.net/issues?query_id=1614">Candy - Deploying Schedule</a></li>
+                <li><a class="query" href="https://nexdev.net/issues?query_id=1498">Candy's Reports</a></li>
+                <li><a class="query" href="https://nexdev.net/issues?query_id=817">CSD Request - Last 30 days Report</a>
+                </li>
+                <li><a class="query" href="https://nexdev.net/issues?query_id=803">CSD Request - Open Issues</a></li>
+                <li><a class="query" href="https://nexdev.net/issues?query_id=858">Design Team - Open Tasks</a></li>
+                <li><a class="query" href="https://nexdev.net/issues?query_id=44">Group By Projects</a></li>
+                <li><a class="query" href="https://nexdev.net/issues?query_id=631">Hotfix - Updated Last Week</a></li>
+                <li><a class="query" href="https://nexdev.net/issues?query_id=812">Hotfix for Alpha, NAP, ExtNAP</a>
+                </li>
+                <li><a class="query" href="https://nexdev.net/issues?query_id=732">Incidents_LastMonth</a></li>
+                <li><a class="query" href="https://nexdev.net/issues?query_id=863">Iris Team - Open Tasks</a></li>
+                <li><a class="query" href="https://nexdev.net/issues?query_id=1679">Julien - Upcoming Release</a></li>
+                <li><a class="query" href="https://nexdev.net/issues?query_id=1391">Monthly - Feature/Hotfix/Support -
+                    Data Epic</a></li>
+                <li><a class="query" href="https://nexdev.net/issues?query_id=902">NSD - Open Features</a></li>
+                <li><a class="query" href="https://nexdev.net/issues?query_id=859">Olympus Team - Open Tasks</a></li>
+                <li><a class="query" href="https://nexdev.net/issues?query_id=804">OPS Request - Open Issues</a></li>
+                <li><a class="query" href="https://nexdev.net/issues?query_id=1853">Orphaned Trackers</a></li>
+                <li><a class="query" href="https://nexdev.net/issues?query_id=1738">Pioneers - Task Management by
+                    Assignee</a></li>
+                <li><a class="query" href="https://nexdev.net/issues?query_id=1739">Pioneers Task Management by
+                    Project</a></li>
+                <li><a class="query" href="https://nexdev.net/issues?query_id=1845">Pioneers – BU Assignment Review</a>
+                </li>
+                <li><a class="query" href="https://nexdev.net/issues?query_id=1021">PMO - Open Features without Release
+                    Date</a></li>
+                <li><a class="query" href="https://nexdev.net/issues?query_id=802">Request list - Group by Department
+                    (CSD, OPS, Finance, etc.)</a></li>
+                <li><a class="query" href="https://nexdev.net/issues?query_id=1865">Sprint Meeting</a></li>
+                <li><a class="query" href="https://nexdev.net/issues?query_id=1360">Task Management</a></li>
+                <li><a class="query" href="https://nexdev.net/issues?query_id=1798">Weekly Report</a></li>
+              </ul>
+            </li>
+            <li class="dropit-trigger"><a class="my-queries-menu"
+                href="https://nexdev.net/projects/nap-accounting-report/wiki/House_Win_Loss_by_Products#">My queries
+                ▽</a>
+              <ul class="queries dropit-submenu dropit" style="display: none;">
+                <li><a class="query" href="https://nexdev.net/issues?query_id=193">My Features</a></li>
+                <li><a class="query" href="https://nexdev.net/issues?query_id=1364">Wabi Sabi Query</a></li>
+              </ul>
+            </li>
+            <li><a class="people" href="https://nexdev.net/people">People</a></li>
+            <li class="dropit-trigger"><a class="spent-time-query"
+                href="https://nexdev.net/projects/House_Win_Loss_by_Products/spent_time_query">Spent time queries ▽</a>
+              <ul class="dropit-submenu dropit" style="display: none;">
+                <li><a
+                    href="https://nexdev.net/time_entries?utf8=%E2%9C%93&amp;f[]=spent_on&amp;op[spent_on]=%3Et-&amp;v[spent_on][]=14&amp;f[]=&amp;c[]=project&amp;c[]=spent_on&amp;c[]=user&amp;c[]=activity&amp;c[]=issue&amp;c[]=comments&amp;c[]=hours&amp;query[group_by]=project&amp;v[query]=last%202%20weeks%20spent%20time%20group%20by%20project">
+                    Last 2 weeks spent time group by project
+                  </a></li>
+                <li><a
+                    href="https://nexdev.net/time_entries?utf8=%E2%9C%93&amp;f[]=spent_on&amp;op[spent_on]=w&amp;f[]=user_id&amp;op[user_id]==&amp;v[user_id][]=me&amp;f[]=&amp;c[]=project&amp;c[]=spent_on&amp;c[]=user&amp;c[]=activity&amp;c[]=issue&amp;c[]=comments&amp;c[]=hours&amp;query[group_by]=user&amp;v[query]=Candy%20Spenttime">
+                    Your spent time this week
+                  </a></li>
+                <li><a
+                    href="https://nexdev.net/time_entries?f[]=spent_on&amp;op[spent_on]=m&amp;f[]=user_id&amp;op[user_id]==&amp;v[user_id][]=me&amp;f[]=&amp;c[]=project&amp;c[]=spent_on&amp;c[]=user&amp;c[]=activity&amp;c[]=issue&amp;c[]=comments&amp;c[]=hours&amp;query[group_by]=spent_on&amp;v[query]=Your%20spent%20time%20this%20month">
+                    Your spent time this month
+                  </a></li>
+                <li><a
+                    href="https://nexdev.net/time_entries?f[]=spent_on&amp;op[spent_on]=lm&amp;f[]=user_id&amp;op[user_id]==&amp;v[user_id][]=me&amp;f[]=&amp;c[]=project&amp;c[]=spent_on&amp;c[]=user&amp;c[]=activity&amp;c[]=issue&amp;c[]=comments&amp;c[]=hours&amp;query[group_by]=spent_on&amp;v[query]=Your%20spent%20time%20last%20month">
+                    Your spent time last month
+                  </a></li>
+                <li><a
+                    href="https://nexdev.net/time_entries/report?criteria[]=user&amp;f[]=spent_on&amp;op[spent_on]=lm&amp;f[]=user_id&amp;op[user_id]=*&amp;f[]=&amp;c[]=project&amp;c[]=spent_on&amp;c[]=user&amp;c[]=activity&amp;c[]=issue&amp;c[]=comments&amp;c[]=hours&amp;query[group_by]=&amp;columns=day&amp;criteria[]=&amp;v[query]=Spent%20Time%20of%20All">
+                    Spent Time of All
+                  </a></li>
+              </ul>
+            </li>
+            <li><a class="WorkLoad" href="https://nexdev.net/work_load/show">Workload</a></li>
+            <li><a class="questions" href="https://nexdev.net/questions">Help &amp; Support</a></li>
+          </ul>
+        </div>
+
+        <div id="header">
+
+          <a href="https://nexdev.net/projects/nap-accounting-report/wiki/House_Win_Loss_by_Products#"
+            class="mobile-toggle-button js-flyout-menu-toggle-button"></a>
+
+          <div id="main-menu" class="tabs">
+            <ul>
+              <li><a class="overview" href="https://nexdev.net/projects/nap-accounting-report">Overview</a></li>
+              <li><a class="activity" href="https://nexdev.net/projects/nap-accounting-report/activity">Activity</a>
+              </li>
+              <li><a class="s2b-lists"
+                  href="https://nexdev.net/lists/index?project_id=nap-accounting-report">Taskboard</a></li>
+              <li><a class="roadmap" href="https://nexdev.net/projects/nap-accounting-report/roadmap">Roadmap</a></li>
+              <li><a class="issues" href="https://nexdev.net/projects/nap-accounting-report/issues">Issues</a></li>
+              <li><a accesskey="7" class="new-issue"
+                  href="https://nexdev.net/projects/nap-accounting-report/issues/new">New issue</a></li>
+              <li><a class="gantt" href="https://nexdev.net/projects/nap-accounting-report/issues/gantt">Gantt</a></li>
+              <li><a class="agile" href="https://nexdev.net/projects/nap-accounting-report/agile/board">Agile</a></li>
+              <li><a class="agile-backlog"
+                  href="https://nexdev.net/projects/nap-accounting-report/agile_versions">Backlog</a></li>
+              <li><a class="calendar"
+                  href="https://nexdev.net/projects/nap-accounting-report/issues/calendar">Calendar</a></li>
+              <li><a class="news" href="https://nexdev.net/projects/nap-accounting-report/news">News</a></li>
+              <li><a class="dmsf" href="https://nexdev.net/projects/nap-accounting-report/dmsf">DMSF</a></li>
+              <li><a class="documents" href="https://nexdev.net/projects/nap-accounting-report/documents">Documents</a>
+              </li>
+              <li><a class="wiki selected" href="https://nexdev.net/projects/nap-accounting-report/wiki">Wiki</a></li>
+              <li><a class="settings" href="https://nexdev.net/projects/nap-accounting-report/settings">Settings</a>
+              </li>
+            </ul>
+            <div class="tabs-buttons" style="display:none;">
+              <button class="tab-left" onclick="moveTabLeft(this); return false;"></button>
+              <button class="tab-right" onclick="moveTabRight(this); return false;"></button>
+            </div>
+          </div>
+        </div>
+
+        <div id="main" class="" style="visibility: visible;">
+          <div id="sidebar">
+
+            <h3>Wiki</h3>
+            <ul>
+              <li><a href="https://nexdev.net/projects/nap-accounting-report/wiki">Start page</a></li>
+              <li><a href="https://nexdev.net/projects/nap-accounting-report/wiki/index">Index by title</a></li>
+              <li><a href="https://nexdev.net/projects/nap-accounting-report/wiki/date_index">Index by date</a></li>
+            </ul>
+
+
+
+          </div>
+
+          <div id="content">
+
+            <div class="contextual">
+              <a class="icon icon-add" data-remote="true"
+                href="https://nexdev.net/projects/nap-accounting-report/wiki/new">New wiki page</a>
+              <a class="icon icon-edit" accesskey="e"
+                href="https://nexdev.net/projects/nap-accounting-report/wiki/House_Win_Loss_by_Products/edit">Edit</a>
+              <a class="wiki_page-1840-watcher icon icon-fav-off" data-remote="true" rel="nofollow" data-method="post"
+                href="https://nexdev.net/watchers/watch?object_id=1840&amp;object_type=wiki_page">Watch</a>
+              <a class="icon icon-lock" rel="nofollow" data-method="post"
+                href="https://nexdev.net/projects/nap-accounting-report/wiki/House_Win_Loss_by_Products/protect?protected=1">Lock</a>
+
+              <a class="icon icon-move"
+                href="https://nexdev.net/projects/nap-accounting-report/wiki/House_Win_Loss_by_Products/rename">Rename</a>
+
+              <a class="icon icon-history"
+                href="https://nexdev.net/projects/nap-accounting-report/wiki/House_Win_Loss_by_Products/history">History</a>
+            </div>
+
+
+
+            <div class="wiki wiki-page"><h1 style="text-align:center">NAP Accounting Report</h1>
+
+<h1 style="text-align:center">Fraud &amp; Risk&nbsp;&raquo; Punter Analysis&nbsp;&raquo; Export Excel file</h1>
+
+<hr>
+<p><span style="font-family:tahoma,geneva,sans-serif"><strong><span style="color:rgb(178, 34, 34)">Revision History</span></strong></span></p>
+
+<table border="1" cellpadding="1" cellspacing="1" style="background-color:rgb(255, 255, 255); border-collapse:collapse; border:1px solid rgb(187, 187, 187); font-family:lucida grande,verdana,arial,helvetica,sans-serif; height:54px; margin-bottom:1em; padding:4px; width:1000px">
+	<tbody>
+		<tr>
+			<td style="background-color:rgb(0, 149, 204); text-align:center; width:80px"><span style="font-family:tahoma,geneva,sans-serif"><span style="color:rgb(255, 255, 255)">Date</span></span></td>
+			<td style="background-color:rgb(0, 149, 204); height:10px; text-align:center"><span style="font-family:tahoma,geneva,sans-serif"><span style="color:rgb(255, 255, 255)">Description</span></span></td>
+			<td style="background-color:rgb(0, 149, 204); text-align:center; width:100px"><span style="font-family:tahoma,geneva,sans-serif"><span style="color:rgb(255, 255, 255)">Author</span></span></td>
+			<td style="background-color:rgb(0, 149, 204); text-align:center; width:100px"><span style="font-family:tahoma,geneva,sans-serif"><span style="color:rgb(255, 255, 255)">Feature</span></span></td>
+			<td style="background-color:rgb(0, 149, 204); text-align:center; width:100px"><span style="font-family:tahoma,geneva,sans-serif"><span style="color:#FFFFFF">Reviewed by</span></span></td>
+			<td style="background-color:rgb(0, 149, 204); text-align:center; width:100px"><span style="font-family:tahoma,geneva,sans-serif"><span style="color:#FFFFFF">Approved by</span></span></td>
+		</tr>
+		<tr>
+			<td style="height:10px; text-align:center"><span style="font-family:tahoma,geneva,sans-serif">23-Dec-2016</span></td>
+			<td style="height:5px"><span style="font-family:tahoma,geneva,sans-serif">- Create the specification</span></td>
+			<td style="text-align:center"><span style="font-family:tahoma,geneva,sans-serif">Sarah Nguyen</span></td>
+			<td style="text-align:center"><span style="font-family:tahoma,geneva,sans-serif"><a class="issue tracker-6 status-2 priority-2 priority-default parent" href="https://nexdev.net/issues/67055" title="Renovate the Top Punter Analysis Report (In Progress)">#67055</a></span></td>
+			<td style="text-align:center"><span style="font-family:tahoma,geneva,sans-serif">Ronny Nguyen</span></td>
+			<td style="text-align:center"><span style="font-family:tahoma,geneva,sans-serif"><span style="background-color:rgb(255, 255, 255)">Ronny Nguyen</span></span></td>
+		</tr>
+		<tr>
+			<td style="height:10px; text-align:center"><span style="font-size:12px;"><span style="font-family:Tahoma,Geneva,sans-serif;">06-Dec-2019</span></span></td>
+			<td style="height:5px"><span style="font-size:12px;"><span style="font-family:Tahoma,Geneva,sans-serif;">- <a href="#Defintions on the excel file for E-sports of User mode">Add the definitions on the excel file for E-sports</a></span></span></td>
+			<td style="text-align:center"><span style="font-size:12px;"><span style="font-family:Tahoma,Geneva,sans-serif;">Rossa Nguyen</span></span></td>
+			<td style="text-align:center">&nbsp;</td>
+			<td style="text-align:center"><span style="font-size:12px;"><span style="font-family:Tahoma,Geneva,sans-serif;">Rafael Nguyen</span></span></td>
+			<td style="text-align:center"><span style="font-size:12px;"><span style="font-family:Tahoma,Geneva,sans-serif;">Rafael Nguyen</span></span></td>
+		</tr>
+	</tbody>
+</table>
+
+<p><span style="font-family:tahoma,geneva,sans-serif"><strong><span style="color:rgb(178, 34, 34)">Content</span></strong></span></p>
+
+<p><span style="font-family:tahoma,geneva,sans-serif"><a href="https://nexdev.net/projects/nap-accounting-report/wiki/Add_new_report_2h_-_Soccer_LiveNon-Live#I" style="color: rgb(0, 87, 130);">I. Introduction</a></span></p>
+
+<p><span style="font-family:tahoma,geneva,sans-serif"><span style="color:rgb(0, 87, 130)"><a href="https://nexdev.net/projects/nap-accounting-report/wiki/Match_Win_Loss_%282a%29#II" style="color: rgb(0, 87, 130);">II. Specific Requirement</a></span></span></p>
+
+<hr>
+<p><span style="font-family:tahoma,geneva,sans-serif"><strong><span style="color:rgb(178, 34, 34)"><a id="I" name="I"></a>I. Introduction</span></strong></span></p>
+
+<p><span style="font-family:tahoma,geneva,sans-serif">This specification describes the function Export Excel file of report Punter Analysis.</span></p>
+
+<p><span style="font-family:tahoma,geneva,sans-serif"><strong><span style="color:rgb(178, 34, 34)"><a id="II" name="II"></a>II. Specific Requirement</span></strong></span></p>
+
+<ul>
+	<li><span style="color:#a52a2a;"><span style="font-size:14px;"><span style="font-family:Tahoma,Geneva,sans-serif;">Definitions on&nbsp;the excel file for&nbsp;all sports of User and League mode (From Bettype level of&nbsp;User mode, the definitions shall not be applied&nbsp;for&nbsp;<span style="background-color:#ffffff;">E-sports, <a href="https://nexdev.net/projects/nap-accounting-report/wiki/Punter_Analysis_-_Export_excel_file/#Defintions%20on%20the%20excel%20file%20for%20E-sports%20of%20User%20mode">Click here</a>&nbsp;for E-sports information):</span></span></span></span>
+
+	<ul>
+		<li><span style="font-family:tahoma,geneva,sans-serif"><span style="color:#ff3300"><strong>1. Main level</strong></span></span><br>
+		&nbsp;
+		<ul>
+			<li><span style="font-family:tahoma,geneva,sans-serif">Main page</span><br>
+			<img alt="" src="https://nexdev.net/attachments/download/33345/Main.png" style="height:481px; width:1100px">
+			<ul>
+				<li><span style="font-family:tahoma,geneva,sans-serif"><strong>Export Excel file - Search by User</strong></span><br>
+				&nbsp;
+				<ul>
+					<li><span style="font-family:tahoma,geneva,sans-serif">File name: Top_Punter_Summary_Search_by_User_From_Mmm_dd_yyyy_To_Mmm_dd_yyyy.xls</span><br>
+					&nbsp;</li>
+					<li><span style="font-family:tahoma,geneva,sans-serif">Sheet name: Punter Analysis</span><br>
+					&nbsp;</li>
+					<li><span style="font-family:tahoma,geneva,sans-serif">Report header:</span><br>
+					&nbsp;
+					<ul>
+						<li><span style="font-family:tahoma,geneva,sans-serif">Punter Analysis from Mmm dd, yyyy to Mmm dd, yyyy (selected Period type)</span><br>
+						&nbsp;</li>
+						<li><span style="font-family:tahoma,geneva,sans-serif">Depth: [selected Depth] - Account name: [selected username]. If Depth = Member and Account name = Empty, show Account name = All.</span><br>
+						&nbsp;</li>
+						<li><span style="font-family:tahoma,geneva,sans-serif">Top row: [value] - Order by: [value1] [value2]</span><br>
+						&nbsp;</li>
+						<li><span style="font-family:tahoma,geneva,sans-serif">Sport Type: list of selected sports</span><br>
+						&nbsp;</li>
+					</ul>
+					</li>
+					<li><span style="font-family:tahoma,geneva,sans-serif">Data content: all data content on UI.</span><br>
+					<br>
+					<img alt="" src="../files/2017/02/170223160046_8e2b0314b3216a04c71245f48a5faf1a.JPG" style="height:540px; width:1200px"><br>
+					&nbsp;</li>
+				</ul>
+				</li>
+				<li><span style="font-family:tahoma,geneva,sans-serif"><strong>Export Excel file - Search by League</strong></span><br>
+				&nbsp;
+				<ul>
+					<li><span style="font-family:tahoma,geneva,sans-serif">File name: Top_Punter_Summary_Search_by_League_From_Mmm_dd_yyyy_To_Mmm_dd_yyyy.xls</span><br>
+					&nbsp;</li>
+					<li><span style="font-family:tahoma,geneva,sans-serif">Sheet name: Punter Analysis</span><br>
+					&nbsp;</li>
+					<li><span style="font-family:tahoma,geneva,sans-serif">Report header:</span><br>
+					&nbsp;
+					<ul>
+						<li><span style="font-family:tahoma,geneva,sans-serif">Punter Analysis from Mmm dd, yyyy to Mmm dd, yyyy (selected Period type)</span><br>
+						&nbsp;</li>
+						<li><span style="font-family:tahoma,geneva,sans-serif">Username: All</span><br>
+						&nbsp;</li>
+						<li><span style="font-family:tahoma,geneva,sans-serif">Top row: [value] - Order by: [value1] [value2]</span><br>
+						&nbsp;</li>
+						<li><span style="font-family:tahoma,geneva,sans-serif">Sport Type: selected sport type</span><br>
+						&nbsp;</li>
+						<li><span style="font-family:tahoma,geneva,sans-serif">League: selected League</span><br>
+						&nbsp;</li>
+					</ul>
+					</li>
+					<li><span style="font-family:tahoma,geneva,sans-serif">Data content: all data content on UI.</span><br>
+					<br>
+					<img alt="" src="../files/2017/01/170105150425_9a826b27b0bd570c9d82da81d30497cc.JPG" style="height:501px; width:1200px"><br>
+					&nbsp;</li>
+				</ul>
+				</li>
+			</ul>
+			</li>
+			<li><span style="font-family:tahoma,geneva,sans-serif"><strong>Bet Count page</strong><br>
+			<br>
+			<img alt="" src="https://nexdev.net/attachments/download/32463/Main%20-%20Bet%20Count.JPG" style="height:115px; width:619px"></span><br>
+			&nbsp;
+			<ul>
+				<li><span style="font-family:tahoma,geneva,sans-serif"><strong>Export Excel file - Search by User</strong></span><br>
+				&nbsp;
+				<ul>
+					<li><span style="font-family:tahoma,geneva,sans-serif">File name: Top_Punter_Summary_Bet_Count_Search_by_User_From_Mmm_dd_yyyy_To_Mmm_dd_yyyy.xls</span><br>
+					&nbsp;</li>
+					<li><span style="font-family:tahoma,geneva,sans-serif">Sheet name: Punter Analysis</span><br>
+					&nbsp;</li>
+					<li><span style="font-family:tahoma,geneva,sans-serif">Report header:</span><br>
+					&nbsp;
+					<ul>
+						<li><span style="font-family:tahoma,geneva,sans-serif">Punter Analysis - [selected Username] by bet count from Mmm dd, yyyy to Mmm dd, yyyy (selected Period type)</span><br>
+						&nbsp;</li>
+						<li><span style="font-family:tahoma,geneva,sans-serif">Sport Type: list of selected sports</span><br>
+						&nbsp;</li>
+					</ul>
+					</li>
+					<li><span style="font-family:tahoma,geneva,sans-serif">Data content: all data content on UI.</span><br>
+					<br>
+					<img alt="" src="../files/2016/12/161223152322_d8789149eff4d9889b248e179fbad143.JPG" style="height:410px; width:1200px"><br>
+					&nbsp;</li>
+				</ul>
+				</li>
+				<li><span style="font-family:tahoma,geneva,sans-serif"><strong>Export Excel file - Search by League </strong></span><br>
+				&nbsp;
+				<ul>
+					<li><span style="font-family:tahoma,geneva,sans-serif">File name: Top_Punter_Summary_Bet_Count_Search_by_League_From_Mmm_dd_yyyy_To_Mmm_dd_yyyy.xls</span><br>
+					&nbsp;</li>
+					<li><span style="font-family:tahoma,geneva,sans-serif">Sheet name: Punter Analysis</span><br>
+					&nbsp;</li>
+					<li><span style="font-family:tahoma,geneva,sans-serif">Report header:</span><br>
+					&nbsp;
+					<ul>
+						<li><span style="font-family:tahoma,geneva,sans-serif">Punter Analysis - [selected Username] by bet count from Mmm dd, yyyy to Mmm dd, yyyy (selected Period type)</span><br>
+						&nbsp;</li>
+						<li><span style="font-family:tahoma,geneva,sans-serif">Sport Type: selected sport type</span><br>
+						&nbsp;</li>
+						<li><span style="font-family:tahoma,geneva,sans-serif">League: selected league</span><br>
+						&nbsp;</li>
+					</ul>
+					</li>
+					<li><span style="font-family:tahoma,geneva,sans-serif">Data content: all data content on UI.</span><br>
+					<br>
+					<img alt="" src="../files/2016/12/161223160847_3e2413eb0070e3161b44fbd668b809b2.JPG" style="height:336px; width:1200px"><br>
+					&nbsp;</li>
+				</ul>
+				</li>
+			</ul>
+			</li>
+			<li><strong><span style="font-family:tahoma,geneva,sans-serif">Associated Accounts page</span></strong><br>
+			<br>
+			<img alt="" src="../files/2017/05/170519105739_AA.JPG" style="height:225px; width:454px"><br>
+			&nbsp;
+			<ul>
+				<li>Don&#39;t support to export excel file<br>
+				&nbsp;</li>
+			</ul>
+			</li>
+		</ul>
+		</li>
+		<li><span style="font-family:tahoma,geneva,sans-serif"><span style="color:#ff3300"><strong>2. Sporttype level</strong></span></span><br>
+		&nbsp;
+		<ul>
+			<li><span style="font-family:tahoma,geneva,sans-serif">Sporttype page</span><br>
+			<br>
+			<img alt="" src="../files/2017/01/170105141758_52c7459ca50942bd3ec6a561f8bf8db2.JPG" style="height:119px; width:777px"><br>
+			&nbsp;
+			<ul>
+				<li><span style="font-family:tahoma,geneva,sans-serif"><strong>Export Excel file - Search by User</strong></span><br>
+				&nbsp;
+				<ul>
+					<li><span style="font-family:tahoma,geneva,sans-serif">File name: Top_Punter_Sporttype_Search_by_User_From_Mmm_dd_yyyy_To_Mmm_dd_yyyy.xls</span><br>
+					&nbsp;</li>
+					<li><span style="font-family:tahoma,geneva,sans-serif">Sheet name: Punter Analysis</span><br>
+					&nbsp;</li>
+					<li><span style="font-family:tahoma,geneva,sans-serif">Report header:</span><br>
+					&nbsp;
+					<ul>
+						<li><span style="font-family:tahoma,geneva,sans-serif">Punter Analysis from Mmm dd, yyyy to Mmm dd, yyyy (selected Period type)</span><br>
+						&nbsp;</li>
+						<li><span style="font-family:tahoma,geneva,sans-serif">Username: [selected username]</span><br>
+						&nbsp;</li>
+						<li><span style="font-family:tahoma,geneva,sans-serif">Order by: [value1] [value2]</span><br>
+						&nbsp;</li>
+						<li><span style="font-family:tahoma,geneva,sans-serif">Sport Type: list of selected sports.</span><br>
+						&nbsp;</li>
+					</ul>
+					</li>
+					<li><span style="font-family:tahoma,geneva,sans-serif">Data content: all data content on UI.</span><br>
+					<br>
+					<img alt="" src="../files/2017/01/170105141153_3fc2cf0b7666da69662ddbcb7a781883.JPG" style="height:434px; width:1200px"><br>
+					&nbsp;</li>
+				</ul>
+				</li>
+				<li><span style="font-family:tahoma,geneva,sans-serif"><strong>Export Excel file - Search by League</strong></span><br>
+				&nbsp;
+				<ul>
+					<li><span style="font-family:tahoma,geneva,sans-serif">File name: Top_Punter_Sporttype_Search_by_League_From_Mmm_dd_yyyy_To_Mmm_dd_yyyy.xls</span><br>
+					&nbsp;</li>
+					<li><span style="font-family:tahoma,geneva,sans-serif">Sheet name: Punter Analysis</span><br>
+					&nbsp;</li>
+					<li><span style="font-family:tahoma,geneva,sans-serif">Report header:</span><br>
+					&nbsp;
+					<ul>
+						<li><span style="font-family:tahoma,geneva,sans-serif">Punter Analysis from Mmm dd, yyyy to Mmm dd, yyyy (selected Period type)</span><br>
+						&nbsp;</li>
+						<li><span style="font-family:tahoma,geneva,sans-serif">Username: [selected username]</span><br>
+						&nbsp;</li>
+						<li><span style="font-family:tahoma,geneva,sans-serif">Order by: [value1] [value2]</span><br>
+						&nbsp;</li>
+						<li><span style="font-family:tahoma,geneva,sans-serif">Sport Type: selected sport type</span><br>
+						&nbsp;</li>
+						<li><span style="font-family:tahoma,geneva,sans-serif">League: selected league</span><br>
+						&nbsp;</li>
+					</ul>
+					</li>
+					<li><span style="font-family:tahoma,geneva,sans-serif">Data content: all data content on UI.</span><br>
+					<br>
+					<img alt="" src="../files/2017/01/170105150426_8a80b3d6e2b7c2af8fe7e72e85b78712.JPG" style="height:354px; width:1200px"><br>
+					&nbsp;</li>
+				</ul>
+				</li>
+			</ul>
+			</li>
+			<li><span style="font-family:tahoma,geneva,sans-serif"><strong>Bet Count page</strong><br>
+			<br>
+			<img alt="" src="https://nexdev.net/attachments/download/32466/Sporttype%20-%20Bet%20Count.JPG" style="height:118px; width:616px"></span><br>
+			&nbsp;
+			<ul>
+				<li><span style="font-family:tahoma,geneva,sans-serif"><strong>Export Excel file - Search by User</strong></span><br>
+				&nbsp;
+				<ul>
+					<li><span style="font-family:tahoma,geneva,sans-serif">File name: Top_Punter_Sporttype_Bet_Count_Search_by_User_From_Mmm_dd_yyyy_To_Mmm_dd_yyyy.xls</span><br>
+					&nbsp;</li>
+					<li><span style="font-family:tahoma,geneva,sans-serif">Sheet name: Punter Analysis</span><br>
+					&nbsp;</li>
+					<li><span style="font-family:tahoma,geneva,sans-serif">Report header:</span><br>
+					&nbsp;
+					<ul>
+						<li><span style="font-family:tahoma,geneva,sans-serif">Punter Analysis - [selected Username] by bet count from Mmm dd, yyyy to Mmm dd, yyyy (selected Period type)</span><br>
+						&nbsp;</li>
+						<li><span style="font-family:tahoma,geneva,sans-serif">Sport Type: selected Sport at Sportype level.</span><br>
+						&nbsp;</li>
+					</ul>
+					</li>
+					<li><span style="font-family:tahoma,geneva,sans-serif">Data content: all data content on UI.<br>
+					<br>
+					<img alt="" src="../files/2016/12/161223152322_5a2e1f5d0d9cf99c210e23e956f54eb0.JPG" style="height:317px; width:1200px"></span><br>
+					<br>
+					&nbsp;</li>
+				</ul>
+				</li>
+				<li><span style="font-family:tahoma,geneva,sans-serif"><strong>Export Excel file - Search by League</strong></span><br>
+				&nbsp;
+				<ul>
+					<li><span style="font-family:tahoma,geneva,sans-serif">File name: Top_Punter_Sporttype_Bet_Count_Search_by_League_From_Mmm_dd_yyyy_To_Mmm_dd_yyyy.xls</span><br>
+					&nbsp;</li>
+					<li><span style="font-family:tahoma,geneva,sans-serif">Sheet name: Punter Analysis</span><br>
+					&nbsp;</li>
+					<li><span style="font-family:tahoma,geneva,sans-serif">Report header:</span><br>
+					&nbsp;
+					<ul>
+						<li><span style="font-family:tahoma,geneva,sans-serif">Punter Analysis - [selected Username] by bet count from Mmm dd, yyyy to Mmm dd, yyyy (selected Period type)</span><br>
+						&nbsp;</li>
+						<li><span style="font-family:tahoma,geneva,sans-serif">Sport Type: selected Sport type</span><br>
+						&nbsp;</li>
+						<li><span style="font-family:tahoma,geneva,sans-serif">League: selected league</span><br>
+						&nbsp;</li>
+					</ul>
+					</li>
+					<li><span style="font-family:tahoma,geneva,sans-serif">Data content: all data content on UI.<br>
+					<br>
+					<img alt="" src="../files/2016/12/161223160847_1fb918feac2bd5c30763cef19f8aec22.JPG" style="height:356px; width:1200px"></span><br>
+					&nbsp;</li>
+				</ul>
+				</li>
+			</ul>
+			</li>
+		</ul>
+		</li>
+		<li><span style="font-family:tahoma,geneva,sans-serif"><span style="color:#ff3300"><strong>3. Bettype level</strong></span></span><br>
+		&nbsp;
+		<ul>
+			<li><span style="font-family:tahoma,geneva,sans-serif">Bettype page</span><br>
+			<br>
+			<img alt="" src="../files/2017/01/170105141838_5e0c40b52edde84635478af4c215a3f7.JPG" style="height:143px; width:1800px"><br>
+			&nbsp;
+			<ul>
+				<li><span style="font-family:tahoma,geneva,sans-serif"><strong>Export Excel file - Search by User</strong></span><br>
+				&nbsp;
+				<ul>
+					<li><span style="font-family:tahoma,geneva,sans-serif">File name: Top_Punter_Bettype_Search_by_User_From_Mmm_dd_yyyy_To_Mmm_dd_yyyy.xls</span><br>
+					&nbsp;</li>
+					<li><span style="font-family:tahoma,geneva,sans-serif">Sheet name: Punter Analysis</span><br>
+					&nbsp;</li>
+					<li><span style="font-family:tahoma,geneva,sans-serif">Report header:</span><br>
+					&nbsp;
+					<ul>
+						<li><span style="font-family:tahoma,geneva,sans-serif">Punter Analysis from Mmm dd, yyyy to Mmm dd, yyyy (selected Period type)</span><br>
+						&nbsp;</li>
+						<li><span style="font-family:tahoma,geneva,sans-serif">Username: [selected username]</span><br>
+						&nbsp;</li>
+						<li><span style="font-family:tahoma,geneva,sans-serif">Order by: [value1] [value2]</span><br>
+						&nbsp;</li>
+						<li><span style="font-family:tahoma,geneva,sans-serif">Sport Type: selected Sport at Sportype level.</span><br>
+						&nbsp;</li>
+					</ul>
+					</li>
+					<li><span style="font-family:tahoma,geneva,sans-serif">Data content: all data content on UI.</span><br>
+					<br>
+					<img alt="" src="../files/2017/01/170105141153_ba48b16168dd4f67743c2104435f5ffb.JPG" style="height:409px; width:1600px"><br>
+					&nbsp;</li>
+				</ul>
+				</li>
+				<li><span style="font-family:tahoma,geneva,sans-serif"><strong>Export Excel file - Search by League</strong></span><br>
+				&nbsp;
+				<ul>
+					<li><span style="font-family:tahoma,geneva,sans-serif">File name: Top_Punter_Bettype_Search_by_League_From_Mmm_dd_yyyy_To_Mmm_dd_yyyy.xls</span><br>
+					&nbsp;</li>
+					<li><span style="font-family:tahoma,geneva,sans-serif">Sheet name: Punter Analysis</span><br>
+					&nbsp;</li>
+					<li><span style="font-family:tahoma,geneva,sans-serif">Report header:</span><br>
+					&nbsp;
+					<ul>
+						<li><span style="font-family:tahoma,geneva,sans-serif">Punter Analysis from Mmm dd, yyyy to Mmm dd, yyyy (selected Period type)</span><br>
+						&nbsp;</li>
+						<li><span style="font-family:tahoma,geneva,sans-serif">Username: [selected username]</span><br>
+						&nbsp;</li>
+						<li><span style="font-family:tahoma,geneva,sans-serif">Order by: [value1] [value2]</span><br>
+						&nbsp;</li>
+						<li><span style="font-family:tahoma,geneva,sans-serif">Sport Type: selected Sport type</span><br>
+						&nbsp;</li>
+						<li><span style="font-family:tahoma,geneva,sans-serif">League: selected league</span><br>
+						&nbsp;</li>
+					</ul>
+					</li>
+					<li><span style="font-family:tahoma,geneva,sans-serif">Data content: all data content on UI.</span><br>
+					<br>
+					<img alt="" src="../files/2017/01/170105150425_f293d4778d63a72ff904b31ba1ca6ed5.JPG" style="height:399px; width:1600px"><br>
+					&nbsp;</li>
+				</ul>
+				</li>
+			</ul>
+			</li>
+			<li><span style="font-family:tahoma,geneva,sans-serif"><strong>Bet Count page</strong><br>
+			<img alt="" src="https://nexdev.net/attachments/download/32471/Bettype%20-%20Bet%20Count.JPG" style="height:115px; width:613px"></span><br>
+			&nbsp;
+			<ul>
+				<li><span style="font-family:tahoma,geneva,sans-serif"><strong>Export Excel file - Search by User</strong></span><br>
+				&nbsp;
+				<ul>
+					<li><span style="font-family:tahoma,geneva,sans-serif">File name: Top_Punter_Bettype_Bet_Count_Search_by_User_From_Mmm_dd_yyyy_To_Mmm_dd_yyyy.xls</span><br>
+					&nbsp;</li>
+					<li><span style="font-family:tahoma,geneva,sans-serif">Sheet name: Punter Analysis</span><br>
+					&nbsp;</li>
+					<li><span style="font-family:tahoma,geneva,sans-serif">Report header:</span><br>
+					&nbsp;
+					<ul>
+						<li><span style="font-family:tahoma,geneva,sans-serif">Punter Analysis - [selected Username] by bet count from Mmm dd, yyyy to Mmm dd, yyyy (selected Period type)</span><br>
+						&nbsp;</li>
+						<li><span style="font-family:tahoma,geneva,sans-serif">Sport Type: selected Sport at Sportype level.</span><br>
+						&nbsp;</li>
+						<li><span style="font-family:tahoma,geneva,sans-serif">Bet Type: [selected Bettype at Bettype level] - Status: [selected status at Bettype level]</span><br>
+						&nbsp;</li>
+					</ul>
+					</li>
+					<li><span style="font-family:tahoma,geneva,sans-serif">Data content: all data content on UI.<br>
+					<br>
+					<img alt="" src="../files/2016/12/161223152322_1e359dd8a7d1693d06d1e639a6fc7385.JPG" style="height:336px; width:1200px"></span><br>
+					<br>
+					&nbsp;</li>
+				</ul>
+				</li>
+				<li><span style="font-family:tahoma,geneva,sans-serif"><strong>Export Excel file - Search by League</strong></span><br>
+				&nbsp;
+				<ul>
+					<li><span style="font-family:tahoma,geneva,sans-serif">File name: Top_Punter_Bettype_Bet_Count_Search_by_League_From_Mmm_dd_yyyy_To_Mmm_dd_yyyy.xls</span><br>
+					&nbsp;</li>
+					<li><span style="font-family:tahoma,geneva,sans-serif">Sheet name: Punter Analysis</span><br>
+					&nbsp;</li>
+					<li><span style="font-family:tahoma,geneva,sans-serif">Report header:</span><br>
+					&nbsp;
+					<ul>
+						<li><span style="font-family:tahoma,geneva,sans-serif">Punter Analysis - [selected Username] by bet count from Mmm dd, yyyy to Mmm dd, yyyy (selected Period type)</span><br>
+						&nbsp;</li>
+						<li><span style="font-family:tahoma,geneva,sans-serif">Sport Type: selected Sport type</span><br>
+						&nbsp;</li>
+						<li><span style="font-family:tahoma,geneva,sans-serif">Bet Type: [selected Bettype at Bettype level] - Status: [selected status at Bettype level]</span><br>
+						&nbsp;</li>
+						<li><span style="font-family:tahoma,geneva,sans-serif">League: selected league</span><br>
+						&nbsp;</li>
+					</ul>
+					</li>
+					<li><span style="font-family:tahoma,geneva,sans-serif">Data content: all data content on UI.</span><br>
+					<br>
+					<img alt="" src="../files/2016/12/161223160847_6ba9d5329444a551aec04122b2c4bced.JPG" style="height:337px; width:1200px"><br>
+					&nbsp;</li>
+				</ul>
+				</li>
+			</ul>
+			</li>
+		</ul>
+		</li>
+		<li><span style="font-family:tahoma,geneva,sans-serif"><span style="color:#ff3300"><strong>4. League level</strong></span></span><br>
+		&nbsp;
+		<ul>
+			<li><span style="font-family:tahoma,geneva,sans-serif">League page</span><br>
+			<br>
+			<img alt="" src="../files/2017/01/170105143000_7fbdc8130903728efee6d92c5e3f8d89.JPG" style="height:154px; width:1300px"><br>
+			&nbsp;
+			<ul>
+				<li><span style="font-family:tahoma,geneva,sans-serif"><strong>Export Excel file - Search by User</strong></span><br>
+				&nbsp;
+				<ul>
+					<li><span style="font-family:tahoma,geneva,sans-serif">File name: Top_Punter_League_Search_by_User_From_Mmm_dd_yyyy_To_Mmm_dd_yyyy.xls</span><br>
+					&nbsp;</li>
+					<li><span style="font-family:tahoma,geneva,sans-serif">Sheet name: Punter Analysis</span><br>
+					&nbsp;</li>
+					<li><span style="font-family:tahoma,geneva,sans-serif">Report header:</span><br>
+					&nbsp;
+					<ul>
+						<li><span style="font-family:tahoma,geneva,sans-serif">Punter Analysis from Mmm dd, yyyy to Mmm dd, yyyy (selected Period type)</span><br>
+						&nbsp;</li>
+						<li><span style="font-family:tahoma,geneva,sans-serif">Username: [selected username]</span><br>
+						&nbsp;</li>
+						<li><span style="font-family:tahoma,geneva,sans-serif">Order by: [value1] [value2]</span><br>
+						&nbsp;</li>
+						<li><span style="font-family:tahoma,geneva,sans-serif">Sport Type: selected Sport at Sportype level.</span><br>
+						&nbsp;</li>
+						<li><span style="font-family:tahoma,geneva,sans-serif">Bet Type: [selected Bettype at Bettype level] - Status: [selected status at Bettype level]</span><br>
+						&nbsp;</li>
+					</ul>
+					</li>
+					<li><span style="font-family:tahoma,geneva,sans-serif">Data content: all data content on UI.</span><br>
+					<br>
+					<img alt="" src="../files/2017/01/170105141153_d2e4c7b46d84e7b7c9f51a1e17217067.JPG" style="height:368px; width:1200px"><br>
+					&nbsp;</li>
+				</ul>
+				</li>
+				<li><span style="font-family:tahoma,geneva,sans-serif"><strong>Export Excel file - Search by League</strong></span><br>
+				&nbsp;
+				<ul>
+					<li><span style="font-family:tahoma,geneva,sans-serif">File name: Top_Punter_League_Search_by_League_From_Mmm_dd_yyyy_To_Mmm_dd_yyyy.xls</span><br>
+					&nbsp;</li>
+					<li><span style="font-family:tahoma,geneva,sans-serif">Sheet name: Punter Analysis</span><br>
+					&nbsp;</li>
+					<li><span style="font-family:tahoma,geneva,sans-serif">Report header:</span><br>
+					&nbsp;
+					<ul>
+						<li><span style="font-family:tahoma,geneva,sans-serif">Punter Analysis from Mmm dd, yyyy to Mmm dd, yyyy (selected Period type)</span><br>
+						&nbsp;</li>
+						<li><span style="font-family:tahoma,geneva,sans-serif">Username: [selected username]</span><br>
+						&nbsp;</li>
+						<li><span style="font-family:tahoma,geneva,sans-serif">Order by: [value1] [value2]</span><br>
+						&nbsp;</li>
+						<li><span style="font-family:tahoma,geneva,sans-serif">Sport Type: selected Sport type</span><br>
+						&nbsp;</li>
+						<li><span style="font-family:tahoma,geneva,sans-serif">Bet Type: [selected Bettype at Bettype level] - Status: [selected status at Bettype level]</span><br>
+						&nbsp;</li>
+						<li><span style="font-family:tahoma,geneva,sans-serif">League: selected league</span><br>
+						&nbsp;</li>
+					</ul>
+					</li>
+					<li><span style="font-family:tahoma,geneva,sans-serif">Data content: all data content on UI.<br>
+					<br>
+					<img alt="" src="../files/2017/01/170105150425_965600e8f4a548ef243f7bf55b9fc848.JPG" style="height:369px; width:1200px"></span><br>
+					&nbsp;</li>
+				</ul>
+				</li>
+			</ul>
+			</li>
+		</ul>
+		</li>
+	</ul>
+	</li>
+	<li><span style="color:#a52a2a;"><span style="font-size:14px;"><span style="font-family:Tahoma,Geneva,sans-serif;"><a id="Defintions on the excel file for E-sports of User mode" name="Defintions on the excel file for E-sports of User mode"></a>Definitions on the excel file for E-sports of User and League mode:</span></span></span>
+	<ul>
+		<li><span style="font-family:tahoma,geneva,sans-serif"><span style="color:#ff3300"><strong>1. Main level</strong></span></span>
+		<ul>
+			<li><span style="font-family:tahoma,geneva,sans-serif">Main page</span><br>
+			<img alt="" src="https://nexdev.net/attachments/download/33345/Main.png" style="height:481px; width:1100px">
+			<ul>
+				<li><span style="font-family:tahoma,geneva,sans-serif"><strong>Export Excel file - Search by User</strong></span><br>
+				&nbsp;
+				<ul>
+					<li><span style="font-family:tahoma,geneva,sans-serif">File name: Top_Punter_Summary_Search_by_User_From_Mmm_dd_yyyy_To_Mmm_dd_yyyy.xls</span><br>
+					&nbsp;</li>
+					<li><span style="font-family:tahoma,geneva,sans-serif">Sheet name: Punter Analysis</span><br>
+					&nbsp;</li>
+					<li><span style="font-family:tahoma,geneva,sans-serif">Report header:</span><br>
+					&nbsp;
+					<ul>
+						<li><span style="font-family:tahoma,geneva,sans-serif">Punter Analysis from Mmm dd, yyyy to Mmm dd, yyyy (selected Period type)</span><br>
+						&nbsp;</li>
+						<li><span style="font-family:tahoma,geneva,sans-serif">Depth: [selected Depth] - Account name: [selected username]. If Depth = Member and Account name = Empty, show Account name = All.</span><br>
+						&nbsp;</li>
+						<li><span style="font-family:tahoma,geneva,sans-serif">Top row: [value] - Order by: [value1] [value2]</span><br>
+						&nbsp;</li>
+						<li><span style="font-family:tahoma,geneva,sans-serif">Sport Type: list of selected sports</span><br>
+						&nbsp;</li>
+					</ul>
+					</li>
+					<li><span style="font-family:tahoma,geneva,sans-serif">Data content: all data content on UI.</span><br>
+					<br>
+					<img alt="" src="../files/2017/02/170223160046_8e2b0314b3216a04c71245f48a5faf1a.JPG" style="height:540px; width:1200px"><br>
+					&nbsp;</li>
+				</ul>
+				</li>
+			</ul>
+			</li>
+			<li><span style="font-family:tahoma,geneva,sans-serif"><strong>Bet Count page</strong><img alt="" src="https://nexdev.net/attachments/download/32463/Main%20-%20Bet%20Count.JPG" style="height:115px; width:619px"></span><br>
+			&nbsp;
+			<ul>
+				<li><span style="font-family:tahoma,geneva,sans-serif"><strong>Export Excel file - Search by User</strong></span><br>
+				&nbsp;
+				<ul>
+					<li><span style="font-family:tahoma,geneva,sans-serif">File name: Top_Punter_Summary_Bet_Count_Search_by_User_From_Mmm_dd_yyyy_To_Mmm_dd_yyyy.xls</span><br>
+					&nbsp;</li>
+					<li><span style="font-family:tahoma,geneva,sans-serif">Sheet name: Punter Analysis</span><br>
+					&nbsp;</li>
+					<li><span style="font-family:tahoma,geneva,sans-serif">Report header:</span><br>
+					&nbsp;
+					<ul>
+						<li><span style="font-family:tahoma,geneva,sans-serif">Punter Analysis - [selected Username] by bet count from Mmm dd, yyyy to Mmm dd, yyyy (selected Period type)</span><br>
+						&nbsp;</li>
+						<li><span style="font-family:tahoma,geneva,sans-serif">Sport Type: list of selected sports</span><br>
+						&nbsp;</li>
+					</ul>
+					</li>
+					<li><span style="font-family:tahoma,geneva,sans-serif">Data content: all data content on UI.</span><br>
+					<br>
+					<img alt="" src="../files/2016/12/161223152322_d8789149eff4d9889b248e179fbad143.JPG" style="height:410px; width:1200px"><br>
+					&nbsp;</li>
+				</ul>
+				</li>
+			</ul>
+			</li>
+			<li><strong><span style="font-family:tahoma,geneva,sans-serif">Associated Accounts page</span></strong><br>
+			<br>
+			<img alt="" src="../files/2017/05/170519105739_AA.JPG" style="height:225px; width:454px"><br>
+			&nbsp;
+			<ul>
+				<li>Don&#39;t support to export excel file<br>
+				&nbsp;</li>
+			</ul>
+			</li>
+		</ul>
+		</li>
+		<li><span style="font-family:tahoma,geneva,sans-serif"><span style="color:#ff3300"><strong>2. Sporttype level</strong></span></span><br>
+		&nbsp;
+		<ul>
+			<li><span style="font-family:tahoma,geneva,sans-serif">Sporttype page</span><br>
+			<br>
+			<img alt="" src="../files/2019/12/191209035616_79fa7e8697ba62c0b337b76f1c648dfd.png" style="width: 606px; height: 135px;"><br>
+			&nbsp;
+			<ul>
+				<li><span style="font-family:tahoma,geneva,sans-serif"><strong>Export Excel file - Search by User</strong></span><br>
+				&nbsp;
+				<ul>
+					<li><span style="font-family:tahoma,geneva,sans-serif">File name: Top_Punter_Sporttype_Search_by_User_From_Mmm_dd_yyyy_To_Mmm_dd_yyyy.xls</span><br>
+					&nbsp;</li>
+					<li><span style="font-family:tahoma,geneva,sans-serif">Sheet name: Punter Analysis</span><br>
+					&nbsp;</li>
+					<li><span style="font-family:tahoma,geneva,sans-serif">Report header:</span><br>
+					&nbsp;
+					<ul>
+						<li><span style="font-family:tahoma,geneva,sans-serif">Punter Analysis from Mmm dd, yyyy to Mmm dd, yyyy (selected Period type)</span><br>
+						&nbsp;</li>
+						<li><span style="font-family:tahoma,geneva,sans-serif">Username: [selected username]</span><br>
+						&nbsp;</li>
+						<li><span style="font-family:tahoma,geneva,sans-serif">Order by: [value1] [value2]</span><br>
+						&nbsp;</li>
+						<li><span style="font-family:tahoma,geneva,sans-serif">Sport Type: <span style="background-color:#ffff00;">list of selected sports.</span></span><br>
+						&nbsp;</li>
+					</ul>
+					</li>
+					<li><span style="font-family:tahoma,geneva,sans-serif">Data content: all data content on UI.</span><br>
+					<br>
+					<img alt="" src="../files/2019/12/191209040936_0342563dfc35482fde017cf4c7f906df.png" style="width: 683px; height: 633px;"><br>
+					<br>
+					&nbsp;</li>
+				</ul>
+				</li>
+			</ul>
+			</li>
+		</ul>
+		</li>
+		<li><span style="font-family:tahoma,geneva,sans-serif">Bet Count page<img alt="" src="https://nexdev.net/attachments/download/32466/Sporttype%20-%20Bet%20Count.JPG" style="height:118px; width:616px"></span><br>
+		&nbsp;
+		<ul>
+			<li><span style="font-family:tahoma,geneva,sans-serif"><strong>Export Excel file - Search by User</strong></span><br>
+			&nbsp;
+			<ul>
+				<li><span style="font-family:tahoma,geneva,sans-serif">File name: Top_Punter_Sporttype_Bet_Count_Search_by_User_From_Mmm_dd_yyyy_To_Mmm_dd_yyyy.xls</span><br>
+				&nbsp;</li>
+				<li><span style="font-family:tahoma,geneva,sans-serif">Sheet name: Punter Analysis</span><br>
+				&nbsp;</li>
+				<li><span style="font-family:tahoma,geneva,sans-serif">Report header:</span><br>
+				&nbsp;
+				<ul>
+					<li><span style="font-family:tahoma,geneva,sans-serif">Punter Analysis - [selected Username] by bet count from Mmm dd, yyyy to Mmm dd, yyyy (selected Period type)</span><br>
+					&nbsp;</li>
+					<li><span style="font-family:tahoma,geneva,sans-serif">Sport Type: selected Sport at Sportype level.</span><br>
+					&nbsp;</li>
+				</ul>
+				</li>
+				<li><span style="font-family:tahoma,geneva,sans-serif">Data content: all data content on UI.</span><br>
+				<img alt="" src="../files/2019/12/191209072545_39e1caaf8461ca3adb42f8fe0ac8bbb2.png" style="width: 687px; height: 439px;"><br>
+				<img alt="" src="https://nexdev.net/attachments/download/52014/Excel%20UI_Sporttype_Bet%20Count.png" style="width: 708px; height: 436px;"><br>
+				&nbsp;</li>
+			</ul>
+			</li>
+		</ul>
+		</li>
+	</ul>
+	</li>
+	<li><strong style="color: rgb(255, 51, 0); font-family: tahoma, geneva, sans-serif; font-size: 12px; font-style: normal; font-variant-ligatures: normal; font-variant-caps: normal; letter-spacing: normal; orphans: 2; text-align: left; text-indent: 0px; text-transform: none; white-space: normal; widows: 2; word-spacing: 0px; -webkit-text-stroke-width: 0px; background-color: rgb(255, 255, 255); text-decoration-style: initial; text-decoration-color: initial;">3. League Group level</strong>
+	<ul>
+		<li><span style="font-size:12px;"><span style="font-family:Tahoma,Geneva,sans-serif;">League Group page</span></span><br>
+		<img alt="" src="../files/2019/12/191206023548_0140d53284db5125fb2086f81359cd34.png" style="width: 605px; height: 193px;">
+		<ul>
+			<li><span style="font-family:tahoma,geneva,sans-serif"><strong>Export Excel file - Search by User</strong></span><br>
+			&nbsp;
+			<ul>
+				<li><span style="font-family:tahoma,geneva,sans-serif">File name: Top_Punter_LeagueGroup_Search_by_User_From_Mmm_dd_yyyy_To_Mmm_dd_yyyy.xlsx</span><br>
+				&nbsp;</li>
+				<li><span style="font-family:tahoma,geneva,sans-serif">Sheet name: Punter Analysis</span><br>
+				&nbsp;</li>
+				<li><span style="font-family:tahoma,geneva,sans-serif">Report header:</span><br>
+				&nbsp;
+				<ul>
+					<li><span style="font-family:tahoma,geneva,sans-serif">Punter Analysis from Mmm dd, yyyy to Mmm dd, yyyy (<span style="background-color:#ffff00;">selected Period type</span>)</span><br>
+					&nbsp;</li>
+					<li><span style="font-family:tahoma,geneva,sans-serif">Username: [selected username]</span><br>
+					&nbsp;</li>
+					<li><span style="font-family:tahoma,geneva,sans-serif">Order by: [value1] [value2]. For example: Win Loss, Descending</span><br>
+					&nbsp;</li>
+					<li><span style="font-family:tahoma,geneva,sans-serif">Sport Type: selected Sport at Sportype level.</span><br>
+					&nbsp;</li>
+				</ul>
+				</li>
+				<li><span style="font-family:tahoma,geneva,sans-serif">Data content: all data content on UI.<br>
+				<strong><img alt="" src="../files/2019/12/191206043902_Excel_UI_League_Group_Level.png" style="width: 870px; height: 544px;"></strong></span><br>
+				&nbsp;</li>
+			</ul>
+			</li>
+			<li><span style="font-family:tahoma,geneva,sans-serif"><strong>Bet Count page<br>
+			<img alt="" src="../files/2019/12/191206030546_3d9a2974966c0430de97748626c6c665.png" style="width: 541px; height: 133px;"></strong></span>
+			<ul>
+				<li><span style="font-family:tahoma,geneva,sans-serif"><strong>Export Excel file - Search by User</strong></span>
+				<ul>
+					<li><span style="font-family:tahoma,geneva,sans-serif">File name: Top_Punter_LeagueGroup_Bet_Count_Search_by_User_From_Mmm_dd_yyyy_To_Mmm_dd_yyyy.xls</span><br>
+					&nbsp;</li>
+					<li><span style="font-family:tahoma,geneva,sans-serif">Sheet name: Punter Analysis</span><br>
+					&nbsp;</li>
+					<li><span style="font-family:tahoma,geneva,sans-serif">Report header:</span><br>
+					&nbsp;
+					<ul>
+						<li><span style="font-family:tahoma,geneva,sans-serif">Punter Analysis - [selected Username] by bet count from Mmm dd, yyyy to Mmm dd, yyyy (selected Period type)</span><br>
+						&nbsp;</li>
+						<li><span style="font-family:tahoma,geneva,sans-serif">Sport Type: selected Sport at Sportype level.</span><br>
+						&nbsp;</li>
+						<li><span style="font-family:tahoma,geneva,sans-serif">League Group:&nbsp;</span>&nbsp;<span style="font-family:tahoma,geneva,sans-serif">selected league group at League Group level.</span><br>
+						&nbsp;</li>
+					</ul>
+					</li>
+					<li><span style="font-family:tahoma,geneva,sans-serif">Data content: all data content on UI.<br>
+					<img alt="" src="../files/2019/12/191206043902_721b373815a03ff41145873160f2acfa.png" style="width: 943px; height: 470px;"></span><br>
+					&nbsp;</li>
+				</ul>
+				</li>
+			</ul>
+			</li>
+		</ul>
+		</li>
+	</ul>
+	</li>
+	<li><strong style="color: rgb(255, 51, 0); font-family: tahoma, geneva, sans-serif; font-size: 12px; font-style: normal; font-variant-ligatures: normal; font-variant-caps: normal; letter-spacing: normal; orphans: 2; text-align: left; text-indent: 0px; text-transform: none; white-space: normal; widows: 2; word-spacing: 0px; -webkit-text-stroke-width: 0px; background-color: rgb(255, 255, 255); text-decoration-style: initial; text-decoration-color: initial;">4. Bet Type Group level</strong>
+	<ul>
+		<li><span style="font-size:12px;"><span style="font-family:Tahoma,Geneva,sans-serif;">Bet Type Group page</span></span><br>
+		<img alt="" src="../files/2019/12/191209073414_c2a2fef737a84084f6b53f12d5214ebf.png" style="width: 590px; height: 186px;">
+		<ul>
+			<li><span style="font-family:tahoma,geneva,sans-serif"><strong>Export Excel file - Search by User</strong></span>
+			<ul>
+				<li><span style="font-family:tahoma,geneva,sans-serif">File name: Top_Punter_BettypeGroup_Search_by_User_From_Mmm_dd_yyyy_To_Mmm_dd_yyyy.xlsx</span><br>
+				&nbsp;</li>
+				<li><span style="font-family:tahoma,geneva,sans-serif">Sheet name: Punter Analysis</span><br>
+				&nbsp;</li>
+				<li><span style="font-family:tahoma,geneva,sans-serif">Report header:</span><br>
+				&nbsp;
+				<ul>
+					<li><span style="font-family:tahoma,geneva,sans-serif">Punter Analysis from Mmm dd, yyyy to Mmm dd, yyyy (<span style="background-color:#ffff00;">selected Period type</span>)</span><br>
+					&nbsp;</li>
+					<li><span style="font-family:tahoma,geneva,sans-serif">Username: [selected username]</span><br>
+					&nbsp;</li>
+					<li><span style="font-family:tahoma,geneva,sans-serif">Order by: [value1] [value2]. For example: Win Loss, Descending</span><br>
+					&nbsp;</li>
+					<li><span style="font-family:tahoma,geneva,sans-serif">Sport Type: selected Sport at Sportype level.</span><br>
+					&nbsp;</li>
+					<li><span style="font-size:12px;"><span style="font-family:Tahoma,Geneva,sans-serif;">League Group:&nbsp;</span></span><span style="font-family:tahoma,geneva,sans-serif"><span style="font-size:12px;"><span style="font-family:Tahoma,Geneva,sans-serif;">selected league group at League Group level.</span></span></span><br>
+					&nbsp;</li>
+				</ul>
+				</li>
+				<li><span style="font-family:tahoma,geneva,sans-serif">Data content: all data content on UI.</span><br>
+				<img alt="" src="../files/2019/12/191209073920_3a9bcb1dfdd78d3c99557307b1998973.png" style="width: 955px; height: 546px;"><br>
+				&nbsp;</li>
+			</ul>
+			</li>
+			<li><span style="font-family:tahoma,geneva,sans-serif"><strong>Bet Count page<br>
+			<img alt="" src="../files/2019/12/191206030546_31744c8589281a1f90659066d54c8ff0.png" style="width: 532px; height: 114px;"></strong></span>
+			<ul>
+				<li><span style="font-family:tahoma,geneva,sans-serif"><strong>Export Excel file - Search by User</strong></span>
+				<ul>
+					<li><span style="font-family:tahoma,geneva,sans-serif">File name: Top_Punter_BettypeGroup_Bet_Count_Search_by_User_From_Mmm_dd_yyyy_To_Mmm_dd_yyyy.xls</span><br>
+					&nbsp;</li>
+					<li><span style="font-family:tahoma,geneva,sans-serif">Sheet name: Punter Analysis</span><br>
+					&nbsp;</li>
+					<li><span style="font-family:tahoma,geneva,sans-serif">Report header:</span><br>
+					&nbsp;
+					<ul>
+						<li><span style="font-family:tahoma,geneva,sans-serif">Punter Analysis - [selected Username] by bet count from Mmm dd, yyyy to Mmm dd, yyyy (selected Period type)</span><br>
+						&nbsp;</li>
+						<li><span style="font-family:tahoma,geneva,sans-serif">Sport Type: selected Sport at Sportype level.</span><br>
+						&nbsp;</li>
+						<li><span style="font-family:tahoma,geneva,sans-serif">League Group:&nbsp;</span>&nbsp;<span style="font-family:tahoma,geneva,sans-serif">selected league group at League Group level.</span><br>
+						&nbsp;</li>
+						<li><span style="font-family:tahoma,geneva,sans-serif">Bet Type Group:&nbsp;</span>&nbsp;<span style="font-family:tahoma,geneva,sans-serif">selected bet type group at Bet Type Group level.</span><br>
+						&nbsp;</li>
+					</ul>
+					</li>
+					<li><span style="font-family:tahoma,geneva,sans-serif">Data content: all data content on UI.<br>
+					<img alt="" src="../files/2019/12/191206045154_Excel_UI_Bet_Count_Bet_Type_Group_Level.png" style="width: 799px; height: 479px;"></span><br>
+					&nbsp;</li>
+				</ul>
+				</li>
+			</ul>
+			</li>
+		</ul>
+		</li>
+		<li><strong style="color: rgb(255, 51, 0); font-family: tahoma, geneva, sans-serif; font-size: 12px; font-style: normal; font-variant-ligatures: normal; font-variant-caps: normal; letter-spacing: normal; orphans: 2; text-align: left; text-indent: 0px; text-transform: none; white-space: normal; widows: 2; word-spacing: 0px; -webkit-text-stroke-width: 0px; background-color: rgb(255, 255, 255); text-decoration-style: initial; text-decoration-color: initial;">5. Bet Type level</strong>
+		<ul>
+			<li><span style="font-size:12px;"><span style="font-family:Tahoma,Geneva,sans-serif;">Bet Type page<br>
+			<img alt="" src="../files/2019/12/191206034346_8095deab9667df48263970120e25c904.png" style="width: 1411px; height: 213px;"></span></span>
+			<ul>
+				<li><span style="font-family:tahoma,geneva,sans-serif"><strong>Export Excel file - Search by User</strong></span>
+				<ul>
+					<li><span style="font-family:tahoma,geneva,sans-serif">File name: Top_Punter_Bettype_Search_by_User_From_Mmm_dd_yyyy_To_Mmm_dd_yyyy.xlsx</span><br>
+					&nbsp;</li>
+					<li><span style="font-family:tahoma,geneva,sans-serif">Sheet name: Punter Analysis</span><br>
+					&nbsp;</li>
+					<li><span style="font-family:tahoma,geneva,sans-serif">Report header:</span><br>
+					&nbsp;
+					<ul>
+						<li><span style="font-family:tahoma,geneva,sans-serif">Punter Analysis from Mmm dd, yyyy to Mmm dd, yyyy (<span style="background-color:#ffff00;">selected Period type</span>)</span><br>
+						&nbsp;</li>
+						<li><span style="font-family:tahoma,geneva,sans-serif">Username: [selected username]</span><br>
+						&nbsp;</li>
+						<li><span style="font-family:tahoma,geneva,sans-serif">Order by: [value1] [value2]. For example: Win Loss, Descending</span><br>
+						&nbsp;</li>
+						<li><span style="font-family:tahoma,geneva,sans-serif">Sport Type: selected Sport at Sportype level.</span><br>
+						&nbsp;</li>
+						<li><span style="font-size:12px;"><span style="font-family:Tahoma,Geneva,sans-serif;">League Group:&nbsp;</span></span><span style="font-family:tahoma,geneva,sans-serif"><span style="font-size:12px;"><span style="font-family:Tahoma,Geneva,sans-serif;">selected league group at League Group level.</span></span></span><br>
+						&nbsp;</li>
+						<li><span style="font-size:12px;"><span style="font-family:Tahoma,Geneva,sans-serif;">Bet Type Group:&nbsp;</span></span><span style="font-family:tahoma,geneva,sans-serif"><span style="font-size:12px;"><span style="font-family:Tahoma,Geneva,sans-serif;">selected bet type group at Bet Type Group level.</span></span></span><br>
+						&nbsp;</li>
+					</ul>
+					</li>
+					<li><span style="font-family:tahoma,geneva,sans-serif">Data content: all data content on UI.</span><br>
+					<img alt="" src="https://nexdev.net/attachments/download/51969/Excel%20UI_Bet%20Type%20Level.png" style="width: 1424px; height: 546px;"><img alt="" src="../files/2019/12/191206042628_6b107bc02a1b483c85ea2a4c3df2c13b.png" style="width: 1429px; height: 546px;"><br>
+					&nbsp;</li>
+				</ul>
+				</li>
+			</ul>
+			</li>
+			<li><span style="font-size:12px;"><span style="font-family:Tahoma,Geneva,sans-serif;">Bet Count page</span></span>
+			<ul>
+				<li><span style="font-family:tahoma,geneva,sans-serif"><strong>Export Excel file - Search by User</strong></span>
+				<ul>
+					<li><span style="font-family:tahoma,geneva,sans-serif">File name: Top_Punter_Bettype_Bet_Count_Search_by_User_From_Mmm_dd_yyyy_To_Mmm_dd_yyyy.xls</span><br>
+					&nbsp;</li>
+					<li><span style="font-family:tahoma,geneva,sans-serif">Sheet name: Punter Analysis</span><br>
+					&nbsp;</li>
+					<li><span style="font-family:tahoma,geneva,sans-serif">Report header:</span><br>
+					&nbsp;
+					<ul>
+						<li><span style="font-family:tahoma,geneva,sans-serif">Punter Analysis - [selected Username] by bet count from Mmm dd, yyyy to Mmm dd, yyyy (selected Period type)</span><br>
+						&nbsp;</li>
+						<li><span style="font-family:tahoma,geneva,sans-serif">Sport Type: selected Sport at Sportype level.</span><br>
+						&nbsp;</li>
+						<li><span style="font-family:tahoma,geneva,sans-serif">League Group:&nbsp;</span>&nbsp;<span style="font-family:tahoma,geneva,sans-serif">selected league group at League Group level.</span><br>
+						&nbsp;</li>
+						<li><span style="font-family:tahoma,geneva,sans-serif">Bet Type Group:&nbsp;</span>&nbsp;<span style="font-family:tahoma,geneva,sans-serif">selected bet type group at Bet Type Group level.</span><br>
+						&nbsp;</li>
+						<li><span style="font-family:tahoma,geneva,sans-serif">Bet Type: [selected Bettype at Bet Type level] - Status: [selected status at Bet Type level]</span><br>
+						&nbsp;</li>
+					</ul>
+					</li>
+					<li><span style="font-family:tahoma,geneva,sans-serif">Data content: all data content on UI.<br>
+					<br>
+					<img alt="" src="../files/2019/12/191206042003_Excel_UI_Bet_Count_Bet_Type_Level.png" style="width: 999px; height: 497px;"></span></li>
+				</ul>
+				</li>
+			</ul>
+			</li>
+		</ul>
+		</li>
+		<li><span style="font-family:tahoma,geneva,sans-serif">​​​​​​​</span><strong style="color: rgb(255, 51, 0); font-family: tahoma, geneva, sans-serif; font-size: 12px; font-style: normal; font-variant-ligatures: normal; font-variant-caps: normal; letter-spacing: normal; orphans: 2; text-align: left; text-indent: 0px; text-transform: none; white-space: normal; widows: 2; word-spacing: 0px; -webkit-text-stroke-width: 0px; background-color: rgb(255, 255, 255); text-decoration-style: initial; text-decoration-color: initial;">6. League level</strong>
+		<ul>
+			<li>​​​​​​​<span style="font-size:12px;"><span style="font-family:Tahoma,Geneva,sans-serif;">League page<br>
+			<img alt="" src="https://nexdev.net/attachments/download/52020/League%20Level.png" style="width: 1392px; height: 134px;"><img alt="" src="../files/2019/12/191209091233_da0bc07cc0ab0490c5a7505b0c2eefa0.png" style="width: 1392px; height: 134px;"></span></span>
+			<ul>
+				<li><span style="font-size:12px;"><span style="font-family:Tahoma,Geneva,sans-serif;">​​​​​​​</span></span><span style="font-size:12px;"><span style="font-family:Tahoma,Geneva,sans-serif;">​​​​​​​</span></span><span style="font-family:tahoma,geneva,sans-serif"><strong>Export Excel file - Search by User</strong></span>
+				<ul>
+					<li>​​​​​​​<span style="font-family:tahoma,geneva,sans-serif">File name: Top_Punter_League_Search_by_User_From_Mmm_dd_yyyy_To_Mmm_dd_yyyy.xlsx</span><br>
+					&nbsp;</li>
+					<li><span style="font-family:tahoma,geneva,sans-serif">Sheet name: Punter Analysis</span><br>
+					&nbsp;</li>
+					<li><span style="font-family:tahoma,geneva,sans-serif">Report header:</span><br>
+					&nbsp;
+					<ul>
+						<li><span style="font-family:tahoma,geneva,sans-serif">Punter Analysis from Mmm dd, yyyy to Mmm dd, yyyy (<span style="background-color:#ffff00;">selected Period type</span>)</span><br>
+						&nbsp;</li>
+						<li><span style="font-family:tahoma,geneva,sans-serif">Username: [selected username]</span><br>
+						&nbsp;</li>
+						<li><span style="font-family:tahoma,geneva,sans-serif">Order by: [value1] [value2]. For example: Win Loss, Descending</span><br>
+						&nbsp;</li>
+						<li><span style="font-family:tahoma,geneva,sans-serif">Sport Type: selected Sport at Sportype level.</span><br>
+						&nbsp;</li>
+						<li><span style="font-size:12px;"><span style="font-family:Tahoma,Geneva,sans-serif;">League Group:&nbsp;</span></span><span style="font-family:tahoma,geneva,sans-serif"><span style="font-size:12px;"><span style="font-family:Tahoma,Geneva,sans-serif;">selected league group at League Group level.</span></span></span><br>
+						&nbsp;</li>
+						<li><span style="font-family:tahoma,geneva,sans-serif">Bet Type Group:&nbsp;</span>&nbsp;<span style="font-family:tahoma,geneva,sans-serif">selected bet type group at Bet Type Group level.</span><br>
+						&nbsp;</li>
+						<li><span style="font-family:tahoma,geneva,sans-serif">Bet Type: [selected Bettype at Bet Type level] - Status: [selected status at Bet Type level]</span><br>
+						&nbsp;</li>
+					</ul>
+					</li>
+					<li><span style="font-family:tahoma,geneva,sans-serif">Data content: all data content on UI.<br>
+					<img alt="" src="https://nexdev.net/attachments/download/52021/Excel%20UI_League%20Level.png" style="width: 1781px; height: 529px;">​​​​​​​<img alt="" src="../files/2019/12/191209091233_8554ca2bed4677b59f338a29a58adee0.png" style="width: 1781px; height: 529px;">​​​​​​​</span><br>
+					&nbsp;</li>
+				</ul>
+				</li>
+			</ul>
+			</li>
+		</ul>
+		</li>
+	</ul>
+	</li>
+</ul>
+</div>
+            <div class="attachments">
+                            <p>
+    <a class="icon icon-attachment" href="../files/2016/12/161223152322_1e359dd8a7d1693d06d1e639a6fc7385.JPG">Export Excel - Bettype Level_Bet Count.JPG</a>
+    <span class="author">Sarah Nguyen, 2016-12-23</span>
+</p>
+<p>
+    <a class="icon icon-attachment" href="../files/2016/12/161223152322_8e2b0314b3216a04c71245f48a5faf1a.JPG">Export Excel - Main Level.JPG</a>
+    <span class="author">Sarah Nguyen, 2016-12-23</span>
+</p>
+<p>
+    <a class="icon icon-attachment" href="../files/2016/12/161223152322_d8789149eff4d9889b248e179fbad143.JPG">Export Excel - Main Level_Bet Count.JPG</a>
+    <span class="author">Sarah Nguyen, 2016-12-23</span>
+</p>
+<p>
+    <a class="icon icon-attachment" href="../files/2016/12/161223152322_3fc2cf0b7666da69662ddbcb7a781883.JPG">Export Excel - Sporttype Level.JPG</a>
+    <span class="author">Sarah Nguyen, 2016-12-23</span>
+</p>
+<p>
+    <a class="icon icon-attachment" href="../files/2016/12/161223152322_5a2e1f5d0d9cf99c210e23e956f54eb0.JPG">Export Excel - Sporttype Level_Bet Count.JPG</a>
+    <span class="author">Sarah Nguyen, 2016-12-23</span>
+</p>
+<p>
+    <a class="icon icon-attachment" href="../files/2016/12/161223153051_ba48b16168dd4f67743c2104435f5ffb.JPG">Export Excel - Bettype Level.JPG</a>
+    <span class="author">Sarah Nguyen, 2016-12-23</span>
+</p>
+<p>
+    <a class="icon icon-attachment" href="../files/2016/12/161223160430_d2e4c7b46d84e7b7c9f51a1e17217067.JPG">Export Excel - League Level.JPG</a>
+    <span class="author">Sarah Nguyen, 2016-12-23</span>
+</p>
+<p>
+    <a class="icon icon-attachment" href="../files/2016/12/161223160847_f293d4778d63a72ff904b31ba1ca6ed5.JPG">byLeague - Bettype Level.JPG</a>
+    <span class="author">Sarah Nguyen, 2016-12-23</span>
+</p>
+<p>
+    <a class="icon icon-attachment" href="../files/2016/12/161223160847_6ba9d5329444a551aec04122b2c4bced.JPG">byLeague - Bettype Level_Bet Count.JPG</a>
+    <span class="author">Sarah Nguyen, 2016-12-23</span>
+</p>
+<p>
+    <a class="icon icon-attachment" href="../files/2016/12/161223160847_965600e8f4a548ef243f7bf55b9fc848.JPG">byLeague - League Level.JPG</a>
+    <span class="author">Sarah Nguyen, 2016-12-23</span>
+</p>
+<p>
+    <a class="icon icon-attachment" href="../files/2016/12/161223160847_9a826b27b0bd570c9d82da81d30497cc.JPG">byLeague - Main Level.JPG</a>
+    <span class="author">Sarah Nguyen, 2016-12-23</span>
+</p>
+<p>
+    <a class="icon icon-attachment" href="../files/2016/12/161223160847_3e2413eb0070e3161b44fbd668b809b2.JPG">byLeague - Main Level_Bet Count.JPG</a>
+    <span class="author">Sarah Nguyen, 2016-12-23</span>
+</p>
+<p>
+    <a class="icon icon-attachment" href="../files/2016/12/161223160847_8a80b3d6e2b7c2af8fe7e72e85b78712.JPG">byLeague - Sporttype Level.JPG</a>
+    <span class="author">Sarah Nguyen, 2016-12-23</span>
+</p>
+<p>
+    <a class="icon icon-attachment" href="../files/2016/12/161223160847_1fb918feac2bd5c30763cef19f8aec22.JPG">byLeague - Sporttype Level_Bet Count.JPG</a>
+    <span class="author">Sarah Nguyen, 2016-12-23</span>
+</p>
+<p>
+    <a class="icon icon-attachment" href="../files/2016/12/161226095552_276539bf4f7802dacc7f267283ed1094.JPG">byLeague - Associated Account.JPG</a>
+    <span class="author">Sarah Nguyen, 2016-12-26</span>
+</p>
+<p>
+    <a class="icon icon-attachment" href="../files/2016/12/161226095557_ad6a6401dcf7fd5735e26523a129aa3f.JPG">byUser - Associated Account.JPG</a>
+    <span class="author">Sarah Nguyen, 2016-12-26</span>
+</p>
+<p>
+    <a class="icon icon-attachment" href="../files/2017/01/170105133851_ed4580095a901b00d8fd411d3c058fac.JPG">Main Level.JPG</a>
+    <span class="author">Sarah Nguyen, 2017-01-05</span>
+</p>
+<p>
+    <a class="icon icon-attachment" href="../files/2017/01/170105141153_ba48b16168dd4f67743c2104435f5ffb.JPG">Export Excel - Bettype Level.JPG</a>
+    <span class="author">Sarah Nguyen, 2017-01-05</span>
+</p>
+<p>
+    <a class="icon icon-attachment" href="../files/2017/01/170105141153_ad6a6401dcf7fd5735e26523a129aa3f.JPG">byUser - Associated Account.JPG</a>
+    <span class="author">Sarah Nguyen, 2017-01-05</span>
+</p>
+<p>
+    <a class="icon icon-attachment" href="../files/2017/01/170105141153_d2e4c7b46d84e7b7c9f51a1e17217067.JPG">Export Excel - League Level.JPG</a>
+    <span class="author">Sarah Nguyen, 2017-01-05</span>
+</p>
+<p>
+    <a class="icon icon-attachment" href="../files/2017/01/170105141153_3fc2cf0b7666da69662ddbcb7a781883.JPG">Export Excel - Sporttype Level.JPG</a>
+    <span class="author">Sarah Nguyen, 2017-01-05</span>
+</p>
+<p>
+    <a class="icon icon-attachment" href="../files/2017/01/170105141216_8e2b0314b3216a04c71245f48a5faf1a.JPG">Export Excel - Main Level.JPG</a>
+    <span class="author">Sarah Nguyen, 2017-01-05</span>
+</p>
+<p>
+    <a class="icon icon-attachment" href="../files/2017/01/170105141705_8b70111028cb5857f08afbb71d313175.JPG">Main - Associated accounts.JPG</a>
+    <span class="author">Sarah Nguyen, 2017-01-05</span>
+</p>
+<p>
+    <a class="icon icon-attachment" href="../files/2017/01/170105141758_52c7459ca50942bd3ec6a561f8bf8db2.JPG">Sporttype Level.JPG</a>
+    <span class="author">Sarah Nguyen, 2017-01-05</span>
+</p>
+<p>
+    <a class="icon icon-attachment" href="../files/2017/01/170105141838_5e0c40b52edde84635478af4c215a3f7.JPG">Bettype Level.JPG</a>
+    <span class="author">Sarah Nguyen, 2017-01-05</span>
+</p>
+<p>
+    <a class="icon icon-attachment" href="../files/2017/01/170105143000_7fbdc8130903728efee6d92c5e3f8d89.JPG">League level.JPG</a>
+    <span class="author">Sarah Nguyen, 2017-01-05</span>
+</p>
+<p>
+    <a class="icon icon-attachment" href="../files/2017/01/170105150425_f293d4778d63a72ff904b31ba1ca6ed5.JPG">byLeague - Bettype Level.JPG</a>
+    <span class="author">Sarah Nguyen, 2017-01-05</span>
+</p>
+<p>
+    <a class="icon icon-attachment" href="../files/2017/01/170105150425_276539bf4f7802dacc7f267283ed1094.JPG">byLeague - Associated Account.JPG</a>
+    <span class="author">Sarah Nguyen, 2017-01-05</span>
+</p>
+<p>
+    <a class="icon icon-attachment" href="../files/2017/01/170105150425_9a826b27b0bd570c9d82da81d30497cc.JPG">byLeague - Main Level.JPG</a>
+    <span class="author">Sarah Nguyen, 2017-01-05</span>
+</p>
+<p>
+    <a class="icon icon-attachment" href="../files/2017/01/170105150425_965600e8f4a548ef243f7bf55b9fc848.JPG">byLeague - League Level.JPG</a>
+    <span class="author">Sarah Nguyen, 2017-01-05</span>
+</p>
+<p>
+    <a class="icon icon-attachment" href="../files/2017/01/170105150426_8a80b3d6e2b7c2af8fe7e72e85b78712.JPG">byLeague - Sporttype Level.JPG</a>
+    <span class="author">Sarah Nguyen, 2017-01-05</span>
+</p>
+<p>
+    <a class="icon icon-attachment" href="../files/2017/02/170223160046_8e2b0314b3216a04c71245f48a5faf1a.JPG">Export Excel - Main Level.JPG</a>
+    <span class="author">Sarah Nguyen, 2017-02-23</span>
+</p>
+<p>
+    <a class="icon icon-attachment" href="../files/2017/05/170519105739_AA.JPG">AA.JPG</a>
+    <span class="author">Sarah Nguyen, 2017-05-19</span>
+</p>
+<p>
+    <a class="icon icon-attachment" href="../files/2019/12/191206023548_c2a2fef737a84084f6b53f12d5214ebf.png">Bet Type Group Level.png</a>
+    <span class="author">Rossa Nguyen, 2019-12-06</span>
+</p>
+<p>
+    <a class="icon icon-attachment" href="../files/2019/12/191206023548_0140d53284db5125fb2086f81359cd34.png">League Group Level.png</a>
+    <span class="author">Rossa Nguyen, 2019-12-06</span>
+</p>
+<p>
+    <a class="icon icon-attachment" href="../files/2019/12/191206030546_31744c8589281a1f90659066d54c8ff0.png">Bet Count_Bet Type Group Level.png</a>
+    <span class="author">Rossa Nguyen, 2019-12-06</span>
+</p>
+<p>
+    <a class="icon icon-attachment" href="../files/2019/12/191206030546_3d9a2974966c0430de97748626c6c665.png">Bet Count_League Group Level.png</a>
+    <span class="author">Rossa Nguyen, 2019-12-06</span>
+</p>
+<p>
+    <a class="icon icon-attachment" href="../files/2019/12/191206034346_7e8148bff02c3e8b922b3a802a0cd636.png">Bet Count_Bet Type Level.png</a>
+    <span class="author">Rossa Nguyen, 2019-12-06</span>
+</p>
+<p>
+    <a class="icon icon-attachment" href="../files/2019/12/191206034346_8095deab9667df48263970120e25c904.png">Bet Type Level.png</a>
+    <span class="author">Rossa Nguyen, 2019-12-06</span>
+</p>
+<p>
+    <a class="icon icon-attachment" href="../files/2019/12/191206034346_da0bc07cc0ab0490c5a7505b0c2eefa0.png">League Level.png</a>
+    <span class="author">Rossa Nguyen, 2019-12-06</span>
+</p>
+<p>
+    <a class="icon icon-attachment" href="../files/2019/12/191206042003_Excel_UI_Bet_Count_Bet_Type_Level.png">Excel_UI_Bet_Count_Bet_Type_Level.png</a>
+    <span class="author">Rossa Nguyen, 2019-12-06</span>
+</p>
+<p>
+    <a class="icon icon-attachment" href="../files/2019/12/191206042628_6b107bc02a1b483c85ea2a4c3df2c13b.png">Excel UI_Bet Type Level.png</a>
+    <span class="author">Rossa Nguyen, 2019-12-06</span>
+</p>
+<p>
+    <a class="icon icon-attachment" href="../files/2019/12/191206043902_721b373815a03ff41145873160f2acfa.png">Excel UI_Bet Count_League Group Level.png</a>
+    <span class="author">Rossa Nguyen, 2019-12-06</span>
+</p>
+<p>
+    <a class="icon icon-attachment" href="../files/2019/12/191206043902_Excel_UI_League_Group_Level.png">Excel_UI_League_Group_Level.png</a>
+    <span class="author">Rossa Nguyen, 2019-12-06</span>
+</p>
+<p>
+    <a class="icon icon-attachment" href="../files/2019/12/191206045154_Excel_UI_Bet_Count_Bet_Type_Group_Level.png">Excel_UI_Bet_Count_Bet_Type_Group_Level.png</a>
+    <span class="author">Rossa Nguyen, 2019-12-06</span>
+</p>
+<p>
+    <a class="icon icon-attachment" href="../files/2019/12/191206064230_0140d53284db5125fb2086f81359cd34.png">League Group Level.png</a>
+    <span class="author">Rossa Nguyen, 2019-12-06</span>
+</p>
+<p>
+    <a class="icon icon-attachment" href="../files/2019/12/191206064436_Excel_UI_League_Group_Level.png">Excel_UI_League_Group_Level.png</a>
+    <span class="author">Rossa Nguyen, 2019-12-06</span>
+</p>
+<p>
+    <a class="icon icon-attachment" href="../files/2019/12/191209035616_79fa7e8697ba62c0b337b76f1c648dfd.png">Sport Type Level.png</a>
+    <span class="author">Rossa Nguyen, 2019-12-09</span>
+</p>
+<p>
+    <a class="icon icon-attachment" href="../files/2019/12/191209040936_0342563dfc35482fde017cf4c7f906df.png">Excel UI_Sporttype_Level.png</a>
+    <span class="author">Rossa Nguyen, 2019-12-09</span>
+</p>
+<p>
+    <a class="icon icon-attachment" href="../files/2019/12/191209072545_39e1caaf8461ca3adb42f8fe0ac8bbb2.png">Excel UI_Sporttype_Bet Count.png</a>
+    <span class="author">Rossa Nguyen, 2019-12-09</span>
+</p>
+<p>
+    <a class="icon icon-attachment" href="../files/2019/12/191209073414_c2a2fef737a84084f6b53f12d5214ebf.png">Bet Type Group Level.png</a>
+    <span class="author">Rossa Nguyen, 2019-12-09</span>
+</p>
+<p>
+    <a class="icon icon-attachment" href="../files/2019/12/191209073920_3a9bcb1dfdd78d3c99557307b1998973.png">Excel UI_Bet Type Group Level.png</a>
+    <span class="author">Rossa Nguyen, 2019-12-09</span>
+</p>
+<p>
+    <a class="icon icon-attachment" href="../files/2019/12/191209091233_8554ca2bed4677b59f338a29a58adee0.png">Excel UI_League Level.png</a>
+    <span class="author">Rossa Nguyen, 2019-12-09</span>
+</p>
+<p>
+    <a class="icon icon-attachment" href="../files/2019/12/191209091233_da0bc07cc0ab0490c5a7505b0c2eefa0.png">League Level.png</a>
+    <span class="author">Rossa Nguyen, 2019-12-09</span>
+</p>
+
+                        </div>
+
+
+
+            <div id="wiki_add_attachment">
+              <p><a onclick="$(&#39;#add_attachment_form&#39;).show(); return false;" id="attach_files_link"
+                  href="https://nexdev.net/projects/nap-accounting-report/wiki/House_Win_Loss_by_Products">New file</a>
+              </p>
+              <form id="add_attachment_form" style="display:none;" enctype="multipart/form-data"
+                action="https://nexdev.net/projects/nap-accounting-report/wiki/House_Win_Loss_by_Products/add_attachment"
+                accept-charset="UTF-8" method="post"><input name="utf8" type="hidden" value="✓"><input type="hidden"
+                  name="authenticity_token"
+                  value="6VGqJ1DwTdNlPFfWjbVHp3cM8z2L3QlWaqr+CAtMGHlPI9swJCBiWra6pk19aSlTqL+fGuMHLTiFFubgsCN0ZQ==">
+                <div class="box">
+                  <p><span id="attachments_fields">
+                    </span>
+                    <span class="add_attachment">
+                      <input type="file" name="attachments[dummy][file]" class="file_selector" multiple="multiple"
+                        onchange="addInputFiles(this);" data-max-file-size="15728640"
+                        data-max-file-size-message="This file cannot be uploaded because it exceeds the maximum allowed file size (15 MB)"
+                        data-max-concurrent-uploads="2" data-upload-path="/uploads.js"
+                        data-description-placeholder="Optional description">
+                      (Maximum size: 15 MB)
+                    </span><span id="cbp_images_form">
+                      <span id="cbp_image_fields"></span>
+                      <span class="add_attachment"><a
+                          href="https://nexdev.net/projects/nap-accounting-report/wiki/House_Win_Loss_by_Products#"
+                          onclick="cbImagePaste.showPasteDialog(); return false;; return false;"
+                          class="add_attachment">Add picture from clipboard</a>
+                        (Maximum size: 15 MB)</span>
+                    </span>
+
+                  </p>
+                </div>
+                <input type="submit" name="commit" value="Add">
+                <a onclick="$(&#39;#add_attachment_form&#39;).hide(); return false;"
+                  href="https://nexdev.net/projects/nap-accounting-report/wiki/House_Win_Loss_by_Products">Cancel</a>
+              </form>
+            </div>
+
+            <p class="other-formats">Also available in: <span><a class="pdf" rel="nofollow"
+                  href="https://nexdev.net/projects/nap-accounting-report/wiki/House_Win_Loss_by_Products.pdf">PDF</a></span>
+              <span><a class="html" rel="nofollow"
+                  href="https://nexdev.net/projects/nap-accounting-report/wiki/House_Win_Loss_by_Products.html">HTML</a></span>
+              <span><a class="txt" rel="nofollow"
+                  href="https://nexdev.net/projects/nap-accounting-report/wiki/House_Win_Loss_by_Products.txt">TXT</a></span>
+            </p>
+
+
+            <div id="sidebarHandler">
+              <div id="hideSidebarButton" onclick="hideSideBar()"></div>
+            </div>
+
+            <div style="clear:both;"></div>
+          </div>
+        </div>
+      </div>
+
+      <div id="ajax-indicator" style="display:none;"><span>Loading...</span></div>
+      <div id="ajax-modal" style="display:none;"></div>
+
+      <div id="footer">
+        <div class="bgl">
+          <div class="bgr">
+            Powered by <a href="https://www.redmine.org/">Redmine</a> © 2006-2017 Jean-Philippe Lang
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div style="display: none" id="custom_queries">
+    <h3>My custom queries</h3>
+    <ul class="queries">
+      <li><a class="query" href="https://nexdev.net/issues?query_id=193">My Features</a></li>
+      <li><a class="query" href="https://nexdev.net/issues?query_id=1364">Wabi Sabi Query</a></li>
+    </ul>
+    <h3>Custom queries</h3>
+    <ul class="queries">
+      <li><a class="query" href="https://nexdev.net/issues?query_id=742">All hotfixes_LastMonth</a></li>
+      <li><a class="query" href="https://nexdev.net/issues?query_id=138">All Projects - Deployment Tickets</a></li>
+      <li><a class="query" href="https://nexdev.net/issues?query_id=777">Alpha, NAP, ExtNAP: Closed Features &amp;
+          Hotfixes last week</a></li>
+      <li><a class="query" href="https://nexdev.net/issues?query_id=774">Alpha, NAP, ExtNAP: Open Features &amp; Hotfix
+          - Other PMs</a></li>
+      <li><a class="query" href="https://nexdev.net/issues?query_id=1501">Alpha, NAP, ExtNAP: Release in the next 30
+          days</a></li>
+      <li><a class="query" href="https://nexdev.net/issues?query_id=776">Alpha, NAP, ExtNAP: Release Plan in a month</a>
+      </li>
+      <li><a class="query" href="https://nexdev.net/issues?query_id=1833">Audit: Orphaned Trackers</a></li>
+      <li><a class="query" href="https://nexdev.net/issues?query_id=1613">Ben Deploying Schedule</a></li>
+      <li><a class="query" href="https://nexdev.net/issues?query_id=1854">BU Assignment</a></li>
+      <li><a class="query" href="https://nexdev.net/issues?query_id=809">Bug, Hotfix are Wont Fix or Fixed Later</a>
+      </li>
+      <li><a class="query" href="https://nexdev.net/issues?query_id=822">Business Request - Last 30 Days</a></li>
+      <li><a class="query" href="https://nexdev.net/issues?query_id=824">Business Request: Open Features</a></li>
+      <li><a class="query" href="https://nexdev.net/issues?query_id=1614">Candy - Deploying Schedule</a></li>
+      <li><a class="query" href="https://nexdev.net/issues?query_id=1498">Candy's Reports</a></li>
+      <li><a class="query" href="https://nexdev.net/issues?query_id=817">CSD Request - Last 30 days Report</a></li>
+      <li><a class="query" href="https://nexdev.net/issues?query_id=803">CSD Request - Open Issues</a></li>
+      <li><a class="query" href="https://nexdev.net/issues?query_id=858">Design Team - Open Tasks</a></li>
+      <li><a class="query" href="https://nexdev.net/issues?query_id=44">Group By Projects</a></li>
+      <li><a class="query" href="https://nexdev.net/issues?query_id=631">Hotfix - Updated Last Week</a></li>
+      <li><a class="query" href="https://nexdev.net/issues?query_id=812">Hotfix for Alpha, NAP, ExtNAP</a></li>
+      <li><a class="query" href="https://nexdev.net/issues?query_id=732">Incidents_LastMonth</a></li>
+      <li><a class="query" href="https://nexdev.net/issues?query_id=863">Iris Team - Open Tasks</a></li>
+      <li><a class="query" href="https://nexdev.net/issues?query_id=1679">Julien - Upcoming Release</a></li>
+      <li><a class="query" href="https://nexdev.net/issues?query_id=1391">Monthly - Feature/Hotfix/Support - Data
+          Epic</a></li>
+      <li><a class="query" href="https://nexdev.net/issues?query_id=902">NSD - Open Features</a></li>
+      <li><a class="query" href="https://nexdev.net/issues?query_id=859">Olympus Team - Open Tasks</a></li>
+      <li><a class="query" href="https://nexdev.net/issues?query_id=804">OPS Request - Open Issues</a></li>
+      <li><a class="query" href="https://nexdev.net/issues?query_id=1853">Orphaned Trackers</a></li>
+      <li><a class="query" href="https://nexdev.net/issues?query_id=1738">Pioneers - Task Management by Assignee</a>
+      </li>
+      <li><a class="query" href="https://nexdev.net/issues?query_id=1739">Pioneers Task Management by Project</a></li>
+      <li><a class="query" href="https://nexdev.net/issues?query_id=1845">Pioneers – BU Assignment Review</a></li>
+      <li><a class="query" href="https://nexdev.net/issues?query_id=1021">PMO - Open Features without Release Date</a>
+      </li>
+      <li><a class="query" href="https://nexdev.net/issues?query_id=802">Request list - Group by Department (CSD, OPS,
+          Finance, etc.)</a></li>
+      <li><a class="query" href="https://nexdev.net/issues?query_id=1865">Sprint Meeting</a></li>
+      <li><a class="query" href="https://nexdev.net/issues?query_id=1360">Task Management</a></li>
+      <li><a class="query" href="https://nexdev.net/issues?query_id=1798">Weekly Report</a></li>
+    </ul>
+
+  </div>
+
+  <link rel="stylesheet" media="all" href="../assets/dropit.css">
+  <script src="../assets/dropit.js"></script>
+  <script src="../assets/jquery.cookie.js"></script>
+  <script src="../assets/top_menu.js"></script>
+  <script>
+    var relative_url_root = '';
+  </script>
+
+  <div style="display: none" id="spent_time_queries">
+
+
+    <a
+      href="https://nexdev.net/time_entries?utf8=%E2%9C%93&amp;f[]=spent_on&amp;op[spent_on]=%3Et-&amp;v[spent_on][]=14&amp;f[]=&amp;c[]=project&amp;c[]=spent_on&amp;c[]=user&amp;c[]=activity&amp;c[]=issue&amp;c[]=comments&amp;c[]=hours&amp;query[group_by]=project&amp;v[query]=last%202%20weeks%20spent%20time%20group%20by%20project">
+      Last 2 weeks spent time group by project
+    </a>
+    <a
+      href="https://nexdev.net/time_entries?utf8=%E2%9C%93&amp;f[]=spent_on&amp;op[spent_on]=w&amp;f[]=user_id&amp;op[user_id]==&amp;v[user_id][]=me&amp;f[]=&amp;c[]=project&amp;c[]=spent_on&amp;c[]=user&amp;c[]=activity&amp;c[]=issue&amp;c[]=comments&amp;c[]=hours&amp;query[group_by]=user&amp;v[query]=Candy%20Spenttime">
+      Your spent time this week
+    </a>
+    <a
+      href="https://nexdev.net/time_entries?f[]=spent_on&amp;op[spent_on]=m&amp;f[]=user_id&amp;op[user_id]==&amp;v[user_id][]=me&amp;f[]=&amp;c[]=project&amp;c[]=spent_on&amp;c[]=user&amp;c[]=activity&amp;c[]=issue&amp;c[]=comments&amp;c[]=hours&amp;query[group_by]=spent_on&amp;v[query]=Your%20spent%20time%20this%20month">
+      Your spent time this month
+    </a>
+    <a
+      href="https://nexdev.net/time_entries?f[]=spent_on&amp;op[spent_on]=lm&amp;f[]=user_id&amp;op[user_id]==&amp;v[user_id][]=me&amp;f[]=&amp;c[]=project&amp;c[]=spent_on&amp;c[]=user&amp;c[]=activity&amp;c[]=issue&amp;c[]=comments&amp;c[]=hours&amp;query[group_by]=spent_on&amp;v[query]=Your%20spent%20time%20last%20month">
+      Your spent time last month
+    </a>
+    <a
+      href="https://nexdev.net/time_entries/report?criteria[]=user&amp;f[]=spent_on&amp;op[spent_on]=lm&amp;f[]=user_id&amp;op[user_id]=*&amp;f[]=&amp;c[]=project&amp;c[]=spent_on&amp;c[]=user&amp;c[]=activity&amp;c[]=issue&amp;c[]=comments&amp;c[]=hours&amp;query[group_by]=&amp;columns=day&amp;criteria[]=&amp;v[query]=Spent%20Time%20of%20All">
+      Spent Time of All
+    </a>
+
+
+  </div>
+
+  <link rel="stylesheet" media="all" href="../assets/dropit(1).css">
+  <script src="../assets/dropit(1).js"></script>
+  <script src="../assets/save_spent_time_queries.js"></script>
+  <script>
+    //<![CDATA[
+    setSelect2Filter('issue_tags', { "url": "https://nexdev.net/auto_completes/redmine_tags" });
+    //]]>
+  </script>
+
+
+
+  <!-- input field span inspired by redmine/app/views/attachments/_form.html.erb -->
+
+
+  <!-- clipboard paste dialog -->
+  <div id="cbp_paste_dlg" title="Add picture from clipboard" style="display:none">
+    <script type="text/javascript">
+      // translated labels go here (inside namespace)
+      (function (cbImagePaste, $, undefined) {
+        cbImagePaste.cbp_txt_crop_box = "crop box:  x={1}  y={2}  width={3}  height={4}";
+        cbImagePaste.cbp_txt_print = "Use PrintScreen key and then Ctrl+V.";
+        cbImagePaste.cbp_txt_select = "Use mouse to select specific part of the image.";
+        cbImagePaste.cbp_txt_deselect = "Click outside selection to deselect.";
+        cbImagePaste.cbp_txt_empty_cb = "The clipboard is empty. Try PrintScreen key again.";
+        cbImagePaste.cbp_txt_no_image_cb = "No image found in the clipboard. Try PrintScreen key again.";
+        cbImagePaste.cbp_txt_no_image_pst = "No image has been pasted yet. Insert some first.";
+        cbImagePaste.cbp_txt_too_many_files = "Cannot add another attachment. Number of file attachments allowed for one update is limited to 10.";
+        cbImagePaste.cbp_txt_wrong_browser = "Your current browser cannot paste pictures. Please use Mozilla Firefox ver. >= 5, Google Chrome ver. >= 13 or Internet Explorer ver. >= 11.";
+        cbImagePaste.cbp_txt_btn_ok = "Ok";
+        cbImagePaste.cbp_txt_btn_cancel = "Cancel";
+        cbImagePaste.cbp_txt_too_big_image = "This file cannot be uploaded because it exceeds the maximum allowed file size (15 MB)";
+        cbImagePaste.cbp_max_attach_size = 15728640;
+        cbImagePaste.cbp_max_attachments = 10;
+        cbImagePaste.cbp_min_chrome_ver = 535;
+        cbImagePaste.cbp_min_firefox_ver = 5;
+        cbImagePaste.cbp_min_ie_ver = 11;
+        cbImagePaste.cbp_act_update_id = 244;
+      }(window.cbImagePaste = window.cbImagePaste || {}, j$cbp));
+    </script>
+
+    <div id="cbp_header_box">
+      <!-- canvas id="cbp_thumbnail" width="60" height="60"></canvas -->
+      <div id="cbp_instructions">&nbsp;</div>
+    </div>
+    <div id="cbp_panel_box">
+      <!-- place for pasted image editor -->
+    </div>
+  </div>
+
+  <!-- dialog to copy image link for wiki -->
+  <div id="cbp_link_dlg" title="Copy image and thumbnail link" style="display:none">
+    <input type="text" id="cbp_image_link" readonly="">
+    <p></p>
+    <input type="text" id="cbp_thumbnail_link" readonly="">
+  </div>
+
+  <script type="text/javascript">
+    if (field_formats === undefined) {
+      var field_formats = ['people']
+      var contact_filter_urls = { 'people': "/people/new/autocomplete_for_manager" };
+    } else {
+      field_formats.push('people');
+      contact_filter_urls['people'] = "/people/new/autocomplete_for_manager";
+    }
+  </script>
+
+
+
+
+</body>
+
+</html>

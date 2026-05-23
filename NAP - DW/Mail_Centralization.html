@@ -1,0 +1,2187 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <title>Mail_Centralization</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+  <meta name="description" content="Redmine">
+  <meta name="keywords" content="issue,bug,tracker">
+  <meta name="csrf-param" content="authenticity_token">
+  <meta name="csrf-token"
+    content="6VGqJ1DwTdNlPFfWjbVHp3cM8z2L3QlWaqr+CAtMGHlPI9swJCBiWra6pk19aSlTqL+fGuMHLTiFFubgsCN0ZQ==">
+  <link rel="shortcut icon" href="https://nexdev.net/favicon.ico">
+  <link rel="stylesheet" media="all" href="../assets/jquery-ui-1.11.0.css">
+  <link rel="stylesheet" media="all" href="../assets/application.css">
+  <link rel="stylesheet" media="all" href="../assets/responsive.css">
+
+  <script src="../assets/jquery-1.11.1-ui-1.11.0-ujs-3.1.4.js"></script>
+  <script src="../assets/application.js"></script>
+  <script src="../assets/responsive.js"></script>
+  <script>
+    //<![CDATA[
+    $(window).load(function () { warnLeavingUnsaved('The current page contains unsaved text that will be lost if you leave this page.'); });
+    //]]>
+  </script>
+  <script src="../assets/theme.js"></script>
+
+  <link rel="stylesheet" media="screen" href="../assets/hint.css">
+  <link rel="stylesheet" media="screen" href="../assets/a_common_styles.css">
+  <link rel="stylesheet" media="screen" href="../assets/rmp_settings.css">
+  <script src="../assets/utils.js"></script>
+
+
+
+
+
+
+  <script src="../assets/select2.js"></script>
+  <link rel="stylesheet" media="screen" href="../assets/select2.css">
+  <script src="../assets/a_common_libs.js"></script>
+  <script src="../assets/select2_extentions.js"></script>
+
+
+
+
+
+
+  <script type="text/javascript">
+    RMPlus.Utils = (function (my) {
+      var my = my || {};
+
+      my.combobox_placeholder = 'Please, enter or select data';
+      my.combobox_404 = '404 error, URL not found';
+      my.combobox_error = 'Server error, please try again later';
+      my.relative_url_root = '';
+      my.redmine_version = '3.3.3.stable';
+      my.mobile = false
+
+      my.locale = {
+        clearButton: 'Clear',
+        closeButton: 'Close',
+        monthNames: ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"],
+        quarterNames: ["I qr.", "II qr.", "III qr.", "IV qr."]
+      };
+
+      return my;
+    })(RMPlus.Utils || {});
+  </script>
+
+
+
+
+  <script src="../assets/layout_enhance.js"></script>
+  <link rel="stylesheet" media="screen" href="../assets/layout_enhance.css">
+  <link rel="stylesheet" media="screen" href="../assets/redmine_agile.css">
+  <link rel="stylesheet" media="screen" href="../assets/redmine_dmsf.css">
+  <link rel="stylesheet" media="screen" href="../assets/select2.min.css">
+  <script src="../assets/select2.min.js"></script>
+  <script src="../assets/redmine_dmsf.js"></script>
+  <script src="../assets/attachments_dmsf.js"></script>
+  <link rel="stylesheet" media="screen" href="../assets/vs.css">
+  <link rel="stylesheet" media="screen" href="../assets/fixes.css">
+  <script src="../assets/highlight.pack.min.js"></script>
+  <script src="../assets/loader.js"></script>
+  <script src="../assets/issue-history-tabs.js"></script>
+  <link rel="stylesheet" media="screen" href="../assets/issue_templates.css">
+  <link rel="stylesheet" media="screen" href="../assets/questions.css">
+  <link rel="stylesheet" media="screen" href="../assets/spent_time_query.css">
+  <script src="../assets/slides.js"></script>
+  <link rel="stylesheet" media="screen" href="../assets/style.css">
+  <link rel="stylesheet" media="all" href="../assets/sidebar_hide.css">
+  <script src="../assets/sidebar_hide.js"></script>
+  <link rel="stylesheet" media="all" href="../assets/jquery.Jcrop-0.9.12.min.css">
+  <link rel="stylesheet" media="all" href="../assets/clipboard_image_paste.css">
+  <script src="../assets/jcrop-0.9.12-p1.min.js"></script>
+  <script src="../assets/clipboard_image_paste.js"></script>
+  <script type="text/javascript">
+    var j$cbp = $;
+  </script>
+  <script src="../assets/checklists.js"></script>
+  <link rel="stylesheet" media="screen" href="../assets/checklists.css">
+  <link rel="stylesheet" media="screen" href="../assets/redmine_people.css">
+  <script src="../assets/people_select2.js"></script>
+  <!-- page specific tags -->
+  <script src="../assets/attachments.js"></script>
+  <link rel="stylesheet" media="screen" href="../assets/redmine_tags.css">
+  <script src="../assets/redmine_tags.js"></script>
+  <script src="../assets/select2(1).js"></script>
+  <link rel="stylesheet" media="screen" href="../assets/select2(1).css">
+  <script src="../assets/select2_helpers.js"></script>
+</head>
+
+<body class="theme-A1 project-nap-accounting-report controller-wiki action-show">
+
+  <div id="wrapper">
+
+    <div class="flyout-menu js-flyout-menu">
+
+
+      <div class="flyout-menu__search">
+        <form action="https://nexdev.net/projects/nap-accounting-report/search" accept-charset="UTF-8" method="get">
+          <input name="utf8" type="hidden" value="✓">
+          <input type="hidden" name="wiki_pages" value="1">
+          <label class="search-magnifier search-magnifier--flyout" for="flyout-search">⚲</label>
+          <input type="text" name="q" id="flyout-search" class="small js-search-input" placeholder="Search">
+        </form>
+      </div>
+
+      <div class="flyout-menu__avatar ">
+        <a href="https://nexdev.net/users/17"><img default="default" rating="PG" alt="" title="" class="gravatar"
+            ssl="false" width="80" height="80" src="../assets/ronny.nguyen.jpg"></a>
+        <a href="https://nexdev.net/people/17">ronny.nguyen</a>
+      </div>
+
+      <h3>Project</h3>
+      <span class="js-project-menu"></span>
+
+      <h3>General</h3>
+      <span class="js-general-menu"></span>
+
+      <span class="js-sidebar flyout-menu__sidebar"></span>
+
+      <h3>Profile</h3>
+      <span class="js-profile-menu"></span>
+
+    </div>
+
+    <div id="wrapper2">
+      <div id="wrapper3">
+        <div id="top-menu" style="visibility: visible;">
+          <div id="account">
+            <ul class="dropit">
+              <li><a class="my-account" href="https://nexdev.net/my/account">My account</a></li>
+              <li><a class="logout" rel="nofollow" data-method="post" href="https://nexdev.net/logout">Sign out</a></li>
+            </ul>
+          </div>
+          <div id="loggedas"><img id="toggle_img" src="../assets/navigation-up.png"
+              style="     position: absolute;     z-index: 99999;     right: 310px;     top: -3px;     width: 30px;     cursor: pointer 	">Logged
+            in as <a href="https://nexdev.net/people/17">ronny.nguyen</a></div>
+          <ul class="dropit">
+            <li><a class="home" href="https://nexdev.net/welcome">Home</a></li>
+            <li><a class="my-page" href="https://nexdev.net/my/page">My page</a></li>
+            <li><a class="projects" href="https://nexdev.net/projects">Projects</a></li>
+            <li class="dropit-trigger"><a class="custom-queries-menu"
+                href="https://nexdev.net/projects/nap-accounting-report/wiki/House_Win_Loss_by_Products#">Custom queries
+                ▽</a>
+              <ul class="queries dropit-submenu dropit" style="display: none;">
+                <li><a class="query" href="https://nexdev.net/issues?query_id=742">All hotfixes_LastMonth</a></li>
+                <li><a class="query" href="https://nexdev.net/issues?query_id=138">All Projects - Deployment Tickets</a>
+                </li>
+                <li><a class="query" href="https://nexdev.net/issues?query_id=777">Alpha, NAP, ExtNAP: Closed Features
+                    &amp; Hotfixes last week</a></li>
+                <li><a class="query" href="https://nexdev.net/issues?query_id=774">Alpha, NAP, ExtNAP: Open Features
+                    &amp; Hotfix - Other PMs</a></li>
+                <li><a class="query" href="https://nexdev.net/issues?query_id=1501">Alpha, NAP, ExtNAP: Release in the
+                    next 30 days</a></li>
+                <li><a class="query" href="https://nexdev.net/issues?query_id=776">Alpha, NAP, ExtNAP: Release Plan in a
+                    month</a></li>
+                <li><a class="query" href="https://nexdev.net/issues?query_id=1833">Audit: Orphaned Trackers</a></li>
+                <li><a class="query" href="https://nexdev.net/issues?query_id=1613">Ben Deploying Schedule</a></li>
+                <li><a class="query" href="https://nexdev.net/issues?query_id=1854">BU Assignment</a></li>
+                <li><a class="query" href="https://nexdev.net/issues?query_id=809">Bug, Hotfix are Wont Fix or Fixed
+                    Later</a></li>
+                <li><a class="query" href="https://nexdev.net/issues?query_id=822">Business Request - Last 30 Days</a>
+                </li>
+                <li><a class="query" href="https://nexdev.net/issues?query_id=824">Business Request: Open Features</a>
+                </li>
+                <li><a class="query" href="https://nexdev.net/issues?query_id=1614">Candy - Deploying Schedule</a></li>
+                <li><a class="query" href="https://nexdev.net/issues?query_id=1498">Candy's Reports</a></li>
+                <li><a class="query" href="https://nexdev.net/issues?query_id=817">CSD Request - Last 30 days Report</a>
+                </li>
+                <li><a class="query" href="https://nexdev.net/issues?query_id=803">CSD Request - Open Issues</a></li>
+                <li><a class="query" href="https://nexdev.net/issues?query_id=858">Design Team - Open Tasks</a></li>
+                <li><a class="query" href="https://nexdev.net/issues?query_id=44">Group By Projects</a></li>
+                <li><a class="query" href="https://nexdev.net/issues?query_id=631">Hotfix - Updated Last Week</a></li>
+                <li><a class="query" href="https://nexdev.net/issues?query_id=812">Hotfix for Alpha, NAP, ExtNAP</a>
+                </li>
+                <li><a class="query" href="https://nexdev.net/issues?query_id=732">Incidents_LastMonth</a></li>
+                <li><a class="query" href="https://nexdev.net/issues?query_id=863">Iris Team - Open Tasks</a></li>
+                <li><a class="query" href="https://nexdev.net/issues?query_id=1679">Julien - Upcoming Release</a></li>
+                <li><a class="query" href="https://nexdev.net/issues?query_id=1391">Monthly - Feature/Hotfix/Support -
+                    Data Epic</a></li>
+                <li><a class="query" href="https://nexdev.net/issues?query_id=902">NSD - Open Features</a></li>
+                <li><a class="query" href="https://nexdev.net/issues?query_id=859">Olympus Team - Open Tasks</a></li>
+                <li><a class="query" href="https://nexdev.net/issues?query_id=804">OPS Request - Open Issues</a></li>
+                <li><a class="query" href="https://nexdev.net/issues?query_id=1853">Orphaned Trackers</a></li>
+                <li><a class="query" href="https://nexdev.net/issues?query_id=1738">Pioneers - Task Management by
+                    Assignee</a></li>
+                <li><a class="query" href="https://nexdev.net/issues?query_id=1739">Pioneers Task Management by
+                    Project</a></li>
+                <li><a class="query" href="https://nexdev.net/issues?query_id=1845">Pioneers – BU Assignment Review</a>
+                </li>
+                <li><a class="query" href="https://nexdev.net/issues?query_id=1021">PMO - Open Features without Release
+                    Date</a></li>
+                <li><a class="query" href="https://nexdev.net/issues?query_id=802">Request list - Group by Department
+                    (CSD, OPS, Finance, etc.)</a></li>
+                <li><a class="query" href="https://nexdev.net/issues?query_id=1865">Sprint Meeting</a></li>
+                <li><a class="query" href="https://nexdev.net/issues?query_id=1360">Task Management</a></li>
+                <li><a class="query" href="https://nexdev.net/issues?query_id=1798">Weekly Report</a></li>
+              </ul>
+            </li>
+            <li class="dropit-trigger"><a class="my-queries-menu"
+                href="https://nexdev.net/projects/nap-accounting-report/wiki/House_Win_Loss_by_Products#">My queries
+                ▽</a>
+              <ul class="queries dropit-submenu dropit" style="display: none;">
+                <li><a class="query" href="https://nexdev.net/issues?query_id=193">My Features</a></li>
+                <li><a class="query" href="https://nexdev.net/issues?query_id=1364">Wabi Sabi Query</a></li>
+              </ul>
+            </li>
+            <li><a class="people" href="https://nexdev.net/people">People</a></li>
+            <li class="dropit-trigger"><a class="spent-time-query"
+                href="https://nexdev.net/projects/House_Win_Loss_by_Products/spent_time_query">Spent time queries ▽</a>
+              <ul class="dropit-submenu dropit" style="display: none;">
+                <li><a
+                    href="https://nexdev.net/time_entries?utf8=%E2%9C%93&amp;f[]=spent_on&amp;op[spent_on]=%3Et-&amp;v[spent_on][]=14&amp;f[]=&amp;c[]=project&amp;c[]=spent_on&amp;c[]=user&amp;c[]=activity&amp;c[]=issue&amp;c[]=comments&amp;c[]=hours&amp;query[group_by]=project&amp;v[query]=last%202%20weeks%20spent%20time%20group%20by%20project">
+                    Last 2 weeks spent time group by project
+                  </a></li>
+                <li><a
+                    href="https://nexdev.net/time_entries?utf8=%E2%9C%93&amp;f[]=spent_on&amp;op[spent_on]=w&amp;f[]=user_id&amp;op[user_id]==&amp;v[user_id][]=me&amp;f[]=&amp;c[]=project&amp;c[]=spent_on&amp;c[]=user&amp;c[]=activity&amp;c[]=issue&amp;c[]=comments&amp;c[]=hours&amp;query[group_by]=user&amp;v[query]=Candy%20Spenttime">
+                    Your spent time this week
+                  </a></li>
+                <li><a
+                    href="https://nexdev.net/time_entries?f[]=spent_on&amp;op[spent_on]=m&amp;f[]=user_id&amp;op[user_id]==&amp;v[user_id][]=me&amp;f[]=&amp;c[]=project&amp;c[]=spent_on&amp;c[]=user&amp;c[]=activity&amp;c[]=issue&amp;c[]=comments&amp;c[]=hours&amp;query[group_by]=spent_on&amp;v[query]=Your%20spent%20time%20this%20month">
+                    Your spent time this month
+                  </a></li>
+                <li><a
+                    href="https://nexdev.net/time_entries?f[]=spent_on&amp;op[spent_on]=lm&amp;f[]=user_id&amp;op[user_id]==&amp;v[user_id][]=me&amp;f[]=&amp;c[]=project&amp;c[]=spent_on&amp;c[]=user&amp;c[]=activity&amp;c[]=issue&amp;c[]=comments&amp;c[]=hours&amp;query[group_by]=spent_on&amp;v[query]=Your%20spent%20time%20last%20month">
+                    Your spent time last month
+                  </a></li>
+                <li><a
+                    href="https://nexdev.net/time_entries/report?criteria[]=user&amp;f[]=spent_on&amp;op[spent_on]=lm&amp;f[]=user_id&amp;op[user_id]=*&amp;f[]=&amp;c[]=project&amp;c[]=spent_on&amp;c[]=user&amp;c[]=activity&amp;c[]=issue&amp;c[]=comments&amp;c[]=hours&amp;query[group_by]=&amp;columns=day&amp;criteria[]=&amp;v[query]=Spent%20Time%20of%20All">
+                    Spent Time of All
+                  </a></li>
+              </ul>
+            </li>
+            <li><a class="WorkLoad" href="https://nexdev.net/work_load/show">Workload</a></li>
+            <li><a class="questions" href="https://nexdev.net/questions">Help &amp; Support</a></li>
+          </ul>
+        </div>
+
+        <div id="header">
+
+          <a href="https://nexdev.net/projects/nap-accounting-report/wiki/House_Win_Loss_by_Products#"
+            class="mobile-toggle-button js-flyout-menu-toggle-button"></a>
+
+          <div id="main-menu" class="tabs">
+            <ul>
+              <li><a class="overview" href="https://nexdev.net/projects/nap-accounting-report">Overview</a></li>
+              <li><a class="activity" href="https://nexdev.net/projects/nap-accounting-report/activity">Activity</a>
+              </li>
+              <li><a class="s2b-lists"
+                  href="https://nexdev.net/lists/index?project_id=nap-accounting-report">Taskboard</a></li>
+              <li><a class="roadmap" href="https://nexdev.net/projects/nap-accounting-report/roadmap">Roadmap</a></li>
+              <li><a class="issues" href="https://nexdev.net/projects/nap-accounting-report/issues">Issues</a></li>
+              <li><a accesskey="7" class="new-issue"
+                  href="https://nexdev.net/projects/nap-accounting-report/issues/new">New issue</a></li>
+              <li><a class="gantt" href="https://nexdev.net/projects/nap-accounting-report/issues/gantt">Gantt</a></li>
+              <li><a class="agile" href="https://nexdev.net/projects/nap-accounting-report/agile/board">Agile</a></li>
+              <li><a class="agile-backlog"
+                  href="https://nexdev.net/projects/nap-accounting-report/agile_versions">Backlog</a></li>
+              <li><a class="calendar"
+                  href="https://nexdev.net/projects/nap-accounting-report/issues/calendar">Calendar</a></li>
+              <li><a class="news" href="https://nexdev.net/projects/nap-accounting-report/news">News</a></li>
+              <li><a class="dmsf" href="https://nexdev.net/projects/nap-accounting-report/dmsf">DMSF</a></li>
+              <li><a class="documents" href="https://nexdev.net/projects/nap-accounting-report/documents">Documents</a>
+              </li>
+              <li><a class="wiki selected" href="https://nexdev.net/projects/nap-accounting-report/wiki">Wiki</a></li>
+              <li><a class="settings" href="https://nexdev.net/projects/nap-accounting-report/settings">Settings</a>
+              </li>
+            </ul>
+            <div class="tabs-buttons" style="display:none;">
+              <button class="tab-left" onclick="moveTabLeft(this); return false;"></button>
+              <button class="tab-right" onclick="moveTabRight(this); return false;"></button>
+            </div>
+          </div>
+        </div>
+
+        <div id="main" class="" style="visibility: visible;">
+          <div id="sidebar">
+
+            <h3>Wiki</h3>
+            <ul>
+              <li><a href="https://nexdev.net/projects/nap-accounting-report/wiki">Start page</a></li>
+              <li><a href="https://nexdev.net/projects/nap-accounting-report/wiki/index">Index by title</a></li>
+              <li><a href="https://nexdev.net/projects/nap-accounting-report/wiki/date_index">Index by date</a></li>
+            </ul>
+
+
+
+          </div>
+
+          <div id="content">
+
+            <div class="contextual">
+              <a class="icon icon-add" data-remote="true"
+                href="https://nexdev.net/projects/nap-accounting-report/wiki/new">New wiki page</a>
+              <a class="icon icon-edit" accesskey="e"
+                href="https://nexdev.net/projects/nap-accounting-report/wiki/House_Win_Loss_by_Products/edit">Edit</a>
+              <a class="wiki_page-1840-watcher icon icon-fav-off" data-remote="true" rel="nofollow" data-method="post"
+                href="https://nexdev.net/watchers/watch?object_id=1840&amp;object_type=wiki_page">Watch</a>
+              <a class="icon icon-lock" rel="nofollow" data-method="post"
+                href="https://nexdev.net/projects/nap-accounting-report/wiki/House_Win_Loss_by_Products/protect?protected=1">Lock</a>
+
+              <a class="icon icon-move"
+                href="https://nexdev.net/projects/nap-accounting-report/wiki/House_Win_Loss_by_Products/rename">Rename</a>
+
+              <a class="icon icon-history"
+                href="https://nexdev.net/projects/nap-accounting-report/wiki/House_Win_Loss_by_Products/history">History</a>
+            </div>
+
+
+
+            <div class="wiki wiki-page"><h1>Mail Station</h1>
+
+<p>&nbsp;</p>
+
+<p><span style="color:rgb(74, 68, 42); font-family:tahoma,geneva,sans-serif; font-size:16px"><strong>Revision History</strong></span></p>
+
+<table border="1" cellpadding="0" cellspacing="0" style="height:120px; width:785px">
+	<tbody>
+		<tr>
+			<td style="background-color:rgb(0, 149, 204); width:90px">
+			<p style="text-align:center"><span style="font-size:12px;"><span style="font-family:Tahoma,Geneva,sans-serif;"><span style="color: rgb(255, 255, 255);">Date</span></span></span></p>
+			</td>
+			<td style="background-color:rgb(0, 149, 204); width:350px">
+			<p style="text-align:center"><span style="font-size:12px;"><span style="font-family:Tahoma,Geneva,sans-serif;"><span style="color: rgb(255, 255, 255);">Description</span></span></span></p>
+			</td>
+			<td style="background-color:rgb(0, 149, 204); width:120px">
+			<p style="text-align:center"><span style="font-size:12px;"><span style="font-family:Tahoma,Geneva,sans-serif;"><span style="color: rgb(255, 255, 255);">Author</span></span></span></p>
+			</td>
+			<td style="background-color:rgb(0, 149, 204); width:90px">
+			<p style="text-align:center"><span style="font-size:12px;"><span style="font-family:Tahoma,Geneva,sans-serif;"><span style="color: rgb(255, 255, 255);">Feature #</span></span></span></p>
+			</td>
+		</tr>
+		<tr>
+			<td style="text-align:center">
+			<p><span style="font-size:12px;"><span style="font-family:Tahoma,Geneva,sans-serif;">24-Oct-2014</span></span></p>
+			</td>
+			<td>
+			<p><span style="font-size:12px;"><span style="font-family:Tahoma,Geneva,sans-serif;">Initiate</span></span></p>
+			</td>
+			<td style="text-align:center">
+			<p><span style="font-size:12px;"><span style="font-family:Tahoma,Geneva,sans-serif;">Ryan Nguyen</span></span></p>
+			</td>
+			<td style="text-align:center">
+			<h2><span style="font-size:12px;"><span style="font-family:Tahoma,Geneva,sans-serif;">#19911</span></span></h2>
+			</td>
+		</tr>
+		<tr>
+			<td style="text-align:center"><span style="font-size:12px;"><span style="font-family:Tahoma,Geneva,sans-serif;">10-Mar-2016</span></span></td>
+			<td><span style="font-size:12px;"><span style="font-family:Tahoma,Geneva,sans-serif;">Update for adding &quot;Missing&quot; status and checking and highlighted On/Off client services</span></span></td>
+			<td style="text-align:center"><span style="font-size:12px;"><span style="font-family:Tahoma,Geneva,sans-serif;">Ryan Nguyen</span></span></td>
+			<td style="text-align:center"><span style="font-size:12px;"><span style="font-family:Tahoma,Geneva,sans-serif;">#39680</span></span></td>
+		</tr>
+		<tr>
+			<td style="text-align:center"><span style="font-size:12px;"><span style="font-family:Tahoma,Geneva,sans-serif;">01-Oct-2020</span></span></td>
+			<td>
+			<p><span style="font-size:12px;"><span style="font-family:Tahoma,Geneva,sans-serif;"><a href="#II.2">New changes in&nbsp;Manage Report:</a></span></span></p>
+
+			<ul>
+				<li><span style="font-size:12px;"><span style="font-family:Tahoma,Geneva,sans-serif;">Add the dashboard above the filter area which allows to view number of following status in today: MISSING, FAILED, RUNNING, SUCCEEDED, SENT.</span></span></li>
+			</ul>
+			</td>
+			<td style="text-align:center"><span style="font-size:12px;"><span style="font-family:Tahoma,Geneva,sans-serif;">Rossa Nguyen</span></span></td>
+			<td style="text-align:center"><a href="https://nexdev.net/issues/140897"><span style="font-size:12px;"><span style="font-family:Tahoma,Geneva,sans-serif;">#140987</span></span></a></td>
+		</tr>
+	</tbody>
+</table>
+
+<p><span style="font-family:tahoma,geneva,sans-serif">&nbsp;</span></p>
+
+<p><span style="color:rgb(74, 68, 42); font-family:tahoma,sans-serif; font-size:16px"><strong>Contents</strong></span></p>
+
+<p><a href="#I"><span style="font-family:tahoma,sans-serif">I. Introduction</span></a></p>
+
+<p><a href="#II"><span style="font-family:tahoma,sans-serif">II. Functional Specification</span></a></p>
+
+<ol>
+	<li><a href="#II.1">Manage Mail</a></li>
+	<li><a href="#II.2">Report</a></li>
+	<li><a href="#II.3">Manage Recipient</a></li>
+	<li><a href="#II.4.G">Manage Group</a></li>
+	<li><a href="#II.4">Integration</a></li>
+</ol>
+
+<p><a href="#III"><span style="font-family:tahoma,sans-serif">III. Developer&#39;s Section</span></a></p>
+
+<p><a href="#IV"><span style="font-family:tahoma,sans-serif">IV. Database Structure</span></a></p>
+
+<p>&nbsp;</p>
+
+<hr>
+<p>&nbsp;</p>
+
+<h3><span style="color:#800000">I. Introduction:</span> <a id="I" name="I"></a></h3>
+
+<p>It&#39;s time to build a new Automail Service which its mission is to superseede the old one for NAP DW. And it will take over on whole sites for&nbsp;scheduling mail as well as function mail.</p>
+
+<p><img alt="" src="../files/2014/11/141111152901_AutoDeliveryOverview.jpg" style="height:325px; width:744px"></p>
+
+<h3><span style="color:#800000">II. Functional Specification</span> <a id="II" name="II"></a></h3>
+
+<p><span style="color:#0000FF"><strong>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Permission and Function Access</strong></span>:</p>
+
+<p>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; - User who has permission on his site in NAP will be only see his site on Main Station.</p>
+
+<p>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; - Create (read/write) permission for functions of Mail Delivery System, user has to be granted&nbsp;permission to see Manage Mail, Manage Recipient, Report menu.</p>
+
+<p><img alt="" src="../files/2014/09/140924154128_AutoMail_Permission.jpg" style="height:551px; width:731px"></p>
+
+<h4><span style="color:#0000CD">1. Manage Mail</span><span style="color:#000080">:</span><a id="II.1" name="II.1"></a></h4>
+
+<p>&nbsp;&nbsp;&nbsp; <strong>a. Main Page</strong><a id="II.1.a" name="II.1.a"></a></p>
+
+<p>&nbsp;&nbsp;&nbsp; <img alt="" src="../files/2014/12/141230145105_Manage_Mail_3012.jpg" style="height:819px; width:1214px"></p>
+
+<p>&nbsp;&nbsp;&nbsp;</p>
+
+<table border="1" cellpadding="1" cellspacing="1">
+	<tbody>
+		<tr>
+			<td>&nbsp;</td>
+			<td><strong>Field</strong></td>
+			<td><strong>Component</strong></td>
+			<td><strong>Description</strong></td>
+			<td><strong>Value</strong></td>
+			<td><strong>Note</strong></td>
+		</tr>
+		<tr>
+			<td colspan="1" rowspan="2">Header</td>
+			<td>Name</td>
+			<td>Text label</td>
+			<td>MAIL STATION / <span style="color:#000080">Manage</span> <span style="color:#000080">Mail</span></td>
+			<td>&nbsp;</td>
+			<td>&nbsp;</td>
+			<td>&nbsp;</td>
+		</tr>
+		<tr>
+			<td>Create Mail</td>
+			<td>Button</td>
+			<td>Click to open the Create Mail page as below</td>
+			<td>&nbsp;</td>
+			<td>&nbsp;</td>
+		</tr>
+		<tr>
+			<td colspan="1" rowspan="7">Filter Area</td>
+			<td>Site</td>
+			<td>Dropdown List: Single selection</td>
+			<td>Select a system to filter</td>
+			<td>
+			<p>Default: All</p>
+
+			<p>Value: all sites supported auto mail will be listed here</p>
+			</td>
+			<td>If user has no permission on a Site, the site will not be shown</td>
+		</tr>
+		<tr>
+			<td>Mail Name</td>
+			<td>Text box</td>
+			<td>Enter an Mail name to filter</td>
+			<td>Default: Empty</td>
+			<td>Search like and % are accepted</td>
+		</tr>
+		<tr>
+			<td>Trigger</td>
+			<td>Dropdown List: Single selection</td>
+			<td>Select a Mail type to filter</td>
+			<td>
+			<p>Default: All</p>
+
+			<p>Value: All, By Schedule and By Function</p>
+			</td>
+			<td>&nbsp;</td>
+		</tr>
+		<tr>
+			<td>Email Address(s)</td>
+			<td>Text box</td>
+			<td>Enter one or more than email address to filter</td>
+			<td>Default: Empty</td>
+			<td>
+			<p>- Search like and % are supported.</p>
+
+			<p><strong>- Support to search by input multiple email address. </strong></p>
+
+			<p><strong>Ex: enter &quot;ryan@nexcel.vn, ray@nexcel.vn&quot;</strong></p>
+			</td>
+		</tr>
+		<tr>
+			<td>Group</td>
+			<td>Multiple Selection - Dropdown</td>
+			<td>Select groups to filter</td>
+			<td>
+			<p>Default: All</p>
+			</td>
+			<td>&nbsp;</td>
+		</tr>
+		<tr>
+			<td>Status</td>
+			<td>Dropdown List: Single selection</td>
+			<td>Select a status to filter</td>
+			<td>
+			<p>Default: All</p>
+
+			<p>Value: All, Active, Inactive</p>
+			</td>
+			<td>&nbsp;</td>
+		</tr>
+		<tr>
+			<td>Submit</td>
+			<td>Button</td>
+			<td>Send request to filter</td>
+			<td>&nbsp;</td>
+			<td>By default when open the page, all mails will be shown.</td>
+		</tr>
+		<tr>
+			<td colspan="1" rowspan="12">Table Data</td>
+			<td>ID</td>
+			<td>&nbsp;</td>
+			<td>Show Mail ID</td>
+			<td>&nbsp;</td>
+			<td>&nbsp;</td>
+		</tr>
+		<tr>
+			<td>Mail Name</td>
+			<td>&nbsp;</td>
+			<td>Show Mail name</td>
+			<td>
+			<p>Color: <span style="color:#0000CD">Blue</span></p>
+
+			<p>Component: Hyperlink</p>
+			</td>
+			<td>Click to open the edit page. To fix the screen the main name cannot show full but when hover the mouse the tooltip will show. Look at the Mockup</td>
+		</tr>
+		<tr>
+			<td>Site</td>
+			<td>&nbsp;</td>
+			<td>Show Site name</td>
+			<td>&nbsp;</td>
+			<td>&nbsp;</td>
+		</tr>
+		<tr>
+			<td>Trigger</td>
+			<td>&nbsp;</td>
+			<td>Show Trigger method</td>
+			<td>&nbsp;</td>
+			<td>&nbsp;</td>
+		</tr>
+		<tr>
+			<td>To</td>
+			<td>&nbsp;</td>
+			<td>List out all To email addresses which belong to each Mail</td>
+			<td>&nbsp;</td>
+			<td>Try to show email in a line, to fix the screen the name cannot show full but when hover the mouse the tooltip will show. Look at the Mockup</td>
+		</tr>
+		<tr>
+			<td>CC</td>
+			<td>&nbsp;</td>
+			<td>List out all CC email addresses which belong to each Mail</td>
+			<td>&nbsp;</td>
+			<td>Try to show email in a line, to fix the screen the name cannot show full but when hover the mouse the tooltip will show. Look at the Mockup</td>
+		</tr>
+		<tr>
+			<td>BCC</td>
+			<td>&nbsp;</td>
+			<td>List out all BCC email addresses which belong to each Mail</td>
+			<td>&nbsp;</td>
+			<td>Try to show email in a line, to fix the screen the name cannot show full but when hover the mouse the tooltip will show. Look at the Mockup</td>
+		</tr>
+		<tr>
+			<td>Last Sent</td>
+			<td>&nbsp;</td>
+			<td>Show the lastest sending mail time</td>
+			<td>&nbsp;</td>
+			<td>If the email not sent, show &quot;N/A&quot;</td>
+		</tr>
+		<tr>
+			<td>Active</td>
+			<td>Check box Icon</td>
+			<td>
+			<p>Active and Inactive status</p>
+			</td>
+			<td>Check/Uncheck is Active/Unactive</td>
+			<td>&nbsp;</td>
+		</tr>
+		<tr>
+			<td>Action: Delete</td>
+			<td>Text link</td>
+			<td>Confirm message will shown.</td>
+			<td>&nbsp;</td>
+			<td>
+			<p>&quot;Do you want to delete the Mail?&quot;.</p>
+
+			<p>- Yes: to delete</p>
+
+			<p>- No: to cancel</p>
+			</td>
+		</tr>
+		<tr>
+			<td>Action: Copy</td>
+			<td>Text link</td>
+			<td>Use to copy all setting of existing Mail to new Mail</td>
+			<td>&nbsp;</td>
+			<td>Click on Copy link of any Mail will copy all data of this Mail such as Group,&nbsp; Site, Trigger (Function/Schedule setting if any), From, To, CC, BCC, Description, Status with Mail name [Old mail name]+[_Copy]. Then user will change the info before saving new.</td>
+		</tr>
+		<tr>
+			<td>Action: Edit</td>
+			<td>Text link</td>
+			<td>The edit page will be opened by clicking on a specific row.</td>
+			<td>&nbsp;</td>
+			<td>&nbsp;</td>
+		</tr>
+		<tr>
+			<td colspan="1" rowspan="3">Behavior</td>
+			<td colspan="2" rowspan="1">Invalid Filter info</td>
+			<td>If enter an invalid info and Submit, the message &quot;Therse is no data found.&quot;</td>
+			<td>&nbsp;</td>
+			<td>&nbsp;</td>
+		</tr>
+		<tr>
+			<td colspan="2" rowspan="1">Valid Filter info</td>
+			<td>All related Mails will be shown without error or mesage</td>
+			<td>&nbsp;</td>
+			<td>&nbsp;</td>
+		</tr>
+		<tr>
+			<td colspan="2">Permission</td>
+			<td>The user who not has permission on a site, then the related Mail of the site will not be shown as well.</td>
+			<td>&nbsp;</td>
+			<td>&nbsp;</td>
+		</tr>
+		<tr>
+			<td colspan="1">Advance Function</td>
+			<td colspan="2">Check On/Off Client Services</td>
+			<td>&nbsp;</td>
+			<td>&nbsp;</td>
+			<td><span style="background-color:rgb(255, 255, 255); font-family:lucida grande,verdana,arial,helvetica,sans-serif">Check online Status for every 5mins if client service is off, the schedule related to the service will be highlighted.</span><br>
+			&nbsp;</td>
+		</tr>
+		<tr>
+			<td colspan="1">Format</td>
+			<td colspan="2" rowspan="1">Order</td>
+			<td>by ID</td>
+			<td>Ascending</td>
+			<td>&nbsp;</td>
+		</tr>
+	</tbody>
+</table>
+
+<p>&nbsp;</p>
+
+<p>&nbsp;&nbsp;<strong>&nbsp; b. Create New</strong><a id="II.1.b" name="II.1.b"></a></p>
+
+<p>&nbsp; &nbsp;&nbsp; &nbsp;&nbsp;<strong> - Trigger - By function:</strong></p>
+
+<p>&nbsp;&nbsp;&nbsp; <img alt="" src="../files/2014/11/141113174433_Create_AutoMail_ByFunction.jpg" style="height:598px; width:646px"></p>
+
+<p>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; <strong>- Trigger - By Schedule:</strong></p>
+
+<p>&nbsp;&nbsp;&nbsp;&nbsp; <img alt="" src="../files/2014/11/141113174433_Create_AutoMail_BySchedule.jpg" style="height:851px; width:648px"></p>
+
+<p>&nbsp;&nbsp;&nbsp;&nbsp; <img alt="" src="../files/2014/10/141027125221_Schedules_Daily_2.jpg" style="height:242px; width:423px">&nbsp;&nbsp; <img alt="" src="../files/2014/11/141113113700_Schedules_Weekly_2.jpg" style="height:243px; width:449px"></p>
+
+<p>&nbsp;</p>
+
+<p>&nbsp;&nbsp; <img alt="" src="../files/2014/10/141027125221_Schedules_Monthly_2.jpg" style="height:274px; width:436px">&nbsp;&nbsp;&nbsp;&nbsp;</p>
+
+<table border="1" cellpadding="1" cellspacing="1">
+	<tbody>
+		<tr>
+			<td><strong>Field</strong></td>
+			<td><strong>Component</strong></td>
+			<td><strong>Description</strong></td>
+			<td><strong>Value</strong></td>
+			<td><strong>Note</strong></td>
+		</tr>
+		<tr>
+			<td>Group</td>
+			<td>Dropdown List: Single selection</td>
+			<td>Select an existing Group</td>
+			<td>
+			<p>Default: Others</p>
+			</td>
+			<td>
+			<p>Can create new group by entering new group name then click on + icon.</p>
+
+			<p>- The error message will shown if the group name exists. &quot;The group exists, please try again!&quot;.</p>
+
+			<p>- The error message will show if clicks + without enter group name. &quot;The group name cannot be empty, please try again!&quot;</p>
+
+			<p>&nbsp;</p>
+			</td>
+		</tr>
+		<tr>
+			<td>Mail Name</td>
+			<td>Text box</td>
+			<td>Enter Mail name</td>
+			<td>
+			<p>Default: Empty</p>
+
+			<p>Required field</p>
+			</td>
+			<td>Do not allow to save the same Mail name. The message &quot;The Mail name already exists, please enter other Mail name!&quot;</td>
+		</tr>
+		<tr>
+			<td>Site</td>
+			<td>Dropdown List: Single selection</td>
+			<td>Chose a site which mail belongs to.</td>
+			<td>
+			<p>Default: No selected</p>
+
+			<p>Required field</p>
+
+			<p>&nbsp;</p>
+			</td>
+			<td>If user has no permission on a Site, the site will not be shown</td>
+		</tr>
+		<tr>
+			<td>Trigger</td>
+			<td>Dropdown List: Single selection</td>
+			<td>Chose a mail method</td>
+			<td>
+			<p>By Schedule/ By Function</p>
+
+			<p>Default: By Schedule</p>
+
+			<p>&nbsp;</p>
+			</td>
+			<td>
+			<p>- If By Schedule is chosen, schedule will be shown as photo above.</p>
+
+			<p>- If By Function is chosen, Licensee list will be shown instead of schedule.</p>
+			</td>
+		</tr>
+		<tr>
+			<td colspan="1" rowspan="4">Schedule</td>
+			<td>Daily, Weekly or Monthly</td>
+			<td>Select Daily, Weekly or Monthly</td>
+			<td>Default: Daily</td>
+			<td>&nbsp;</td>
+		</tr>
+		<tr>
+			<td>Daily</td>
+			<td>&nbsp;</td>
+			<td>
+			<p>Default: 1 day(s) at 1:00</p>
+
+			<p>Starts on: current day</p>
+
+			<p>Ends: Never</p>
+
+			<p>Attempt:&nbsp; [1]</p>
+
+			<p>Interval: 30 Min (Max lengh = 4 digits)</p>
+			</td>
+			<td>
+			<p>Range:</p>
+
+			<p>- Repeat every: select 1-&gt;30</p>
+
+			<p>- At: enter 00:00-&gt;23:59</p>
+
+			<p>- Starts on: full calendar supported.</p>
+
+			<p>- Ends: Never and On full calendar supported.</p>
+
+			<p>- Attempt: select 0-&gt;10</p>
+
+			<p>- Interval: enter no of minutes</p>
+			</td>
+		</tr>
+		<tr>
+			<td>Weekly</td>
+			<td>&nbsp;</td>
+			<td>
+			<p>Default: 1 week(s) at 1:00</p>
+
+			<p>Repeat on: uncheck</p>
+
+			<p>Starts on: current day</p>
+
+			<p>Ends: Never</p>
+
+			<p>Attempt:&nbsp; [1]</p>
+
+			<p>Interval: 30 Min (Max lengh = 4 digits)</p>
+			</td>
+			<td>
+			<p>Range:</p>
+
+			<p>- Repeat every: select 1-&gt;30</p>
+
+			<p>- At: enter 00:00-&gt;23:59</p>
+
+			<p>- Repeat on: S, M, T, W, T, F, S</p>
+
+			<p>- Starts on: full calendar supported.</p>
+
+			<p>- Ends: Never and On full calendar supported.</p>
+
+			<p>- Attempt: select 0-&gt;10</p>
+
+			<p>- Interval: enter no of minutes</p>
+			</td>
+		</tr>
+		<tr>
+			<td>Monthly</td>
+			<td>&nbsp;</td>
+			<td>
+			<p>Default: 1 month(s) at 1:00</p>
+
+			<p>Repeat on: empty</p>
+
+			<p>Starts on: current day</p>
+
+			<p>Ends: Never</p>
+
+			<p>Attempt:&nbsp; [1]</p>
+
+			<p>Interval: 30 Min (Max lengh = 4 digits)</p>
+			</td>
+			<td>
+			<p>Range:</p>
+
+			<p>- Repeat every: select 1-&gt;30</p>
+
+			<p>- At: enter 00:00-&gt;23:59</p>
+
+			<p>- Repeat on: 1-&gt;28. Can enter multiple days of month(ex: 1,2,3), If enter the date &gt;28, error message &quot;Date should not be greated than 28&quot; show.</p>
+
+			<p>- Starts on: full calendar supported.</p>
+
+			<p>- Ends: Never and On full calendar supported.</p>
+
+			<p>- Attempt: select 0-&gt;10</p>
+
+			<p>- Interval: enter no of minutes</p>
+			</td>
+		</tr>
+		<tr>
+			<td colspan="1">From</td>
+			<td>Textbox</td>
+			<td>Enter new email if don&#39;t use the default email</td>
+			<td>Default: &quot;Change the email in case the trigger doesn&#39;t use default email&quot; message</td>
+			<td>
+			<p>- Click on the text box to clean the message automatically then enter new address email.</p>
+
+			<p>- Check email enterred to make sure it is the right format, don&#39;t need to check Existing email in Recipient for this field.</p>
+			</td>
+		</tr>
+		<tr>
+			<td colspan="1">To</td>
+			<td>Textbox</td>
+			<td>Enter at least one valid email which existed in Recipient email</td>
+			<td>Required field</td>
+			<td>
+			<p>Each email will be separated by &quot;,&quot;. After entering 3 characters the auto suggestion will be supported by getting email address from Recipient list to show the similar one</p>
+
+			<p>If email not existed in System, show red alert to user</p>
+			</td>
+		</tr>
+		<tr>
+			<td colspan="1">CC</td>
+			<td>Textbox</td>
+			<td>Enter valid email which existed in Recipient email</td>
+			<td>Not Required field</td>
+			<td>
+			<p>Each email will be separated by &quot;,&quot;. After entering 3 characters the auto suggestion will be supported by getting email address from Recipient list to show the similar one</p>
+
+			<p>If email not existed in System, show red alert to user</p>
+			</td>
+		</tr>
+		<tr>
+			<td colspan="1">BCC</td>
+			<td>Textbox</td>
+			<td>Enter valid email which existed in Recipient email</td>
+			<td>Not Required field</td>
+			<td>
+			<p>Each email will be separated by &quot;,&quot;. After entering 3 characters the auto suggestion will be supported by getting email address from Recipient list to show the similar one</p>
+
+			<p>If email not existed in System, show red alert to user</p>
+			</td>
+		</tr>
+		<tr>
+			<td colspan="1">Description</td>
+			<td>Textbox</td>
+			<td>&nbsp;</td>
+			<td>Not Required field</td>
+			<td>&nbsp;</td>
+		</tr>
+		<tr>
+			<td colspan="1">Status</td>
+			<td>Checkbox</td>
+			<td>&nbsp;</td>
+			<td>
+			<p>Default value: Checked (Active)</p>
+
+			<p>Not Required field</p>
+			</td>
+			<td>&nbsp;</td>
+		</tr>
+		<tr>
+			<td colspan="1">Save</td>
+			<td>Button</td>
+			<td>&nbsp;</td>
+			<td>&nbsp;</td>
+			<td>
+			<p>- Check valid required field and email again</p>
+
+			<p>+ If not valid, focus on the email field to edit</p>
+
+			<p>+ If data valid, save successfull message will be shown inline.</p>
+			</td>
+		</tr>
+		<tr>
+			<td colspan="1">Cancel</td>
+			<td>Button</td>
+			<td>&nbsp;</td>
+			<td>&nbsp;</td>
+			<td>
+			<p>Message &quot;Do you want to cancel the Creating new user?&quot;</p>
+
+			<p>- Yes to cancel without saving</p>
+
+			<p>- No to keep on the Creating new page.</p>
+			</td>
+		</tr>
+	</tbody>
+</table>
+
+<p>&nbsp;</p>
+
+<p>&nbsp;&nbsp;&nbsp; <strong>c. Edit</strong> <a id="II.1.c" name="II.1.c"></a></p>
+
+<p>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; - Click on Mail name or Edit icon to open edit page.</p>
+
+<p>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; - The same rule of add new above will be applied for edit page.</p>
+
+<p>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; - Site and Trigger will be disable when Edit. <strong>Do not allow to change after saving. </strong></p>
+
+<p>&nbsp;</p>
+
+<h4><span style="color:#0000CD">2. Manage Report</span><a id="II.2" name="II.2"></a></h4>
+
+<p>&nbsp; &nbsp;<strong> a. Sending Mail Process</strong><a id="II.2.a" name="II.2.a"></a></p>
+
+<p>&nbsp; &nbsp; &nbsp; will be updated asps due to changing .....</p>
+
+<p>&nbsp;&nbsp;&nbsp; <strong>b. Manage Report</strong><a id="II.2.b" name="II.2.b"></a></p>
+
+<p>&nbsp;<img alt="" src="../files/2020/10/201001071612_21da550172655127a827e2d631bca6ae.png" style="width: 1548px; height: 645px;"></p>
+
+<p>&nbsp;</p>
+
+<p><img alt="" src="../files/2014/11/141112181632_Report_Detail.jpg" style="height:642px; width:847px"></p>
+
+<p>&nbsp;</p>
+
+<p><img alt="" src="../files/2014/11/141112181631_Report_Log_details.jpg" style="height:325px; width:1009px"></p>
+
+<p>&nbsp;</p>
+
+<table border="1" cellpadding="1" cellspacing="1" style="height:70px;width:1000px;">
+	<tbody>
+		<tr>
+			<td>&nbsp;</td>
+			<td style="width: 120px;"><strong>Field</strong></td>
+			<td><strong>Component</strong></td>
+			<td style="width: 350px;"><strong>Description</strong></td>
+			<td><strong>Value</strong></td>
+			<td style="width: 700px;"><strong>Note</strong></td>
+		</tr>
+		<tr>
+			<td colspan="1" rowspan="6"><span style="background-color:#ffff00;">Dashboard</span></td>
+			<td style="width: 120px;">Today</td>
+			<td>Label</td>
+			<td style="width: 350px;">&nbsp;</td>
+			<td>&nbsp;</td>
+			<td colspan="1" rowspan="6" style="width: 700px;">
+			<p><span style="font-size:12px;"><span style="font-family:Tahoma,Geneva,sans-serif;"><strong>Note: </strong></span></span></p>
+
+			<p><span style="background-color:#ffff00;">- Data of Dashboard is not affected by changing the conditions of the filter area.</span></p>
+
+			<p><span style="background-color:#ffff00;">- The search conditions should be filled approriately in filter area after clicking on the hyperlink.</span></p>
+			</td>
+		</tr>
+		<tr>
+			<td style="width: 120px;">MISSING (@)</td>
+			<td>Hyperlink</td>
+			<td style="width: 350px;">
+			<p><strong>- @</strong> is number of all items which are missed in today.</p>
+
+			<p>- User can click on this hyperlink to view&nbsp;those items.</p>
+			</td>
+			<td>&nbsp;</td>
+		</tr>
+		<tr>
+			<td style="width: 120px;">FAILED (@)</td>
+			<td>Hyperlink</td>
+			<td style="width: 350px;">
+			<p><strong>- @</strong> is number of all items which are failed in today</p>
+
+			<p>- User can click on this hyperlink to view&nbsp;those items.</p>
+			</td>
+			<td>&nbsp;</td>
+		</tr>
+		<tr>
+			<td style="width: 120px;">RUNNING (@)</td>
+			<td>Hyperlink</td>
+			<td style="width: 350px;">
+			<p><strong>- @</strong> is number of all items which are running in today.</p>
+
+			<p>- User can click on this hyperlink to view&nbsp;those items.</p>
+			</td>
+			<td>&nbsp;</td>
+		</tr>
+		<tr>
+			<td style="width: 120px;">SUCCEEDED (@)</td>
+			<td>Hyperlink</td>
+			<td style="width: 350px;">
+			<p><strong>- @</strong> is number of all items&nbsp;which are succeeded in sending data in today.</p>
+
+			<p>- User can click on this hyperlink to view&nbsp;those items.</p>
+			</td>
+			<td>&nbsp;</td>
+		</tr>
+		<tr>
+			<td style="width: 120px;">SENT (@)</td>
+			<td>Hyperlink</td>
+			<td style="width: 350px;">
+			<p><strong>- @</strong> is number of all items&nbsp;which are sent in today</p>
+
+			<p>- User can click on this hyperlink to view&nbsp;those items.</p>
+			</td>
+			<td>&nbsp;</td>
+		</tr>
+		<tr>
+			<td colspan="1" rowspan="5">Filter area</td>
+			<td style="width: 120px;"><span style="font-size:12px;"><span style="font-family:Tahoma,Geneva,sans-serif;">Mail Name</span></span></td>
+			<td><span style="font-size:12px;"><span style="font-family:Tahoma,Geneva,sans-serif;">Text box</span></span></td>
+			<td style="width: 350px;"><span style="font-size:12px;"><span style="font-family:Tahoma,Geneva,sans-serif;">Enter mail name to filter</span></span></td>
+			<td><span style="font-size:12px;"><span style="font-family:Tahoma,Geneva,sans-serif;">Default: Empty</span></span></td>
+			<td style="width: 700px;"><span style="font-size:12px;"><span style="font-family:Tahoma,Geneva,sans-serif;">Search like and % are accepted</span></span></td>
+		</tr>
+		<tr>
+			<td style="width: 120px;"><span style="font-size:12px;"><span style="font-family:Tahoma,Geneva,sans-serif;">From date - To date</span></span></td>
+			<td><span style="font-size:12px;"><span style="font-family:Tahoma,Geneva,sans-serif;">Calendar</span></span></td>
+			<td style="width: 350px;"><span style="font-size:12px;"><span style="font-family:Tahoma,Geneva,sans-serif;">Pick a time range to filter</span></span></td>
+			<td><span style="font-size:12px;"><span style="font-family:Tahoma,Geneva,sans-serif;">Default: Current date</span></span></td>
+			<td style="width: 700px;"><span style="font-size:12px;"><span style="font-family:Tahoma,Geneva,sans-serif;">If user chose invalid date, no data will be found after submitting</span></span></td>
+		</tr>
+		<tr>
+			<td style="width: 120px;"><span style="font-size:12px;"><span style="font-family:Tahoma,Geneva,sans-serif;">Status</span></span></td>
+			<td><span style="font-size:12px;"><span style="font-family:Tahoma,Geneva,sans-serif;">Dropdown List: Single selection</span></span></td>
+			<td style="width: 350px;"><span style="font-size:12px;"><span style="font-family:Tahoma,Geneva,sans-serif;">Select a status to filter</span></span></td>
+			<td>
+			<p><span style="font-size:12px;"><span style="font-family:Tahoma,Geneva,sans-serif;">Default: All</span></span></p>
+
+			<p><span style="font-size:12px;"><span style="font-family:Tahoma,Geneva,sans-serif;">Value: All, WAITING, RUNNING, <span style="background-color:#ffff00;">FAILED,</span> ABORTED, SUCCEEDED, SENT, DATA NOT READY, FAILED, MISSING</span></span></p>
+			</td>
+			<td style="width: 700px;">&nbsp;</td>
+		</tr>
+		<tr>
+			<td style="width: 120px;"><span style="font-size:12px;"><span style="font-family:Tahoma,Geneva,sans-serif;">Refresh</span></span></td>
+			<td><span style="font-size:12px;"><span style="font-family:Tahoma,Geneva,sans-serif;">Icon - Dropdow</span></span></td>
+			<td style="width: 350px;"><span style="font-size:12px;"><span style="font-family:Tahoma,Geneva,sans-serif;">Select a time to auto refresh the filter</span></span></td>
+			<td>
+			<p><span style="font-size:12px;"><span style="font-family:Tahoma,Geneva,sans-serif;">Default: 60s</span></span></p>
+
+			<p><span style="font-size:12px;"><span style="font-family:Tahoma,Geneva,sans-serif;">Value: 30,60,90,120,150,180s</span></span></p>
+			</td>
+			<td style="width: 700px;"><span style="font-size:12px;"><span style="font-family:Tahoma,Geneva,sans-serif;">The time will be counted down for refreshing. (*note: the control is copy from LRF site - Total Bet pages use it- but the value changed)</span></span></td>
+		</tr>
+		<tr>
+			<td style="width: 120px;"><span style="font-size:12px;"><span style="font-family:Tahoma,Geneva,sans-serif;">Submit</span></span></td>
+			<td><span style="font-size:12px;"><span style="font-family:Tahoma,Geneva,sans-serif;">Button</span></span></td>
+			<td style="width: 350px;"><span style="font-size:12px;"><span style="font-family:Tahoma,Geneva,sans-serif;">Send request to filter</span></span></td>
+			<td>&nbsp;</td>
+			<td style="width: 700px;"><span style="font-size:12px;"><span style="font-family:Tahoma,Geneva,sans-serif;">By default when open the page, all Schedule mail and (Sent or Failed) Function Mail of the current date will be shown.</span></span></td>
+		</tr>
+		<tr>
+			<td colspan="1" rowspan="9"><span style="font-size:12px;"><span style="font-family:Tahoma,Geneva,sans-serif;">Table data</span></span></td>
+			<td style="width: 120px;"><span style="font-size:12px;"><span style="font-family:Tahoma,Geneva,sans-serif;">ID</span></span></td>
+			<td>&nbsp;</td>
+			<td style="width: 350px;">&nbsp;</td>
+			<td>&nbsp;</td>
+			<td style="width: 700px;">&nbsp;</td>
+		</tr>
+		<tr>
+			<td style="width: 120px;"><span style="font-size:12px;"><span style="font-family:Tahoma,Geneva,sans-serif;">Mail Name</span></span></td>
+			<td>&nbsp;</td>
+			<td style="width: 350px;"><span style="font-size:12px;"><span style="font-family:Tahoma,Geneva,sans-serif;">Show mail name and click to view email details popup as image above.</span></span></td>
+			<td>&nbsp;</td>
+			<td style="width: 700px;">
+			<p><span style="font-size:12px;"><span style="font-family:Tahoma,Geneva,sans-serif;">Only Sent Email can be viewed detail, the other status the mail name show as readonly text</span></span></p>
+
+			<p>&nbsp;</p>
+
+			<p><span style="font-size:12px;"><span style="font-family:Tahoma,Geneva,sans-serif;"><strong>Note:</strong></span></span></p>
+
+			<p><span style="font-size:12px;"><span style="font-family:Tahoma,Geneva,sans-serif;">- Sort by <strong>Main Name</strong> in ascending</span></span></p>
+			</td>
+		</tr>
+		<tr>
+			<td style="width: 120px;"><span style="font-size:12px;"><span style="font-family:Tahoma,Geneva,sans-serif;">Site</span></span></td>
+			<td>&nbsp;</td>
+			<td style="width: 350px;"><span style="font-size:12px;"><span style="font-family:Tahoma,Geneva,sans-serif;">Show site name</span></span></td>
+			<td>&nbsp;</td>
+			<td style="width: 700px;">&nbsp;</td>
+		</tr>
+		<tr>
+			<td style="width: 120px;"><span style="font-size:12px;"><span style="font-family:Tahoma,Geneva,sans-serif;">Scheduled Time</span></span></td>
+			<td>&nbsp;</td>
+			<td style="width: 350px;"><span style="font-size:12px;"><span style="font-family:Tahoma,Geneva,sans-serif;">Time the report was scheduled to send.</span></span></td>
+			<td>
+			<p><span style="font-size:12px;"><span style="font-family:Tahoma,Geneva,sans-serif;">Format: Mmm DD, YYYY HH:MM AM/PM</span></span></p>
+			</td>
+			<td style="width: 700px;">
+			<p><span style="font-size:12px;"><span style="font-family:Tahoma,Geneva,sans-serif;">This cell will be empty for Function Mail</span></span></p>
+
+			<p>&nbsp;</p>
+
+			<p>&nbsp;</p>
+
+			<p><span style="font-size:12px;"><span style="font-family:Tahoma,Geneva,sans-serif;"><strong>Note:</strong></span></span></p>
+
+			<p><span style="font-size:12px;"><span style="font-family:Tahoma,Geneva,sans-serif;">- Sort by <strong>Scheduled Time </strong>in descending</span></span></p>
+			</td>
+		</tr>
+		<tr>
+			<td style="width: 120px;"><span style="font-size:12px;"><span style="font-family:Tahoma,Geneva,sans-serif;">Last Run</span></span></td>
+			<td>&nbsp;</td>
+			<td style="width: 350px;"><span style="font-size:12px;"><span style="font-family:Tahoma,Geneva,sans-serif;">Time the lastest report sent by the system.</span></span></td>
+			<td><span style="font-size:12px;"><span style="font-family:Tahoma,Geneva,sans-serif;">Format: Mmm DD, YYYY HH:MM AM/PM</span></span></td>
+			<td style="width: 700px;">
+			<p><span style="font-size:12px;"><span style="font-family:Tahoma,Geneva,sans-serif;">Only SENT mails will have this info</span></span></p>
+
+			<p>&nbsp;</p>
+
+			<p>&nbsp;</p>
+
+			<p><span style="font-size:12px;"><span style="font-family:Tahoma,Geneva,sans-serif;"><strong>Note:</strong></span></span></p>
+
+			<p><span style="font-size:12px;"><span style="font-family:Tahoma,Geneva,sans-serif;">- Sort by <strong>Last Run&nbsp;</strong>in descending</span></span></p>
+			</td>
+		</tr>
+		<tr>
+			<td style="width: 120px;"><span style="font-size:12px;"><span style="font-family:Tahoma,Geneva,sans-serif;">Status</span></span></td>
+			<td>&nbsp;</td>
+			<td style="width: 350px;"><span style="font-size:12px;"><span style="font-family:Tahoma,Geneva,sans-serif;">Show the lastest status of the sending mail</span></span></td>
+			<td>
+			<p><span style="font-size:12px;"><span style="font-family:Tahoma,Geneva,sans-serif;">For Schedule: WAITING, RUNNING, DATA NOT READY, FAILED, SENT</span></span></p>
+
+			<p><span style="font-size:12px;"><span style="font-family:Tahoma,Geneva,sans-serif;">For Function: SENT, RUNNING, FAILED</span></span></p>
+			</td>
+			<td style="width: 700px;">
+			<p><span style="font-size:12px;"><span style="font-family:Tahoma,Geneva,sans-serif;"><strong><span style="color:#008000">1. WAITING</span></strong>: Mails which have Scheduled Time smaller than Current Time will be marked as &quot;<strong><span style="color:#008000">WAITING</span></strong>&quot;</span></span></p>
+
+			<p>&nbsp;</p>
+
+			<p><span style="font-size:12px;"><span style="font-family:Tahoma,Geneva,sans-serif;"><strong><span style="color:#0000CD">2. RUNNING</span></strong>: Mails which have Scheduled Time equals or greater than Current Time will be marked as &quot;<strong><span style="color:#0000CD">RUNNING</span>&quot;</strong>, if the first running not completed, the config auto Retry will be applied. Let see the diagram above:</span></span></p>
+
+			<p><span style="font-size:12px;"><span style="font-family:Tahoma,Geneva,sans-serif;">- There are RUNNING (1) or (2) or (3)... depended on the attemp time or the process as image above</span></span></p>
+
+			<p>&nbsp;</p>
+
+			<p><span style="font-size:12px;"><span style="font-family:Tahoma,Geneva,sans-serif;">2.1. <strong>ABORTED</strong>: When a schedule is running but user&nbsp;clicks&nbsp;on Aborted action to stop the schedule&nbsp;then the status is ABORTED.</span></span></p>
+
+			<p><span style="font-size:12px;"><span style="font-family:Tahoma,Geneva,sans-serif;">2.2. <strong>JOB FAILED:</strong> When have an exception, Mail Station write log</span></span></p>
+
+			<p>&nbsp;</p>
+
+			<p><span style="font-size:12px;"><span style="font-family:Tahoma,Geneva,sans-serif;"><span style="color:#FF0000"><strong>3. </strong>DATA NOT READY</span>: After RUNNING process finished, but the data still not available to send out, it will be marked as &quot;<span style="color:#FF0000">DATA NOT READY</span>&quot; -&gt; <strong>Retry</strong> button will be shown in Action column to manually restart whole sending processes of the mail.</span></span></p>
+
+			<p>&nbsp;</p>
+
+			<p><span style="font-size:12px;"><span style="font-family:Tahoma,Geneva,sans-serif;">3.1.<strong>SUCCEEDED</strong>: used to services which don&#39;t send email, just check to data Ok or Not. <span style="background-color:#ffff00;">This status is marked if the letstalks/other tasks (not relate t mails) are sent/completed successfully.</span></span></span></p>
+
+			<p>&nbsp;</p>
+
+			<p><span style="font-size:12px;"><span style="font-family:Tahoma,Geneva,sans-serif;"><strong>4. SENT</strong>: If the mail sent successfully, it&#39;ll be marked as &quot;<strong>SENT</strong>&quot;</span></span></p>
+
+			<p>&nbsp;</p>
+
+			<p><span style="font-size:12px;"><span style="font-family:Tahoma,Geneva,sans-serif;"><span style="color:#FF0000"><strong>5. FAILED</strong></span>: After RUNNING process finished, data is available, but Mail is not sent by any kind of error. The mail will be marked as &quot;<span style="color:#FF0000"><strong>FAILED&quot;</strong></span> -&gt; <strong>Retry</strong> button will be shown in Action column to manually restart whole sending processes of the mail.</span></span></p>
+
+			<p>&nbsp;</p>
+
+			<p><span style="font-size:12px;"><span style="font-family:Tahoma,Geneva,sans-serif;"><strong><span style="color:#ff0000;">6. MISSING:</span>&nbsp;</strong>there is a function run automatically to check whether the schedule is started or not. If the schedule is over but there is no log at the time, Will show and record MISSING in the report to let admin know that the schedule is missed then he is going to check it.</span></span></p>
+
+			<p><br>
+			<span style="font-size:12px;"><span style="font-family:Tahoma,Geneva,sans-serif;"><span style="background-color: rgb(255, 255, 255);"><em>For example:</em><br>
+			Q: What happen when update scheduled time from t to t1 ?</span><br>
+			<span style="background-color: rgb(255, 255, 255);">A: We call t as old Scheduled Time, t1 as new Schueduled time and now as current time. Then have 6 cases:</span><br>
+			<span style="background-color: rgb(255, 255, 255);">&nbsp;&nbsp; &nbsp; 1. t &nbsp; &nbsp; &nbsp;&gt; now &gt; t1 &nbsp; : Missing</span><br>
+			<span style="background-color: rgb(255, 255, 255);">&nbsp; &nbsp; &nbsp;2. t &nbsp; &nbsp; &nbsp;&gt; t1 &nbsp; &nbsp;&gt; now: Waiting</span><br>
+			<span style="background-color: rgb(255, 255, 255);">&nbsp; &nbsp; &nbsp;3. t1 &nbsp; &nbsp;&gt; now&nbsp;&gt; t &nbsp;&nbsp; &nbsp;: Waiting (but the job is triggered at t already and will be run again in t1)</span><br>
+			<span style="background-color: rgb(255, 255, 255);">&nbsp; &nbsp; &nbsp;4. t1 &nbsp;&nbsp;&nbsp;&gt; t&nbsp; &nbsp; &nbsp; &gt; now: Waiting</span><br>
+			<span style="background-color: rgb(255, 255, 255);">&nbsp; &nbsp; &nbsp;5. now&nbsp;&gt; t&nbsp; &nbsp; &nbsp; &gt; t1 &nbsp; : Missing</span><br>
+			<span style="background-color: rgb(255, 255, 255);">&nbsp; &nbsp; &nbsp;6. now&nbsp;&gt; t1&nbsp; &nbsp; &gt; t &nbsp;&nbsp; &nbsp;: Missing</span></span></span></p>
+
+			<p>&nbsp;</p>
+			</td>
+		</tr>
+		<tr>
+			<td style="width: 120px;"><span style="font-size:12px;"><span style="font-family:Tahoma,Geneva,sans-serif;">Action: Retry</span></span></td>
+			<td><span style="font-size:12px;"><span style="font-family:Tahoma,Geneva,sans-serif;">Button</span></span></td>
+			<td style="width: 350px;"><span style="font-size:12px;"><span style="font-family:Tahoma,Geneva,sans-serif;">Use to Retry all sending mail process of a specific mail if <span style="color:#FF0000"><strong>the mail </strong></span><strong>SENT</strong><span style="color:#FF0000"><strong>, FAILED or </strong>DATA NOT READY</span></span></span></td>
+			<td><span style="font-size:12px;"><span style="font-family:Tahoma,Geneva,sans-serif;">Named: Retry</span></span></td>
+			<td style="width: 700px;">
+			<p><span style="font-size:12px;"><span style="font-family:Tahoma,Geneva,sans-serif;">Click to restart the sending email process of the specific mail.</span></span></p>
+
+			<p><span style="font-size:12px;"><span style="font-family:Tahoma,Geneva,sans-serif;">- Confirm message will be shown to ask user. &quot;<strong>Do you want to retry the sending mail of the report?</strong>&quot; Yes to OK, and Cancel to close message without retry.</span></span></p>
+
+			<p><span style="font-size:12px;"><span style="font-family:Tahoma,Geneva,sans-serif;">- Status will change to <strong>RUNNING</strong> after submited and the button will be disable.</span></span></p>
+			</td>
+		</tr>
+		<tr>
+			<td style="width: 120px;"><span style="font-size:12px;"><span style="font-family:Tahoma,Geneva,sans-serif;">Log</span></span></td>
+			<td><span style="font-size:12px;"><span style="font-family:Tahoma,Geneva,sans-serif;">Icon</span></span></td>
+			<td style="width: 350px;"><span style="font-size:12px;"><span style="font-family:Tahoma,Geneva,sans-serif;">Click to open Log Details popup</span></span></td>
+			<td>&nbsp;</td>
+			<td style="width: 700px;">
+			<p><span style="font-size:12px;"><span style="font-family:Tahoma,Geneva,sans-serif;">Each status:</span></span></p>
+
+			<p><span style="font-size:12px;"><span style="font-family:Tahoma,Geneva,sans-serif;">- RUNNING</span></span></p>
+
+			<p><span style="font-size:12px;"><span style="font-family:Tahoma,Geneva,sans-serif;">- SENT</span></span></p>
+
+			<p><span style="font-size:12px;"><span style="font-family:Tahoma,Geneva,sans-serif;">- FAILED</span></span></p>
+
+			<p><span style="font-size:12px;"><span style="font-family:Tahoma,Geneva,sans-serif;">- DATA NOT READY</span></span></p>
+
+			<p><span style="font-size:12px;"><span style="font-family:Tahoma,Geneva,sans-serif;">will have each log record. As image above, the RUNNING attemp 3 time then it failed.</span></span></p>
+
+			<p><span style="font-size:12px;"><span style="font-family:Tahoma,Geneva,sans-serif;">The log includes information such as status, message, log time, setting name, stack trace.</span></span></p>
+
+			<p><span style="font-size:12px;"><span style="font-family:Tahoma,Geneva,sans-serif;">- Status: status of the record</span></span></p>
+
+			<p><span style="font-size:12px;"><span style="font-family:Tahoma,Geneva,sans-serif;">- Message: message of the record, it can be an error or successfull message.</span></span></p>
+
+			<p><span style="font-size:12px;"><span style="font-family:Tahoma,Geneva,sans-serif;">- Log time: time of the status happened</span></span></p>
+
+			<p><span style="font-size:12px;"><span style="font-family:Tahoma,Geneva,sans-serif;">- Setting name: sending email setting</span></span></p>
+
+			<p><span style="font-size:12px;"><span style="font-family:Tahoma,Geneva,sans-serif;">- Stack trace: detaili of the error/the status happened if any.</span></span></p>
+			</td>
+		</tr>
+		<tr>
+			<td style="width: 120px;"><span style="font-size:12px;"><span style="font-family:Tahoma,Geneva,sans-serif;">Format</span></span></td>
+			<td><span style="font-size:12px;"><span style="font-family:Tahoma,Geneva,sans-serif;">Order by</span></span></td>
+			<td style="width: 350px;"><span style="font-size:12px;"><span style="font-family:Tahoma,Geneva,sans-serif;">Status (follow Waiting|Running|Data not ready|Sent) and Scheduled Time Descending</span></span></td>
+			<td>&nbsp;</td>
+			<td style="width: 700px;">&nbsp;</td>
+		</tr>
+		<tr>
+			<td colspan="1"><span style="font-size:12px;"><span style="font-family:Tahoma,Geneva,sans-serif;">Permission</span></span></td>
+			<td style="width: 120px;">&nbsp;</td>
+			<td>&nbsp;</td>
+			<td style="width: 350px;"><span style="font-size:12px;"><span style="font-family:Tahoma,Geneva,sans-serif;">If user has no permission on a Site, the Mail of this site will not be shown</span></span></td>
+			<td>&nbsp;</td>
+			<td style="width: 700px;">&nbsp;</td>
+		</tr>
+		<tr>
+			<td colspan="1"><span style="font-size:12px;"><span style="font-family:Tahoma,Geneva,sans-serif;">Behavior</span></span></td>
+			<td style="width: 120px;">&nbsp;</td>
+			<td>&nbsp;</td>
+			<td style="width: 350px;"><span style="font-size:12px;"><span style="font-family:Tahoma,Geneva,sans-serif;">Dont show waiting Mail which is removed or Inactive auto mail</span></span></td>
+			<td>&nbsp;</td>
+			<td style="width: 700px;">&nbsp;</td>
+		</tr>
+	</tbody>
+</table>
+
+<p>&nbsp;&nbsp;</p>
+
+<h4><span style="color:#0000CD">3. Manage Recipient</span><a id="II.3" name="II.3"></a></h4>
+
+<p>&nbsp; <strong>&nbsp; a. Main Page</strong><a id="II.3.a" name="II.3.a"></a></p>
+
+<p><img alt="" src="../files/2014/11/141111111622_Manage_Recipient_Mockup.jpg" style="height:771px; width:1070px"></p>
+
+<table border="1" cellpadding="1" cellspacing="1" style="height:93px; width:885px">
+	<tbody>
+		<tr>
+			<td>&nbsp;</td>
+			<td><strong>Field</strong></td>
+			<td><strong>Component</strong></td>
+			<td><strong>Description</strong></td>
+			<td><strong>Value</strong></td>
+			<td><strong>Note</strong></td>
+		</tr>
+		<tr>
+			<td colspan="1" rowspan="4">Filter area</td>
+			<td>User Name</td>
+			<td>Text box</td>
+			<td>Enter username to filter</td>
+			<td>Default: Empty</td>
+			<td>Search like and % are accepted</td>
+		</tr>
+		<tr>
+			<td>Email Address(s)</td>
+			<td>Text box</td>
+			<td>Enter email address to filter</td>
+			<td>Default: Empty</td>
+			<td>
+			<p>- Search like and % are accepted,</p>
+
+			<p><strong>- Support to search by input multiple email address. </strong><br>
+			<strong>Ex: enter &quot;ryan@nexcel.vn, ray@nexcel.vn&quot;</strong></p>
+			</td>
+		</tr>
+		<tr>
+			<td>Status</td>
+			<td>Dropdown List: Single selection</td>
+			<td>Select a status to filter</td>
+			<td>
+			<p>Default: All</p>
+
+			<p>Value: All, Active, Inactive</p>
+			</td>
+			<td>&nbsp;</td>
+		</tr>
+		<tr>
+			<td>Submit</td>
+			<td>Button</td>
+			<td>Send request to filter</td>
+			<td>&nbsp;</td>
+			<td>By default when open the page, all users will be shown.</td>
+		</tr>
+		<tr>
+			<td colspan="1" rowspan="11">Table data</td>
+			<td>ID</td>
+			<td>&nbsp;</td>
+			<td>User Id</td>
+			<td>Number</td>
+			<td>&nbsp;</td>
+		</tr>
+		<tr>
+			<td>Username</td>
+			<td>&nbsp;</td>
+			<td>User who receice the email</td>
+			<td>
+			<p>Color: <span style="color:#0000CD">Blue</span></p>
+
+			<p>Component: Hyperlink</p>
+			</td>
+			<td>Click to open the edit user page</td>
+		</tr>
+		<tr>
+			<td>Is NAP User?</td>
+			<td>Icon</td>
+			<td>Indicate what is existed in NAP or not</td>
+			<td>
+			<p>Checkbox icon: is NAP user.</p>
+
+			<p>Empty: is not NAP user</p>
+			</td>
+			<td>&nbsp;</td>
+		</tr>
+		<tr>
+			<td>Email 1</td>
+			<td>&nbsp;</td>
+			<td>Show email address, Email 1 is main email of this user</td>
+			<td>&nbsp;</td>
+			<td>&nbsp;</td>
+		</tr>
+		<tr>
+			<td>Email 2</td>
+			<td>&nbsp;</td>
+			<td>Show the 2nd email address if any</td>
+			<td>&nbsp;</td>
+			<td>&nbsp;</td>
+		</tr>
+		<tr>
+			<td>Email 3</td>
+			<td>&nbsp;</td>
+			<td>Show the 3rd email address if any</td>
+			<td>&nbsp;</td>
+			<td>&nbsp;</td>
+		</tr>
+		<tr>
+			<td>No. Relevant Mail</td>
+			<td>Icon</td>
+			<td>Show number of mail which user configed to receive.</td>
+			<td>&nbsp;</td>
+			<td>
+			<p>- If 0, show nothing. Click to the icon number to open the Manage Mail page with the filter of this user emails.</p>
+
+			<p>- If user has no permission on a Site, the Mail of this site will not be counted and shown.</p>
+			</td>
+		</tr>
+		<tr>
+			<td>Active</td>
+			<td>Icon</td>
+			<td>Indicate what is actived or not</td>
+			<td>
+			<p>Checkbox icon: is active user.</p>
+
+			<p>Empty: is inactive user</p>
+			</td>
+			<td>&nbsp;</td>
+		</tr>
+		<tr>
+			<td>Action</td>
+			<td>Edit</td>
+			<td>The edit page will be opened by clicking on a specific row.</td>
+			<td>&nbsp;</td>
+			<td>&nbsp;</td>
+		</tr>
+		<tr>
+			<td>Action</td>
+			<td>Delete</td>
+			<td>To delete a recipient info</td>
+			<td>&nbsp;</td>
+			<td>
+			<p>-If there is no Relevant mail to this recipient, use can delete the recipient successfully. &quot;Recipient deleted successfully&quot;</p>
+
+			<p>-If email of the recipient belongs to any Auto Mail, the message &quot;<span style="color:#FF0000">Cannot delete this recipient, please remove email of this recipient out of relevant mails before to delete the recipient!</span>&quot;</p>
+			</td>
+		</tr>
+		<tr>
+			<td>Order</td>
+			<td>by ID</td>
+			<td>Ascending</td>
+			<td>&nbsp;</td>
+			<td>&nbsp;</td>
+		</tr>
+	</tbody>
+</table>
+
+<p>&nbsp; <strong>&nbsp; b. Create New<a id="II.3.b" name="II.3.b"></a></strong></p>
+
+<p><img alt="" src="../files/2014/11/141111111622_Manage_Recipient_CreateNew.jpg" style="height:413px; width:737px"></p>
+
+<table border="1" cellpadding="1" cellspacing="1">
+	<tbody>
+		<tr>
+			<td><strong>Field</strong></td>
+			<td><strong>Component</strong></td>
+			<td><strong>Description</strong></td>
+			<td><strong>Value</strong></td>
+			<td><strong>Note</strong></td>
+		</tr>
+		<tr>
+			<td>Username</td>
+			<td>Textbox</td>
+			<td>Enter username who receice the email</td>
+			<td>- Not required field</td>
+			<td>
+			<p>After enter username and go to next field or click to other place of this page. The system will check the entered username is existed in NAP or not. (Loading icon will show in the right while this progress is executed)</p>
+
+			<p>- If yes, all info below will be copy from NAP account and fill in automatically, then we can edit these info.</p>
+
+			<p>- If no, have to enter by manually.</p>
+
+			<p>&nbsp;</p>
+			</td>
+		</tr>
+		<tr>
+			<td>Email 1</td>
+			<td>Textbox</td>
+			<td>Enter main email adress</td>
+			<td>
+			<p>- Require field:</p>
+
+			<p>- Validate the email entered.</p>
+
+			<p>Ex: include name@domain.xxxx, not allow special characters in name</p>
+
+			<p>&nbsp;</p>
+			</td>
+			<td>If it&#39;s not as email format, don&#39;t allow to save. Message &quot;Invalid email, please check again!&quot;</td>
+		</tr>
+		<tr>
+			<td>Email 2</td>
+			<td>Textbox</td>
+			<td>Enter the 2nd email adress</td>
+			<td>
+			<p>- Not require field</p>
+
+			<p>- Validate the email entered.</p>
+
+			<p>Ex: include name@domain.xxxx, not allow special characters in name</p>
+			</td>
+			<td>If it&#39;s not as email format, don&#39;t allow to save. Message &quot;Invalid email, please check again!&quot;</td>
+		</tr>
+		<tr>
+			<td>Email 3</td>
+			<td>Textbox</td>
+			<td>Enter the 3rd email adress</td>
+			<td>
+			<p>- Not require field</p>
+
+			<p>- Validate the email entered.</p>
+
+			<p>Ex: include name@domain.xxxx, not allow special characters in name</p>
+			</td>
+			<td>If it&#39;s not as email format, don&#39;t allow to save. Message &quot;Invalid email, please check again!&quot;</td>
+		</tr>
+		<tr>
+			<td>Note</td>
+			<td>Textbox</td>
+			<td>Enter note</td>
+			<td>Not require field</td>
+			<td>&nbsp;</td>
+		</tr>
+		<tr>
+			<td>Active</td>
+			<td>Checkbox</td>
+			<td>Indicate what is actived or not</td>
+			<td>
+			<p>Check: is active user.</p>
+
+			<p>Uncheck: is inactive user</p>
+			</td>
+			<td>
+			<p>If active user, can receive mail</p>
+
+			<p>If inactive user, cannot receive mail. And the email address which added in any Auto Mail should be shown as <del>strikethrough</del> email.</p>
+			</td>
+		</tr>
+		<tr>
+			<td>Save</td>
+			<td>Button</td>
+			<td>Submit save request</td>
+			<td>Check input data for saving</td>
+			<td>
+			<p>-If username exists in Mail Delivery System, don&#39;t allow to save. Message &quot;Username exists, please check again&quot;</p>
+
+			<p>&nbsp;</p>
+
+			<p>-If one of 3 emails belong to an user in Mail Centralization, the message with 2 options. &quot;&quot;This email belongs to user xxxx in the system, if you continue to create click Yes, if not click No to re-enter. &quot;</p>
+			</td>
+		</tr>
+		<tr>
+			<td>Cancel</td>
+			<td>Button</td>
+			<td>Close the page</td>
+			<td>Then back to Manage Recipient page without saving.</td>
+			<td>
+			<p>Message &quot;Do you want to cancel the Creating new user?&quot;</p>
+
+			<p>- Yes to cancel without saving</p>
+
+			<p>- No to keep on the Creating new page.</p>
+			</td>
+		</tr>
+	</tbody>
+</table>
+
+<p>&nbsp;</p>
+
+<p>&nbsp; &nbsp; <strong>c. Edit<a id="II.3.c" name="II.3.c"></a></strong></p>
+
+<p>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; - Click on username or Edit icon to open edit page.</p>
+
+<p>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; - The same rule of add new above will be applied for edit page.</p>
+
+<p>&nbsp;</p>
+
+<p><span style="color:#0000CD"><strong>4. Manage Group<a id="II.4.G" name="II.4.G"></a></strong></span></p>
+
+<p><strong>&nbsp;&nbsp;&nbsp;&nbsp; a. Manage page:</strong></p>
+
+<p><img alt="" src="../files/2015/01/150122094641_group.jpg" style="height:766px; width:1262px"></p>
+
+<table border="1" cellpadding="1" cellspacing="1">
+	<tbody>
+		<tr>
+			<td>&nbsp;</td>
+			<td><strong>Field</strong></td>
+			<td><strong>Component</strong></td>
+			<td><strong>Description</strong></td>
+			<td><strong>Value</strong></td>
+			<td><strong>Note</strong></td>
+		</tr>
+		<tr>
+			<td colspan="1" rowspan="2">Filter area</td>
+			<td>Group</td>
+			<td>Textbox</td>
+			<td>Select a Group filter</td>
+			<td>Default: empty</td>
+			<td>By default when open the page, all Groups will be shown in the list.</td>
+		</tr>
+		<tr>
+			<td>Submit</td>
+			<td>Button</td>
+			<td>Send request to filter</td>
+			<td>&nbsp;</td>
+			<td>&nbsp;</td>
+		</tr>
+		<tr>
+			<td colspan="1" rowspan="6">Table data</td>
+			<td>ID</td>
+			<td>&nbsp;</td>
+			<td>Group Id</td>
+			<td>Number</td>
+			<td>&nbsp;</td>
+		</tr>
+		<tr>
+			<td>Group</td>
+			<td>&nbsp;</td>
+			<td>Group names</td>
+			<td>&nbsp;</td>
+			<td>Click on each group to open edit group page</td>
+		</tr>
+		<tr>
+			<td>Description</td>
+			<td>&nbsp;</td>
+			<td>Enter notes</td>
+			<td>&nbsp;</td>
+			<td>&nbsp;</td>
+		</tr>
+		<tr>
+			<td>No. Relevant Mail</td>
+			<td>Icon</td>
+			<td>Show number of mail which group configed to receive.</td>
+			<td>&nbsp;</td>
+			<td>
+			<p>- If 0, show nothing. Click to the icon number to open the Manage Mail page with the filter of the group.</p>
+
+			<p>- If user has no permission on a Site, the Mail of this site will not be counted and shown.</p>
+			</td>
+		</tr>
+		<tr>
+			<td>Action</td>
+			<td>Icon</td>
+			<td>The edit page will be opened by clicking on a specific row.</td>
+			<td>
+			<p>Edit</p>
+
+			<p>Delete</p>
+			</td>
+			<td>
+			<p>- Click edit to open edit window as following screenshot. Not allow to edit name of group &quot;Others&quot;</p>
+
+			<p>- Click delete to delete the group. When a group is deleted, all related mails belong to the group will be moved to group &quot;Others&quot;. The confirm message is &quot;All mails belong to the group will be moved to &quot;Others&quot; group, do you want to delete the group?&quot;</p>
+
+			<p>- Group &quot;Others&quot; cannot be deleted.</p>
+			</td>
+		</tr>
+		<tr>
+			<td>Order</td>
+			<td>by ID</td>
+			<td>Ascending</td>
+			<td>&nbsp;</td>
+			<td>&nbsp;</td>
+		</tr>
+	</tbody>
+</table>
+
+<p><strong>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; b. Create/Edit Group</strong></p>
+
+<p><img alt="" src="../files/2015/01/150120171248_newgroup.jpg" style="height:400px; width:690px"></p>
+
+<table border="1" cellpadding="1" cellspacing="1">
+	<tbody>
+		<tr>
+			<td><strong>Field</strong></td>
+			<td><strong>Component</strong></td>
+			<td><strong>Description</strong></td>
+			<td><strong>Value</strong></td>
+			<td><strong>Note</strong></td>
+		</tr>
+		<tr>
+			<td>Group</td>
+			<td>Textbox</td>
+			<td>enter a valid group name</td>
+			<td>
+			<p>Default: empty</p>
+
+			<p>Require field</p>
+			</td>
+			<td>
+			<p>Can create new group by entering new group name then click on + icon.</p>
+
+			<p>- The error message will shown if the group name exists. &quot;The group exists, please try again!&quot;.</p>
+
+			<p>- The error message will show if clicks + without enter group name. &quot;The group name cannot be empty, please try again!&quot;</p>
+
+			<p>&nbsp;</p>
+			</td>
+		</tr>
+		<tr>
+			<td>Description</td>
+			<td>Texbox</td>
+			<td>enter some note for the group</td>
+			<td>
+			<p>Default: empty</p>
+
+			<p>Optional field</p>
+			</td>
+			<td>&nbsp;</td>
+		</tr>
+		<tr>
+			<td>Save</td>
+			<td>Button</td>
+			<td>&nbsp;</td>
+			<td>&nbsp;</td>
+			<td>
+			<p>- The error message will shown if the group name exists. &quot;The group exists, please try again!&quot;.</p>
+
+			<p>- The error message will show if saving without enter group name. &quot;The group name cannot be empty, please try again!&quot;</p>
+			</td>
+		</tr>
+		<tr>
+			<td>Cancel</td>
+			<td>Button</td>
+			<td>cancel the creating group process</td>
+			<td>&nbsp;</td>
+			<td>
+			<p>Message &quot;Do you want to cancel the Creating Group?&quot;</p>
+
+			<p>- Yes to cancel without saving</p>
+
+			<p>- No to keep on the Creating new page.</p>
+			</td>
+		</tr>
+	</tbody>
+</table>
+
+<p><span style="color:#0000CD"><strong>5. Integration</strong></span><a id="II.4" name="II.4"></a></p>
+
+<p>Mailing list of other sites will change to use Mail Delivery DB. So any changing from any side will be affected to other side.</p>
+
+<p><strong>&nbsp;&nbsp; a. Add New Mail</strong>:</p>
+
+<p>&nbsp;&nbsp;&nbsp; - Add new Mail from Mail Delivery: mailling list of other sites will see the changing reflected.</p>
+
+<p>&nbsp;&nbsp;&nbsp; - Add new Mail from other sites:</p>
+
+<p>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; + Mail will be created at Mail Delivery.</p>
+
+<p>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; + Check recipient list:</p>
+
+<p>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; * If existed email, update No. of Relevant Mail of the user.</p>
+
+<p>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; * If not exited email, create new recipient with empty username for this email and update No. of Relevant Mail of this user.</p>
+
+<p>&nbsp;</p>
+
+<p><strong>&nbsp;&nbsp; b. Update New Mail</strong></p>
+
+<p>&nbsp;&nbsp;&nbsp; - Update from Mail Delivery: mailling list of other sites will see the changing reflected.</p>
+
+<p>&nbsp;&nbsp;&nbsp; - Update form other sites:</p>
+
+<p>&nbsp;&nbsp; &nbsp; &nbsp; + Changing Mail will be updated at Mail Delivery.</p>
+
+<p>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; + Check recipient list:</p>
+
+<p>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; * If existed email, update No. of Relevant Mail of the user.</p>
+
+<p>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; * If not exited email, create new recipient with empty username for this email and update No. of Relevant Mail of this user.</p>
+
+<p>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; * If an email is removed out of this Mail, the No. of Relevant Mail of this user will be updated (- 1 relevant mail).</p>
+
+<p>&nbsp;</p>
+
+<h3><span style="color:#800000">III. Developer&#39;s Section</span><a id="III" name="III"></a></h3>
+
+<p>&nbsp;</p>
+
+<h3><span style="color:#800000">IV. Database Structure</span><a id="IV" name="IV"></a></h3>
+</div>
+            <div class="attachments">
+                            <p>
+    <a class="icon icon-attachment" href="../files/2013/04/130425054946_Calendar_FF12.png">Calendar_FF12.png</a>
+    <span class="author">Rossa Nguyen, 2013-04-25</span>
+</p>
+<p>
+    <a class="icon icon-attachment" href="../files/2014/10/141024144946_Manage_AutoMail.jpg">Manage_AutoMail.jpg</a>
+    <span class="author">Ryan Nguyen, 2014-10-24</span>
+</p>
+<p>
+    <a class="icon icon-attachment" href="../files/2014/10/141027093604_Manage_AutoMail.jpg">Manage_AutoMail.jpg</a>
+    <span class="author">Ryan Nguyen, 2014-10-27</span>
+</p>
+<p>
+    <a class="icon icon-attachment" href="../files/2014/10/141027093604_Manage_Recipient_Mockup.jpg">Manage_Recipient_Mockup.jpg</a>
+    <span class="author">Ryan Nguyen, 2014-10-27</span>
+</p>
+<p>
+    <a class="icon icon-attachment" href="../files/2014/10/141027125221_Schedules_Monthly_2.jpg">Schedules_Monthly_2.jpg</a>
+    <span class="author">Ryan Nguyen, 2014-10-27</span>
+</p>
+<p>
+    <a class="icon icon-attachment" href="../files/2014/10/141027125221_Schedules_Weekly_2.jpg">Schedules_Weekly_2.jpg</a>
+    <span class="author">Ryan Nguyen, 2014-10-27</span>
+</p>
+<p>
+    <a class="icon icon-attachment" href="../files/2014/10/141027125221_Schedules_Daily_2.jpg">Schedules_Daily_2.jpg</a>
+    <span class="author">Ryan Nguyen, 2014-10-27</span>
+</p>
+<p>
+    <a class="icon icon-attachment" href="../files/2014/10/141028134605_Manage_AutoMail3.jpg">Manage_AutoMail3.jpg</a>
+    <span class="author">Ryan Nguyen, 2014-10-28</span>
+</p>
+<p>
+    <a class="icon icon-attachment" href="../files/2014/10/141030145407_Manage_Recipient_CreateNew.jpg">Manage_Recipient_CreateNew.jpg</a>
+    <span class="author">Ryan Nguyen, 2014-10-30</span>
+</p>
+<p>
+    <a class="icon icon-attachment" href="../files/2014/11/141103145354_Report_Log_details.jpg">Report_Log_details.jpg</a>
+    <span class="author">Ryan Nguyen, 2014-11-03</span>
+</p>
+<p>
+    <a class="icon icon-attachment" href="../files/2014/11/141103145354_Report_Detail.jpg">Report_Detail.jpg</a>
+    <span class="author">Ryan Nguyen, 2014-11-03</span>
+</p>
+<p>
+    <a class="icon icon-attachment" href="../files/2014/11/141103145355_Manage_Recipient_CreateNew.jpg">Manage_Recipient_CreateNew.jpg</a>
+    <span class="author">Ryan Nguyen, 2014-11-03</span>
+</p>
+<p>
+    <a class="icon icon-attachment" href="../files/2014/11/141103145355_Manage_Recipient_Mockup.jpg">Manage_Recipient_Mockup.jpg</a>
+    <span class="author">Ryan Nguyen, 2014-11-03</span>
+</p>
+<p>
+    <a class="icon icon-attachment" href="../files/2014/11/141103145355_Report.jpg">Report.jpg</a>
+    <span class="author">Ryan Nguyen, 2014-11-03</span>
+</p>
+<p>
+    <a class="icon icon-attachment" href="../files/2014/11/141103145355_Create_AutoMail_ByFunction.jpg">Create_AutoMail_ByFunction.jpg</a>
+    <span class="author">Ryan Nguyen, 2014-11-03</span>
+</p>
+<p>
+    <a class="icon icon-attachment" href="../files/2014/11/141103145355_Create_AutoMail_BySchedule.jpg">Create_AutoMail_BySchedule.jpg</a>
+    <span class="author">Ryan Nguyen, 2014-11-03</span>
+</p>
+<p>
+    <a class="icon icon-attachment" href="../files/2014/11/141103145355_Manage_AutoMail.jpg">Manage_AutoMail.jpg</a>
+    <span class="author">Ryan Nguyen, 2014-11-03</span>
+</p>
+<p>
+    <a class="icon icon-attachment" href="../files/2014/11/141111111622_Manage_Recipient_CreateNew.jpg">Manage_Recipient_CreateNew.jpg</a>
+    <span class="author">Ryan Nguyen, 2014-11-11</span>
+</p>
+<p>
+    <a class="icon icon-attachment" href="../files/2014/11/141111111622_Manage_Recipient_Mockup.jpg">Manage_Recipient_Mockup.jpg</a>
+    <span class="author">Ryan Nguyen, 2014-11-11</span>
+</p>
+<p>
+    <a class="icon icon-attachment" href="../files/2014/11/141111111622_Report.jpg">Report.jpg</a>
+    <span class="author">Ryan Nguyen, 2014-11-11</span>
+</p>
+<p>
+    <a class="icon icon-attachment" href="../files/2014/11/141111111622_Create_AutoMail_ByFunction.jpg">Create_AutoMail_ByFunction.jpg</a>
+    <span class="author">Ryan Nguyen, 2014-11-11</span>
+</p>
+<p>
+    <a class="icon icon-attachment" href="../files/2014/11/141111111622_Create_AutoMail_BySchedule.jpg">Create_AutoMail_BySchedule.jpg</a>
+    <span class="author">Ryan Nguyen, 2014-11-11</span>
+</p>
+<p>
+    <a class="icon icon-attachment" href="../files/2014/11/141111111622_Manage_AutoMail.jpg">Manage_AutoMail.jpg</a>
+    <span class="author">Ryan Nguyen, 2014-11-11</span>
+</p>
+<p>
+    <a class="icon icon-attachment" href="../files/2014/11/141111152901_AutoDeliveryOverview.jpg">AutoDeliveryOverview.jpg</a>
+    <span class="author">Ryan Nguyen, 2014-11-11</span>
+</p>
+<p>
+    <a class="icon icon-attachment" href="../files/2014/11/141112181631_Report_Log_details.jpg">Report_Log_details.jpg</a>
+    <span class="author">Ryan Nguyen, 2014-11-12</span>
+</p>
+<p>
+    <a class="icon icon-attachment" href="../files/2014/11/141112181631_Report.jpg">Report.jpg</a>
+    <span class="author">Ryan Nguyen, 2014-11-12</span>
+</p>
+<p>
+    <a class="icon icon-attachment" href="../files/2014/11/141112181631_Create_AutoMail_ByFunction.jpg">Create_AutoMail_ByFunction.jpg</a>
+    <span class="author">Ryan Nguyen, 2014-11-12</span>
+</p>
+<p>
+    <a class="icon icon-attachment" href="../files/2014/11/141112181632_Create_AutoMail_BySchedule.jpg">Create_AutoMail_BySchedule.jpg</a>
+    <span class="author">Ryan Nguyen, 2014-11-12</span>
+</p>
+<p>
+    <a class="icon icon-attachment" href="../files/2014/11/141112181632_Report_Detail.jpg">Report_Detail.jpg</a>
+    <span class="author">Ryan Nguyen, 2014-11-12</span>
+</p>
+<p>
+    <a class="icon icon-attachment" href="../files/2014/11/141112181632_Manage_AutoMail.jpg">Manage_AutoMail.jpg</a>
+    <span class="author">Ryan Nguyen, 2014-11-12</span>
+</p>
+<p>
+    <a class="icon icon-attachment" href="../files/2014/11/141113095431_Report.jpg">Report.jpg</a>
+    <span class="author">Ryan Nguyen, 2014-11-13</span>
+</p>
+<p>
+    <a class="icon icon-attachment" href="../files/2014/11/141113113700_Schedules_Weekly_2.jpg">Schedules_Weekly_2.jpg</a>
+    <span class="author">Ryan Nguyen, 2014-11-13</span>
+</p>
+<p>
+    <a class="icon icon-attachment" href="../files/2014/11/141113174433_Create_AutoMail_ByFunction.jpg">Create_AutoMail_ByFunction.jpg</a>
+    <span class="author">Ryan Nguyen, 2014-11-13</span>
+</p>
+<p>
+    <a class="icon icon-attachment" href="../files/2014/11/141113174433_Create_AutoMail_BySchedule.jpg">Create_AutoMail_BySchedule.jpg</a>
+    <span class="author">Ryan Nguyen, 2014-11-13</span>
+</p>
+<p>
+    <a class="icon icon-attachment" href="../files/2014/12/141230145105_Manage_Mail_3012.jpg">Manage_Mail_3012.jpg</a>
+    <span class="author">Ryan Nguyen, 2014-12-30</span>
+</p>
+<p>
+    <a class="icon icon-attachment" href="../files/2015/01/150120171248_newgroup.jpg">newgroup.jpg</a>
+    <span class="author">Ryan Nguyen, 2015-01-20</span>
+</p>
+<p>
+    <a class="icon icon-attachment" href="../files/2015/01/150120171248_group.jpg">group.jpg</a>
+    <span class="author">Ryan Nguyen, 2015-01-20</span>
+</p>
+<p>
+    <a class="icon icon-attachment" href="../files/2015/01/150121101337_group.jpg">group.jpg</a>
+    <span class="author">Ryan Nguyen, 2015-01-21</span>
+</p>
+<p>
+    <a class="icon icon-attachment" href="../files/2015/01/150121101505_group.jpg">group.jpg</a>
+    <span class="author">Ryan Nguyen, 2015-01-21</span>
+</p>
+<p>
+    <a class="icon icon-attachment" href="../files/2015/01/150122094641_group.jpg">group.jpg</a>
+    <span class="author">Ryan Nguyen, 2015-01-22</span>
+</p>
+<p>
+    <a class="icon icon-attachment" href="../files/2020/10/201001071612_21da550172655127a827e2d631bca6ae.png">Mail Report_New.png</a>
+    <span class="author">Rossa Nguyen, 2020-10-01</span>
+</p>
+
+                        </div>
+
+
+
+            <div id="wiki_add_attachment">
+              <p><a onclick="$(&#39;#add_attachment_form&#39;).show(); return false;" id="attach_files_link"
+                  href="https://nexdev.net/projects/nap-accounting-report/wiki/House_Win_Loss_by_Products">New file</a>
+              </p>
+              <form id="add_attachment_form" style="display:none;" enctype="multipart/form-data"
+                action="https://nexdev.net/projects/nap-accounting-report/wiki/House_Win_Loss_by_Products/add_attachment"
+                accept-charset="UTF-8" method="post"><input name="utf8" type="hidden" value="✓"><input type="hidden"
+                  name="authenticity_token"
+                  value="6VGqJ1DwTdNlPFfWjbVHp3cM8z2L3QlWaqr+CAtMGHlPI9swJCBiWra6pk19aSlTqL+fGuMHLTiFFubgsCN0ZQ==">
+                <div class="box">
+                  <p><span id="attachments_fields">
+                    </span>
+                    <span class="add_attachment">
+                      <input type="file" name="attachments[dummy][file]" class="file_selector" multiple="multiple"
+                        onchange="addInputFiles(this);" data-max-file-size="15728640"
+                        data-max-file-size-message="This file cannot be uploaded because it exceeds the maximum allowed file size (15 MB)"
+                        data-max-concurrent-uploads="2" data-upload-path="/uploads.js"
+                        data-description-placeholder="Optional description">
+                      (Maximum size: 15 MB)
+                    </span><span id="cbp_images_form">
+                      <span id="cbp_image_fields"></span>
+                      <span class="add_attachment"><a
+                          href="https://nexdev.net/projects/nap-accounting-report/wiki/House_Win_Loss_by_Products#"
+                          onclick="cbImagePaste.showPasteDialog(); return false;; return false;"
+                          class="add_attachment">Add picture from clipboard</a>
+                        (Maximum size: 15 MB)</span>
+                    </span>
+
+                  </p>
+                </div>
+                <input type="submit" name="commit" value="Add">
+                <a onclick="$(&#39;#add_attachment_form&#39;).hide(); return false;"
+                  href="https://nexdev.net/projects/nap-accounting-report/wiki/House_Win_Loss_by_Products">Cancel</a>
+              </form>
+            </div>
+
+            <p class="other-formats">Also available in: <span><a class="pdf" rel="nofollow"
+                  href="https://nexdev.net/projects/nap-accounting-report/wiki/House_Win_Loss_by_Products.pdf">PDF</a></span>
+              <span><a class="html" rel="nofollow"
+                  href="https://nexdev.net/projects/nap-accounting-report/wiki/House_Win_Loss_by_Products.html">HTML</a></span>
+              <span><a class="txt" rel="nofollow"
+                  href="https://nexdev.net/projects/nap-accounting-report/wiki/House_Win_Loss_by_Products.txt">TXT</a></span>
+            </p>
+
+
+            <div id="sidebarHandler">
+              <div id="hideSidebarButton" onclick="hideSideBar()"></div>
+            </div>
+
+            <div style="clear:both;"></div>
+          </div>
+        </div>
+      </div>
+
+      <div id="ajax-indicator" style="display:none;"><span>Loading...</span></div>
+      <div id="ajax-modal" style="display:none;"></div>
+
+      <div id="footer">
+        <div class="bgl">
+          <div class="bgr">
+            Powered by <a href="https://www.redmine.org/">Redmine</a> © 2006-2017 Jean-Philippe Lang
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div style="display: none" id="custom_queries">
+    <h3>My custom queries</h3>
+    <ul class="queries">
+      <li><a class="query" href="https://nexdev.net/issues?query_id=193">My Features</a></li>
+      <li><a class="query" href="https://nexdev.net/issues?query_id=1364">Wabi Sabi Query</a></li>
+    </ul>
+    <h3>Custom queries</h3>
+    <ul class="queries">
+      <li><a class="query" href="https://nexdev.net/issues?query_id=742">All hotfixes_LastMonth</a></li>
+      <li><a class="query" href="https://nexdev.net/issues?query_id=138">All Projects - Deployment Tickets</a></li>
+      <li><a class="query" href="https://nexdev.net/issues?query_id=777">Alpha, NAP, ExtNAP: Closed Features &amp;
+          Hotfixes last week</a></li>
+      <li><a class="query" href="https://nexdev.net/issues?query_id=774">Alpha, NAP, ExtNAP: Open Features &amp; Hotfix
+          - Other PMs</a></li>
+      <li><a class="query" href="https://nexdev.net/issues?query_id=1501">Alpha, NAP, ExtNAP: Release in the next 30
+          days</a></li>
+      <li><a class="query" href="https://nexdev.net/issues?query_id=776">Alpha, NAP, ExtNAP: Release Plan in a month</a>
+      </li>
+      <li><a class="query" href="https://nexdev.net/issues?query_id=1833">Audit: Orphaned Trackers</a></li>
+      <li><a class="query" href="https://nexdev.net/issues?query_id=1613">Ben Deploying Schedule</a></li>
+      <li><a class="query" href="https://nexdev.net/issues?query_id=1854">BU Assignment</a></li>
+      <li><a class="query" href="https://nexdev.net/issues?query_id=809">Bug, Hotfix are Wont Fix or Fixed Later</a>
+      </li>
+      <li><a class="query" href="https://nexdev.net/issues?query_id=822">Business Request - Last 30 Days</a></li>
+      <li><a class="query" href="https://nexdev.net/issues?query_id=824">Business Request: Open Features</a></li>
+      <li><a class="query" href="https://nexdev.net/issues?query_id=1614">Candy - Deploying Schedule</a></li>
+      <li><a class="query" href="https://nexdev.net/issues?query_id=1498">Candy's Reports</a></li>
+      <li><a class="query" href="https://nexdev.net/issues?query_id=817">CSD Request - Last 30 days Report</a></li>
+      <li><a class="query" href="https://nexdev.net/issues?query_id=803">CSD Request - Open Issues</a></li>
+      <li><a class="query" href="https://nexdev.net/issues?query_id=858">Design Team - Open Tasks</a></li>
+      <li><a class="query" href="https://nexdev.net/issues?query_id=44">Group By Projects</a></li>
+      <li><a class="query" href="https://nexdev.net/issues?query_id=631">Hotfix - Updated Last Week</a></li>
+      <li><a class="query" href="https://nexdev.net/issues?query_id=812">Hotfix for Alpha, NAP, ExtNAP</a></li>
+      <li><a class="query" href="https://nexdev.net/issues?query_id=732">Incidents_LastMonth</a></li>
+      <li><a class="query" href="https://nexdev.net/issues?query_id=863">Iris Team - Open Tasks</a></li>
+      <li><a class="query" href="https://nexdev.net/issues?query_id=1679">Julien - Upcoming Release</a></li>
+      <li><a class="query" href="https://nexdev.net/issues?query_id=1391">Monthly - Feature/Hotfix/Support - Data
+          Epic</a></li>
+      <li><a class="query" href="https://nexdev.net/issues?query_id=902">NSD - Open Features</a></li>
+      <li><a class="query" href="https://nexdev.net/issues?query_id=859">Olympus Team - Open Tasks</a></li>
+      <li><a class="query" href="https://nexdev.net/issues?query_id=804">OPS Request - Open Issues</a></li>
+      <li><a class="query" href="https://nexdev.net/issues?query_id=1853">Orphaned Trackers</a></li>
+      <li><a class="query" href="https://nexdev.net/issues?query_id=1738">Pioneers - Task Management by Assignee</a>
+      </li>
+      <li><a class="query" href="https://nexdev.net/issues?query_id=1739">Pioneers Task Management by Project</a></li>
+      <li><a class="query" href="https://nexdev.net/issues?query_id=1845">Pioneers – BU Assignment Review</a></li>
+      <li><a class="query" href="https://nexdev.net/issues?query_id=1021">PMO - Open Features without Release Date</a>
+      </li>
+      <li><a class="query" href="https://nexdev.net/issues?query_id=802">Request list - Group by Department (CSD, OPS,
+          Finance, etc.)</a></li>
+      <li><a class="query" href="https://nexdev.net/issues?query_id=1865">Sprint Meeting</a></li>
+      <li><a class="query" href="https://nexdev.net/issues?query_id=1360">Task Management</a></li>
+      <li><a class="query" href="https://nexdev.net/issues?query_id=1798">Weekly Report</a></li>
+    </ul>
+
+  </div>
+
+  <link rel="stylesheet" media="all" href="../assets/dropit.css">
+  <script src="../assets/dropit.js"></script>
+  <script src="../assets/jquery.cookie.js"></script>
+  <script src="../assets/top_menu.js"></script>
+  <script>
+    var relative_url_root = '';
+  </script>
+
+  <div style="display: none" id="spent_time_queries">
+
+
+    <a
+      href="https://nexdev.net/time_entries?utf8=%E2%9C%93&amp;f[]=spent_on&amp;op[spent_on]=%3Et-&amp;v[spent_on][]=14&amp;f[]=&amp;c[]=project&amp;c[]=spent_on&amp;c[]=user&amp;c[]=activity&amp;c[]=issue&amp;c[]=comments&amp;c[]=hours&amp;query[group_by]=project&amp;v[query]=last%202%20weeks%20spent%20time%20group%20by%20project">
+      Last 2 weeks spent time group by project
+    </a>
+    <a
+      href="https://nexdev.net/time_entries?utf8=%E2%9C%93&amp;f[]=spent_on&amp;op[spent_on]=w&amp;f[]=user_id&amp;op[user_id]==&amp;v[user_id][]=me&amp;f[]=&amp;c[]=project&amp;c[]=spent_on&amp;c[]=user&amp;c[]=activity&amp;c[]=issue&amp;c[]=comments&amp;c[]=hours&amp;query[group_by]=user&amp;v[query]=Candy%20Spenttime">
+      Your spent time this week
+    </a>
+    <a
+      href="https://nexdev.net/time_entries?f[]=spent_on&amp;op[spent_on]=m&amp;f[]=user_id&amp;op[user_id]==&amp;v[user_id][]=me&amp;f[]=&amp;c[]=project&amp;c[]=spent_on&amp;c[]=user&amp;c[]=activity&amp;c[]=issue&amp;c[]=comments&amp;c[]=hours&amp;query[group_by]=spent_on&amp;v[query]=Your%20spent%20time%20this%20month">
+      Your spent time this month
+    </a>
+    <a
+      href="https://nexdev.net/time_entries?f[]=spent_on&amp;op[spent_on]=lm&amp;f[]=user_id&amp;op[user_id]==&amp;v[user_id][]=me&amp;f[]=&amp;c[]=project&amp;c[]=spent_on&amp;c[]=user&amp;c[]=activity&amp;c[]=issue&amp;c[]=comments&amp;c[]=hours&amp;query[group_by]=spent_on&amp;v[query]=Your%20spent%20time%20last%20month">
+      Your spent time last month
+    </a>
+    <a
+      href="https://nexdev.net/time_entries/report?criteria[]=user&amp;f[]=spent_on&amp;op[spent_on]=lm&amp;f[]=user_id&amp;op[user_id]=*&amp;f[]=&amp;c[]=project&amp;c[]=spent_on&amp;c[]=user&amp;c[]=activity&amp;c[]=issue&amp;c[]=comments&amp;c[]=hours&amp;query[group_by]=&amp;columns=day&amp;criteria[]=&amp;v[query]=Spent%20Time%20of%20All">
+      Spent Time of All
+    </a>
+
+
+  </div>
+
+  <link rel="stylesheet" media="all" href="../assets/dropit(1).css">
+  <script src="../assets/dropit(1).js"></script>
+  <script src="../assets/save_spent_time_queries.js"></script>
+  <script>
+    //<![CDATA[
+    setSelect2Filter('issue_tags', { "url": "https://nexdev.net/auto_completes/redmine_tags" });
+    //]]>
+  </script>
+
+
+
+  <!-- input field span inspired by redmine/app/views/attachments/_form.html.erb -->
+
+
+  <!-- clipboard paste dialog -->
+  <div id="cbp_paste_dlg" title="Add picture from clipboard" style="display:none">
+    <script type="text/javascript">
+      // translated labels go here (inside namespace)
+      (function (cbImagePaste, $, undefined) {
+        cbImagePaste.cbp_txt_crop_box = "crop box:  x={1}  y={2}  width={3}  height={4}";
+        cbImagePaste.cbp_txt_print = "Use PrintScreen key and then Ctrl+V.";
+        cbImagePaste.cbp_txt_select = "Use mouse to select specific part of the image.";
+        cbImagePaste.cbp_txt_deselect = "Click outside selection to deselect.";
+        cbImagePaste.cbp_txt_empty_cb = "The clipboard is empty. Try PrintScreen key again.";
+        cbImagePaste.cbp_txt_no_image_cb = "No image found in the clipboard. Try PrintScreen key again.";
+        cbImagePaste.cbp_txt_no_image_pst = "No image has been pasted yet. Insert some first.";
+        cbImagePaste.cbp_txt_too_many_files = "Cannot add another attachment. Number of file attachments allowed for one update is limited to 10.";
+        cbImagePaste.cbp_txt_wrong_browser = "Your current browser cannot paste pictures. Please use Mozilla Firefox ver. >= 5, Google Chrome ver. >= 13 or Internet Explorer ver. >= 11.";
+        cbImagePaste.cbp_txt_btn_ok = "Ok";
+        cbImagePaste.cbp_txt_btn_cancel = "Cancel";
+        cbImagePaste.cbp_txt_too_big_image = "This file cannot be uploaded because it exceeds the maximum allowed file size (15 MB)";
+        cbImagePaste.cbp_max_attach_size = 15728640;
+        cbImagePaste.cbp_max_attachments = 10;
+        cbImagePaste.cbp_min_chrome_ver = 535;
+        cbImagePaste.cbp_min_firefox_ver = 5;
+        cbImagePaste.cbp_min_ie_ver = 11;
+        cbImagePaste.cbp_act_update_id = 244;
+      }(window.cbImagePaste = window.cbImagePaste || {}, j$cbp));
+    </script>
+
+    <div id="cbp_header_box">
+      <!-- canvas id="cbp_thumbnail" width="60" height="60"></canvas -->
+      <div id="cbp_instructions">&nbsp;</div>
+    </div>
+    <div id="cbp_panel_box">
+      <!-- place for pasted image editor -->
+    </div>
+  </div>
+
+  <!-- dialog to copy image link for wiki -->
+  <div id="cbp_link_dlg" title="Copy image and thumbnail link" style="display:none">
+    <input type="text" id="cbp_image_link" readonly="">
+    <p></p>
+    <input type="text" id="cbp_thumbnail_link" readonly="">
+  </div>
+
+  <script type="text/javascript">
+    if (field_formats === undefined) {
+      var field_formats = ['people']
+      var contact_filter_urls = { 'people': "/people/new/autocomplete_for_manager" };
+    } else {
+      field_formats.push('people');
+      contact_filter_urls['people'] = "/people/new/autocomplete_for_manager";
+    }
+  </script>
+
+
+
+
+</body>
+
+</html>

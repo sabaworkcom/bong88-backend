@@ -1,0 +1,1544 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <title>Game_Win_Limit_Control</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+  <meta name="description" content="Redmine">
+  <meta name="keywords" content="issue,bug,tracker">
+  <meta name="csrf-param" content="authenticity_token">
+  <meta name="csrf-token"
+    content="6VGqJ1DwTdNlPFfWjbVHp3cM8z2L3QlWaqr+CAtMGHlPI9swJCBiWra6pk19aSlTqL+fGuMHLTiFFubgsCN0ZQ==">
+  <link rel="shortcut icon" href="https://nexdev.net/favicon.ico">
+  <link rel="stylesheet" media="all" href="../assets/jquery-ui-1.11.0.css">
+  <link rel="stylesheet" media="all" href="../assets/application.css">
+  <link rel="stylesheet" media="all" href="../assets/responsive.css">
+
+  <script src="../assets/jquery-1.11.1-ui-1.11.0-ujs-3.1.4.js"></script>
+  <script src="../assets/application.js"></script>
+  <script src="../assets/responsive.js"></script>
+  <script>
+    //<![CDATA[
+    $(window).load(function () { warnLeavingUnsaved('The current page contains unsaved text that will be lost if you leave this page.'); });
+    //]]>
+  </script>
+  <script src="../assets/theme.js"></script>
+
+  <link rel="stylesheet" media="screen" href="../assets/hint.css">
+  <link rel="stylesheet" media="screen" href="../assets/a_common_styles.css">
+  <link rel="stylesheet" media="screen" href="../assets/rmp_settings.css">
+  <script src="../assets/utils.js"></script>
+
+
+
+
+
+
+  <script src="../assets/select2.js"></script>
+  <link rel="stylesheet" media="screen" href="../assets/select2.css">
+  <script src="../assets/a_common_libs.js"></script>
+  <script src="../assets/select2_extentions.js"></script>
+
+
+
+
+
+
+  <script type="text/javascript">
+    RMPlus.Utils = (function (my) {
+      var my = my || {};
+
+      my.combobox_placeholder = 'Please, enter or select data';
+      my.combobox_404 = '404 error, URL not found';
+      my.combobox_error = 'Server error, please try again later';
+      my.relative_url_root = '';
+      my.redmine_version = '3.3.3.stable';
+      my.mobile = false
+
+      my.locale = {
+        clearButton: 'Clear',
+        closeButton: 'Close',
+        monthNames: ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"],
+        quarterNames: ["I qr.", "II qr.", "III qr.", "IV qr."]
+      };
+
+      return my;
+    })(RMPlus.Utils || {});
+  </script>
+
+
+
+
+  <script src="../assets/layout_enhance.js"></script>
+  <link rel="stylesheet" media="screen" href="../assets/layout_enhance.css">
+  <link rel="stylesheet" media="screen" href="../assets/redmine_agile.css">
+  <link rel="stylesheet" media="screen" href="../assets/redmine_dmsf.css">
+  <link rel="stylesheet" media="screen" href="../assets/select2.min.css">
+  <script src="../assets/select2.min.js"></script>
+  <script src="../assets/redmine_dmsf.js"></script>
+  <script src="../assets/attachments_dmsf.js"></script>
+  <link rel="stylesheet" media="screen" href="../assets/vs.css">
+  <link rel="stylesheet" media="screen" href="../assets/fixes.css">
+  <script src="../assets/highlight.pack.min.js"></script>
+  <script src="../assets/loader.js"></script>
+  <script src="../assets/issue-history-tabs.js"></script>
+  <link rel="stylesheet" media="screen" href="../assets/issue_templates.css">
+  <link rel="stylesheet" media="screen" href="../assets/questions.css">
+  <link rel="stylesheet" media="screen" href="../assets/spent_time_query.css">
+  <script src="../assets/slides.js"></script>
+  <link rel="stylesheet" media="screen" href="../assets/style.css">
+  <link rel="stylesheet" media="all" href="../assets/sidebar_hide.css">
+  <script src="../assets/sidebar_hide.js"></script>
+  <link rel="stylesheet" media="all" href="../assets/jquery.Jcrop-0.9.12.min.css">
+  <link rel="stylesheet" media="all" href="../assets/clipboard_image_paste.css">
+  <script src="../assets/jcrop-0.9.12-p1.min.js"></script>
+  <script src="../assets/clipboard_image_paste.js"></script>
+  <script type="text/javascript">
+    var j$cbp = $;
+  </script>
+  <script src="../assets/checklists.js"></script>
+  <link rel="stylesheet" media="screen" href="../assets/checklists.css">
+  <link rel="stylesheet" media="screen" href="../assets/redmine_people.css">
+  <script src="../assets/people_select2.js"></script>
+  <!-- page specific tags -->
+  <script src="../assets/attachments.js"></script>
+  <link rel="stylesheet" media="screen" href="../assets/redmine_tags.css">
+  <script src="../assets/redmine_tags.js"></script>
+  <script src="../assets/select2(1).js"></script>
+  <link rel="stylesheet" media="screen" href="../assets/select2(1).css">
+  <script src="../assets/select2_helpers.js"></script>
+</head>
+
+<body class="theme-A1 project-nap-accounting-report controller-wiki action-show">
+
+  <div id="wrapper">
+
+    <div class="flyout-menu js-flyout-menu">
+
+
+      <div class="flyout-menu__search">
+        <form action="https://nexdev.net/projects/nap-accounting-report/search" accept-charset="UTF-8" method="get">
+          <input name="utf8" type="hidden" value="✓">
+          <input type="hidden" name="wiki_pages" value="1">
+          <label class="search-magnifier search-magnifier--flyout" for="flyout-search">⚲</label>
+          <input type="text" name="q" id="flyout-search" class="small js-search-input" placeholder="Search">
+        </form>
+      </div>
+
+      <div class="flyout-menu__avatar ">
+        <a href="https://nexdev.net/users/17"><img default="default" rating="PG" alt="" title="" class="gravatar"
+            ssl="false" width="80" height="80" src="../assets/ronny.nguyen.jpg"></a>
+        <a href="https://nexdev.net/people/17">ronny.nguyen</a>
+      </div>
+
+      <h3>Project</h3>
+      <span class="js-project-menu"></span>
+
+      <h3>General</h3>
+      <span class="js-general-menu"></span>
+
+      <span class="js-sidebar flyout-menu__sidebar"></span>
+
+      <h3>Profile</h3>
+      <span class="js-profile-menu"></span>
+
+    </div>
+
+    <div id="wrapper2">
+      <div id="wrapper3">
+        <div id="top-menu" style="visibility: visible;">
+          <div id="account">
+            <ul class="dropit">
+              <li><a class="my-account" href="https://nexdev.net/my/account">My account</a></li>
+              <li><a class="logout" rel="nofollow" data-method="post" href="https://nexdev.net/logout">Sign out</a></li>
+            </ul>
+          </div>
+          <div id="loggedas"><img id="toggle_img" src="../assets/navigation-up.png"
+              style="     position: absolute;     z-index: 99999;     right: 310px;     top: -3px;     width: 30px;     cursor: pointer 	">Logged
+            in as <a href="https://nexdev.net/people/17">ronny.nguyen</a></div>
+          <ul class="dropit">
+            <li><a class="home" href="https://nexdev.net/welcome">Home</a></li>
+            <li><a class="my-page" href="https://nexdev.net/my/page">My page</a></li>
+            <li><a class="projects" href="https://nexdev.net/projects">Projects</a></li>
+            <li class="dropit-trigger"><a class="custom-queries-menu"
+                href="https://nexdev.net/projects/nap-accounting-report/wiki/House_Win_Loss_by_Products#">Custom queries
+                ▽</a>
+              <ul class="queries dropit-submenu dropit" style="display: none;">
+                <li><a class="query" href="https://nexdev.net/issues?query_id=742">All hotfixes_LastMonth</a></li>
+                <li><a class="query" href="https://nexdev.net/issues?query_id=138">All Projects - Deployment Tickets</a>
+                </li>
+                <li><a class="query" href="https://nexdev.net/issues?query_id=777">Alpha, NAP, ExtNAP: Closed Features
+                    &amp; Hotfixes last week</a></li>
+                <li><a class="query" href="https://nexdev.net/issues?query_id=774">Alpha, NAP, ExtNAP: Open Features
+                    &amp; Hotfix - Other PMs</a></li>
+                <li><a class="query" href="https://nexdev.net/issues?query_id=1501">Alpha, NAP, ExtNAP: Release in the
+                    next 30 days</a></li>
+                <li><a class="query" href="https://nexdev.net/issues?query_id=776">Alpha, NAP, ExtNAP: Release Plan in a
+                    month</a></li>
+                <li><a class="query" href="https://nexdev.net/issues?query_id=1833">Audit: Orphaned Trackers</a></li>
+                <li><a class="query" href="https://nexdev.net/issues?query_id=1613">Ben Deploying Schedule</a></li>
+                <li><a class="query" href="https://nexdev.net/issues?query_id=1854">BU Assignment</a></li>
+                <li><a class="query" href="https://nexdev.net/issues?query_id=809">Bug, Hotfix are Wont Fix or Fixed
+                    Later</a></li>
+                <li><a class="query" href="https://nexdev.net/issues?query_id=822">Business Request - Last 30 Days</a>
+                </li>
+                <li><a class="query" href="https://nexdev.net/issues?query_id=824">Business Request: Open Features</a>
+                </li>
+                <li><a class="query" href="https://nexdev.net/issues?query_id=1614">Candy - Deploying Schedule</a></li>
+                <li><a class="query" href="https://nexdev.net/issues?query_id=1498">Candy's Reports</a></li>
+                <li><a class="query" href="https://nexdev.net/issues?query_id=817">CSD Request - Last 30 days Report</a>
+                </li>
+                <li><a class="query" href="https://nexdev.net/issues?query_id=803">CSD Request - Open Issues</a></li>
+                <li><a class="query" href="https://nexdev.net/issues?query_id=858">Design Team - Open Tasks</a></li>
+                <li><a class="query" href="https://nexdev.net/issues?query_id=44">Group By Projects</a></li>
+                <li><a class="query" href="https://nexdev.net/issues?query_id=631">Hotfix - Updated Last Week</a></li>
+                <li><a class="query" href="https://nexdev.net/issues?query_id=812">Hotfix for Alpha, NAP, ExtNAP</a>
+                </li>
+                <li><a class="query" href="https://nexdev.net/issues?query_id=732">Incidents_LastMonth</a></li>
+                <li><a class="query" href="https://nexdev.net/issues?query_id=863">Iris Team - Open Tasks</a></li>
+                <li><a class="query" href="https://nexdev.net/issues?query_id=1679">Julien - Upcoming Release</a></li>
+                <li><a class="query" href="https://nexdev.net/issues?query_id=1391">Monthly - Feature/Hotfix/Support -
+                    Data Epic</a></li>
+                <li><a class="query" href="https://nexdev.net/issues?query_id=902">NSD - Open Features</a></li>
+                <li><a class="query" href="https://nexdev.net/issues?query_id=859">Olympus Team - Open Tasks</a></li>
+                <li><a class="query" href="https://nexdev.net/issues?query_id=804">OPS Request - Open Issues</a></li>
+                <li><a class="query" href="https://nexdev.net/issues?query_id=1853">Orphaned Trackers</a></li>
+                <li><a class="query" href="https://nexdev.net/issues?query_id=1738">Pioneers - Task Management by
+                    Assignee</a></li>
+                <li><a class="query" href="https://nexdev.net/issues?query_id=1739">Pioneers Task Management by
+                    Project</a></li>
+                <li><a class="query" href="https://nexdev.net/issues?query_id=1845">Pioneers – BU Assignment Review</a>
+                </li>
+                <li><a class="query" href="https://nexdev.net/issues?query_id=1021">PMO - Open Features without Release
+                    Date</a></li>
+                <li><a class="query" href="https://nexdev.net/issues?query_id=802">Request list - Group by Department
+                    (CSD, OPS, Finance, etc.)</a></li>
+                <li><a class="query" href="https://nexdev.net/issues?query_id=1865">Sprint Meeting</a></li>
+                <li><a class="query" href="https://nexdev.net/issues?query_id=1360">Task Management</a></li>
+                <li><a class="query" href="https://nexdev.net/issues?query_id=1798">Weekly Report</a></li>
+              </ul>
+            </li>
+            <li class="dropit-trigger"><a class="my-queries-menu"
+                href="https://nexdev.net/projects/nap-accounting-report/wiki/House_Win_Loss_by_Products#">My queries
+                ▽</a>
+              <ul class="queries dropit-submenu dropit" style="display: none;">
+                <li><a class="query" href="https://nexdev.net/issues?query_id=193">My Features</a></li>
+                <li><a class="query" href="https://nexdev.net/issues?query_id=1364">Wabi Sabi Query</a></li>
+              </ul>
+            </li>
+            <li><a class="people" href="https://nexdev.net/people">People</a></li>
+            <li class="dropit-trigger"><a class="spent-time-query"
+                href="https://nexdev.net/projects/House_Win_Loss_by_Products/spent_time_query">Spent time queries ▽</a>
+              <ul class="dropit-submenu dropit" style="display: none;">
+                <li><a
+                    href="https://nexdev.net/time_entries?utf8=%E2%9C%93&amp;f[]=spent_on&amp;op[spent_on]=%3Et-&amp;v[spent_on][]=14&amp;f[]=&amp;c[]=project&amp;c[]=spent_on&amp;c[]=user&amp;c[]=activity&amp;c[]=issue&amp;c[]=comments&amp;c[]=hours&amp;query[group_by]=project&amp;v[query]=last%202%20weeks%20spent%20time%20group%20by%20project">
+                    Last 2 weeks spent time group by project
+                  </a></li>
+                <li><a
+                    href="https://nexdev.net/time_entries?utf8=%E2%9C%93&amp;f[]=spent_on&amp;op[spent_on]=w&amp;f[]=user_id&amp;op[user_id]==&amp;v[user_id][]=me&amp;f[]=&amp;c[]=project&amp;c[]=spent_on&amp;c[]=user&amp;c[]=activity&amp;c[]=issue&amp;c[]=comments&amp;c[]=hours&amp;query[group_by]=user&amp;v[query]=Candy%20Spenttime">
+                    Your spent time this week
+                  </a></li>
+                <li><a
+                    href="https://nexdev.net/time_entries?f[]=spent_on&amp;op[spent_on]=m&amp;f[]=user_id&amp;op[user_id]==&amp;v[user_id][]=me&amp;f[]=&amp;c[]=project&amp;c[]=spent_on&amp;c[]=user&amp;c[]=activity&amp;c[]=issue&amp;c[]=comments&amp;c[]=hours&amp;query[group_by]=spent_on&amp;v[query]=Your%20spent%20time%20this%20month">
+                    Your spent time this month
+                  </a></li>
+                <li><a
+                    href="https://nexdev.net/time_entries?f[]=spent_on&amp;op[spent_on]=lm&amp;f[]=user_id&amp;op[user_id]==&amp;v[user_id][]=me&amp;f[]=&amp;c[]=project&amp;c[]=spent_on&amp;c[]=user&amp;c[]=activity&amp;c[]=issue&amp;c[]=comments&amp;c[]=hours&amp;query[group_by]=spent_on&amp;v[query]=Your%20spent%20time%20last%20month">
+                    Your spent time last month
+                  </a></li>
+                <li><a
+                    href="https://nexdev.net/time_entries/report?criteria[]=user&amp;f[]=spent_on&amp;op[spent_on]=lm&amp;f[]=user_id&amp;op[user_id]=*&amp;f[]=&amp;c[]=project&amp;c[]=spent_on&amp;c[]=user&amp;c[]=activity&amp;c[]=issue&amp;c[]=comments&amp;c[]=hours&amp;query[group_by]=&amp;columns=day&amp;criteria[]=&amp;v[query]=Spent%20Time%20of%20All">
+                    Spent Time of All
+                  </a></li>
+              </ul>
+            </li>
+            <li><a class="WorkLoad" href="https://nexdev.net/work_load/show">Workload</a></li>
+            <li><a class="questions" href="https://nexdev.net/questions">Help &amp; Support</a></li>
+          </ul>
+        </div>
+
+        <div id="header">
+
+          <a href="https://nexdev.net/projects/nap-accounting-report/wiki/House_Win_Loss_by_Products#"
+            class="mobile-toggle-button js-flyout-menu-toggle-button"></a>
+
+          <div id="main-menu" class="tabs">
+            <ul>
+              <li><a class="overview" href="https://nexdev.net/projects/nap-accounting-report">Overview</a></li>
+              <li><a class="activity" href="https://nexdev.net/projects/nap-accounting-report/activity">Activity</a>
+              </li>
+              <li><a class="s2b-lists"
+                  href="https://nexdev.net/lists/index?project_id=nap-accounting-report">Taskboard</a></li>
+              <li><a class="roadmap" href="https://nexdev.net/projects/nap-accounting-report/roadmap">Roadmap</a></li>
+              <li><a class="issues" href="https://nexdev.net/projects/nap-accounting-report/issues">Issues</a></li>
+              <li><a accesskey="7" class="new-issue"
+                  href="https://nexdev.net/projects/nap-accounting-report/issues/new">New issue</a></li>
+              <li><a class="gantt" href="https://nexdev.net/projects/nap-accounting-report/issues/gantt">Gantt</a></li>
+              <li><a class="agile" href="https://nexdev.net/projects/nap-accounting-report/agile/board">Agile</a></li>
+              <li><a class="agile-backlog"
+                  href="https://nexdev.net/projects/nap-accounting-report/agile_versions">Backlog</a></li>
+              <li><a class="calendar"
+                  href="https://nexdev.net/projects/nap-accounting-report/issues/calendar">Calendar</a></li>
+              <li><a class="news" href="https://nexdev.net/projects/nap-accounting-report/news">News</a></li>
+              <li><a class="dmsf" href="https://nexdev.net/projects/nap-accounting-report/dmsf">DMSF</a></li>
+              <li><a class="documents" href="https://nexdev.net/projects/nap-accounting-report/documents">Documents</a>
+              </li>
+              <li><a class="wiki selected" href="https://nexdev.net/projects/nap-accounting-report/wiki">Wiki</a></li>
+              <li><a class="settings" href="https://nexdev.net/projects/nap-accounting-report/settings">Settings</a>
+              </li>
+            </ul>
+            <div class="tabs-buttons" style="display:none;">
+              <button class="tab-left" onclick="moveTabLeft(this); return false;"></button>
+              <button class="tab-right" onclick="moveTabRight(this); return false;"></button>
+            </div>
+          </div>
+        </div>
+
+        <div id="main" class="" style="visibility: visible;">
+          <div id="sidebar">
+
+            <h3>Wiki</h3>
+            <ul>
+              <li><a href="https://nexdev.net/projects/nap-accounting-report/wiki">Start page</a></li>
+              <li><a href="https://nexdev.net/projects/nap-accounting-report/wiki/index">Index by title</a></li>
+              <li><a href="https://nexdev.net/projects/nap-accounting-report/wiki/date_index">Index by date</a></li>
+            </ul>
+
+
+
+          </div>
+
+          <div id="content">
+
+            <div class="contextual">
+              <a class="icon icon-add" data-remote="true"
+                href="https://nexdev.net/projects/nap-accounting-report/wiki/new">New wiki page</a>
+              <a class="icon icon-edit" accesskey="e"
+                href="https://nexdev.net/projects/nap-accounting-report/wiki/House_Win_Loss_by_Products/edit">Edit</a>
+              <a class="wiki_page-1840-watcher icon icon-fav-off" data-remote="true" rel="nofollow" data-method="post"
+                href="https://nexdev.net/watchers/watch?object_id=1840&amp;object_type=wiki_page">Watch</a>
+              <a class="icon icon-lock" rel="nofollow" data-method="post"
+                href="https://nexdev.net/projects/nap-accounting-report/wiki/House_Win_Loss_by_Products/protect?protected=1">Lock</a>
+
+              <a class="icon icon-move"
+                href="https://nexdev.net/projects/nap-accounting-report/wiki/House_Win_Loss_by_Products/rename">Rename</a>
+
+              <a class="icon icon-history"
+                href="https://nexdev.net/projects/nap-accounting-report/wiki/House_Win_Loss_by_Products/history">History</a>
+            </div>
+
+
+
+            <div class="wiki wiki-page"><h1>Game Win Limit Control</h1>
+
+<p style="color: rgb(51, 51, 51); font-family: &quot;Lucida Grande&quot;, verdana, arial, helvetica, sans-serif; font-size: 12px; font-style: normal; font-variant-ligatures: normal; font-variant-caps: normal; font-weight: 400; letter-spacing: normal; orphans: 2; text-align: start; text-indent: 0px; text-transform: none; widows: 2; word-spacing: 0px; -webkit-text-stroke-width: 0px; white-space: normal; background-color: rgb(255, 255, 255); text-decoration-thickness: initial; text-decoration-style: initial; text-decoration-color: initial;"><span style="font-family: tahoma, geneva, sans-serif;"><span style="font-size: 16px;"><strong>Revision History</strong></span></span></p>
+
+<table border="1" cellpadding="0" cellspacing="0" style="border-collapse: collapse; margin-bottom: 1em; border: 1px solid rgb(187, 187, 187); padding: 4px; color: rgb(51, 51, 51); font-family: &quot;Lucida Grande&quot;, verdana, arial, helvetica, sans-serif; font-size: 12px; font-style: normal; font-variant-ligatures: normal; font-variant-caps: normal; font-weight: 400; letter-spacing: normal; orphans: 2; text-align: start; text-transform: none; widows: 2; word-spacing: 0px; -webkit-text-stroke-width: 0px; white-space: normal; background-color: rgb(255, 255, 255); text-decoration-thickness: initial; text-decoration-style: initial; text-decoration-color: initial;">
+	<tbody>
+		<tr>
+			<td style="padding: 4px; border: 1px solid rgb(187, 187, 187); background-color: rgb(0, 149, 204); text-align: center; width: 50px;">
+			<p style="margin: 0px;"><span style="font-family: tahoma, geneva, sans-serif;"><span style="color: rgb(255, 255, 255);">Version</span></span></p>
+			</td>
+			<td style="padding: 4px; border: 1px solid rgb(187, 187, 187); background-color: rgb(0, 149, 204); text-align: center; width: 90px;">
+			<p style="margin: 0px;"><span style="font-family: tahoma, geneva, sans-serif;"><span style="color: rgb(255, 255, 255);">Date</span></span></p>
+			</td>
+			<td style="padding: 4px; border: 1px solid rgb(187, 187, 187); background-color: rgb(0, 149, 204); text-align: center; width: 350px;">
+			<p style="margin: 0px;"><span style="font-family: tahoma, geneva, sans-serif;"><span style="color: rgb(255, 255, 255);">Description</span></span></p>
+			</td>
+			<td style="padding: 4px; border: 1px solid rgb(187, 187, 187); background-color: rgb(0, 149, 204); text-align: center; width: 120px;">
+			<p style="margin: 0px;"><span style="font-family: tahoma, geneva, sans-serif;"><span style="color: rgb(255, 255, 255);">Author</span></span></p>
+			</td>
+			<td style="padding: 4px; border: 1px solid rgb(187, 187, 187); background-color: rgb(0, 149, 204); text-align: center; width: 90px;">
+			<p style="margin: 0px;"><span style="font-family: tahoma, geneva, sans-serif;"><span style="color: rgb(255, 255, 255);">Feature #</span></span></p>
+			</td>
+		</tr>
+		<tr>
+			<td style="padding: 4px; border: 1px solid rgb(187, 187, 187); text-align: center;">
+			<p style="margin: 0px;"><span style="font-family: tahoma, geneva, sans-serif;">&nbsp;</span></p>
+			</td>
+			<td style="padding: 4px; border: 1px solid rgb(187, 187, 187); text-align: center;">
+			<p style="margin: 0px;"><span style="font-family: tahoma, geneva, sans-serif;">&nbsp;<span style="font-size: 12px;">2015-05-29</span></span></p>
+			</td>
+			<td style="padding: 4px; border: 1px solid rgb(187, 187, 187);">
+			<p style="margin: 0px;"><span style="font-family: tahoma, geneva, sans-serif;">&nbsp;<span style="font-size: 12px;">Initiate</span></span></p>
+			</td>
+			<td style="padding: 4px; border: 1px solid rgb(187, 187, 187); text-align: center;">
+			<p style="margin: 0px;"><span style="font-family: tahoma, geneva, sans-serif;">Clara Phan</span></p>
+			</td>
+			<td style="padding: 4px; border: 1px solid rgb(187, 187, 187); text-align: center;">
+			<p style="margin: 0px;"><span style="font-family: tahoma, geneva, sans-serif;"><a href="https://nexdev.net/issues/35215" style="color: rgb(0, 87, 130); text-decoration: none; overflow-wrap: break-word;">#35215</a></span></p>
+			</td>
+		</tr>
+		<tr>
+			<td style="padding: 4px; border: 1px solid rgb(187, 187, 187); text-align: center;"><span style="font-family: tahoma, geneva, sans-serif;">11</span></td>
+			<td style="padding: 4px; border: 1px solid rgb(187, 187, 187); text-align: center;"><span style="font-family: tahoma, geneva, sans-serif;">2015-06-10</span></td>
+			<td style="padding: 4px; border: 1px solid rgb(187, 187, 187);">
+			<p style="margin: 0px;"><span style="font-family: tahoma, geneva, sans-serif;">&nbsp;- Added Player Win Limit Management function</span></p>
+
+			<p style="margin: 0px;"><span style="font-family: tahoma, geneva, sans-serif;">&nbsp;- Changed Win Limit Monitor</span></p>
+			</td>
+			<td style="padding: 4px; border: 1px solid rgb(187, 187, 187); text-align: center;"><span style="font-family: tahoma, geneva, sans-serif;">Clara Phan</span></td>
+			<td style="padding: 4px; border: 1px solid rgb(187, 187, 187); text-align: center;"><span style="font-family: tahoma, geneva, sans-serif;"><a href="https://nexdev.net/issues/35215" style="color: rgb(0, 87, 130); text-decoration: none; overflow-wrap: break-word;">#35215</a></span></td>
+		</tr>
+		<tr>
+			<td style="padding: 4px; border: 1px solid rgb(187, 187, 187); text-align: center;"><span style="font-family: tahoma, geneva, sans-serif;">17</span></td>
+			<td style="padding: 4px; border: 1px solid rgb(187, 187, 187); text-align: center;"><span style="font-family: tahoma, geneva, sans-serif;">2015-06-17</span></td>
+			<td style="padding: 4px; border: 1px solid rgb(187, 187, 187);"><span style="font-family: tahoma, geneva, sans-serif;">&nbsp;- Edit spec for phase 1 only:</span>
+			<ul style="margin-bottom: 1em;">
+				<li><span style="font-family: tahoma, geneva, sans-serif;">Block player get overs Win Limit to place bet on a specific game</span></li>
+				<li><span style="font-family: tahoma, geneva, sans-serif;">Notify Administrator list of players have been blocked</span></li>
+			</ul>
+			</td>
+			<td style="padding: 4px; border: 1px solid rgb(187, 187, 187); text-align: center;"><span style="font-family: tahoma, geneva, sans-serif;">Clara Phan</span></td>
+			<td style="padding: 4px; border: 1px solid rgb(187, 187, 187); text-align: center;"><span style="font-family: tahoma, geneva, sans-serif;"><a href="https://nexdev.net/issues/35215" style="color: rgb(0, 87, 130); text-decoration: none; overflow-wrap: break-word;">#35215</a></span></td>
+		</tr>
+		<tr>
+			<td style="padding: 4px; border: 1px solid rgb(187, 187, 187); text-align: center;"><span style="font-family: tahoma, geneva, sans-serif;"><a href="https://nexdev.net/projects/nap-miscellany/wiki/Game_Win_Limit_Control/47" style="color: rgb(0, 87, 130); text-decoration: none; overflow-wrap: break-word;">47</a></span></td>
+			<td style="padding: 4px; border: 1px solid rgb(187, 187, 187); text-align: center;"><span style="font-family: tahoma, geneva, sans-serif;">2015-06-23</span></td>
+			<td style="padding: 4px; border: 1px solid rgb(187, 187, 187);"><span style="font-family: tahoma, geneva, sans-serif;">- Update spec after KO meeting</span></td>
+			<td style="padding: 4px; border: 1px solid rgb(187, 187, 187); text-align: center;"><span style="font-family: tahoma, geneva, sans-serif;">Clara Phan</span></td>
+			<td style="padding: 4px; border: 1px solid rgb(187, 187, 187); text-align: center;"><span style="font-family: tahoma, geneva, sans-serif;"><a href="https://nexdev.net/issues/35215" style="color: rgb(0, 87, 130); text-decoration: none; overflow-wrap: break-word;">#35215</a></span></td>
+		</tr>
+		<tr>
+			<td style="padding: 4px; border: 1px solid rgb(187, 187, 187); text-align: center;"><span style="font-family: tahoma, geneva, sans-serif;"><a href="https://nexdev.net/projects/nap-miscellany/wiki/Game_Win_Limit_Control/58" style="color: rgb(0, 87, 130); text-decoration: none; overflow-wrap: break-word;">58</a></span></td>
+			<td style="padding: 4px; border: 1px solid rgb(187, 187, 187); text-align: center;"><span style="font-family: tahoma, geneva, sans-serif;">2015-10-02</span></td>
+			<td style="padding: 4px; border: 1px solid rgb(187, 187, 187);">
+			<p style="margin: 0px;"><span style="font-family: tahoma, geneva, sans-serif;">Update new req for Company Win Limit</span></p>
+
+			<p style="margin: 0px;"><span style="font-family: tahoma, geneva, sans-serif;">- Update checking Winlimit at&nbsp;settlement</span></p>
+
+			<p style="margin: 0px;"><span style="font-family: tahoma, geneva, sans-serif;">- Remove service to get data in bettrans every 5 mins</span></p>
+
+			<p style="margin: 0px;"><span style="font-family: tahoma, geneva, sans-serif;">- Remove FPS service in this phase</span></p>
+
+			<p style="margin: 0px;"><span style="font-family: tahoma, geneva, sans-serif;">- Apply SMA WL structure to CWL<br>
+			- Change work flows of Currency and Player Win Limit</span></p>
+			</td>
+			<td style="padding: 4px; border: 1px solid rgb(187, 187, 187); text-align: center;"><span style="font-family: tahoma, geneva, sans-serif;">Lena Huynh</span></td>
+			<td style="padding: 4px; border: 1px solid rgb(187, 187, 187); text-align: center;"><span style="font-family: tahoma, geneva, sans-serif;"><a href="https://nexdev.net/issues/35215" style="color: rgb(0, 87, 130); text-decoration: none; overflow-wrap: break-word; font-family: tahoma, geneva, sans-serif; text-align: center;">#35215</a></span></td>
+		</tr>
+		<tr>
+			<td style="padding: 4px; border: 1px solid rgb(187, 187, 187); text-align: center;"><a href="https://nexdev.net/projects/nap-miscellany/wiki/Game_Win_Limit_Control/66" style="color: rgb(0, 87, 130); text-decoration: none; overflow-wrap: break-word;">66</a></td>
+			<td style="padding: 4px; border: 1px solid rgb(187, 187, 187); text-align: center;"><span style="font-family: tahoma, geneva, sans-serif;">2015-10-12</span></td>
+			<td style="padding: 4px; border: 1px solid rgb(187, 187, 187);">
+			<p style="margin: 0px;"><span style="font-family: tahoma, geneva, sans-serif;">Update after kick off meeting</span></p>
+
+			<p style="margin: 0px;"><span style="font-family: tahoma, geneva, sans-serif;">- Update sort function on Player WL management</span></p>
+
+			<p style="margin: 0px;"><span style="font-family: tahoma, geneva, sans-serif;">- Update search function on Add New Player</span></p>
+
+			<p style="margin: 0px;"><span style="font-family: tahoma, geneva, sans-serif;">- Update auto-search function similar as NAP site</span></p>
+
+			<p style="margin: 0px;"><span style="font-family: tahoma, geneva, sans-serif;">- Add games will be offered Company Win Limit (2015-10-19)</span></p>
+			</td>
+			<td style="padding: 4px; border: 1px solid rgb(187, 187, 187); text-align: center;"><span style="font-family: tahoma, geneva, sans-serif;">Lena Huynh</span></td>
+			<td style="padding: 4px; border: 1px solid rgb(187, 187, 187); text-align: center;"><span style="font-family: tahoma, geneva, sans-serif;"><a href="https://nexdev.net/issues/35215" style="color: rgb(0, 87, 130); text-decoration: none; overflow-wrap: break-word; text-align: center; font-family: tahoma, geneva, sans-serif;">#35215</a></span></td>
+		</tr>
+		<tr>
+			<td style="padding: 4px; border: 1px solid rgb(187, 187, 187); text-align: center;"><a href="https://nexdev.net/projects/nap-miscellany/wiki/Game_Win_Limit_Control/87" style="color: rgb(0, 87, 130); text-decoration: none; overflow-wrap: break-word;">87</a></td>
+			<td style="padding: 4px; border: 1px solid rgb(187, 187, 187); text-align: center;"><span style="font-family: tahoma, geneva, sans-serif;">2015-10-27</span></td>
+			<td style="padding: 4px; border: 1px solid rgb(187, 187, 187);">
+			<p style="margin: 0px;"><span style="font-family: tahoma, geneva, sans-serif;">- Change the Win Limit Monitoring function - add more columns</span></p>
+
+			<p style="margin: 0px;"><span style="font-family: tahoma, geneva, sans-serif;">- Add WL history function</span></p>
+
+			<p style="margin: 0px;"><span style="font-family: tahoma, geneva, sans-serif;">- Remove sorted by Currency Win Limit and Player WL in Player management function</span></p>
+
+			<p style="margin: 0px;"><span style="font-family: tahoma, geneva, sans-serif;">- Change the format of number to thousand&nbsp;</span><span style="font-family: tahoma, geneva, sans-serif; font-size: 9pt;">separator&nbsp;</span><span style="font-family: tahoma, geneva, sans-serif;">no decimal,&nbsp;not support user input decimal number</span></p>
+			</td>
+			<td style="padding: 4px; border: 1px solid rgb(187, 187, 187); text-align: center;"><span style="font-family: tahoma, geneva, sans-serif;">Lena Huynh</span></td>
+			<td style="padding: 4px; border: 1px solid rgb(187, 187, 187); text-align: center;"><span style="font-family: tahoma, geneva, sans-serif;"><a href="https://nexdev.net/issues/35215" style="color: rgb(0, 87, 130); text-decoration: none; overflow-wrap: break-word; font-family: tahoma, geneva, sans-serif; text-align: center;">#35215</a></span></td>
+		</tr>
+		<tr>
+			<td style="padding: 4px; border: 1px solid rgb(187, 187, 187); text-align: center;"><a href="https://nexdev.net/projects/nap-miscellany/wiki/Game_Win_Limit_Control/92" style="color: rgb(0, 87, 130); text-decoration: none; overflow-wrap: break-word;">92</a></td>
+			<td style="padding: 4px; border: 1px solid rgb(187, 187, 187); text-align: center;"><span style="font-family: tahoma, geneva, sans-serif; font-size: 12px;">2015-11-16</span></td>
+			<td style="padding: 4px; border: 1px solid rgb(187, 187, 187);"><span style="font-family: tahoma, geneva, sans-serif;">- Update Unblocked list: The Win Limit will get the current Win Limit setting of member</span></td>
+			<td style="padding: 4px; border: 1px solid rgb(187, 187, 187); text-align: center;"><span style="font-family: tahoma, geneva, sans-serif; font-size: 12px;">Lena Huynh</span></td>
+			<td style="padding: 4px; border: 1px solid rgb(187, 187, 187); text-align: center;"><a href="https://nexdev.net/issues/35215" style="color: rgb(0, 87, 130); text-decoration: none; overflow-wrap: break-word; font-family: tahoma, geneva, sans-serif; font-size: 12px; text-align: center;">#35215</a></td>
+		</tr>
+		<tr>
+			<td style="padding: 4px; border: 1px solid rgb(187, 187, 187); text-align: center;"><a href="https://nexdev.net/projects/nap-miscellany/wiki/Game_Win_Limit_Control/98" style="color: rgb(0, 87, 130); text-decoration: none; overflow-wrap: break-word; font-family: &quot;Lucida Grande&quot;, verdana, arial, helvetica, sans-serif; text-align: center; background-color: rgb(255, 255, 255);">98</a></td>
+			<td style="padding: 4px; border: 1px solid rgb(187, 187, 187); text-align: center;"><span style="font-family: tahoma, geneva, sans-serif;">2015-12-10</span></td>
+			<td style="padding: 4px; border: 1px solid rgb(187, 187, 187);">
+			<p style="margin: 0px;"><span style="font-family: tahoma, geneva, sans-serif;">- Change Win Limit Monitor function:</span></p>
+
+			<p style="margin: 0px;"><span style="font-family: tahoma, geneva, sans-serif;">&nbsp;+ Not support to block/unblock member</span></p>
+
+			<p style="margin: 0px;"><span style="font-family: tahoma, geneva, sans-serif;">&nbsp;+ Just support sound alert and highlight new records in WL Monitoring list</span></p>
+
+			<p style="margin: 0px;"><span style="font-family: tahoma, geneva, sans-serif;">&nbsp;+ Change history function</span></p>
+			</td>
+			<td style="padding: 4px; border: 1px solid rgb(187, 187, 187); text-align: center;"><span style="font-family: tahoma, geneva, sans-serif;">Lena Huynh</span></td>
+			<td style="padding: 4px; border: 1px solid rgb(187, 187, 187); text-align: center;"><a href="https://nexdev.net/issues/35215" style="color: rgb(0, 87, 130); text-decoration: none; overflow-wrap: break-word; text-align: center; font-family: tahoma, geneva, sans-serif;">#35215</a></td>
+		</tr>
+		<tr>
+			<td style="padding: 4px; border: 1px solid rgb(187, 187, 187); text-align: center;">&nbsp;</td>
+			<td style="padding: 4px; border: 1px solid rgb(187, 187, 187); text-align: center;"><span style="font-family: tahoma, geneva, sans-serif;">2016-21-04</span></td>
+			<td style="padding: 4px; border: 1px solid rgb(187, 187, 187);">+ Support&nbsp;<span style="font-family: tahoma, geneva, sans-serif;">prefix search</span><span style="background-color: rgb(255, 255, 255); color: rgb(84, 84, 84); font-family: arial, sans-serif; font-size: small;">&nbsp;(</span><span style="font-family: tahoma, geneva, sans-serif;">like &quot;abc%&quot;) for username</span></td>
+			<td style="padding: 4px; border: 1px solid rgb(187, 187, 187); text-align: center;"><span style="font-family: tahoma, geneva, sans-serif;">Lena Huynh</span></td>
+			<td style="padding: 4px; border: 1px solid rgb(187, 187, 187); text-align: center;"><a href="https://nexdev.net/issues/35215" style="color: rgb(0, 87, 130); text-decoration: none; overflow-wrap: break-word; text-align: center; font-family: tahoma, geneva, sans-serif;">#35215</a></td>
+		</tr>
+	</tbody>
+</table>
+
+<p style="color: rgb(51, 51, 51); font-family: &quot;Lucida Grande&quot;, verdana, arial, helvetica, sans-serif; font-size: 12px; font-style: normal; font-variant-ligatures: normal; font-variant-caps: normal; font-weight: 400; letter-spacing: normal; orphans: 2; text-align: start; text-indent: 0px; text-transform: none; widows: 2; word-spacing: 0px; -webkit-text-stroke-width: 0px; white-space: normal; background-color: rgb(255, 255, 255); text-decoration-thickness: initial; text-decoration-style: initial; text-decoration-color: initial;"><span style="font-family: tahoma, geneva, sans-serif;">&nbsp;</span></p>
+
+<p style="color: rgb(51, 51, 51); font-family: &quot;Lucida Grande&quot;, verdana, arial, helvetica, sans-serif; font-size: 12px; font-style: normal; font-variant-ligatures: normal; font-variant-caps: normal; font-weight: 400; letter-spacing: normal; orphans: 2; text-align: start; text-indent: 0px; text-transform: none; widows: 2; word-spacing: 0px; -webkit-text-stroke-width: 0px; white-space: normal; background-color: rgb(255, 255, 255); text-decoration-thickness: initial; text-decoration-style: initial; text-decoration-color: initial;"><span style="font-family: tahoma, geneva, sans-serif;"><span style="font-size: 16px;"><strong>Contents</strong></span></span></p>
+
+<p style="color: rgb(51, 51, 51); font-family: &quot;Lucida Grande&quot;, verdana, arial, helvetica, sans-serif; font-size: 12px; font-style: normal; font-variant-ligatures: normal; font-variant-caps: normal; font-weight: 400; letter-spacing: normal; orphans: 2; text-align: start; text-indent: 0px; text-transform: none; widows: 2; word-spacing: 0px; -webkit-text-stroke-width: 0px; white-space: normal; background-color: rgb(255, 255, 255); text-decoration-thickness: initial; text-decoration-style: initial; text-decoration-color: initial;"><span style="font-family: tahoma, geneva, sans-serif;"><a href="https://nexdev.net/projects/nap-miscellany/wiki/Game_Win_Limit_Control#I" style="color: rgb(0, 87, 130); text-decoration: none; overflow-wrap: break-word;">I. Introduction</a></span></p>
+
+<p style="color: rgb(51, 51, 51); font-family: &quot;Lucida Grande&quot;, verdana, arial, helvetica, sans-serif; font-size: 12px; font-style: normal; font-variant-ligatures: normal; font-variant-caps: normal; font-weight: 400; letter-spacing: normal; orphans: 2; text-align: start; text-indent: 0px; text-transform: none; widows: 2; word-spacing: 0px; -webkit-text-stroke-width: 0px; white-space: normal; background-color: rgb(255, 255, 255); text-decoration-thickness: initial; text-decoration-style: initial; text-decoration-color: initial;"><span style="font-family: tahoma, geneva, sans-serif;"><a href="https://nexdev.net/projects/nap-miscellany/wiki/Game_Win_Limit_Control#II" style="color: rgb(0, 87, 130); text-decoration: none; overflow-wrap: break-word;">II. Functional Specification</a></span></p>
+
+<p style="color: rgb(51, 51, 51); font-family: &quot;Lucida Grande&quot;, verdana, arial, helvetica, sans-serif; font-size: 12px; font-style: normal; font-variant-ligatures: normal; font-variant-caps: normal; font-weight: 400; letter-spacing: normal; orphans: 2; text-align: start; text-indent: 0px; text-transform: none; widows: 2; word-spacing: 0px; -webkit-text-stroke-width: 0px; white-space: normal; background-color: rgb(255, 255, 255); text-decoration-thickness: initial; text-decoration-style: initial; text-decoration-color: initial;"><span style="font-family: tahoma, geneva, sans-serif;">&nbsp;<span>&nbsp;</span><a href="https://nexdev.net/projects/nap-miscellany/wiki/Game_Win_Limit_Control#1." style="color: rgb(0, 87, 130); text-decoration: none; overflow-wrap: break-word;">1. Function Acces and Permission</a></span></p>
+
+<p style="color: rgb(51, 51, 51); font-family: &quot;Lucida Grande&quot;, verdana, arial, helvetica, sans-serif; font-size: 12px; font-style: normal; font-variant-ligatures: normal; font-variant-caps: normal; font-weight: 400; letter-spacing: normal; orphans: 2; text-align: start; text-indent: 0px; text-transform: none; widows: 2; word-spacing: 0px; -webkit-text-stroke-width: 0px; white-space: normal; background-color: rgb(255, 255, 255); text-decoration-thickness: initial; text-decoration-style: initial; text-decoration-color: initial;"><a href="https://nexdev.net/projects/nap-miscellany/wiki/Game_Win_Limit_Control#2." style="color: rgb(0, 87, 130); text-decoration: none; overflow-wrap: break-word;"><span style="font-family: tahoma, geneva, sans-serif;">&nbsp; 2. Specification Details</span></a></p>
+
+<p style="color: rgb(51, 51, 51); font-family: &quot;Lucida Grande&quot;, verdana, arial, helvetica, sans-serif; font-size: 12px; font-style: normal; font-variant-ligatures: normal; font-variant-caps: normal; font-weight: 400; letter-spacing: normal; orphans: 2; text-align: start; text-indent: 0px; text-transform: none; widows: 2; word-spacing: 0px; -webkit-text-stroke-width: 0px; white-space: normal; background-color: rgb(255, 255, 255); text-decoration-thickness: initial; text-decoration-style: initial; text-decoration-color: initial;"><span style="font-family: tahoma, geneva, sans-serif;">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span>&nbsp;</span><a href="https://nexdev.net/projects/nap-miscellany/wiki/Game_Win_Limit_Control#2.1" style="color: rgb(0, 87, 130); text-decoration: none; overflow-wrap: break-word;">2.1 Currency Win Limit Setting</a></span></p>
+
+<p style="color: rgb(51, 51, 51); font-family: &quot;Lucida Grande&quot;, verdana, arial, helvetica, sans-serif; font-size: 12px; font-style: normal; font-variant-ligatures: normal; font-variant-caps: normal; font-weight: 400; letter-spacing: normal; orphans: 2; text-align: start; text-indent: 0px; text-transform: none; widows: 2; word-spacing: 0px; -webkit-text-stroke-width: 0px; white-space: normal; background-color: rgb(255, 255, 255); text-decoration-thickness: initial; text-decoration-style: initial; text-decoration-color: initial;"><span style="font-family: tahoma, geneva, sans-serif;">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span>&nbsp;</span><a href="https://nexdev.net/projects/nap-miscellany/wiki/Game_Win_Limit_Control#2.2" style="color: rgb(0, 87, 130); text-decoration: none; overflow-wrap: break-word;">2.2 Player Win Limit Management</a></span></p>
+
+<p style="color: rgb(51, 51, 51); font-family: &quot;Lucida Grande&quot;, verdana, arial, helvetica, sans-serif; font-size: 12px; font-style: normal; font-variant-ligatures: normal; font-variant-caps: normal; font-weight: 400; letter-spacing: normal; orphans: 2; text-align: start; text-indent: 0px; text-transform: none; widows: 2; word-spacing: 0px; -webkit-text-stroke-width: 0px; white-space: normal; background-color: rgb(255, 255, 255); text-decoration-thickness: initial; text-decoration-style: initial; text-decoration-color: initial;"><span style="font-family: tahoma, geneva, sans-serif;">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span>&nbsp;</span><a href="https://nexdev.net/projects/nap-miscellany/wiki/Game_Win_Limit_Control#2.3" style="color: rgb(0, 87, 130); text-decoration: none; overflow-wrap: break-word;">2.3 Win Limit Monitor</a></span></p>
+
+<p style="color: rgb(51, 51, 51); font-family: &quot;Lucida Grande&quot;, verdana, arial, helvetica, sans-serif; font-size: 12px; font-style: normal; font-variant-ligatures: normal; font-variant-caps: normal; font-weight: 400; letter-spacing: normal; orphans: 2; text-align: start; text-indent: 0px; text-transform: none; widows: 2; word-spacing: 0px; -webkit-text-stroke-width: 0px; white-space: normal; background-color: rgb(255, 255, 255); text-decoration-thickness: initial; text-decoration-style: initial; text-decoration-color: initial;"><span style="font-family: tahoma, geneva, sans-serif;">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span>&nbsp;</span><a href="https://nexdev.net/projects/nap-miscellany/wiki/Game_Win_Limit_Control#2.4" style="color: rgb(0, 87, 130); text-decoration: none; overflow-wrap: break-word;">2.4 Company Win Limit Checking Process</a></span></p>
+
+<p style="color: rgb(51, 51, 51); font-family: &quot;Lucida Grande&quot;, verdana, arial, helvetica, sans-serif; font-size: 12px; font-style: normal; font-variant-ligatures: normal; font-variant-caps: normal; font-weight: 400; letter-spacing: normal; orphans: 2; text-align: start; text-indent: 0px; text-transform: none; widows: 2; word-spacing: 0px; -webkit-text-stroke-width: 0px; white-space: normal; background-color: rgb(255, 255, 255); text-decoration-thickness: initial; text-decoration-style: initial; text-decoration-color: initial;"><span style="font-family: tahoma, geneva, sans-serif;">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span>&nbsp;</span><a href="https://nexdev.net/projects/nap-miscellany/wiki/Game_Win_Limit_Control#2.5" style="color: rgb(0, 87, 130); text-decoration: none; overflow-wrap: break-word;">2.5 Affected Functions</a></span></p>
+
+<p style="color: rgb(51, 51, 51); font-family: &quot;Lucida Grande&quot;, verdana, arial, helvetica, sans-serif; font-size: 12px; font-style: normal; font-variant-ligatures: normal; font-variant-caps: normal; font-weight: 400; letter-spacing: normal; orphans: 2; text-align: start; text-indent: 0px; text-transform: none; widows: 2; word-spacing: 0px; -webkit-text-stroke-width: 0px; white-space: normal; background-color: rgb(255, 255, 255); text-decoration-thickness: initial; text-decoration-style: initial; text-decoration-color: initial;"><span style="font-family: tahoma, geneva, sans-serif;"><a href="https://nexdev.net/projects/nap-miscellany/wiki/Game_Win_Limit_Control#III" style="color: rgb(0, 87, 130); text-decoration: none; overflow-wrap: break-word;">III. Database Structure</a></span></p>
+
+<p style="color: rgb(51, 51, 51); font-family: &quot;Lucida Grande&quot;, verdana, arial, helvetica, sans-serif; font-size: 12px; font-style: normal; font-variant-ligatures: normal; font-variant-caps: normal; font-weight: 400; letter-spacing: normal; orphans: 2; text-align: start; text-indent: 0px; text-transform: none; widows: 2; word-spacing: 0px; -webkit-text-stroke-width: 0px; white-space: normal; background-color: rgb(255, 255, 255); text-decoration-thickness: initial; text-decoration-style: initial; text-decoration-color: initial;"><a href="https://nexdev.net/projects/nap-miscellany/wiki/Game_Win_Limit_Control#IV." style="color: rgb(0, 87, 130); text-decoration: none; overflow-wrap: break-word;"><span style="font-family: tahoma, geneva, sans-serif;">IV. Other Info</span></a></p>
+
+<hr style="width: 1192px; height: 1px; background: rgb(204, 204, 204); border: 0px; color: rgb(51, 51, 51); font-family: &quot;Lucida Grande&quot;, verdana, arial, helvetica, sans-serif; font-size: 12px; font-style: normal; font-variant-ligatures: normal; font-variant-caps: normal; font-weight: 400; letter-spacing: normal; orphans: 2; text-align: start; text-indent: 0px; text-transform: none; widows: 2; word-spacing: 0px; -webkit-text-stroke-width: 0px; white-space: normal; text-decoration-thickness: initial; text-decoration-style: initial; text-decoration-color: initial;">
+<p style="color: rgb(51, 51, 51); font-family: &quot;Lucida Grande&quot;, verdana, arial, helvetica, sans-serif; font-size: 12px; font-style: normal; font-variant-ligatures: normal; font-variant-caps: normal; font-weight: 400; letter-spacing: normal; orphans: 2; text-align: start; text-indent: 0px; text-transform: none; widows: 2; word-spacing: 0px; -webkit-text-stroke-width: 0px; white-space: normal; background-color: rgb(255, 255, 255); text-decoration-thickness: initial; text-decoration-style: initial; text-decoration-color: initial;"><span style="font-family: tahoma, geneva, sans-serif;"><span style="color: rgb(178, 34, 34); font-size: 14px;"><strong>I. Introduction</strong></span><a id="I" name="I" style="color: rgb(0, 87, 130); text-decoration: none; overflow-wrap: break-word;"></a></span></p>
+
+<p style="color: rgb(51, 51, 51); font-family: &quot;Lucida Grande&quot;, verdana, arial, helvetica, sans-serif; font-size: 12px; font-style: normal; font-variant-ligatures: normal; font-variant-caps: normal; font-weight: 400; letter-spacing: normal; orphans: 2; text-align: start; text-indent: 0px; text-transform: none; widows: 2; word-spacing: 0px; -webkit-text-stroke-width: 0px; white-space: normal; background-color: rgb(255, 255, 255); text-decoration-thickness: initial; text-decoration-style: initial; text-decoration-color: initial;"><span style="font-family: tahoma, geneva, sans-serif;">In order to reduce risk for SMA and Company, we provide new function to allow user to control maximum Win Limit amount of specific game per Currency / Player and reject bet of member on game once exceeds Win Limit.</span></p>
+
+<ul style="margin-bottom: 1em; color: rgb(51, 51, 51); font-family: &quot;Lucida Grande&quot;, verdana, arial, helvetica, sans-serif; font-size: 12px; font-style: normal; font-variant-ligatures: normal; font-variant-caps: normal; font-weight: 400; letter-spacing: normal; orphans: 2; text-align: start; text-indent: 0px; text-transform: none; widows: 2; word-spacing: 0px; -webkit-text-stroke-width: 0px; white-space: normal; background-color: rgb(255, 255, 255); text-decoration-thickness: initial; text-decoration-style: initial; text-decoration-color: initial;">
+	<li><span style="font-family: tahoma, geneva, sans-serif;">Games need to be controlled by Win Limit: Microgaming, Gold Deluxe, Keno, Number Game,&nbsp;Virtual Sports. Microgaming&nbsp;is high priority to apply in this phase, other games will be flexible to add in.</span></li>
+	<li><span style="font-family: tahoma, geneva, sans-serif;">Administrator must be flexible to add new games like AG&nbsp;and other upcoming 3rd party products into Win Limit list.</span></li>
+	<li><span style="font-family: tahoma, geneva, sans-serif;">The system supports win limit on member level (both credit and cash members)</span></li>
+</ul>
+
+<p style="color: rgb(51, 51, 51); font-family: &quot;Lucida Grande&quot;, verdana, arial, helvetica, sans-serif; font-size: 12px; font-style: normal; font-variant-ligatures: normal; font-variant-caps: normal; font-weight: 400; letter-spacing: normal; orphans: 2; text-align: start; text-indent: 0px; text-transform: none; widows: 2; word-spacing: 0px; -webkit-text-stroke-width: 0px; white-space: normal; background-color: rgb(255, 255, 255); text-decoration-thickness: initial; text-decoration-style: initial; text-decoration-color: initial;"><span style="font-family: tahoma, geneva, sans-serif;"><span style="color: rgb(178, 34, 34); font-size: 14px;"><strong>II. Functional Specification</strong></span><a id="II" name="II" style="color: rgb(0, 87, 130); text-decoration: none; overflow-wrap: break-word;"></a></span></p>
+
+<p style="color: rgb(51, 51, 51); font-family: &quot;Lucida Grande&quot;, verdana, arial, helvetica, sans-serif; font-size: 12px; font-style: normal; font-variant-ligatures: normal; font-variant-caps: normal; font-weight: 400; letter-spacing: normal; orphans: 2; text-align: start; text-indent: 0px; text-transform: none; widows: 2; word-spacing: 0px; -webkit-text-stroke-width: 0px; white-space: normal; background-color: rgb(255, 255, 255); text-decoration-thickness: initial; text-decoration-style: initial; text-decoration-color: initial;"><span style="font-family: tahoma, geneva, sans-serif;"><span style="color: rgb(54, 95, 145); font-size: 13px;"><strong>1. Function Access and Permission<a id="1." name="1." style="color: rgb(0, 87, 130); text-decoration: none; overflow-wrap: break-word;"></a></strong></span></span></p>
+
+<p style="color: rgb(51, 51, 51); font-family: &quot;Lucida Grande&quot;, verdana, arial, helvetica, sans-serif; font-size: 12px; font-style: normal; font-variant-ligatures: normal; font-variant-caps: normal; font-weight: 400; letter-spacing: normal; orphans: 2; text-align: start; text-indent: 0px; text-transform: none; widows: 2; word-spacing: 0px; -webkit-text-stroke-width: 0px; white-space: normal; background-color: rgb(255, 255, 255); text-decoration-thickness: initial; text-decoration-style: initial; text-decoration-color: initial;"><span style="font-family: tahoma, geneva, sans-serif;"><span style="color: rgb(0, 0, 255);"><span style="font-size: 13px;"><strong>Function Access</strong></span></span></span></p>
+
+<p style="color: rgb(51, 51, 51); font-family: &quot;Lucida Grande&quot;, verdana, arial, helvetica, sans-serif; font-size: 12px; font-style: normal; font-variant-ligatures: normal; font-variant-caps: normal; font-weight: 400; letter-spacing: normal; orphans: 2; text-align: start; text-indent: 0px; text-transform: none; widows: 2; word-spacing: 0px; -webkit-text-stroke-width: 0px; white-space: normal; background-color: rgb(255, 255, 255); text-decoration-thickness: initial; text-decoration-style: initial; text-decoration-color: initial;"><span style="font-family: tahoma, geneva, sans-serif;">Nap Customer Management -&gt; Win Limit Control</span></p>
+
+<p style="color: rgb(51, 51, 51); font-family: &quot;Lucida Grande&quot;, verdana, arial, helvetica, sans-serif; font-size: 12px; font-style: normal; font-variant-ligatures: normal; font-variant-caps: normal; font-weight: 400; letter-spacing: normal; orphans: 2; text-align: start; text-indent: 0px; text-transform: none; widows: 2; word-spacing: 0px; -webkit-text-stroke-width: 0px; white-space: normal; background-color: rgb(255, 255, 255); text-decoration-thickness: initial; text-decoration-style: initial; text-decoration-color: initial;"><span style="font-family: tahoma, geneva, sans-serif;"><img alt="" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAMIAAACDCAIAAABQh1OvAAANUElEQVR4nO2d328bRR7A/fe04scdREL2SiT9lZamXA8KB94cBeRuhVtKC+aHOaTzS8yTJT+cbq0uipRWHQmCkUrO7rYlQJYVL4e4nAR+sB9M8hJFDc+9l2rvYWd2v7s7uzt2Jqwbvh/Ng3czv3bms9+ZsWQl5yDIrsll3QFkP4AaIRKgGimqgQnT2Ilq9N4//oMJ09iJavTXv3+H6aFOL3/0bYaJavTyR2teyjxCYvISnJfk9NLfvs0weRr5Zimq8dvuzxA+imqIx4O/fJhlQo0ml4dPIxigUKMJQVEN8WXlxQ+/yTBRjaBZqNGEoKiGeDx4sfpNhgk1mlwePo1ggEKNJgRFNcSXlReqWSamETALNZoQFNUQjwcvfPB1hgk1mlxG0ujMB19nmKhGMEChRhOCohriy8qZ97/OMDGNQIBCjSYERTXEl5Xn388yUY1ggEKNJgRFNcSXleffW80wMY1AgEKNJgRFNcSXlefeW80wUY1ggEKNZNOrqkQfjlxMUQ3xZeW5d1czTEwjEKDG0MhstAqNXuCyYvfZZZ+QQsXujzCa0ZxjlE0sMrSLaqvAUtUSqXmMzoyXn6Kohviy8ud3s0xUIxigxolGVgd406uqpFjxB85stIpke5Tqxhx30UqsTlCdXhVIv6ua5eSnKKohvqxMhkYgQI2j0dAueiM1tIuNntnw5ikaHnpVleik40YCnmEJ0ShS1grV4+bc1itesOmYgcq39UqM1n6I8lqPdjVUc6+qEt1yC3bMhEqGnAaTUVRDfFk5Xfkqw0Q1gmaNtTfa1ivUmz4hdHbdZW5oF+lEQhVakb9CkjWCZaP1pC1q0Phwo0x9q1Pwa0togmUIRGJuJWNqJB4P9odGTp8Qd7jNBtGHjjO0ixW7D+7HTDB3iNOiEadsTMwL1xwnLpx1B9iQ3ESklfRKRmA0jd75KsNENYJmjXlSo9ujXpWO47ZeIfoQbowmRyPe/cD2zguuo2uUUskIKKohHg/+9E6WSZ5G3i6BHdnMRqtqjTgNTtxNeRrF7Y0mMhqNoNHbdzNMTCMQoMb+3shstIoV4s+Q1SlUSDF4gvttNYo5yfNPar2qt0/nb2u4NYe6mlrJCCiqIb6sPPv23QwT1QgGqLE16hNSgOMFt8CB0RTRyP9Sxz8QJZXlZOgTwjupgb6FvjdKOWRxa470X+pJTXxZefbK3QwT0wgEKPwWe0JQVEN8WTl1JctENYIBCjWaEBTVEF9WTl25k2FiGnkB6vIdpXj1ATIBKMWrpy7fEUxzmSaq0akrd09duTN3+fbcW7cwGiGCKKox99atucu3PY3uzF02T17qnLh4EzVCBFFU48TFmycvdahGc2/dPnmpe/zCzWPnl1EjRBBFNY6dXz5+4aav0TNvdmbf+OJIiaBGiCCKahwpkdk3vqAaPXPp9omLnWPn24dev44aIYIoqnHo9evHzrehRv86ev7zQ6+hRogoimoceu360fOfM43eNE9cWDmqLR969RpqhAiiqMahV68d1ZapRifeNI9fWDmqLc+gRogwimrMoEbILglrdPyiOVteOXJuefosaoSIoqjG9NlrR875Gt2aLa8cOffZ9Nkl1AgRRFGN6bNLR859RjWavXDr2Bsrh0ufPf0KaoSIoqjG068sHS4xjZTi1fxL/3zqTPPJ0x+jRoggimo8efrjp840qUYPHjy4f//+zs7OcDhEjRBBFNUYDoc7OzuoETI+qBEiAWkaDZYWclNlN+WXtvamtyPTrQU6062Vc/PmwLteW8zV1p0NMw9vxrFh5qcWu6E7qQVpnq3m/EJzI6FmOnS5pApDlQQvBZ9ib5Cj0WBpIecP8bqW3fOEWVsEE7OuTZVBP53B0sIIxkc1GoEEjda1qbK2Ri+6tYQmEjXKFCkarWtTkeeBL4f3ecPMz5vNWjk3tdiFnx3Hcbaa8+4byaryM4CbgZzl3PyiNu/PQVAaVok39xtmvrberXn52TS43YttjlcVfK4NMz+12GTBWFtzurCSDTM/v6h5HY7Gm1g7QwMCnpo9eKDOlKdwX6H4p9sdMjTiDkScRt6bBz/D1cdTAWYAfnRr5Vxt3W/IXZjYn3ylKFtN5hmNPWuLLAKxqOnbwGku6TFBQb/zoUrSF7V1jbcN4AyIyKLGf4qt5nzZf+oJ1Shu0GOiUfim4zjOugbXxCkQJMKZYc5Q2eifHAesXN2aO3zMHs8/8B7z+gaeKE4jbsHAX0X3Ruw14A2IoEb8tzdam0wkaSQejeJGfAqE6ASNeJHPfXEHSwuBKAW7N28O/B0bHf3B0oIfF7PVCHbVe/bogIytUXiDOJkaxe2N4KZkhGgEahDTiO0/ElaNxe6GmWeSDZYWtDUwB5Ojkb8EcyPrLqLRw6AR76S2YeZZd/1jdvxUwZM5Pa3wM28158uRqLPVnE86Kndr5fz8gr9t2jDztUWNP9+cvvmlxteIu29zHMcBezW3CX/QwgMSqSRwmdQZcBgETUhkT7438ra09HIpNRo5wfNXcmaQM2lzHepb+NgSmDxRjeBCQw+bghr5xcM1x52hIgMSrQReJndmbZFVtbCLry1i2R/fYvM31wgH7huya/aDRrGba4TBvsoqcw5DMtgPGiGZgxohEkCNEAmgRogEUCNEAqgRIgHUCJEAaoRIADVCJIAaIRJAjRAJoEaIBFAjRAKoESKBvdRo08qXrEn5wRqyl0jSaNPKz9Ry07XcdC030+56N/dAo269lif34GUOtmK3c/WeaNObVt7rrXcntSDNc69Z0pubcdXWcnXvPzY53ToYloeG+AeMIFEjOkwDotN53aNoZLeBNz1tJjBDA6JDyVKIajQCyRrp+ZJXc7iTDwmZauR/3rTyJatLdBqlpt0ocq9Zqmk2K+g7ca9ZcoMZ6/qmlS9Zzeh7HGqr3uvWvQrZk7sGezXAauOq8u64BWfaTdZzzXa6sJJNK19qa6Wa91y50NvCitNe2e18ve02NAiPBnhM0ElONsehOk6HHoc3bgmdTx5q/ybLw33ACHuu0SCQR29usnXHcRzH8QzwlypPrE0rPwOE8/FFpLHHbrOx7mkwEMIaAjGM123vDivo92c6WInQotbussfv1vWmzWvIkzKhk142516zVPMfkxkQN26xnU8d6sCLnV006tbZtiC8qHnd6mk0c/QDGKP4NdFbubp1VqGb0xMURKOB18ORNOIWDPw1TSOaoaex8BZc1IKBM7aTIFt0iFLHjfNZvEg2GkUCIOuQH6KD79CA6P6sz4AQmqYRe2OYPeyBB946MhEaOQOi50t6ntwL7x3jHhN8DmcL7wj9SJY0btzOixbJdm8Eb5asgd1mmxvQLbq98HoJX5FgcX57Pc1dNdjiOCC6Zofqz16j4MrV7jqOEx0NblvJ2fjRiDduKdEoucguNPrvzbkf2ie/uzF765PDUjTqBkJOcJcH5hUe47t13tYqSLdey5d0f+e0aeXrbY0/3+BOardH0MgBW3uBar0tdmg0eG1xsjk9zdu+gJFMGTfeZ/EisQ8YQVGNW58c/u7GLItG/37i/vd/2Fl9bPjlI3KikXe+CISfaBfB0UDg+4IB0YOHr542Aw41I2gEIzzbF4tp5BfnndRiTpeR0eC3xRs0u83GRwf1J45bbJgRLsJ9wAiKagy/fGRn9bHdaTQyvNCKCJL4gmVCNhr5QRsRhn79Mz2J32RmFY2QfQVqhEgANUIkENXoyfvf/3Fn9XHUCBGHafQ4aoSMD2qESAA1QiSAGiESQI0QCaBGiAQiGuEPjJDRwd+pIRJAjRAJoEaIBFAjRAKoESIB1AiRAGqESECCRmajVWj0ApcVu88u+4QUKnbf6VVVog9F6ovmHKNsXJFeVW0V1I4Z6r9o/eIN/b6QEY2sDvCmV1VJseKPrNloFcn2KF2SMjHJGrWqFrsxtIvqGBqlNvT7QoZGQ7voDeXQLjZ6ZsObp+hb26uqRCedgtoqqFzDEqJRpKwVqsfNua1XWu79UODxa2De9wkpErsK+08Len3gdjimobjilns/1Jn9g5S90bZeod70CaGz6y5zQ7tIxw6q0Ir8FZKsESwbrUdkUSP6MJQtUD99AaxOwa9TsKH44mCV35fI2WL3CXEH2mwQfeg4Q7tYsfvgfvy4Ryc7LRpxysbEvHDN/n3aMao7y+zPvQOcEG4ovfi+RdJJjW6PelU6jtt6hehDuDGaLI3cuFJtBGc6sMnzQuwoGqUU37dI+g2/twNgRzaz0apayRPgZKlR4ESJ0Wi3SPoNv3siqxB/y2x1ChVSDJ7gfluNwHGMW7nV4UVKFj4DmxvBhlKL71uk/U6tT0jg2Ay3wI4zokbe8cc93YyhkdufmJMap8W0k5pgQynF9y34c0dEAqgRIgHUCJEAaoRIAH/Dj0gAf2CESAA1QiSAGiESQI0QCaBGiARQI0QCqBEigRSNMGESTLEa/fTpwR9vHPjhOiZMSenHGwd++vRgWKP/ff/Er6uP/7Ly6M/LB9fJgR9vYMKUlNbJgZ+XD/6y8uivnkYIshtQI0QCqBEiAdQIkcD/AdyoVcGGRYYlAAAAAElFTkSuQmCC" style="max-width: 100%; vertical-align: middle;"></span></p>
+
+<p style="color: rgb(51, 51, 51); font-family: &quot;Lucida Grande&quot;, verdana, arial, helvetica, sans-serif; font-size: 12px; font-style: normal; font-variant-ligatures: normal; font-variant-caps: normal; font-weight: 400; letter-spacing: normal; orphans: 2; text-align: start; text-indent: 0px; text-transform: none; widows: 2; word-spacing: 0px; -webkit-text-stroke-width: 0px; white-space: normal; background-color: rgb(255, 255, 255); text-decoration-thickness: initial; text-decoration-style: initial; text-decoration-color: initial;"><span style="font-family: tahoma, geneva, sans-serif;"><span style="color: rgb(0, 0, 255);"><span style="font-size: 13px;"><strong>Permission</strong></span></span></span></p>
+
+<table border="1" cellpadding="1" cellspacing="1" style="border-collapse: collapse; margin-bottom: 1em; border: 1px solid rgb(187, 187, 187); padding: 4px; color: rgb(51, 51, 51); font-family: &quot;Lucida Grande&quot;, verdana, arial, helvetica, sans-serif; font-size: 12px; font-style: normal; font-variant-ligatures: normal; font-variant-caps: normal; font-weight: 400; letter-spacing: normal; orphans: 2; text-align: start; text-transform: none; widows: 2; word-spacing: 0px; -webkit-text-stroke-width: 0px; white-space: normal; background-color: rgb(255, 255, 255); text-decoration-thickness: initial; text-decoration-style: initial; text-decoration-color: initial;">
+	<tbody>
+		<tr>
+			<td style="padding: 4px; border: 1px solid rgb(187, 187, 187); background-color: rgb(0, 149, 204);"><span style="font-family: tahoma, geneva, sans-serif;">Permission</span></td>
+			<td style="padding: 4px; border: 1px solid rgb(187, 187, 187); background-color: rgb(0, 149, 204);"><span style="font-family: tahoma, geneva, sans-serif;">Read</span></td>
+			<td style="padding: 4px; border: 1px solid rgb(187, 187, 187); background-color: rgb(0, 149, 204);"><span style="font-family: tahoma, geneva, sans-serif;">Host</span></td>
+		</tr>
+		<tr>
+			<td style="padding: 4px; border: 1px solid rgb(187, 187, 187); white-space: nowrap;"><span style="font-family: tahoma, geneva, sans-serif;">Win Limit Control</span></td>
+			<td style="padding: 4px; border: 1px solid rgb(187, 187, 187);"><span style="font-family: tahoma, geneva, sans-serif;">- Parent Menu</span></td>
+			<td style="padding: 4px; border: 1px solid rgb(187, 187, 187);"><span style="font-family: tahoma, geneva, sans-serif;">- Parent Menu</span></td>
+		</tr>
+		<tr>
+			<td style="padding: 4px; border: 1px solid rgb(187, 187, 187); white-space: nowrap;"><span style="font-family: tahoma, geneva, sans-serif;">► Currency Win Limit Setting</span></td>
+			<td style="padding: 4px; border: 1px solid rgb(187, 187, 187);">
+			<p style="margin: 0px;"><span style="font-family: tahoma, geneva, sans-serif;">- Can view Currency Win Limit list</span></p>
+
+			<p style="margin: 0px;"><span style="font-family: tahoma, geneva, sans-serif;"><strong>Note</strong>: In UI,&nbsp;not allow to edit Edit Win Limit</span></p>
+			</td>
+			<td style="padding: 4px; border: 1px solid rgb(187, 187, 187);">
+			<p style="margin: 0px;"><span style="font-family: tahoma, geneva, sans-serif;">- Can view Currency Win Limit list</span></p>
+
+			<p style="margin: 0px;"><span style="font-family: tahoma, geneva, sans-serif;">- Can Edit Win Limit value</span></p>
+			</td>
+		</tr>
+		<tr>
+			<td style="padding: 4px; border: 1px solid rgb(187, 187, 187); white-space: nowrap;"><span style="font-family: tahoma, geneva, sans-serif;">► Player Win Limit Management&nbsp;</span></td>
+			<td style="padding: 4px; border: 1px solid rgb(187, 187, 187);">
+			<p style="margin: 0px;"><span style="font-family: tahoma, geneva, sans-serif;">- Can view Player Win Limit list</span></p>
+
+			<p style="margin: 0px;"><span style="font-family: tahoma, geneva, sans-serif;"><strong>Note</strong>: In UI, hide &#39;Add Player&#39; and &#39;Edit&#39; Player WL link</span></p>
+			</td>
+			<td style="padding: 4px; border: 1px solid rgb(187, 187, 187);">
+			<p style="margin: 0px;"><span style="font-family: tahoma, geneva, sans-serif;">- Can view Player Win Limit list</span></p>
+
+			<p style="margin: 0px;"><span style="font-family: tahoma, geneva, sans-serif;">- Can Edit Player Win Limit&nbsp; value</span></p>
+
+			<p style="margin: 0px;"><span style="font-family: tahoma, geneva, sans-serif;">- Can Add new Player to list</span></p>
+			</td>
+		</tr>
+		<tr>
+			<td style="padding: 4px; border: 1px solid rgb(187, 187, 187); white-space: nowrap;"><span style="font-family: tahoma, geneva, sans-serif;">► Win Limit Monitor</span></td>
+			<td style="padding: 4px; border: 1px solid rgb(187, 187, 187);">
+			<p style="margin: 0px;"><span style="font-family: tahoma, geneva, sans-serif;">- Can view Win Limit Monitor report</span></p>
+
+			<p style="margin: 0px;"><span style="font-family: tahoma, geneva, sans-serif;"><strong>Note</strong>: In UI, hide &#39;BLock/Unblock selected account(s)&#39; button.</span></p>
+			</td>
+			<td style="padding: 4px; border: 1px solid rgb(187, 187, 187);">
+			<p style="margin: 0px;"><span style="font-family: tahoma, geneva, sans-serif;">- Can view Win Limit Monitor report</span></p>
+
+			<p style="margin: 0px;">&nbsp;</p>
+			</td>
+		</tr>
+	</tbody>
+</table>
+
+<p style="color: rgb(51, 51, 51); font-family: &quot;Lucida Grande&quot;, verdana, arial, helvetica, sans-serif; font-size: 12px; font-style: normal; font-variant-ligatures: normal; font-variant-caps: normal; font-weight: 400; letter-spacing: normal; orphans: 2; text-align: start; text-indent: 0px; text-transform: none; widows: 2; word-spacing: 0px; -webkit-text-stroke-width: 0px; white-space: normal; background-color: rgb(255, 255, 255); text-decoration-thickness: initial; text-decoration-style: initial; text-decoration-color: initial;"><span style="font-family: tahoma, geneva, sans-serif;">These permissions shall be controlled by Nap System Configuration.</span></p>
+
+<p style="color: rgb(51, 51, 51); font-family: &quot;Lucida Grande&quot;, verdana, arial, helvetica, sans-serif; font-size: 12px; font-style: normal; font-variant-ligatures: normal; font-variant-caps: normal; font-weight: 400; letter-spacing: normal; orphans: 2; text-align: start; text-indent: 0px; text-transform: none; widows: 2; word-spacing: 0px; -webkit-text-stroke-width: 0px; white-space: normal; background-color: rgb(255, 255, 255); text-decoration-thickness: initial; text-decoration-style: initial; text-decoration-color: initial;"><span style="font-family: tahoma, geneva, sans-serif;"><span style="color: rgb(54, 95, 145); font-size: 13px;"><strong>2. Specification Details<a id="2." name="2." style="color: rgb(0, 87, 130); text-decoration: none; overflow-wrap: break-word;"></a></strong></span></span></p>
+
+<p style="color: rgb(51, 51, 51); font-family: &quot;Lucida Grande&quot;, verdana, arial, helvetica, sans-serif; font-size: 12px; font-style: normal; font-variant-ligatures: normal; font-variant-caps: normal; font-weight: 400; letter-spacing: normal; orphans: 2; text-align: start; text-indent: 0px; text-transform: none; widows: 2; word-spacing: 0px; -webkit-text-stroke-width: 0px; white-space: normal; background-color: rgb(255, 255, 255); text-decoration-thickness: initial; text-decoration-style: initial; text-decoration-color: initial;"><strong>2.1 Currency Win Limit Setting<a id="2.1" name="2.1" style="color: rgb(0, 87, 130); text-decoration: none; overflow-wrap: break-word;"></a></strong></p>
+
+<p style="color: rgb(51, 51, 51); font-family: &quot;Lucida Grande&quot;, verdana, arial, helvetica, sans-serif; font-size: 12px; font-style: normal; font-variant-ligatures: normal; font-variant-caps: normal; font-weight: 400; letter-spacing: normal; orphans: 2; text-align: start; text-indent: 0px; text-transform: none; widows: 2; word-spacing: 0px; -webkit-text-stroke-width: 0px; white-space: normal; background-color: rgb(255, 255, 255); text-decoration-thickness: initial; text-decoration-style: initial; text-decoration-color: initial;"><span style="font-family: tahoma, geneva, sans-serif;"><em>Figure 1: Mock-up for Currency Win Limit Setting page</em></span></p>
+
+<p style="color: rgb(51, 51, 51); font-family: &quot;Lucida Grande&quot;, verdana, arial, helvetica, sans-serif; font-size: 12px; font-style: normal; font-variant-ligatures: normal; font-variant-caps: normal; font-weight: 400; letter-spacing: normal; orphans: 2; text-align: start; text-indent: 0px; text-transform: none; widows: 2; word-spacing: 0px; -webkit-text-stroke-width: 0px; white-space: normal; background-color: rgb(255, 255, 255); text-decoration-thickness: initial; text-decoration-style: initial; text-decoration-color: initial;"><img alt="" src="../files/2015/10/151028113344_CurrencyWLSettingPage.jpg" style="max-width: 100%; vertical-align: middle; border-style: solid; border-width: 1px; height: 508px; width: 495px;"></p>
+
+<p style="color: rgb(51, 51, 51); font-family: &quot;Lucida Grande&quot;, verdana, arial, helvetica, sans-serif; font-size: 12px; font-style: normal; font-variant-ligatures: normal; font-variant-caps: normal; font-weight: 400; letter-spacing: normal; orphans: 2; text-align: start; text-indent: 0px; text-transform: none; widows: 2; word-spacing: 0px; -webkit-text-stroke-width: 0px; white-space: normal; background-color: rgb(255, 255, 255); text-decoration-thickness: initial; text-decoration-style: initial; text-decoration-color: initial;">&nbsp;</p>
+
+<ul style="margin-bottom: 1em; color: rgb(51, 51, 51); font-family: &quot;Lucida Grande&quot;, verdana, arial, helvetica, sans-serif; font-size: 12px; font-style: normal; font-variant-ligatures: normal; font-variant-caps: normal; font-weight: 400; letter-spacing: normal; orphans: 2; text-align: start; text-indent: 0px; text-transform: none; widows: 2; word-spacing: 0px; -webkit-text-stroke-width: 0px; white-space: normal; background-color: rgb(255, 255, 255); text-decoration-thickness: initial; text-decoration-style: initial; text-decoration-color: initial;">
+	<li><span style="font-family: tahoma, geneva, sans-serif;"><strong>(1) : Filter Area</strong></span>
+
+	<ul style="margin-bottom: 0px;">
+		<li><span style="font-family: tahoma, geneva, sans-serif;">Currency</span>
+
+		<ul style="margin-bottom: 0px;">
+			<li>
+			<p style="margin-top: 0px;"><span style="font-family: tahoma, geneva, sans-serif;">Control type: Dropdown box</span></p>
+			</li>
+			<li>
+			<p style="margin-top: 0px;"><span style="font-family: tahoma, geneva, sans-serif;">List of values: all currencies of system.</span></p>
+			</li>
+			<li>
+			<p style="margin-top: 0px;"><span style="font-family: tahoma, geneva, sans-serif;">Default value : All</span></p>
+			</li>
+			<li>
+			<p style="margin-top: 0px;"><span style="font-family: tahoma, geneva, sans-serif;">Sorting: by A-Z alphabetical.</span></p>
+			</li>
+		</ul>
+		</li>
+		<li><span style="font-family: tahoma, geneva, sans-serif;">Game</span>
+		<ul style="margin-bottom: 0px;">
+			<li>
+			<p style="margin-top: 0px;"><span style="font-family: tahoma, geneva, sans-serif;">Control type: Dropdown box</span></p>
+			</li>
+			<li>
+			<p style="margin-top: 0px;"><span style="font-family: tahoma, geneva, sans-serif;">List of values: it will be Microgaming in this phase. Other games will be flexible to add in.</span></p>
+			</li>
+			<li>
+			<p style="margin-top: 0px;"><span style="font-family: tahoma, geneva, sans-serif;">Default value:&nbsp;First item in the list</span></p>
+			</li>
+			<li>
+			<p style="margin-top: 0px;"><span style="font-family: tahoma, geneva, sans-serif;">Sorting: by game name in asc order.</span></p>
+			</li>
+		</ul>
+		</li>
+		<li><span style="font-family: tahoma, geneva, sans-serif;">Search</span>
+		<ul style="margin-bottom: 0px;">
+			<li>
+			<p style="margin-top: 0px;"><span style="font-family: tahoma, geneva, sans-serif;">Control type: Button</span></p>
+			</li>
+			<li>
+			<p style="margin-top: 0px;"><span style="font-family: tahoma, geneva, sans-serif;">On click:</span></p>
+
+			<p style="margin-top: 0px;"><span style="font-family: tahoma, geneva, sans-serif;">-&nbsp;<span>&nbsp;</span><span style="background-color: rgb(255, 255, 255); color: rgb(72, 72, 72); font-size: 12px;">System shall&nbsp;show win limit list satisfying filter condition</span></span></p>
+
+			<p style="margin-top: 0px;"><span style="font-family: tahoma, geneva, sans-serif;">-&nbsp; If there is&nbsp;<span style="font-size: 12px;">no result, show message &quot;There is no data.&quot;</span><span>&nbsp;</span>{MessageID#10 on<span>&nbsp;</span><a href="https://nexdev.net/projects/nap-miscellany/wiki#24" style="color: rgb(0, 87, 130); text-decoration: none; overflow-wrap: break-word;">Message Formatting page</a>}</span></p>
+			</li>
+		</ul>
+		</li>
+	</ul>
+	</li>
+	<li><span style="font-family: tahoma, geneva, sans-serif;"><strong>(2) Data Area:</strong></span>
+	<ul style="margin-bottom: 0px;">
+		<li><span style="font-family: tahoma, geneva, sans-serif;">Label:<span>&nbsp;</span><strong>&lt;Product name&gt; - Currency Win Limit Setting</strong></span></li>
+		<li><span style="font-family: tahoma, geneva, sans-serif;">Currency: short currency name, e.g. EURO, US$, HK$, SD$.</span></li>
+		<li><span style="font-family: tahoma, geneva, sans-serif;">Win Limit: maximum Game win limit amount per currency. Data Format : thousand separator with 2 decimals (#,###.##).</span></li>
+		<li><span style="font-family: tahoma, geneva, sans-serif;">Support Sort function:&nbsp;currency name (by default), Win Limit.</span></li>
+		<li><span style="font-family: tahoma, geneva, sans-serif;">Business Rules:</span>
+		<ul style="margin-bottom: 0px;">
+			<li><span style="font-family: tahoma, geneva, sans-serif;">List all Win limit setting of selected Currencies and Game.</span></li>
+			<li><span style="font-family: tahoma, geneva, sans-serif;">With Currencies&nbsp;have&nbsp;been defined Win limit value, displays these values as hyperlink</span></li>
+			<li><span style="font-family: tahoma, geneva, sans-serif;">With Currencies&nbsp;have not been defined Win limit value, displays a hyperlink as &#39;N/A&#39;</span></li>
+		</ul>
+		</li>
+		<li><span style="font-family: tahoma, geneva, sans-serif;">​Notes: - Win Limit = 0: &nbsp;Unlimited&nbsp;<br>
+		&nbsp; &nbsp; &nbsp; &nbsp; &nbsp;-&nbsp;Win Limit = N/A: the Win Limit has not been defined yet.&nbsp;&nbsp;</span></li>
+	</ul>
+	</li>
+	<li>
+	<ul style="margin-bottom: 0px;">
+		<li>
+		<ul style="margin-bottom: 0px;">
+			<li>&nbsp;</li>
+		</ul>
+		</li>
+	</ul>
+	</li>
+	<li><span style="font-family: tahoma, geneva, sans-serif;">&nbsp;<strong>(3)&nbsp;Change Win Limit of specific Game per one currency</strong><span>&nbsp;</span>: user clicks on Win Limit value, change to textbox control, allow user to input new value<br>
+	<img alt="" src="../files/2015/10/151028113344_CurrencyWL_EditWL.jpg" style="max-width: 100%; vertical-align: middle; border-style: solid; border-width: 1px; height: 112px; width: 377px;"></span>
+	<ul style="margin-bottom: 0px;">
+		<li><span style="font-family: tahoma, geneva, sans-serif;">Win Limit:</span>
+		<ul style="margin-bottom: 0px;">
+			<li><span style="font-family: tahoma, geneva, sans-serif;">Control type: text box</span></li>
+			<li><span style="font-family: tahoma, geneva, sans-serif;">Default value:<em><span>&nbsp;</span></em>current Win Limit value.</span></li>
+			<li><span style="font-family: tahoma, geneva, sans-serif;">Format: thousand<span>&nbsp;</span><span style="font-size: 9pt;">separator&nbsp;</span>no decimal&nbsp;(#,###)</span></li>
+			<li><span style="font-family: tahoma, geneva, sans-serif;">Maximum length: max length of the corresponding field in db.</span></li>
+			<li><span style="font-family: tahoma, geneva, sans-serif;">Constraint: not allow to input&nbsp;negative value or invalid value (text, special characters).&nbsp;</span>
+			<ul style="margin-bottom: 0px;">
+				<li><span style="font-family: tahoma, geneva, sans-serif;">​Allow user input &#39;0&#39; value</span></li>
+				<li><span style="font-family: tahoma, geneva, sans-serif;">Not allow user input decimal number</span></li>
+				<li><span style="font-family: tahoma, geneva, sans-serif;">Once &#39;N/A&#39; value is changed to other valid value (means the Currency WL has been defined and saved in database)&nbsp;, system doesn&#39;t allow user input &#39;N/A&#39; value again.</span></li>
+			</ul>
+			</li>
+		</ul>
+		</li>
+		<li><span style="font-family: tahoma, geneva, sans-serif;">Press &#39;Enter&#39; Key:</span>
+		<ul style="margin-bottom: 0px;">
+			<li><span style="font-family: tahoma, geneva, sans-serif;">If user inputs invalid data, system shows a tooltip at Currency&nbsp;Win Limit textbox area : &quot;Please input valid number &gt;= 0&quot;.&nbsp;Automatically change to default value when invalid data is inputted.</span></li>
+			<li><span style="font-family: tahoma, geneva, sans-serif;">If user inputs valid data:</span>
+			<ul style="margin-bottom: 0px;">
+				<li><span style="font-family: tahoma, geneva, sans-serif;">In case Currency Win Limit is first&nbsp;defined, which means change from &#39;N/A&#39; to specific valid values,&nbsp;system shows an&nbsp;<span style="color: rgb(51, 102, 153);">successful&nbsp;message&nbsp;</span>&quot;The Win Limit&nbsp; of &lt;Currency&gt; currency per &lt;Game&gt; has been updated successfully!&quot;, auto close the popup after 3 seconds. Re-load main page with new values.</span><br>
+				&nbsp;</li>
+				<li><span style="font-family: tahoma, geneva, sans-serif;">Currency WL is changed and there is no member has Player Win Limit affected by this action:</span>
+				<ul style="margin-bottom: 0px;">
+					<li><span style="font-family: tahoma, geneva, sans-serif;"><span style="background-color: rgb(255, 255, 255); font-size: 12px;">Message:&nbsp; &quot;Are you sure want to change Win Limit of &lt;currency&gt; currency per&nbsp;&lt;Game&gt;?&quot;</span><span>&nbsp;</span>{MessageID#1 on<span>&nbsp;</span><a href="https://nexdev.net/projects/nap-miscellany/wiki#24" style="color: rgb(0, 87, 130); text-decoration: none; overflow-wrap: break-word;">Message Formatting page</a>}.</span></li>
+					<li><span style="font-family: tahoma, geneva, sans-serif;">If users confirm to change, save new setting. Display Win Limit as hyperlink again with new value.</span></li>
+					<li><span style="font-family: tahoma, geneva, sans-serif;">After updating&nbsp;successfully, system shows an&nbsp;<span style="color: rgb(51, 102, 153);">successful&nbsp;message&nbsp;</span>&quot;The Win Limit&nbsp; of &lt;Currency&gt; currency per &lt;Game&gt; has been updated successfully!&quot;, auto close the popup after 3 seconds. Re-load main page with new values.</span></li>
+				</ul>
+				</li>
+				<li><span style="font-family: tahoma, geneva, sans-serif;">Currency WL is changed and there is some members have Player Win Limit affected by this action (Currency Win limit &lt; current Player Win Limit or Currency WL = 0):</span>
+				<ul style="margin-bottom: 0px;">
+					<li><span style="font-family: tahoma, geneva, sans-serif;">If new Currency Win limit &lt; current Player Win Limit, the new Player Win limit value = new Currency Win limit</span></li>
+					<li><span style="font-family: tahoma, geneva, sans-serif;">If&nbsp;new&nbsp;Currency Win limit =0, the new Player Win limit value = 0</span></li>
+					<li><span style="font-family: tahoma, geneva, sans-serif;">Message: &quot;The action could lead to a lowered Player Win Limit of the following customers: &lt;<span style="color: rgb(0, 0, 255);">View details</span>&gt;.<span>&nbsp;</span><span style="background-color: rgb(255, 255, 255); font-size: 12px;">Are you sure want to change Win Limit of &lt;currency&gt; currency per &lt;Game&gt;?&quot;</span><span>&nbsp;</span>{MessageID#1 on<span>&nbsp;</span><a href="https://nexdev.net/projects/nap-miscellany/wiki#24" style="color: rgb(0, 87, 130); text-decoration: none; overflow-wrap: break-word;">Message Formatting page</a>}</span></li>
+					<li><span style="font-family: tahoma, geneva, sans-serif;">User can click on<span>&nbsp;</span><span style="color: rgb(0, 0, 255);">View details</span><span>&nbsp;</span>link to view list of customers:</span><br>
+					<img alt="" src="data:image/png;base64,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" style="max-width: 100%; vertical-align: middle;"></li>
+					<li><span style="font-family: tahoma, geneva, sans-serif;">If users confirm to change, save data for currency and update new Win Limit value for list of affected customers.</span></li>
+					<li><span style="font-family: tahoma, geneva, sans-serif;">After updating&nbsp;successfully, system shows an&nbsp;<span style="color: rgb(51, 102, 153);">successful&nbsp;message&nbsp;</span>&quot;The Win Limit&nbsp; of &lt;Currency&gt; currency per &lt;Game&gt; has been updated successfully!&quot;, auto close the popup after 3 seconds. Re-load main page with new values.</span></li>
+				</ul>
+				</li>
+				<li><span style="font-family: tahoma, geneva, sans-serif;">A<span style="font-size: 12px;">ction log of Win Limit change is generated.</span></span></li>
+				<li>&nbsp;</li>
+			</ul>
+			</li>
+		</ul>
+		</li>
+		<li><span style="font-family: tahoma, geneva, sans-serif;">Press &#39;Esc&#39; key : Display Win Limit as hyperlink&nbsp;again with old value.</span></li>
+		<li><span style="font-family: tahoma, geneva, sans-serif;">Notes:&nbsp;</span>
+		<p style="margin-top: 0px;"><span style="font-family: tahoma, geneva, sans-serif;">- For data errors due to invalid concurrent&nbsp;actions, error message should be shown. It should be &quot;Invalid data because it has changed by some other people. Please refresh the page&quot;</span></p>
+		</li>
+	</ul>
+	</li>
+</ul>
+
+<p style="color: rgb(51, 51, 51); font-family: &quot;Lucida Grande&quot;, verdana, arial, helvetica, sans-serif; font-size: 12px; font-style: normal; font-variant-ligatures: normal; font-variant-caps: normal; font-weight: 400; letter-spacing: normal; orphans: 2; text-align: start; text-indent: 0px; text-transform: none; widows: 2; word-spacing: 0px; -webkit-text-stroke-width: 0px; white-space: normal; background-color: rgb(255, 255, 255); text-decoration-thickness: initial; text-decoration-style: initial; text-decoration-color: initial;"><span style="font-family: tahoma, geneva, sans-serif;"><span style="color: rgb(73, 68, 41); font-size: 13px;"><strong>2.2 Player Win Limit</strong></span><span>&nbsp;</span><strong>Management<a id="2.2" name="2.2" style="color: rgb(0, 87, 130); text-decoration: none; overflow-wrap: break-word;"></a></strong></span></p>
+
+<p style="color: rgb(51, 51, 51); font-family: &quot;Lucida Grande&quot;, verdana, arial, helvetica, sans-serif; font-size: 12px; font-style: normal; font-variant-ligatures: normal; font-variant-caps: normal; font-weight: 400; letter-spacing: normal; orphans: 2; text-align: start; text-indent: 0px; text-transform: none; widows: 2; word-spacing: 0px; -webkit-text-stroke-width: 0px; white-space: normal; background-color: rgb(255, 255, 255); text-decoration-thickness: initial; text-decoration-style: initial; text-decoration-color: initial;"><span style="font-family: tahoma, geneva, sans-serif;"><em>Figure 2: Mock-up for Player Win Limit Management page</em></span></p>
+
+<p style="color: rgb(51, 51, 51); font-family: &quot;Lucida Grande&quot;, verdana, arial, helvetica, sans-serif; font-size: 12px; font-style: normal; font-variant-ligatures: normal; font-variant-caps: normal; font-weight: 400; letter-spacing: normal; orphans: 2; text-align: start; text-indent: 0px; text-transform: none; widows: 2; word-spacing: 0px; -webkit-text-stroke-width: 0px; white-space: normal; background-color: rgb(255, 255, 255); text-decoration-thickness: initial; text-decoration-style: initial; text-decoration-color: initial;"><img alt="" src="../files/2015/10/151028113344_PlayerWLManagementPage.jpg" style="max-width: 100%; vertical-align: middle; border-style: solid; border-width: 1px; height: 511px; width: 1026px;"></p>
+
+<p style="color: rgb(51, 51, 51); font-family: &quot;Lucida Grande&quot;, verdana, arial, helvetica, sans-serif; font-size: 12px; font-style: normal; font-variant-ligatures: normal; font-variant-caps: normal; font-weight: 400; letter-spacing: normal; orphans: 2; text-align: start; text-indent: 0px; text-transform: none; widows: 2; word-spacing: 0px; -webkit-text-stroke-width: 0px; white-space: normal; background-color: rgb(255, 255, 255); text-decoration-thickness: initial; text-decoration-style: initial; text-decoration-color: initial;">&nbsp;</p>
+
+<ul style="margin-bottom: 1em; color: rgb(51, 51, 51); font-family: &quot;Lucida Grande&quot;, verdana, arial, helvetica, sans-serif; font-size: 12px; font-style: normal; font-variant-ligatures: normal; font-variant-caps: normal; font-weight: 400; letter-spacing: normal; orphans: 2; text-align: start; text-indent: 0px; text-transform: none; widows: 2; word-spacing: 0px; -webkit-text-stroke-width: 0px; white-space: normal; background-color: rgb(255, 255, 255); text-decoration-thickness: initial; text-decoration-style: initial; text-decoration-color: initial;">
+	<li><span style="font-family: tahoma, geneva, sans-serif;"><strong>(1) Filter Area</strong></span>
+
+	<ul style="margin-bottom: 0px;">
+		<li><span style="font-family: tahoma, geneva, sans-serif;">Username</span>
+
+		<ul style="margin-bottom: 0px;">
+			<li>
+			<p style="margin-top: 0px;"><span style="font-family: tahoma, geneva, sans-serif;">Control type: Textbox.</span></p>
+			</li>
+			<li>
+			<p style="margin-top: 0px;"><span style="font-family: tahoma, geneva, sans-serif;">Value: Free text. Accept 100 characters as maximum.&nbsp;When user inputs at least 3 characters, system supports auto-search suggestion with prefix search</span><span style="background-color: rgb(255, 255, 255); color: rgb(84, 84, 84); font-family: arial, sans-serif; font-size: small;">&nbsp;(</span><span style="font-family: tahoma, geneva, sans-serif;">like &quot;abc%&quot;)&nbsp;(suggest&nbsp;top 10 members). Search member level only</span></p>
+			</li>
+		</ul>
+		</li>
+		<li>
+		<p style="margin-top: 0px;"><span style="font-family: tahoma, geneva, sans-serif;">Game</span></p>
+
+		<ul style="margin-bottom: 0px;">
+			<li>
+			<p style="margin-top: 0px;"><span style="font-family: tahoma, geneva, sans-serif;">Control type: Dropdown box</span></p>
+			</li>
+			<li>
+			<p style="margin-top: 0px;"><span style="font-family: tahoma, geneva, sans-serif;">List of values: {All, Available 3rd games}.</span></p>
+			</li>
+		</ul>
+		</li>
+		<li>
+		<p style="margin-top: 0px;"><span style="font-family: tahoma, geneva, sans-serif;">Currency</span></p>
+
+		<ul style="margin-bottom: 0px;">
+			<li>
+			<p style="margin-top: 0px;"><span style="font-family: tahoma, geneva, sans-serif;">Control type: Dropdown box</span></p>
+			</li>
+			<li>
+			<p style="margin-top: 0px;"><span style="font-family: tahoma, geneva, sans-serif;">List of values: all currencies of system&nbsp;,<span>&nbsp;</span><span style="color: rgb(178, 34, 34);">excluding {UUS, H, C}.</span></span></p>
+			</li>
+			<li>
+			<p style="margin-top: 0px;"><span style="font-family: tahoma, geneva, sans-serif;">Sorting: by A-Z alphabetical.</span></p>
+			</li>
+		</ul>
+		</li>
+		<li><span style="font-family: tahoma, geneva, sans-serif;">Search</span>
+		<ul style="margin-bottom: 0px;">
+			<li>
+			<p style="margin-top: 0px;"><span style="font-family: tahoma, geneva, sans-serif;">Control type: Button</span></p>
+			</li>
+			<li>
+			<p style="margin-top: 0px;"><span style="font-family: tahoma, geneva, sans-serif;">Search mechanism:&nbsp;Exactly&nbsp;<span style="color: rgb(255, 0, 0);">Username&nbsp;(= string).&nbsp;</span></span></p>
+			</li>
+			<li>
+			<p style="margin-top: 0px;"><span style="font-family: tahoma, geneva, sans-serif;">On click:</span></p>
+
+			<p style="margin-top: 0px;"><span style="font-family: tahoma, geneva, sans-serif;">-&nbsp;<span>&nbsp;</span><span style="background-color: rgb(255, 255, 255); color: rgb(72, 72, 72); font-size: 12px;">System shall&nbsp;show player win limit list satisfying filter condition</span></span></p>
+
+			<p style="margin-top: 0px;"><span style="font-family: tahoma, geneva, sans-serif;">-&nbsp; If there is&nbsp;<span style="font-size: 12px;">no result, show message &quot;There is no data.&quot;</span><span>&nbsp;</span>{MessageID#10 on<span>&nbsp;</span><a href="https://nexdev.net/projects/nap-miscellany/wiki#24" style="color: rgb(0, 87, 130); text-decoration: none; overflow-wrap: break-word;">Message Formatting page</a>}</span></p>
+			</li>
+		</ul>
+		</li>
+	</ul>
+	</li>
+	<li><span style="font-family: tahoma, geneva, sans-serif;"><strong>(2) Data Area</strong></span>
+	<ul style="margin-bottom: 0px;">
+		<li><span style="font-family: tahoma, geneva, sans-serif;">Username : member username</span></li>
+		<li><span style="font-family: tahoma, geneva, sans-serif;">Currency : currency name which this member belongs to</span></li>
+		<li><span style="font-family: tahoma, geneva, sans-serif;">Game: product name of game that member was set Win Limit</span></li>
+		<li><span style="font-family: tahoma, geneva, sans-serif;">Player Win Limit: display&nbsp;current player win limit&nbsp;that set by Admin only for this member. Display as hyperlink,&nbsp;format in<span>&nbsp;</span><span style="color: rgb(255, 0, 0);">red</span><span>&nbsp;</span>if = 0.</span></li>
+		<li><span style="font-family: tahoma, geneva, sans-serif;">Currency Win Limit: Display Currency Win Limit value of specific&nbsp;game and currency</span></li>
+		<li><span style="font-family: tahoma, geneva, sans-serif;">Support Sort function: Username (by default)</span></li>
+	</ul>
+	</li>
+	<li><span style="font-family: tahoma, geneva, sans-serif;"><strong>(3) Edit Player Win Limit:</strong></span>
+	<ul style="margin-bottom: 0px;">
+		<li><span style="font-family: tahoma, geneva, sans-serif;">Change Win Limit of specific member base on game and currency&nbsp;: user clicks on Player Win Limit value, change to textbox control, allow user to input new value</span></li>
+		<li><span style="font-family: tahoma, geneva, sans-serif;">Player Win Limit:</span>
+		<ul style="margin-bottom: 0px;">
+			<li><span style="font-family: tahoma, geneva, sans-serif;">Control type: textbox</span></li>
+			<li><span style="font-family: tahoma, geneva, sans-serif;">Value: the win limit amount per Game per Player.</span></li>
+			<li><span style="font-family: tahoma, geneva, sans-serif;">Not allow user input decimal number</span></li>
+			<li><span style="font-family: tahoma, geneva, sans-serif;">Allow to set new value: 0=&lt;PWL&lt;= Currency Win Limit. 0 indicates &quot;Unlimited&quot; win limit, so we can ignore this member when exceeds currency win limit amount.</span></li>
+			<li><span style="font-family: tahoma, geneva, sans-serif;">Maximum length:&nbsp;max length of the corresponding field in db.</span></li>
+		</ul>
+		</li>
+		<li><span style="font-family: tahoma, geneva, sans-serif;">Press &#39;Enter&#39; key :</span>
+		<ul style="margin-bottom: 0px;">
+			<li><span style="font-family: tahoma, geneva, sans-serif;">&nbsp;<span style="background-color: rgb(255, 255, 255); color: rgb(72, 72, 72); font-size: 12px;">System shall validate whether the input is valid or not</span></span>
+			<ul style="margin-bottom: 0px;">
+				<li><span style="font-family: tahoma, geneva, sans-serif;"><span style="background-color: rgb(255, 255, 255); color: rgb(72, 72, 72); font-size: 12px;">If VALID: show confirm message &quot;Are you sure want to set Player Win Limit of &lt;member&gt;?&quot;</span><span>&nbsp;</span>{MessageID#1 on<span>&nbsp;</span><a href="https://nexdev.net/projects/nap-miscellany/wiki#24" style="color: rgb(0, 87, 130); text-decoration: none; overflow-wrap: break-word;">Message Formatting page</a>}. If users confirm to set, save data and show message: &quot;The Player Win Limit(s) have been save successfully&quot;</span></li>
+				<li><span style="font-family: tahoma, geneva, sans-serif;">If Player Win Limit &gt; Currency Win Limit, show a tooltip at Player Win Limit textbox area: &quot;&lt;= Currency Win Limit&quot;. The control still focus on the Player Win Limit text box</span></li>
+				<li><span style="font-family: tahoma, geneva, sans-serif;">If user inputs invalid data, system shows a tooltip at Player&nbsp;Win Limit textbox area : &quot;Please input valid number &gt;= 0&quot;.&nbsp;Automatically change to default value when invalid data is inputted.</span></li>
+			</ul>
+			</li>
+		</ul>
+		</li>
+	</ul>
+	</li>
+	<li><span style="font-family: tahoma, geneva, sans-serif;"><strong>(4) Open pop up to Add new Player to Player Win Limit list</strong></span></li>
+	<li><br>
+	<br>
+	<img alt="" src="../files/2015/10/151028113344_PlayerWL_AddPlayer.jpg" style="max-width: 100%; vertical-align: middle; border-style: solid; border-width: 1px; height: 383px; width: 677px;"><br>
+	&nbsp;
+	<ul style="margin-bottom: 0px;">
+		<li><span style="font-family: tahoma, geneva, sans-serif;">Username</span>
+		<ul style="margin-bottom: 0px;">
+			<li>
+			<p style="margin-top: 0px;"><span style="font-family: tahoma, geneva, sans-serif;">Control type: Textbox.</span></p>
+			</li>
+			<li>
+			<p style="margin-top: 0px;"><span style="font-family: tahoma, geneva, sans-serif;">Value: Free text. Accept 100 characters as maximum. When user inputs at least 3 characters, system supports auto-search suggestion&nbsp;with prefix search</span><span style="background-color: rgb(255, 255, 255); color: rgb(84, 84, 84); font-family: arial, sans-serif; font-size: small;">&nbsp;(</span><span style="font-family: tahoma, geneva, sans-serif;">like &quot;abc%&quot;)&nbsp;(suggest&nbsp;top 10 members). Search member level only</span></p>
+			</li>
+		</ul>
+		</li>
+		<li>
+		<p style="margin-top: 0px;"><span style="font-family: tahoma, geneva, sans-serif;">Search:</span></p>
+
+		<ul style="margin-bottom: 0px;">
+			<li><span style="font-family: tahoma, geneva, sans-serif;">Control type: button</span></li>
+			<li>
+			<p style="margin-top: 0px;"><span style="font-family: tahoma, geneva, sans-serif;"><span style="font-size: 12px;">Search mechanism: Exactly<span>&nbsp;</span><span style="color: rgb(255, 0, 0);">Username</span></span><span style="color: rgb(255, 0, 0);"><span>&nbsp;</span>(= string).&nbsp;</span></span></p>
+			</li>
+			<li><span style="font-family: tahoma, geneva, sans-serif;">On click:<span>&nbsp;</span><span style="background-color: rgb(255, 255, 255); color: rgb(72, 72, 72); font-size: 12px;">System shall validate whether the input is valid or not.</span></span>
+			<ul style="margin-bottom: 0px;">
+				<li><span style="font-family: tahoma, geneva, sans-serif;">If Valid: allow user to set Player Win Limit for this Player</span>
+				<ul style="margin-bottom: 0px;">
+					<li><span style="font-family: tahoma, geneva, sans-serif;">Username: display selected user name</span></li>
+					<li><span style="font-family: tahoma, geneva, sans-serif;">Game: list of games that have Currency Win Limit but Admin has not set Player Win Limit for this Player.</span></li>
+					<li><span style="font-family: tahoma, geneva, sans-serif;">Player Win Limit: set default value as &#39;N/A&#39; hyperlink. Select to hyperlink, system allows user input Player Win Limit.</span>
+					<ul style="margin-bottom: 0px;">
+						<li><span style="font-family: tahoma, geneva, sans-serif;">If Player Win Limit &gt; Currency Win Limit,&nbsp;show a tooltip at Player Win Limit textbox area : &quot;&lt;= Currency Win Limit&quot;</span></li>
+						<li><span style="font-family: tahoma, geneva, sans-serif;">Allow to set new value: 0=&lt;PWL&lt;= Currency Win Limit. 0 indicates &quot;Unlimited&quot; win limit, so we can ignore this member when exceeds currency win limit amount.</span></li>
+						<li><span style="font-family: tahoma, geneva, sans-serif;">Maximum length:&nbsp;max length of the corresponding field in db.</span></li>
+					</ul>
+					</li>
+					<li><span style="font-family: tahoma, geneva, sans-serif;">Currency Win Limit: win limit per game per currency.</span></li>
+					<li>&nbsp;</li>
+				</ul>
+				</li>
+				<li><span style="font-family: tahoma, geneva, sans-serif;">If Invalid:</span>
+				<ul style="margin-bottom: 0px;">
+					<li>
+					<p style="margin-top: 0px;"><span style="font-family: tahoma, geneva, sans-serif;">Case 1 - Empty Username:<span>&nbsp;</span><span style="background-color: rgb(255, 255, 255);">Show a&nbsp;</span><span style="color: rgb(51, 102, 153);">tooltip<span>&nbsp;</span></span><span style="background-color: rgb(255, 255, 255);">&ldquo;Required field!&rdquo;.</span></span></p>
+					</li>
+					<li>
+					<p style="margin-top: 0px;"><span style="font-family: tahoma, geneva, sans-serif;">Case 2 - Invalid username: Show a<span>&nbsp;</span><span style="color: rgb(51, 102, 153);">tooltip<span>&nbsp;</span></span><span style="background-color: rgb(255, 255, 255);">&ldquo;Invalid&nbsp;username&rdquo;</span>.</span></p>
+					</li>
+					<li>
+					<p style="margin-top: 0px;"><span style="font-family: tahoma, geneva, sans-serif;">Case 3 - Existing Username and have Player Win limit for all games: Show a<span>&nbsp;</span><span style="color: rgb(51, 102, 153);">tooltip<span>&nbsp;</span></span><span style="background-color: rgb(255, 255, 255);">&ldquo;There is no more games to set Player Win Limit&rdquo;</span>.</span></p>
+					</li>
+					<li>
+					<p style="margin-top: 0px;"><span style="font-family: tahoma, geneva, sans-serif;">Case 4 - Existing Username but is belonged to an unconfig Currency (not have any CWL for any Games): show a message &quot;The Win Limit of games on &lt;currency&gt; currency has not been configured yet. Please go to Setting Page to do the setting for &lt;currency&gt; currency first.&quot; and allow users click on Setting Page link to open Currency Win Limit setting page.</span></p>
+					<span style="font-family: tahoma, geneva, sans-serif;"><img alt="" src="../files/2015/10/151012144711_AddNewPlayerWL_CurrencyNotConfigured.jpg" style="max-width: 100%; vertical-align: middle; border-style: solid; border-width: 1px; height: 155px; width: 648px;"></span>
+
+					<p style="margin-top: 0px;">&nbsp;</p>
+					</li>
+				</ul>
+				</li>
+			</ul>
+			</li>
+		</ul>
+		</li>
+		<li><span style="font-family: tahoma, geneva, sans-serif;">Data Area</span>
+		<ul style="margin-bottom: 0px;">
+			<li><span style="font-family: tahoma, geneva, sans-serif;">Username : member username</span></li>
+			<li><span style="font-family: tahoma, geneva, sans-serif;">Currency : currency name which this member belongs to</span></li>
+			<li><span style="font-family: tahoma, geneva, sans-serif;">Game: product name of game that member has not been&nbsp;set Win Limit</span></li>
+			<li><span style="font-family: tahoma, geneva, sans-serif;">Player Win Limit: display as &#39;N/A&#39; hyperlink since the Player WL of these game have been setting for this member.</span>
+			<ul style="margin-bottom: 0px;">
+				<li><span style="font-family: tahoma, geneva, sans-serif;">User clicks on Player Win Limit value hyperlink, changes to textbox control, allows user to input new value</span>.</li>
+				<li><span style="font-family: tahoma, geneva, sans-serif;">Not allow user input decimal number</span></li>
+				<li><span style="font-family: tahoma, geneva, sans-serif;">If the Currency Win Limit = 0 (unlimited), system doesn&#39;t allow user edit Player Win Limit value (not display as hyperlink)</span></li>
+				<li><span style="font-family: tahoma, geneva, sans-serif;">Once &#39;N/A&#39; value is changed to other valid value (means the Player WL has been defined and saved in database), system doesn&#39;t allow user input &#39;N/A&#39; value again.</span></li>
+				<li><span style="font-family: tahoma, geneva, sans-serif;">Allow to set new value: 0=&lt;PWL&lt;= Currency Win Limit. 0 indicates &quot;Unlimited&quot; win limit, so we can ignore this member when exceeds currency win limit amount.</span></li>
+				<li><span style="font-family: tahoma, geneva, sans-serif;">Maximum length:&nbsp;max length of the corresponding field in db.</span></li>
+				<li><span style="font-family: tahoma, geneva, sans-serif;">Press &#39;Enter&#39; key :</span>
+				<ul style="margin-bottom: 0px;">
+					<li><span style="font-family: tahoma, geneva, sans-serif;">&nbsp;<span style="background-color: rgb(255, 255, 255); color: rgb(72, 72, 72); font-size: 12px;">System shall validate whether the input is valid or not</span></span>
+					<ul style="margin-bottom: 0px;">
+						<li><span style="font-family: tahoma, geneva, sans-serif;">If Player Win Limit &gt; Currency Win Limit, show a tooltip at Player Win Limit textbox area: &quot;&lt;= Currency Win Limit&quot;. The control still focus on the Player Win Limit text box</span></li>
+						<li><span style="font-family: tahoma, geneva, sans-serif;">If user inputs invalid data, system shows a tooltip at Player&nbsp;Win Limit textbox area : &quot;Please input valid number &gt;= 0&quot;.&nbsp;Automatically change to default value when invalid data is inputted.</span></li>
+					</ul>
+					</li>
+				</ul>
+				</li>
+				<li><span style="font-family: tahoma, geneva, sans-serif;">Press &#39;Esc&#39; key: Display Win Limit again with old value.</span></li>
+			</ul>
+			</li>
+			<li><span style="font-family: tahoma, geneva, sans-serif;">Currency Win Limit: Only display Currency Win Limit value which is setting of specific&nbsp;game and currency. Do not show the Currency Win Limit of game with &#39;N/A&#39; value (because&nbsp;Currency WL of this game is not setting into database)</span></li>
+			<li><span style="font-family: tahoma, geneva, sans-serif;">Support Sort function: Username (by default), Currency, Game, Player Win Limit, Currency Win limit</span></li>
+		</ul>
+		</li>
+		<li><span style="font-family: tahoma, geneva, sans-serif;">Save:</span>
+		<ul style="margin-bottom: 0px;">
+			<li><span style="font-family: tahoma, geneva, sans-serif;">Control type: button</span></li>
+			<li><span style="font-family: tahoma, geneva, sans-serif;">On click:<span>&nbsp;</span><span style="background-color: rgb(255, 255, 255); color: rgb(72, 72, 72); font-size: 12px;">System shall validate whether the input is valid or not</span></span>
+			<ul style="margin-bottom: 0px;">
+				<li><span style="font-family: tahoma, geneva, sans-serif;"><span style="background-color: rgb(255, 255, 255); color: rgb(72, 72, 72); font-size: 12px;">If VALID: show confirm message &quot;Are you sure want to set Player Win Limit of &lt;member&gt;?&quot;</span><span>&nbsp;</span>{MessageID#1 on<span>&nbsp;</span><a href="https://nexdev.net/projects/nap-miscellany/wiki#24" style="color: rgb(0, 87, 130); text-decoration: none; overflow-wrap: break-word;">Message Formatting page</a>}. If users confirm to set, save data and show message: &quot;The Player Win Limit(s) have been save successfully&quot;</span></li>
+				<li><span style="font-family: tahoma, geneva, sans-serif;">If there is no Player Win limit set for this member, system display message &#39;There is no Player Win Limit value set for any game.&#39;</span></li>
+			</ul>
+			</li>
+		</ul>
+		</li>
+	</ul>
+	</li>
+	<li><span style="font-family: tahoma, geneva, sans-serif;">(5) Delete</span>
+	<ul style="margin-bottom: 0px;">
+		<li><span style="font-family: tahoma, geneva, sans-serif;">Control type: button</span></li>
+		<li><span style="font-family: tahoma, geneva, sans-serif;">On click: Show confirmation message &quot;Are you sure you want to remove setting of this customer for this game?&quot; {MessageID#1 on<span>&nbsp;</span><a href="https://nexdev.net/projects/nap-miscellany/wiki#24" style="color: rgb(0, 87, 130); text-decoration: none; overflow-wrap: break-word;">Message Formatting page</a>}</span>
+		<ul style="margin-bottom: 0px;">
+			<li><span style="font-family: tahoma, geneva, sans-serif;">Ok</span>
+			<ul style="margin-bottom: 0px;">
+				<li><span style="font-family: tahoma, geneva, sans-serif;">Remove this customer from PWL list for this game</span></li>
+				<li><span style="font-family: tahoma, geneva, sans-serif;">Reload data grid</span></li>
+			</ul>
+			</li>
+			<li><span style="font-family: tahoma, geneva, sans-serif;">Cancel: do nothing</span></li>
+		</ul>
+		</li>
+	</ul>
+	</li>
+	<li><span style="font-family: tahoma, geneva, sans-serif;">​​</span><span style="font-family: tahoma, geneva, sans-serif; font-size: 12px;">Notes:&nbsp;</span>
+	<p style="margin-top: 0px;">- For data errors due to invalid concurrent&nbsp;actions, error message should be shown. It should be &quot;Invalid data because it has changed by some other people. Please refresh the page&quot;</p>
+	</li>
+</ul>
+
+<p style="color: rgb(51, 51, 51); font-family: &quot;Lucida Grande&quot;, verdana, arial, helvetica, sans-serif; font-size: 12px; font-style: normal; font-variant-ligatures: normal; font-variant-caps: normal; font-weight: 400; letter-spacing: normal; orphans: 2; text-align: start; text-indent: 0px; text-transform: none; widows: 2; word-spacing: 0px; -webkit-text-stroke-width: 0px; white-space: normal; background-color: rgb(255, 255, 255); text-decoration-thickness: initial; text-decoration-style: initial; text-decoration-color: initial;"><span style="font-family: tahoma, geneva, sans-serif;"><span style="color: rgb(73, 68, 41); font-size: 13px;"><strong>2.3 Win Limit Monitor<a id="2.3" name="2.3" style="color: rgb(0, 87, 130); text-decoration: none; overflow-wrap: break-word;"></a></strong></span></span></p>
+
+<p style="color: rgb(51, 51, 51); font-family: &quot;Lucida Grande&quot;, verdana, arial, helvetica, sans-serif; font-size: 12px; font-style: normal; font-variant-ligatures: normal; font-variant-caps: normal; font-weight: 400; letter-spacing: normal; orphans: 2; text-align: start; text-indent: 0px; text-transform: none; widows: 2; word-spacing: 0px; -webkit-text-stroke-width: 0px; white-space: normal; background-color: rgb(255, 255, 255); text-decoration-thickness: initial; text-decoration-style: initial; text-decoration-color: initial;"><span style="font-family: tahoma, geneva, sans-serif;"><em>Figure 3: Mock-up for Win Limit Monitor</em></span></p>
+
+<p style="color: rgb(51, 51, 51); font-family: &quot;Lucida Grande&quot;, verdana, arial, helvetica, sans-serif; font-size: 12px; font-style: normal; font-variant-ligatures: normal; font-variant-caps: normal; font-weight: 400; letter-spacing: normal; orphans: 2; text-align: start; text-indent: 0px; text-transform: none; widows: 2; word-spacing: 0px; -webkit-text-stroke-width: 0px; white-space: normal; background-color: rgb(255, 255, 255); text-decoration-thickness: initial; text-decoration-style: initial; text-decoration-color: initial;"><img alt="" src="../files/2015/12/151210144418_WLMonitoring_List.jpg" style="max-width: 100%; vertical-align: middle; border-style: solid; border-width: 1px; height: 308px; width: 1056px;"></p>
+
+<p style="color: rgb(51, 51, 51); font-family: &quot;Lucida Grande&quot;, verdana, arial, helvetica, sans-serif; font-size: 12px; font-style: normal; font-variant-ligatures: normal; font-variant-caps: normal; font-weight: 400; letter-spacing: normal; orphans: 2; text-align: start; text-indent: 0px; text-transform: none; widows: 2; word-spacing: 0px; -webkit-text-stroke-width: 0px; white-space: normal; background-color: rgb(255, 255, 255); text-decoration-thickness: initial; text-decoration-style: initial; text-decoration-color: initial;"><span style="font-family: tahoma, geneva, sans-serif;">The report allows admin to control the blocked/unblocked members.</span></p>
+
+<ul style="margin-bottom: 1em; color: rgb(51, 51, 51); font-family: &quot;Lucida Grande&quot;, verdana, arial, helvetica, sans-serif; font-size: 12px; font-style: normal; font-variant-ligatures: normal; font-variant-caps: normal; font-weight: 400; letter-spacing: normal; orphans: 2; text-align: start; text-indent: 0px; text-transform: none; widows: 2; word-spacing: 0px; -webkit-text-stroke-width: 0px; white-space: normal; background-color: rgb(255, 255, 255); text-decoration-thickness: initial; text-decoration-style: initial; text-decoration-color: initial;">
+	<li><span style="font-family: tahoma, geneva, sans-serif;"><strong>(1) Filter Area</strong></span>
+
+	<ul style="margin-bottom: 0px;">
+		<li><span style="font-family: tahoma, geneva, sans-serif;">Username</span>
+
+		<ul style="margin-bottom: 0px;">
+			<li>
+			<p style="margin-top: 0px;"><span style="font-family: tahoma, geneva, sans-serif;">Control type: Textbox.</span></p>
+			</li>
+			<li>
+			<p style="margin-top: 0px;"><span style="font-family: tahoma, geneva, sans-serif;">Default value :All</span></p>
+			</li>
+			<li>
+			<p style="margin-top: 0px;"><span style="font-family: tahoma, geneva, sans-serif;">Value: Free text. Accept 100 characters as maximum.&nbsp;&nbsp;When user inputs at least 3 characters, system supports auto-search suggestion &nbsp;with prefix search</span><span style="background-color: rgb(255, 255, 255); color: rgb(84, 84, 84); font-family: arial, sans-serif; font-size: small;">&nbsp;(</span><span style="font-family: tahoma, geneva, sans-serif;">like &quot;abc%&quot;)&nbsp;(suggest&nbsp;top 10 members). Search member level only</span></p>
+			</li>
+		</ul>
+		</li>
+		<li>
+		<p style="margin-top: 0px;"><span style="font-family: tahoma, geneva, sans-serif;">Game</span></p>
+
+		<ul style="margin-bottom: 0px;">
+			<li>
+			<p style="margin-top: 0px;"><span style="font-family: tahoma, geneva, sans-serif;">Control type: Dropdown box</span></p>
+			</li>
+			<li>
+			<p style="margin-top: 0px;"><span style="font-family: tahoma, geneva, sans-serif;">List of values: {All, list of available 3rd products}.</span></p>
+			</li>
+			<li>
+			<p style="margin-top: 0px;"><span style="font-family: tahoma, geneva, sans-serif;">Sorting: All, and then by product id</span></p>
+			</li>
+		</ul>
+		</li>
+		<li>
+		<p style="margin-top: 0px;"><span style="font-family: tahoma, geneva, sans-serif;">Currency</span></p>
+
+		<ul style="margin-bottom: 0px;">
+			<li>
+			<p style="margin-top: 0px;"><span style="font-family: tahoma, geneva, sans-serif;">Control type: Dropdown box</span></p>
+			</li>
+			<li>
+			<p style="margin-top: 0px;"><span style="font-family: tahoma, geneva, sans-serif;">List of values: all currencies of system,<span>&nbsp;</span><span style="color: rgb(178, 34, 34);">excluding {UUS, H, C}.</span></span></p>
+			</li>
+			<li>
+			<p style="margin-top: 0px;"><span style="font-family: tahoma, geneva, sans-serif;">Sorting: by A-Z alphabetical.</span></p>
+			</li>
+		</ul>
+		</li>
+		<li>
+		<p style="margin-top: 0px;"><span style="font-family: tahoma, geneva, sans-serif;">Submit</span></p>
+
+		<ul style="margin-bottom: 0px;">
+			<li>
+			<p style="margin-top: 0px;"><span style="font-family: tahoma, geneva, sans-serif;">Control type: Button</span></p>
+			</li>
+			<li>
+			<p style="margin-top: 0px;"><span style="font-family: tahoma, geneva, sans-serif;"><span style="font-size: 12px;">Search mechanism:&nbsp;</span>Exactly&nbsp;<span style="color: rgb(255, 0, 0);">Username&nbsp;(= string).</span></span></p>
+			</li>
+			<li>
+			<p style="margin-top: 0px;"><span style="font-family: tahoma, geneva, sans-serif;">On click:<span style="background-color: rgb(255, 255, 255); color: rgb(72, 72, 72); font-size: 12px;"><span>&nbsp;</span>System shall validate whether the input is valid or not</span></span></p>
+
+			<p style="margin-top: 0px;"><span style="font-family: tahoma, geneva, sans-serif;">-&nbsp; If<span>&nbsp;</span><strong>VALID</strong>: Show all Member accounts satisfying specified input.&nbsp;<span>&nbsp;</span><span style="font-size: 12px;"><u>Note</u>: Allow search ALL items, Textbox value = &#39;All&#39; to search all.</span></span></p>
+
+			<p style="margin-top: 0px;"><span style="font-family: tahoma, geneva, sans-serif;">-&nbsp; If<span>&nbsp;</span><span style="font-size: 12px;"><strong>INVALID</strong>:<span>&nbsp;</span></span>show no result in the table and<span>&nbsp;</span><span style="color: rgb(51, 102, 153);">a message</span><span>&nbsp;</span>&quot;There is no data.&quot;</span></p>
+			</li>
+		</ul>
+		</li>
+	</ul>
+	</li>
+	<li><span style="font-family: tahoma, geneva, sans-serif;"><strong>(2) Data Area</strong>: list of Players have reached Win Limit&nbsp;on the specific games.<span>&nbsp;</span><strong>System loads the all members who reached Win Limit on&nbsp;all games/currencies&nbsp;by default.</strong></span><br>
+	&nbsp;
+	<table border="1" cellpadding="0" cellspacing="0" style="border-collapse: collapse; margin-bottom: 1em; border: 1px solid rgb(187, 187, 187); padding: 4px; font-family: arial; margin-left: 15px; width: 1000px;">
+		<tbody>
+			<tr>
+				<td style="padding: 4px; border: 1px solid rgb(187, 187, 187); background-color: rgb(0, 149, 204); width: 20px;"><span style="font-family: tahoma, geneva, sans-serif;"><span style="color: rgb(255, 255, 255);"><strong>&nbsp;#</strong></span></span></td>
+				<td style="padding: 4px; border: 1px solid rgb(187, 187, 187); background-color: rgb(0, 149, 204); width: 180px;"><span style="font-family: tahoma, geneva, sans-serif;"><span style="color: rgb(255, 255, 255);"><strong>&nbsp;Label/Functions</strong></span></span></td>
+				<td style="padding: 4px; border: 1px solid rgb(187, 187, 187); background-color: rgb(0, 149, 204); width: 300px;"><span style="font-family: tahoma, geneva, sans-serif;"><strong><span style="color: rgb(255, 255, 255);">&nbsp;Desciption | Remark&nbsp;</span></strong></span></td>
+				<td style="padding: 4px; border: 1px solid rgb(187, 187, 187); background-color: rgb(0, 149, 204); width: 300px;"><span style="font-family: tahoma, geneva, sans-serif;"><span style="color: rgb(255, 255, 255);"><strong>&nbsp;Data Source&nbsp;</strong></span></span></td>
+			</tr>
+			<tr>
+				<td style="padding: 4px; border: 1px solid rgb(187, 187, 187); height: 32px;"><span style="font-family: tahoma, geneva, sans-serif;">&nbsp;1</span></td>
+				<td style="padding: 4px; border: 1px solid rgb(187, 187, 187);"><span style="font-family: tahoma, geneva, sans-serif;">Username&nbsp;</span></td>
+				<td style="padding: 4px; border: 1px solid rgb(187, 187, 187); width: 333px;"><span style="font-family: tahoma, geneva, sans-serif;">&nbsp;member username</span></td>
+				<td style="padding: 4px; border: 1px solid rgb(187, 187, 187); width: 333px;"><span style="font-family: tahoma, geneva, sans-serif;">WinLimit_Game.CustID</span></td>
+			</tr>
+			<tr>
+				<td style="padding: 4px; border: 1px solid rgb(187, 187, 187); height: 32px;"><span style="font-family: tahoma, geneva, sans-serif;">&nbsp;2</span></td>
+				<td style="padding: 4px; border: 1px solid rgb(187, 187, 187);"><span style="font-family: tahoma, geneva, sans-serif;">Currency</span></td>
+				<td style="padding: 4px; border: 1px solid rgb(187, 187, 187); width: 333px;"><span style="font-family: tahoma, geneva, sans-serif;">currency name which this member belongs to</span></td>
+				<td style="padding: 4px; border: 1px solid rgb(187, 187, 187); width: 333px;"><span style="font-family: tahoma, geneva, sans-serif;">Get currency base on WinLimit_Game.CustID</span></td>
+			</tr>
+			<tr>
+				<td style="padding: 4px; border: 1px solid rgb(187, 187, 187); height: 20px;"><span style="font-family: tahoma, geneva, sans-serif;">&nbsp;3</span></td>
+				<td style="padding: 4px; border: 1px solid rgb(187, 187, 187);"><span style="font-family: tahoma, geneva, sans-serif;">Game</span></td>
+				<td style="padding: 4px; border: 1px solid rgb(187, 187, 187);"><span style="font-family: tahoma, geneva, sans-serif;">product name of game that member played and is blocked/ublocked&nbsp;to play.</span></td>
+				<td style="padding: 4px; border: 1px solid rgb(187, 187, 187);">
+				<p style="margin: 0px;"><span style="font-family: tahoma, geneva, sans-serif;">WinLimit_Game.ProductID</span></p>
+				</td>
+			</tr>
+			<tr>
+				<td style="padding: 4px; border: 1px solid rgb(187, 187, 187); height: 20px;"><span style="font-family: tahoma, geneva, sans-serif;">&nbsp;4</span></td>
+				<td style="padding: 4px; border: 1px solid rgb(187, 187, 187);"><span style="font-family: tahoma, geneva, sans-serif;">​View History</span></td>
+				<td style="padding: 4px; border: 1px solid rgb(187, 187, 187);"><span style="font-family: tahoma, geneva, sans-serif;">Shows as Hyperlink<br>
+				allows user to view history of member on specific game. Click on the link, system displays the Win Limit History View</span></td>
+				<td style="padding: 4px; border: 1px solid rgb(187, 187, 187);">&nbsp;</td>
+			</tr>
+			<tr>
+				<td style="padding: 4px; border: 1px solid rgb(187, 187, 187); height: 32px;"><span style="font-family: tahoma, geneva, sans-serif;">5</span></td>
+				<td style="padding: 4px; border: 1px solid rgb(187, 187, 187);"><span style="font-family: tahoma, geneva, sans-serif;">Page size</span></td>
+				<td style="padding: 4px; border: 1px solid rgb(187, 187, 187); width: 333px;"><span style="font-family: tahoma, geneva, sans-serif;">showing paging 50, 100, 200, 300, 500.&nbsp;Page size denotes the number of Member accounts present on the page.</span></td>
+				<td style="padding: 4px; border: 1px solid rgb(187, 187, 187); width: 333px;">&nbsp;</td>
+			</tr>
+			<tr>
+				<td style="padding: 4px; border: 1px solid rgb(187, 187, 187); height: 48px;"><span style="font-family: tahoma, geneva, sans-serif;">&nbsp;6</span></td>
+				<td style="padding: 4px; border: 1px solid rgb(187, 187, 187);"><span style="font-family: tahoma, geneva, sans-serif;">Auto Refresh</span></td>
+				<td style="padding: 4px; border: 1px solid rgb(187, 187, 187); width: 333px;"><span style="font-family: tahoma, geneva, sans-serif;">&nbsp;Support auto Refresh the list of blocked/unblocked members.&nbsp; ​Provide drop down list with options: 90 sec, 120 sec, 150 sec, 180 sec System counts down the time and refresh the list Mouse over to Auto Refresh item, system displays tooltip &#39;Refresh&#39;</span></td>
+				<td style="padding: 4px; border: 1px solid rgb(187, 187, 187); width: 333px;">&nbsp;</td>
+			</tr>
+			<tr>
+				<td style="padding: 4px; border: 1px solid rgb(187, 187, 187); height: 48px;">7</td>
+				<td style="padding: 4px; border: 1px solid rgb(187, 187, 187);"><span style="background-color: rgb(175, 238, 238);">Sound Alert Turn On/Off</span></td>
+				<td style="padding: 4px; border: 1px solid rgb(187, 187, 187); width: 333px;"><span style="background-color: rgb(175, 238, 238);">Support icon to turn on / turn off the sound for this function</span></td>
+				<td style="padding: 4px; border: 1px solid rgb(187, 187, 187); width: 333px;">&nbsp;</td>
+			</tr>
+			<tr>
+				<td style="padding: 4px; border: 1px solid rgb(187, 187, 187); height: 32px;">8</td>
+				<td style="padding: 4px; border: 1px solid rgb(187, 187, 187);"><span style="font-family: tahoma, geneva, sans-serif;">Winning Amount</span></td>
+				<td style="padding: 4px; border: 1px solid rgb(187, 187, 187); width: 333px;"><span style="font-family: tahoma, geneva, sans-serif;">it&#39;s total Winning amount of member in Winloss date. Total Winning Amount is counted for blocked date (from beginning of day until blocked time), not count the pending tickets which is settled after that.</span></td>
+				<td style="padding: 4px; border: 1px solid rgb(187, 187, 187); width: 333px;"><span style="font-family: tahoma, geneva, sans-serif;">Get data from WinLimit_Game.TotalWinAmt</span></td>
+			</tr>
+			<tr>
+				<td style="padding: 4px; border: 1px solid rgb(187, 187, 187); height: 32px;">9</td>
+				<td style="padding: 4px; border: 1px solid rgb(187, 187, 187);"><span style="font-family: tahoma, geneva, sans-serif;">Reached Limit Time</span></td>
+				<td style="padding: 4px; border: 1px solid rgb(187, 187, 187); width: 333px;">The time that member add to Win Limit Monitor list</td>
+				<td style="padding: 4px; border: 1px solid rgb(187, 187, 187); width: 333px;">&nbsp;</td>
+			</tr>
+			<tr>
+				<td style="padding: 4px; border: 1px solid rgb(187, 187, 187); height: 32px;"><span style="font-family: tahoma, geneva, sans-serif;">10</span></td>
+				<td style="padding: 4px; border: 1px solid rgb(187, 187, 187);"><span style="font-family: tahoma, geneva, sans-serif;">Percentage Used</span></td>
+				<td style="padding: 4px; border: 1px solid rgb(187, 187, 187); width: 333px;"><span style="font-family: tahoma, geneva, sans-serif;">&nbsp;= (WinLimit_Game.TotalWinAmt / WinLimit_Game.MaxWinLimit) * 100%.&nbsp;This is&nbsp;winning amount of member of WinLoss date. Not calculate Potential Winning (outstanding amount) and Player Commission into Winning amount. &nbsp;</span></td>
+				<td style="padding: 4px; border: 1px solid rgb(187, 187, 187); width: 333px;">&nbsp;</td>
+			</tr>
+			<tr>
+				<td style="padding: 4px; border: 1px solid rgb(187, 187, 187); height: 32px;"><span style="font-family: tahoma, geneva, sans-serif;">11</span></td>
+				<td style="padding: 4px; border: 1px solid rgb(187, 187, 187);"><span style="font-family: tahoma, geneva, sans-serif;">Sort function</span></td>
+				<td style="padding: 4px; border: 1px solid rgb(187, 187, 187); width: 333px;"><span style="font-family: tahoma, geneva, sans-serif;">Sort by Reached Limit Time by default,&nbsp;<span style="font-size: 9pt;">latest&nbsp;</span>members reach CWL will be displayed on the top of list.</span></td>
+				<td style="padding: 4px; border: 1px solid rgb(187, 187, 187); width: 333px;">&nbsp;</td>
+			</tr>
+			<tr>
+				<td style="padding: 4px; border: 1px solid rgb(187, 187, 187); height: 32px;">12</td>
+				<td style="padding: 4px; border: 1px solid rgb(187, 187, 187);"><span style="font-family: arial; font-size: 12px;">Win Limit</span></td>
+				<td style="padding: 4px; border: 1px solid rgb(187, 187, 187); width: 333px;"><span style="font-family: tahoma, geneva, sans-serif; font-size: 12px;">Win limit of this member at blocked time.&nbsp; Value set by Admin only for this member or copied from currency win limit by default&nbsp;</span></td>
+				<td style="padding: 4px; border: 1px solid rgb(187, 187, 187); width: 333px;"><span style="font-family: tahoma, geneva, sans-serif; font-size: 12px;">WinLimit_Game.MaxWinLimit</span></td>
+			</tr>
+			<tr>
+				<td style="padding: 4px; border: 1px solid rgb(187, 187, 187); height: 32px;">13</td>
+				<td style="padding: 4px; border: 1px solid rgb(187, 187, 187);">Sound Alert</td>
+				<td style="padding: 4px; border: 1px solid rgb(187, 187, 187); width: 333px;">
+				<p style="margin: 0px;">&nbsp;</p>
+
+				<p style="margin: 0px;">- Support sound alert when new record inserted to Win Limit Monitoring list</p>
+
+				<p style="margin: 0px;">- Not support sound alert when record is updated in Win Limit Monitoring list (it means we just support sound alert when member reaches Win Limit first time per day)</p>
+
+				<p style="margin: 0px;">- Please refer to sound alert&nbsp;<a class="icon icon-attachment" href="https://nexdev.net/attachments/download/24788/koekoeksklok.mp3" style="color: rgb(0, 87, 130); text-decoration: none; background-position: 0% 50%; background-repeat: no-repeat; padding-left: 20px; padding-top: 2px; padding-bottom: 3px; background-image: url(&quot;../images/attachment.png&quot;); overflow-wrap: break-word;">koekoeksklok.mp3</a></p>
+				</td>
+				<td style="padding: 4px; border: 1px solid rgb(187, 187, 187); width: 333px;">&nbsp;</td>
+			</tr>
+			<tr>
+				<td style="padding: 4px; border: 1px solid rgb(187, 187, 187); height: 32px;">14</td>
+				<td style="padding: 4px; border: 1px solid rgb(187, 187, 187);">Highlight&nbsp;</td>
+				<td style="padding: 4px; border: 1px solid rgb(187, 187, 187); width: 333px;">
+				<p style="margin: 0px;">&nbsp;</p>
+
+				<p style="margin: 0px;">- Support highlight new records which are inserted to Win Limit Monitoring list</p>
+
+				<p style="margin: 0px;">- Support highlight records which are updated to Win Limit Monitoring list.</p>
+
+				<p style="margin: 0px;">- R<span style="font-family: arial;">ows shall be highlighted in &#39;#BBB766&#39;.</span><span style="font-family: arial;">User clicks on the record, the highlight color is cleared out.</span>&nbsp;</p>
+
+				<p style="margin: 0px;">- Show a notification message &rsquo;Players have reached&nbsp;Company Win Limit. Please check again&rsquo;. This message shall be auto closed after 2&nbsp;minutes</p>
+				</td>
+				<td style="padding: 4px; border: 1px solid rgb(187, 187, 187); width: 333px;">&nbsp;</td>
+			</tr>
+		</tbody>
+	</table>
+	</li>
+	<li>&nbsp;</li>
+</ul>
+
+<p style="color: rgb(51, 51, 51); font-family: &quot;Lucida Grande&quot;, verdana, arial, helvetica, sans-serif; font-size: 12px; font-style: normal; font-variant-ligatures: normal; font-variant-caps: normal; font-weight: 400; letter-spacing: normal; orphans: 2; text-align: start; text-indent: 0px; text-transform: none; widows: 2; word-spacing: 0px; -webkit-text-stroke-width: 0px; white-space: normal; background-color: rgb(255, 255, 255); text-decoration-thickness: initial; text-decoration-style: initial; text-decoration-color: initial;"><span style="font-family: tahoma, geneva, sans-serif;">​​​​</span></p>
+
+<p style="color: rgb(51, 51, 51); font-family: &quot;Lucida Grande&quot;, verdana, arial, helvetica, sans-serif; font-size: 12px; font-style: normal; font-variant-ligatures: normal; font-variant-caps: normal; font-weight: 400; letter-spacing: normal; orphans: 2; text-align: start; text-indent: 0px; text-transform: none; widows: 2; word-spacing: 0px; -webkit-text-stroke-width: 0px; white-space: normal; background-color: rgb(255, 255, 255); text-decoration-thickness: initial; text-decoration-style: initial; text-decoration-color: initial;"><span style="font-family: tahoma, geneva, sans-serif;"><strong>Win Limit History</strong></span></p>
+
+<p style="color: rgb(51, 51, 51); font-family: &quot;Lucida Grande&quot;, verdana, arial, helvetica, sans-serif; font-size: 12px; font-style: normal; font-variant-ligatures: normal; font-variant-caps: normal; font-weight: 400; letter-spacing: normal; orphans: 2; text-align: start; text-indent: 0px; text-transform: none; widows: 2; word-spacing: 0px; -webkit-text-stroke-width: 0px; white-space: normal; background-color: rgb(255, 255, 255); text-decoration-thickness: initial; text-decoration-style: initial; text-decoration-color: initial;"><span style="font-family: tahoma, geneva, sans-serif;">Select the View History link from Blocked/Unblocked list, system shows the Win Limit History in pop up window&nbsp;</span></p>
+
+<p style="color: rgb(51, 51, 51); font-family: &quot;Lucida Grande&quot;, verdana, arial, helvetica, sans-serif; font-size: 12px; font-style: normal; font-variant-ligatures: normal; font-variant-caps: normal; font-weight: 400; letter-spacing: normal; orphans: 2; text-align: start; text-indent: 0px; text-transform: none; widows: 2; word-spacing: 0px; -webkit-text-stroke-width: 0px; white-space: normal; background-color: rgb(255, 255, 255); text-decoration-thickness: initial; text-decoration-style: initial; text-decoration-color: initial;"><img alt="" src="../files/2015/12/151210144239_WLMonitoring_List_History.jpg" style="max-width: 100%; vertical-align: middle; border-style: solid; border-width: 1px; height: 207px; width: 589px;"></p>
+
+<div style="color: rgb(51, 51, 51); font-family: &quot;Lucida Grande&quot;, verdana, arial, helvetica, sans-serif; font-size: 12px; font-style: normal; font-variant-ligatures: normal; font-variant-caps: normal; font-weight: 400; letter-spacing: normal; orphans: 2; text-align: start; text-indent: 0px; text-transform: none; widows: 2; word-spacing: 0px; -webkit-text-stroke-width: 0px; white-space: normal; background-color: rgb(255, 255, 255); text-decoration-thickness: initial; text-decoration-style: initial; text-decoration-color: initial;"><strong><span style="font-family: tahoma, geneva, sans-serif;">Data area</span></strong></div>
+
+<div style="color: rgb(51, 51, 51); font-family: &quot;Lucida Grande&quot;, verdana, arial, helvetica, sans-serif; font-size: 12px; font-style: normal; font-variant-ligatures: normal; font-variant-caps: normal; font-weight: 400; letter-spacing: normal; orphans: 2; text-align: start; text-indent: 0px; text-transform: none; widows: 2; word-spacing: 0px; -webkit-text-stroke-width: 0px; white-space: normal; background-color: rgb(255, 255, 255); text-decoration-thickness: initial; text-decoration-style: initial; text-decoration-color: initial;">
+<table border="1" cellpadding="0" cellspacing="0" style="border-collapse: collapse; margin-bottom: 1em; border: 1px solid rgb(187, 187, 187); padding: 4px; font-family: arial; margin-left: 15px; width: 1000px;">
+	<tbody>
+		<tr>
+			<td style="padding: 4px; border: 1px solid rgb(187, 187, 187); background-color: rgb(0, 149, 204); width: 20px;"><span style="font-family: tahoma, geneva, sans-serif;"><span style="color: rgb(255, 255, 255);"><strong>&nbsp;#</strong></span></span></td>
+			<td style="padding: 4px; border: 1px solid rgb(187, 187, 187); background-color: rgb(0, 149, 204); width: 180px;"><span style="font-family: tahoma, geneva, sans-serif;"><span style="color: rgb(255, 255, 255);"><strong>&nbsp;Label/Functions</strong></span></span></td>
+			<td style="padding: 4px; border: 1px solid rgb(187, 187, 187); background-color: rgb(0, 149, 204); width: 300px;"><span style="font-family: tahoma, geneva, sans-serif;"><strong><span style="color: rgb(255, 255, 255);">&nbsp;Desciption | Remark&nbsp;</span></strong></span></td>
+			<td style="padding: 4px; border: 1px solid rgb(187, 187, 187); background-color: rgb(0, 149, 204); width: 300px;"><span style="font-family: tahoma, geneva, sans-serif;"><span style="color: rgb(255, 255, 255);"><strong>&nbsp;Data Source&nbsp;</strong></span></span></td>
+		</tr>
+		<tr>
+			<td style="padding: 4px; border: 1px solid rgb(187, 187, 187); height: 32px;"><span style="font-family: tahoma, geneva, sans-serif;">&nbsp;1</span></td>
+			<td style="padding: 4px; border: 1px solid rgb(187, 187, 187);"><span style="font-family: tahoma, geneva, sans-serif;">Label</span></td>
+			<td style="padding: 4px; border: 1px solid rgb(187, 187, 187); width: 333px;"><span style="font-family: tahoma, geneva, sans-serif;">Win Limit History - &lt;Game name&gt; - &lt;Member name&gt;</span></td>
+			<td style="padding: 4px; border: 1px solid rgb(187, 187, 187); width: 333px;">&nbsp;</td>
+		</tr>
+		<tr>
+			<td style="padding: 4px; border: 1px solid rgb(187, 187, 187); height: 32px;"><span style="font-family: tahoma, geneva, sans-serif;">&nbsp;2</span></td>
+			<td style="padding: 4px; border: 1px solid rgb(187, 187, 187);"><span style="font-family: tahoma, geneva, sans-serif;">Date</span></td>
+			<td style="padding: 4px; border: 1px solid rgb(187, 187, 187); width: 333px;">Shows date time of action blocked/unblocked</td>
+			<td style="padding: 4px; border: 1px solid rgb(187, 187, 187); width: 333px;">
+			<p style="margin: 0px;">Get data from WinLimit_Game.BlockedDate for blocked action</p>
+
+			<p style="margin: 0px;">and&nbsp;<span style="font-family: tahoma, geneva, sans-serif;">&nbsp;WinLimit_Game.UnBlockedDate for unblocked action</span></p>
+			</td>
+		</tr>
+		<tr>
+			<td style="padding: 4px; border: 1px solid rgb(187, 187, 187); height: 20px;"><span style="font-family: tahoma, geneva, sans-serif;">&nbsp;3</span></td>
+			<td style="padding: 4px; border: 1px solid rgb(187, 187, 187);">Win Limit</td>
+			<td style="padding: 4px; border: 1px solid rgb(187, 187, 187);"><span style="font-family: tahoma, geneva, sans-serif;">current win limit of this member.&nbsp; Value set by Admin only for this member or copied from currency win limit by default&nbsp;</span></td>
+			<td style="padding: 4px; border: 1px solid rgb(187, 187, 187);">
+			<p style="margin: 0px;"><span style="font-family: tahoma, geneva, sans-serif;">WinLimit_Game.MaxWinLimit</span></p>
+			</td>
+		</tr>
+		<tr>
+			<td style="padding: 4px; border: 1px solid rgb(187, 187, 187); height: 20px;"><span style="font-family: tahoma, geneva, sans-serif;">&nbsp;5</span></td>
+			<td style="padding: 4px; border: 1px solid rgb(187, 187, 187);"><span style="font-family: tahoma, geneva, sans-serif;">Winning Amount</span></td>
+			<td style="padding: 4px; border: 1px solid rgb(187, 187, 187);">Total Winning Amount of member on Winloss Date</td>
+			<td style="padding: 4px; border: 1px solid rgb(187, 187, 187);"><span style="font-family: tahoma, geneva, sans-serif;">WinLimit_Game_History.TotalWinAmt</span></td>
+		</tr>
+		<tr>
+			<td style="padding: 4px; border: 1px solid rgb(187, 187, 187); height: 32px;"><span style="font-family: tahoma, geneva, sans-serif;">&nbsp;6</span></td>
+			<td style="padding: 4px; border: 1px solid rgb(187, 187, 187);"><span style="font-family: tahoma, geneva, sans-serif;">Percentage Used</span></td>
+			<td style="padding: 4px; border: 1px solid rgb(187, 187, 187); width: 333px;"><span style="font-family: tahoma, geneva, sans-serif;">&nbsp;= (WinLimit_Game.TotalWinAmt / WinLimit_Game.MaxWinLimit) * 100%.&nbsp;This is&nbsp;winning amount of member of WinLoss date. Not calculate Potential Winning (outstanding amount) and Player Commission into Winning amount. &nbsp;</span></td>
+			<td style="padding: 4px; border: 1px solid rgb(187, 187, 187); width: 333px;">&nbsp;</td>
+		</tr>
+	</tbody>
+</table>
+</div>
+
+<p style="color: rgb(51, 51, 51); font-family: &quot;Lucida Grande&quot;, verdana, arial, helvetica, sans-serif; font-size: 12px; font-style: normal; font-variant-ligatures: normal; font-variant-caps: normal; font-weight: 400; letter-spacing: normal; orphans: 2; text-align: start; text-indent: 0px; text-transform: none; widows: 2; word-spacing: 0px; -webkit-text-stroke-width: 0px; white-space: normal; background-color: rgb(255, 255, 255); text-decoration-thickness: initial; text-decoration-style: initial; text-decoration-color: initial;">&nbsp;</p>
+
+<p style="color: rgb(51, 51, 51); font-family: &quot;Lucida Grande&quot;, verdana, arial, helvetica, sans-serif; font-size: 12px; font-style: normal; font-variant-ligatures: normal; font-variant-caps: normal; font-weight: 400; letter-spacing: normal; orphans: 2; text-align: start; text-indent: 0px; text-transform: none; widows: 2; word-spacing: 0px; -webkit-text-stroke-width: 0px; white-space: normal; background-color: rgb(255, 255, 255); text-decoration-thickness: initial; text-decoration-style: initial; text-decoration-color: initial;">&nbsp;</p>
+
+<p style="color: rgb(51, 51, 51); font-family: &quot;Lucida Grande&quot;, verdana, arial, helvetica, sans-serif; font-size: 12px; font-style: normal; font-variant-ligatures: normal; font-variant-caps: normal; font-weight: 400; letter-spacing: normal; orphans: 2; text-align: start; text-indent: 0px; text-transform: none; widows: 2; word-spacing: 0px; -webkit-text-stroke-width: 0px; white-space: normal; background-color: rgb(255, 255, 255); text-decoration-thickness: initial; text-decoration-style: initial; text-decoration-color: initial;">&nbsp;</p>
+
+<p style="color: rgb(51, 51, 51); font-family: &quot;Lucida Grande&quot;, verdana, arial, helvetica, sans-serif; font-size: 12px; font-style: normal; font-variant-ligatures: normal; font-variant-caps: normal; font-weight: 400; letter-spacing: normal; orphans: 2; text-align: start; text-indent: 0px; text-transform: none; widows: 2; word-spacing: 0px; -webkit-text-stroke-width: 0px; white-space: normal; background-color: rgb(255, 255, 255); text-decoration-thickness: initial; text-decoration-style: initial; text-decoration-color: initial;"><span style="font-family: tahoma, geneva, sans-serif;"><strong>2.4 Company Win Limit Checking&nbsp;Process:&nbsp;<a id="2.4" name="2.4" style="color: rgb(0, 87, 130); text-decoration: none; overflow-wrap: break-word;"></a></strong></span></p>
+
+<p style="color: rgb(51, 51, 51); font-family: &quot;Lucida Grande&quot;, verdana, arial, helvetica, sans-serif; font-size: 12px; font-style: normal; font-variant-ligatures: normal; font-variant-caps: normal; font-weight: 400; letter-spacing: normal; orphans: 2; text-align: start; text-indent: 0px; text-transform: none; widows: 2; word-spacing: 0px; -webkit-text-stroke-width: 0px; white-space: normal; background-color: rgb(255, 255, 255); text-decoration-thickness: initial; text-decoration-style: initial; text-decoration-color: initial;">Please refer<span>&nbsp;</span><a href="https://nexdev.net/projects/nap-miscellany/wiki/Game_Win_Limit_Control_Process_&amp;_DBStructure#II" style="color: rgb(0, 87, 130); text-decoration: none; overflow-wrap: break-word;">Win Limit Control Process</a></p>
+
+<p style="color: rgb(51, 51, 51); font-family: &quot;Lucida Grande&quot;, verdana, arial, helvetica, sans-serif; font-size: 12px; font-style: normal; font-variant-ligatures: normal; font-variant-caps: normal; font-weight: 400; letter-spacing: normal; orphans: 2; text-align: start; text-indent: 0px; text-transform: none; widows: 2; word-spacing: 0px; -webkit-text-stroke-width: 0px; white-space: normal; background-color: rgb(255, 255, 255); text-decoration-thickness: initial; text-decoration-style: initial; text-decoration-color: initial;">&nbsp;</p>
+
+<p style="color: rgb(51, 51, 51); font-family: &quot;Lucida Grande&quot;, verdana, arial, helvetica, sans-serif; font-size: 12px; font-style: normal; font-variant-ligatures: normal; font-variant-caps: normal; font-weight: 400; letter-spacing: normal; orphans: 2; text-align: start; text-indent: 0px; text-transform: none; widows: 2; word-spacing: 0px; -webkit-text-stroke-width: 0px; white-space: normal; background-color: rgb(255, 255, 255); text-decoration-thickness: initial; text-decoration-style: initial; text-decoration-color: initial;"><span style="font-family: tahoma, geneva, sans-serif;"><strong>2.5&nbsp;Affected Function:</strong><a id="2.5" name="2.5" style="color: rgb(0, 87, 130); text-decoration: none; overflow-wrap: break-word;"></a><br>
+<br>
+Since the Company Win Limit is applied&nbsp;the struture similar with SMA Win limit, there will be some SMA&nbsp;functions changed to support Company Win Limit as below:</span></p>
+
+<table border="1" cellpadding="0" cellspacing="0" style="border-collapse: collapse; margin-bottom: 1em; border: 1px solid rgb(187, 187, 187); padding: 4px; color: rgb(51, 51, 51); font-family: &quot;Lucida Grande&quot;, verdana, arial, helvetica, sans-serif; font-size: 12px; font-style: normal; font-variant-ligatures: normal; font-variant-caps: normal; font-weight: 400; letter-spacing: normal; orphans: 2; text-align: start; text-transform: none; widows: 2; word-spacing: 0px; -webkit-text-stroke-width: 0px; white-space: normal; background-color: rgb(255, 255, 255); text-decoration-thickness: initial; text-decoration-style: initial; text-decoration-color: initial;">
+	<tbody>
+		<tr>
+			<td rowspan="2" style="padding: 4px; border: 1px solid rgb(187, 187, 187); background-color: rgb(0, 149, 204); width: 20px;">
+			<p style="margin: 0px; text-align: center;"><span style="font-family: tahoma, geneva, sans-serif;"><span style="color: rgb(255, 255, 255);">#</span></span></p>
+			</td>
+			<td rowspan="2" style="padding: 4px; border: 1px solid rgb(187, 187, 187); background-color: rgb(0, 149, 204); width: 300px;">
+			<p style="margin: 0px;"><span style="font-family: tahoma, geneva, sans-serif;"><span style="color: rgb(255, 255, 255);">Functions</span></span></p>
+			</td>
+			<td colspan="3" style="padding: 4px; border: 1px solid rgb(187, 187, 187); background-color: rgb(0, 149, 204);">
+			<p style="margin: 0px; text-align: center;">&nbsp;</p>
+			</td>
+			<td rowspan="2" style="padding: 4px; border: 1px solid rgb(187, 187, 187); background-color: rgb(0, 149, 204); width: 400px;">
+			<p style="margin: 0px; text-align: center;"><span style="font-family: tahoma, geneva, sans-serif;"><span style="color: rgb(255, 255, 255);">Remark</span></span></p>
+			</td>
+		</tr>
+		<tr>
+			<td style="padding: 4px; border: 1px solid rgb(187, 187, 187); background-color: rgb(0, 149, 204); width: 70px;">
+			<p style="margin: 0px; text-align: center;"><span style="font-family: tahoma, geneva, sans-serif;"><span style="color: rgb(255, 255, 255);">Changed<br>
+			by Dev?</span></span></p>
+			</td>
+			<td style="padding: 4px; border: 1px solid rgb(187, 187, 187); background-color: rgb(0, 149, 204); width: 70px;">
+			<p style="margin: 0px; text-align: center;"><span style="font-family: tahoma, geneva, sans-serif;"><span style="color: rgb(255, 255, 255);">Changed<br>
+			by DBA?</span></span></p>
+			</td>
+			<td style="padding: 4px; border: 1px solid rgb(187, 187, 187); background-color: rgb(0, 149, 204); width: 70px;">
+			<p style="margin: 0px; text-align: center;"><span style="font-family: tahoma, geneva, sans-serif;"><span style="color: rgb(255, 255, 255);">Verified<br>
+			by QC?</span></span></p>
+			</td>
+		</tr>
+		<tr>
+			<td colspan="2" style="padding: 4px; border: 1px solid rgb(187, 187, 187); background-color: rgb(255, 204, 102);"><span style="font-family: tahoma, geneva, sans-serif;">SMA Win Limit (For Gold Deluxe and Live Casino)</span></td>
+			<td style="padding: 4px; border: 1px solid rgb(187, 187, 187); text-align: center;">&nbsp;</td>
+			<td style="padding: 4px; border: 1px solid rgb(187, 187, 187); text-align: center;">&nbsp;</td>
+			<td style="padding: 4px; border: 1px solid rgb(187, 187, 187); text-align: center;">&nbsp;</td>
+			<td style="padding: 4px; border: 1px solid rgb(187, 187, 187);">&nbsp;</td>
+		</tr>
+		<tr>
+			<td style="padding: 4px; border: 1px solid rgb(187, 187, 187); text-align: center;"><span style="font-family: tahoma, geneva, sans-serif;">1</span></td>
+			<td style="padding: 4px; border: 1px solid rgb(187, 187, 187);">
+			<p style="margin: 0px;"><span style="font-family: tahoma, geneva, sans-serif;">Job sum data:&nbsp;bodb02&nbsp;</span></p>
+
+			<p style="margin: 0px;"><span style="font-family: tahoma, geneva, sans-serif;">- Task_BalanceUpdCreditGame</span></p>
+
+			<p style="margin: 0px;"><span style="font-family: tahoma, geneva, sans-serif;">- Task_BalanceUpdDebitGame</span></p>
+			</td>
+			<td style="padding: 4px; border: 1px solid rgb(187, 187, 187); text-align: center;"><span style="font-family: tahoma, geneva, sans-serif;">Yes</span></td>
+			<td style="padding: 4px; border: 1px solid rgb(187, 187, 187); text-align: center;"><span style="font-family: tahoma, geneva, sans-serif;">Yes</span></td>
+			<td style="padding: 4px; border: 1px solid rgb(187, 187, 187); text-align: center;"><span style="font-family: tahoma, geneva, sans-serif;">Yes</span></td>
+			<td style="padding: 4px; border: 1px solid rgb(187, 187, 187);">&nbsp;</td>
+		</tr>
+	</tbody>
+</table>
+
+<p style="color: rgb(51, 51, 51); font-family: &quot;Lucida Grande&quot;, verdana, arial, helvetica, sans-serif; font-size: 12px; font-style: normal; font-variant-ligatures: normal; font-variant-caps: normal; font-weight: 400; letter-spacing: normal; orphans: 2; text-align: start; text-indent: 0px; text-transform: none; widows: 2; word-spacing: 0px; -webkit-text-stroke-width: 0px; white-space: normal; background-color: rgb(255, 255, 255); text-decoration-thickness: initial; text-decoration-style: initial; text-decoration-color: initial;"><span style="font-family: tahoma, geneva, sans-serif;"><span style="color: rgb(178, 34, 34); font-size: 14px;"><strong>III. Database Structure</strong></span><a id="III" name="III" style="color: rgb(0, 87, 130); text-decoration: none; overflow-wrap: break-word;"></a></span></p>
+
+<p style="color: rgb(51, 51, 51); font-family: &quot;Lucida Grande&quot;, verdana, arial, helvetica, sans-serif; font-size: 12px; font-style: normal; font-variant-ligatures: normal; font-variant-caps: normal; font-weight: 400; letter-spacing: normal; orphans: 2; text-align: start; text-indent: 0px; text-transform: none; widows: 2; word-spacing: 0px; -webkit-text-stroke-width: 0px; white-space: normal; background-color: rgb(255, 255, 255); text-decoration-thickness: initial; text-decoration-style: initial; text-decoration-color: initial;"><span style="font-size: 12px;">Please refer&nbsp;</span><a href="https://nexdev.net/projects/nap-miscellany/wiki/Game_Win_Limit_Control_Process_&amp;_DBStructure#III" style="color: rgb(0, 87, 130); text-decoration: none; overflow-wrap: break-word;">DB Structure</a></p>
+
+<p style="color: rgb(51, 51, 51); font-family: &quot;Lucida Grande&quot;, verdana, arial, helvetica, sans-serif; font-size: 12px; font-style: normal; font-variant-ligatures: normal; font-variant-caps: normal; font-weight: 400; letter-spacing: normal; orphans: 2; text-align: start; text-indent: 0px; text-transform: none; widows: 2; word-spacing: 0px; -webkit-text-stroke-width: 0px; white-space: normal; background-color: rgb(255, 255, 255); text-decoration-thickness: initial; text-decoration-style: initial; text-decoration-color: initial;"><span style="font-family: tahoma, geneva, sans-serif;"><span style="color: rgb(178, 34, 34); font-size: 14px;"><strong>IV. Other Info</strong></span><a id="IV." name="IV." style="color: rgb(0, 87, 130); text-decoration: none; overflow-wrap: break-word;"></a></span></p>
+
+<p style="color: rgb(51, 51, 51); font-family: &quot;Lucida Grande&quot;, verdana, arial, helvetica, sans-serif; font-size: 12px; font-style: normal; font-variant-ligatures: normal; font-variant-caps: normal; font-weight: 400; letter-spacing: normal; orphans: 2; text-align: start; text-indent: 0px; text-transform: none; widows: 2; word-spacing: 0px; -webkit-text-stroke-width: 0px; white-space: normal; background-color: rgb(255, 255, 255); text-decoration-thickness: initial; text-decoration-style: initial; text-decoration-color: initial;"><a href="https://docs.google.com/spreadsheets/d/1nAi1Ozhd3llynfNW20GwqjYw5a2Yb_29wSTmP5QC5Z4/edit#gid=871666202" style="color: rgb(0, 87, 130); text-decoration: none; overflow-wrap: break-word;">1. -&nbsp; TW- VN Discussion google doc file</a></p>
+
+<p style="color: rgb(51, 51, 51); font-family: &quot;Lucida Grande&quot;, verdana, arial, helvetica, sans-serif; font-size: 12px; font-style: normal; font-variant-ligatures: normal; font-variant-caps: normal; font-weight: 400; letter-spacing: normal; orphans: 2; text-align: start; text-indent: 0px; text-transform: none; widows: 2; word-spacing: 0px; -webkit-text-stroke-width: 0px; white-space: normal; background-color: rgb(255, 255, 255); text-decoration-thickness: initial; text-decoration-style: initial; text-decoration-color: initial;">2. -<span>&nbsp;</span><a href="https://nexdev.net/attachments/download/24364/Microgaming%20-%20Win%20limitValues_Currency.xlsx" style="color: rgb(0, 87, 130); text-decoration: none; overflow-wrap: break-word;">Microgaming RNG Game and Live Casino - Currency Win Limit setting</a></p>
+</div>
+            <div class="attachments">
+                            
+                        </div>
+
+
+
+            <div id="wiki_add_attachment">
+              <p><a onclick="$(&#39;#add_attachment_form&#39;).show(); return false;" id="attach_files_link"
+                  href="https://nexdev.net/projects/nap-accounting-report/wiki/House_Win_Loss_by_Products">New file</a>
+              </p>
+              <form id="add_attachment_form" style="display:none;" enctype="multipart/form-data"
+                action="https://nexdev.net/projects/nap-accounting-report/wiki/House_Win_Loss_by_Products/add_attachment"
+                accept-charset="UTF-8" method="post"><input name="utf8" type="hidden" value="✓"><input type="hidden"
+                  name="authenticity_token"
+                  value="6VGqJ1DwTdNlPFfWjbVHp3cM8z2L3QlWaqr+CAtMGHlPI9swJCBiWra6pk19aSlTqL+fGuMHLTiFFubgsCN0ZQ==">
+                <div class="box">
+                  <p><span id="attachments_fields">
+                    </span>
+                    <span class="add_attachment">
+                      <input type="file" name="attachments[dummy][file]" class="file_selector" multiple="multiple"
+                        onchange="addInputFiles(this);" data-max-file-size="15728640"
+                        data-max-file-size-message="This file cannot be uploaded because it exceeds the maximum allowed file size (15 MB)"
+                        data-max-concurrent-uploads="2" data-upload-path="/uploads.js"
+                        data-description-placeholder="Optional description">
+                      (Maximum size: 15 MB)
+                    </span><span id="cbp_images_form">
+                      <span id="cbp_image_fields"></span>
+                      <span class="add_attachment"><a
+                          href="https://nexdev.net/projects/nap-accounting-report/wiki/House_Win_Loss_by_Products#"
+                          onclick="cbImagePaste.showPasteDialog(); return false;; return false;"
+                          class="add_attachment">Add picture from clipboard</a>
+                        (Maximum size: 15 MB)</span>
+                    </span>
+
+                  </p>
+                </div>
+                <input type="submit" name="commit" value="Add">
+                <a onclick="$(&#39;#add_attachment_form&#39;).hide(); return false;"
+                  href="https://nexdev.net/projects/nap-accounting-report/wiki/House_Win_Loss_by_Products">Cancel</a>
+              </form>
+            </div>
+
+            <p class="other-formats">Also available in: <span><a class="pdf" rel="nofollow"
+                  href="https://nexdev.net/projects/nap-accounting-report/wiki/House_Win_Loss_by_Products.pdf">PDF</a></span>
+              <span><a class="html" rel="nofollow"
+                  href="https://nexdev.net/projects/nap-accounting-report/wiki/House_Win_Loss_by_Products.html">HTML</a></span>
+              <span><a class="txt" rel="nofollow"
+                  href="https://nexdev.net/projects/nap-accounting-report/wiki/House_Win_Loss_by_Products.txt">TXT</a></span>
+            </p>
+
+
+            <div id="sidebarHandler">
+              <div id="hideSidebarButton" onclick="hideSideBar()"></div>
+            </div>
+
+            <div style="clear:both;"></div>
+          </div>
+        </div>
+      </div>
+
+      <div id="ajax-indicator" style="display:none;"><span>Loading...</span></div>
+      <div id="ajax-modal" style="display:none;"></div>
+
+      <div id="footer">
+        <div class="bgl">
+          <div class="bgr">
+            Powered by <a href="https://www.redmine.org/">Redmine</a> © 2006-2017 Jean-Philippe Lang
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div style="display: none" id="custom_queries">
+    <h3>My custom queries</h3>
+    <ul class="queries">
+      <li><a class="query" href="https://nexdev.net/issues?query_id=193">My Features</a></li>
+      <li><a class="query" href="https://nexdev.net/issues?query_id=1364">Wabi Sabi Query</a></li>
+    </ul>
+    <h3>Custom queries</h3>
+    <ul class="queries">
+      <li><a class="query" href="https://nexdev.net/issues?query_id=742">All hotfixes_LastMonth</a></li>
+      <li><a class="query" href="https://nexdev.net/issues?query_id=138">All Projects - Deployment Tickets</a></li>
+      <li><a class="query" href="https://nexdev.net/issues?query_id=777">Alpha, NAP, ExtNAP: Closed Features &amp;
+          Hotfixes last week</a></li>
+      <li><a class="query" href="https://nexdev.net/issues?query_id=774">Alpha, NAP, ExtNAP: Open Features &amp; Hotfix
+          - Other PMs</a></li>
+      <li><a class="query" href="https://nexdev.net/issues?query_id=1501">Alpha, NAP, ExtNAP: Release in the next 30
+          days</a></li>
+      <li><a class="query" href="https://nexdev.net/issues?query_id=776">Alpha, NAP, ExtNAP: Release Plan in a month</a>
+      </li>
+      <li><a class="query" href="https://nexdev.net/issues?query_id=1833">Audit: Orphaned Trackers</a></li>
+      <li><a class="query" href="https://nexdev.net/issues?query_id=1613">Ben Deploying Schedule</a></li>
+      <li><a class="query" href="https://nexdev.net/issues?query_id=1854">BU Assignment</a></li>
+      <li><a class="query" href="https://nexdev.net/issues?query_id=809">Bug, Hotfix are Wont Fix or Fixed Later</a>
+      </li>
+      <li><a class="query" href="https://nexdev.net/issues?query_id=822">Business Request - Last 30 Days</a></li>
+      <li><a class="query" href="https://nexdev.net/issues?query_id=824">Business Request: Open Features</a></li>
+      <li><a class="query" href="https://nexdev.net/issues?query_id=1614">Candy - Deploying Schedule</a></li>
+      <li><a class="query" href="https://nexdev.net/issues?query_id=1498">Candy's Reports</a></li>
+      <li><a class="query" href="https://nexdev.net/issues?query_id=817">CSD Request - Last 30 days Report</a></li>
+      <li><a class="query" href="https://nexdev.net/issues?query_id=803">CSD Request - Open Issues</a></li>
+      <li><a class="query" href="https://nexdev.net/issues?query_id=858">Design Team - Open Tasks</a></li>
+      <li><a class="query" href="https://nexdev.net/issues?query_id=44">Group By Projects</a></li>
+      <li><a class="query" href="https://nexdev.net/issues?query_id=631">Hotfix - Updated Last Week</a></li>
+      <li><a class="query" href="https://nexdev.net/issues?query_id=812">Hotfix for Alpha, NAP, ExtNAP</a></li>
+      <li><a class="query" href="https://nexdev.net/issues?query_id=732">Incidents_LastMonth</a></li>
+      <li><a class="query" href="https://nexdev.net/issues?query_id=863">Iris Team - Open Tasks</a></li>
+      <li><a class="query" href="https://nexdev.net/issues?query_id=1679">Julien - Upcoming Release</a></li>
+      <li><a class="query" href="https://nexdev.net/issues?query_id=1391">Monthly - Feature/Hotfix/Support - Data
+          Epic</a></li>
+      <li><a class="query" href="https://nexdev.net/issues?query_id=902">NSD - Open Features</a></li>
+      <li><a class="query" href="https://nexdev.net/issues?query_id=859">Olympus Team - Open Tasks</a></li>
+      <li><a class="query" href="https://nexdev.net/issues?query_id=804">OPS Request - Open Issues</a></li>
+      <li><a class="query" href="https://nexdev.net/issues?query_id=1853">Orphaned Trackers</a></li>
+      <li><a class="query" href="https://nexdev.net/issues?query_id=1738">Pioneers - Task Management by Assignee</a>
+      </li>
+      <li><a class="query" href="https://nexdev.net/issues?query_id=1739">Pioneers Task Management by Project</a></li>
+      <li><a class="query" href="https://nexdev.net/issues?query_id=1845">Pioneers – BU Assignment Review</a></li>
+      <li><a class="query" href="https://nexdev.net/issues?query_id=1021">PMO - Open Features without Release Date</a>
+      </li>
+      <li><a class="query" href="https://nexdev.net/issues?query_id=802">Request list - Group by Department (CSD, OPS,
+          Finance, etc.)</a></li>
+      <li><a class="query" href="https://nexdev.net/issues?query_id=1865">Sprint Meeting</a></li>
+      <li><a class="query" href="https://nexdev.net/issues?query_id=1360">Task Management</a></li>
+      <li><a class="query" href="https://nexdev.net/issues?query_id=1798">Weekly Report</a></li>
+    </ul>
+
+  </div>
+
+  <link rel="stylesheet" media="all" href="../assets/dropit.css">
+  <script src="../assets/dropit.js"></script>
+  <script src="../assets/jquery.cookie.js"></script>
+  <script src="../assets/top_menu.js"></script>
+  <script>
+    var relative_url_root = '';
+  </script>
+
+  <div style="display: none" id="spent_time_queries">
+
+
+    <a
+      href="https://nexdev.net/time_entries?utf8=%E2%9C%93&amp;f[]=spent_on&amp;op[spent_on]=%3Et-&amp;v[spent_on][]=14&amp;f[]=&amp;c[]=project&amp;c[]=spent_on&amp;c[]=user&amp;c[]=activity&amp;c[]=issue&amp;c[]=comments&amp;c[]=hours&amp;query[group_by]=project&amp;v[query]=last%202%20weeks%20spent%20time%20group%20by%20project">
+      Last 2 weeks spent time group by project
+    </a>
+    <a
+      href="https://nexdev.net/time_entries?utf8=%E2%9C%93&amp;f[]=spent_on&amp;op[spent_on]=w&amp;f[]=user_id&amp;op[user_id]==&amp;v[user_id][]=me&amp;f[]=&amp;c[]=project&amp;c[]=spent_on&amp;c[]=user&amp;c[]=activity&amp;c[]=issue&amp;c[]=comments&amp;c[]=hours&amp;query[group_by]=user&amp;v[query]=Candy%20Spenttime">
+      Your spent time this week
+    </a>
+    <a
+      href="https://nexdev.net/time_entries?f[]=spent_on&amp;op[spent_on]=m&amp;f[]=user_id&amp;op[user_id]==&amp;v[user_id][]=me&amp;f[]=&amp;c[]=project&amp;c[]=spent_on&amp;c[]=user&amp;c[]=activity&amp;c[]=issue&amp;c[]=comments&amp;c[]=hours&amp;query[group_by]=spent_on&amp;v[query]=Your%20spent%20time%20this%20month">
+      Your spent time this month
+    </a>
+    <a
+      href="https://nexdev.net/time_entries?f[]=spent_on&amp;op[spent_on]=lm&amp;f[]=user_id&amp;op[user_id]==&amp;v[user_id][]=me&amp;f[]=&amp;c[]=project&amp;c[]=spent_on&amp;c[]=user&amp;c[]=activity&amp;c[]=issue&amp;c[]=comments&amp;c[]=hours&amp;query[group_by]=spent_on&amp;v[query]=Your%20spent%20time%20last%20month">
+      Your spent time last month
+    </a>
+    <a
+      href="https://nexdev.net/time_entries/report?criteria[]=user&amp;f[]=spent_on&amp;op[spent_on]=lm&amp;f[]=user_id&amp;op[user_id]=*&amp;f[]=&amp;c[]=project&amp;c[]=spent_on&amp;c[]=user&amp;c[]=activity&amp;c[]=issue&amp;c[]=comments&amp;c[]=hours&amp;query[group_by]=&amp;columns=day&amp;criteria[]=&amp;v[query]=Spent%20Time%20of%20All">
+      Spent Time of All
+    </a>
+
+
+  </div>
+
+  <link rel="stylesheet" media="all" href="../assets/dropit(1).css">
+  <script src="../assets/dropit(1).js"></script>
+  <script src="../assets/save_spent_time_queries.js"></script>
+  <script>
+    //<![CDATA[
+    setSelect2Filter('issue_tags', { "url": "https://nexdev.net/auto_completes/redmine_tags" });
+    //]]>
+  </script>
+
+
+
+  <!-- input field span inspired by redmine/app/views/attachments/_form.html.erb -->
+
+
+  <!-- clipboard paste dialog -->
+  <div id="cbp_paste_dlg" title="Add picture from clipboard" style="display:none">
+    <script type="text/javascript">
+      // translated labels go here (inside namespace)
+      (function (cbImagePaste, $, undefined) {
+        cbImagePaste.cbp_txt_crop_box = "crop box:  x={1}  y={2}  width={3}  height={4}";
+        cbImagePaste.cbp_txt_print = "Use PrintScreen key and then Ctrl+V.";
+        cbImagePaste.cbp_txt_select = "Use mouse to select specific part of the image.";
+        cbImagePaste.cbp_txt_deselect = "Click outside selection to deselect.";
+        cbImagePaste.cbp_txt_empty_cb = "The clipboard is empty. Try PrintScreen key again.";
+        cbImagePaste.cbp_txt_no_image_cb = "No image found in the clipboard. Try PrintScreen key again.";
+        cbImagePaste.cbp_txt_no_image_pst = "No image has been pasted yet. Insert some first.";
+        cbImagePaste.cbp_txt_too_many_files = "Cannot add another attachment. Number of file attachments allowed for one update is limited to 10.";
+        cbImagePaste.cbp_txt_wrong_browser = "Your current browser cannot paste pictures. Please use Mozilla Firefox ver. >= 5, Google Chrome ver. >= 13 or Internet Explorer ver. >= 11.";
+        cbImagePaste.cbp_txt_btn_ok = "Ok";
+        cbImagePaste.cbp_txt_btn_cancel = "Cancel";
+        cbImagePaste.cbp_txt_too_big_image = "This file cannot be uploaded because it exceeds the maximum allowed file size (15 MB)";
+        cbImagePaste.cbp_max_attach_size = 15728640;
+        cbImagePaste.cbp_max_attachments = 10;
+        cbImagePaste.cbp_min_chrome_ver = 535;
+        cbImagePaste.cbp_min_firefox_ver = 5;
+        cbImagePaste.cbp_min_ie_ver = 11;
+        cbImagePaste.cbp_act_update_id = 244;
+      }(window.cbImagePaste = window.cbImagePaste || {}, j$cbp));
+    </script>
+
+    <div id="cbp_header_box">
+      <!-- canvas id="cbp_thumbnail" width="60" height="60"></canvas -->
+      <div id="cbp_instructions">&nbsp;</div>
+    </div>
+    <div id="cbp_panel_box">
+      <!-- place for pasted image editor -->
+    </div>
+  </div>
+
+  <!-- dialog to copy image link for wiki -->
+  <div id="cbp_link_dlg" title="Copy image and thumbnail link" style="display:none">
+    <input type="text" id="cbp_image_link" readonly="">
+    <p></p>
+    <input type="text" id="cbp_thumbnail_link" readonly="">
+  </div>
+
+  <script type="text/javascript">
+    if (field_formats === undefined) {
+      var field_formats = ['people']
+      var contact_filter_urls = { 'people': "/people/new/autocomplete_for_manager" };
+    } else {
+      field_formats.push('people');
+      contact_filter_urls['people'] = "/people/new/autocomplete_for_manager";
+    }
+  </script>
+
+
+
+
+</body>
+
+</html>

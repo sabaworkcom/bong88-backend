@@ -1,0 +1,1716 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <title>GameRoundBetLimitControl_DBStructure</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+  <meta name="description" content="Redmine">
+  <meta name="keywords" content="issue,bug,tracker">
+  <meta name="csrf-param" content="authenticity_token">
+  <meta name="csrf-token"
+    content="6VGqJ1DwTdNlPFfWjbVHp3cM8z2L3QlWaqr+CAtMGHlPI9swJCBiWra6pk19aSlTqL+fGuMHLTiFFubgsCN0ZQ==">
+  <link rel="shortcut icon" href="https://nexdev.net/favicon.ico">
+  <link rel="stylesheet" media="all" href="../assets/jquery-ui-1.11.0.css">
+  <link rel="stylesheet" media="all" href="../assets/application.css">
+  <link rel="stylesheet" media="all" href="../assets/responsive.css">
+
+  <script src="../assets/jquery-1.11.1-ui-1.11.0-ujs-3.1.4.js"></script>
+  <script src="../assets/application.js"></script>
+  <script src="../assets/responsive.js"></script>
+  <script>
+    //<![CDATA[
+    $(window).load(function () { warnLeavingUnsaved('The current page contains unsaved text that will be lost if you leave this page.'); });
+    //]]>
+  </script>
+  <script src="../assets/theme.js"></script>
+
+  <link rel="stylesheet" media="screen" href="../assets/hint.css">
+  <link rel="stylesheet" media="screen" href="../assets/a_common_styles.css">
+  <link rel="stylesheet" media="screen" href="../assets/rmp_settings.css">
+  <script src="../assets/utils.js"></script>
+
+
+
+
+
+
+  <script src="../assets/select2.js"></script>
+  <link rel="stylesheet" media="screen" href="../assets/select2.css">
+  <script src="../assets/a_common_libs.js"></script>
+  <script src="../assets/select2_extentions.js"></script>
+
+
+
+
+
+
+  <script type="text/javascript">
+    RMPlus.Utils = (function (my) {
+      var my = my || {};
+
+      my.combobox_placeholder = 'Please, enter or select data';
+      my.combobox_404 = '404 error, URL not found';
+      my.combobox_error = 'Server error, please try again later';
+      my.relative_url_root = '';
+      my.redmine_version = '3.3.3.stable';
+      my.mobile = false
+
+      my.locale = {
+        clearButton: 'Clear',
+        closeButton: 'Close',
+        monthNames: ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"],
+        quarterNames: ["I qr.", "II qr.", "III qr.", "IV qr."]
+      };
+
+      return my;
+    })(RMPlus.Utils || {});
+  </script>
+
+
+
+
+  <script src="../assets/layout_enhance.js"></script>
+  <link rel="stylesheet" media="screen" href="../assets/layout_enhance.css">
+  <link rel="stylesheet" media="screen" href="../assets/redmine_agile.css">
+  <link rel="stylesheet" media="screen" href="../assets/redmine_dmsf.css">
+  <link rel="stylesheet" media="screen" href="../assets/select2.min.css">
+  <script src="../assets/select2.min.js"></script>
+  <script src="../assets/redmine_dmsf.js"></script>
+  <script src="../assets/attachments_dmsf.js"></script>
+  <link rel="stylesheet" media="screen" href="../assets/vs.css">
+  <link rel="stylesheet" media="screen" href="../assets/fixes.css">
+  <script src="../assets/highlight.pack.min.js"></script>
+  <script src="../assets/loader.js"></script>
+  <script src="../assets/issue-history-tabs.js"></script>
+  <link rel="stylesheet" media="screen" href="../assets/issue_templates.css">
+  <link rel="stylesheet" media="screen" href="../assets/questions.css">
+  <link rel="stylesheet" media="screen" href="../assets/spent_time_query.css">
+  <script src="../assets/slides.js"></script>
+  <link rel="stylesheet" media="screen" href="../assets/style.css">
+  <link rel="stylesheet" media="all" href="../assets/sidebar_hide.css">
+  <script src="../assets/sidebar_hide.js"></script>
+  <link rel="stylesheet" media="all" href="../assets/jquery.Jcrop-0.9.12.min.css">
+  <link rel="stylesheet" media="all" href="../assets/clipboard_image_paste.css">
+  <script src="../assets/jcrop-0.9.12-p1.min.js"></script>
+  <script src="../assets/clipboard_image_paste.js"></script>
+  <script type="text/javascript">
+    var j$cbp = $;
+  </script>
+  <script src="../assets/checklists.js"></script>
+  <link rel="stylesheet" media="screen" href="../assets/checklists.css">
+  <link rel="stylesheet" media="screen" href="../assets/redmine_people.css">
+  <script src="../assets/people_select2.js"></script>
+  <!-- page specific tags -->
+  <script src="../assets/attachments.js"></script>
+  <link rel="stylesheet" media="screen" href="../assets/redmine_tags.css">
+  <script src="../assets/redmine_tags.js"></script>
+  <script src="../assets/select2(1).js"></script>
+  <link rel="stylesheet" media="screen" href="../assets/select2(1).css">
+  <script src="../assets/select2_helpers.js"></script>
+</head>
+
+<body class="theme-A1 project-nap-accounting-report controller-wiki action-show">
+
+  <div id="wrapper">
+
+    <div class="flyout-menu js-flyout-menu">
+
+
+      <div class="flyout-menu__search">
+        <form action="https://nexdev.net/projects/nap-accounting-report/search" accept-charset="UTF-8" method="get">
+          <input name="utf8" type="hidden" value="✓">
+          <input type="hidden" name="wiki_pages" value="1">
+          <label class="search-magnifier search-magnifier--flyout" for="flyout-search">⚲</label>
+          <input type="text" name="q" id="flyout-search" class="small js-search-input" placeholder="Search">
+        </form>
+      </div>
+
+      <div class="flyout-menu__avatar ">
+        <a href="https://nexdev.net/users/17"><img default="default" rating="PG" alt="" title="" class="gravatar"
+            ssl="false" width="80" height="80" src="../assets/ronny.nguyen.jpg"></a>
+        <a href="https://nexdev.net/people/17">ronny.nguyen</a>
+      </div>
+
+      <h3>Project</h3>
+      <span class="js-project-menu"></span>
+
+      <h3>General</h3>
+      <span class="js-general-menu"></span>
+
+      <span class="js-sidebar flyout-menu__sidebar"></span>
+
+      <h3>Profile</h3>
+      <span class="js-profile-menu"></span>
+
+    </div>
+
+    <div id="wrapper2">
+      <div id="wrapper3">
+        <div id="top-menu" style="visibility: visible;">
+          <div id="account">
+            <ul class="dropit">
+              <li><a class="my-account" href="https://nexdev.net/my/account">My account</a></li>
+              <li><a class="logout" rel="nofollow" data-method="post" href="https://nexdev.net/logout">Sign out</a></li>
+            </ul>
+          </div>
+          <div id="loggedas"><img id="toggle_img" src="../assets/navigation-up.png"
+              style="     position: absolute;     z-index: 99999;     right: 310px;     top: -3px;     width: 30px;     cursor: pointer 	">Logged
+            in as <a href="https://nexdev.net/people/17">ronny.nguyen</a></div>
+          <ul class="dropit">
+            <li><a class="home" href="https://nexdev.net/welcome">Home</a></li>
+            <li><a class="my-page" href="https://nexdev.net/my/page">My page</a></li>
+            <li><a class="projects" href="https://nexdev.net/projects">Projects</a></li>
+            <li class="dropit-trigger"><a class="custom-queries-menu"
+                href="https://nexdev.net/projects/nap-accounting-report/wiki/House_Win_Loss_by_Products#">Custom queries
+                ▽</a>
+              <ul class="queries dropit-submenu dropit" style="display: none;">
+                <li><a class="query" href="https://nexdev.net/issues?query_id=742">All hotfixes_LastMonth</a></li>
+                <li><a class="query" href="https://nexdev.net/issues?query_id=138">All Projects - Deployment Tickets</a>
+                </li>
+                <li><a class="query" href="https://nexdev.net/issues?query_id=777">Alpha, NAP, ExtNAP: Closed Features
+                    &amp; Hotfixes last week</a></li>
+                <li><a class="query" href="https://nexdev.net/issues?query_id=774">Alpha, NAP, ExtNAP: Open Features
+                    &amp; Hotfix - Other PMs</a></li>
+                <li><a class="query" href="https://nexdev.net/issues?query_id=1501">Alpha, NAP, ExtNAP: Release in the
+                    next 30 days</a></li>
+                <li><a class="query" href="https://nexdev.net/issues?query_id=776">Alpha, NAP, ExtNAP: Release Plan in a
+                    month</a></li>
+                <li><a class="query" href="https://nexdev.net/issues?query_id=1833">Audit: Orphaned Trackers</a></li>
+                <li><a class="query" href="https://nexdev.net/issues?query_id=1613">Ben Deploying Schedule</a></li>
+                <li><a class="query" href="https://nexdev.net/issues?query_id=1854">BU Assignment</a></li>
+                <li><a class="query" href="https://nexdev.net/issues?query_id=809">Bug, Hotfix are Wont Fix or Fixed
+                    Later</a></li>
+                <li><a class="query" href="https://nexdev.net/issues?query_id=822">Business Request - Last 30 Days</a>
+                </li>
+                <li><a class="query" href="https://nexdev.net/issues?query_id=824">Business Request: Open Features</a>
+                </li>
+                <li><a class="query" href="https://nexdev.net/issues?query_id=1614">Candy - Deploying Schedule</a></li>
+                <li><a class="query" href="https://nexdev.net/issues?query_id=1498">Candy's Reports</a></li>
+                <li><a class="query" href="https://nexdev.net/issues?query_id=817">CSD Request - Last 30 days Report</a>
+                </li>
+                <li><a class="query" href="https://nexdev.net/issues?query_id=803">CSD Request - Open Issues</a></li>
+                <li><a class="query" href="https://nexdev.net/issues?query_id=858">Design Team - Open Tasks</a></li>
+                <li><a class="query" href="https://nexdev.net/issues?query_id=44">Group By Projects</a></li>
+                <li><a class="query" href="https://nexdev.net/issues?query_id=631">Hotfix - Updated Last Week</a></li>
+                <li><a class="query" href="https://nexdev.net/issues?query_id=812">Hotfix for Alpha, NAP, ExtNAP</a>
+                </li>
+                <li><a class="query" href="https://nexdev.net/issues?query_id=732">Incidents_LastMonth</a></li>
+                <li><a class="query" href="https://nexdev.net/issues?query_id=863">Iris Team - Open Tasks</a></li>
+                <li><a class="query" href="https://nexdev.net/issues?query_id=1679">Julien - Upcoming Release</a></li>
+                <li><a class="query" href="https://nexdev.net/issues?query_id=1391">Monthly - Feature/Hotfix/Support -
+                    Data Epic</a></li>
+                <li><a class="query" href="https://nexdev.net/issues?query_id=902">NSD - Open Features</a></li>
+                <li><a class="query" href="https://nexdev.net/issues?query_id=859">Olympus Team - Open Tasks</a></li>
+                <li><a class="query" href="https://nexdev.net/issues?query_id=804">OPS Request - Open Issues</a></li>
+                <li><a class="query" href="https://nexdev.net/issues?query_id=1853">Orphaned Trackers</a></li>
+                <li><a class="query" href="https://nexdev.net/issues?query_id=1738">Pioneers - Task Management by
+                    Assignee</a></li>
+                <li><a class="query" href="https://nexdev.net/issues?query_id=1739">Pioneers Task Management by
+                    Project</a></li>
+                <li><a class="query" href="https://nexdev.net/issues?query_id=1845">Pioneers – BU Assignment Review</a>
+                </li>
+                <li><a class="query" href="https://nexdev.net/issues?query_id=1021">PMO - Open Features without Release
+                    Date</a></li>
+                <li><a class="query" href="https://nexdev.net/issues?query_id=802">Request list - Group by Department
+                    (CSD, OPS, Finance, etc.)</a></li>
+                <li><a class="query" href="https://nexdev.net/issues?query_id=1865">Sprint Meeting</a></li>
+                <li><a class="query" href="https://nexdev.net/issues?query_id=1360">Task Management</a></li>
+                <li><a class="query" href="https://nexdev.net/issues?query_id=1798">Weekly Report</a></li>
+              </ul>
+            </li>
+            <li class="dropit-trigger"><a class="my-queries-menu"
+                href="https://nexdev.net/projects/nap-accounting-report/wiki/House_Win_Loss_by_Products#">My queries
+                ▽</a>
+              <ul class="queries dropit-submenu dropit" style="display: none;">
+                <li><a class="query" href="https://nexdev.net/issues?query_id=193">My Features</a></li>
+                <li><a class="query" href="https://nexdev.net/issues?query_id=1364">Wabi Sabi Query</a></li>
+              </ul>
+            </li>
+            <li><a class="people" href="https://nexdev.net/people">People</a></li>
+            <li class="dropit-trigger"><a class="spent-time-query"
+                href="https://nexdev.net/projects/House_Win_Loss_by_Products/spent_time_query">Spent time queries ▽</a>
+              <ul class="dropit-submenu dropit" style="display: none;">
+                <li><a
+                    href="https://nexdev.net/time_entries?utf8=%E2%9C%93&amp;f[]=spent_on&amp;op[spent_on]=%3Et-&amp;v[spent_on][]=14&amp;f[]=&amp;c[]=project&amp;c[]=spent_on&amp;c[]=user&amp;c[]=activity&amp;c[]=issue&amp;c[]=comments&amp;c[]=hours&amp;query[group_by]=project&amp;v[query]=last%202%20weeks%20spent%20time%20group%20by%20project">
+                    Last 2 weeks spent time group by project
+                  </a></li>
+                <li><a
+                    href="https://nexdev.net/time_entries?utf8=%E2%9C%93&amp;f[]=spent_on&amp;op[spent_on]=w&amp;f[]=user_id&amp;op[user_id]==&amp;v[user_id][]=me&amp;f[]=&amp;c[]=project&amp;c[]=spent_on&amp;c[]=user&amp;c[]=activity&amp;c[]=issue&amp;c[]=comments&amp;c[]=hours&amp;query[group_by]=user&amp;v[query]=Candy%20Spenttime">
+                    Your spent time this week
+                  </a></li>
+                <li><a
+                    href="https://nexdev.net/time_entries?f[]=spent_on&amp;op[spent_on]=m&amp;f[]=user_id&amp;op[user_id]==&amp;v[user_id][]=me&amp;f[]=&amp;c[]=project&amp;c[]=spent_on&amp;c[]=user&amp;c[]=activity&amp;c[]=issue&amp;c[]=comments&amp;c[]=hours&amp;query[group_by]=spent_on&amp;v[query]=Your%20spent%20time%20this%20month">
+                    Your spent time this month
+                  </a></li>
+                <li><a
+                    href="https://nexdev.net/time_entries?f[]=spent_on&amp;op[spent_on]=lm&amp;f[]=user_id&amp;op[user_id]==&amp;v[user_id][]=me&amp;f[]=&amp;c[]=project&amp;c[]=spent_on&amp;c[]=user&amp;c[]=activity&amp;c[]=issue&amp;c[]=comments&amp;c[]=hours&amp;query[group_by]=spent_on&amp;v[query]=Your%20spent%20time%20last%20month">
+                    Your spent time last month
+                  </a></li>
+                <li><a
+                    href="https://nexdev.net/time_entries/report?criteria[]=user&amp;f[]=spent_on&amp;op[spent_on]=lm&amp;f[]=user_id&amp;op[user_id]=*&amp;f[]=&amp;c[]=project&amp;c[]=spent_on&amp;c[]=user&amp;c[]=activity&amp;c[]=issue&amp;c[]=comments&amp;c[]=hours&amp;query[group_by]=&amp;columns=day&amp;criteria[]=&amp;v[query]=Spent%20Time%20of%20All">
+                    Spent Time of All
+                  </a></li>
+              </ul>
+            </li>
+            <li><a class="WorkLoad" href="https://nexdev.net/work_load/show">Workload</a></li>
+            <li><a class="questions" href="https://nexdev.net/questions">Help &amp; Support</a></li>
+          </ul>
+        </div>
+
+        <div id="header">
+
+          <a href="https://nexdev.net/projects/nap-accounting-report/wiki/House_Win_Loss_by_Products#"
+            class="mobile-toggle-button js-flyout-menu-toggle-button"></a>
+
+          <div id="main-menu" class="tabs">
+            <ul>
+              <li><a class="overview" href="https://nexdev.net/projects/nap-accounting-report">Overview</a></li>
+              <li><a class="activity" href="https://nexdev.net/projects/nap-accounting-report/activity">Activity</a>
+              </li>
+              <li><a class="s2b-lists"
+                  href="https://nexdev.net/lists/index?project_id=nap-accounting-report">Taskboard</a></li>
+              <li><a class="roadmap" href="https://nexdev.net/projects/nap-accounting-report/roadmap">Roadmap</a></li>
+              <li><a class="issues" href="https://nexdev.net/projects/nap-accounting-report/issues">Issues</a></li>
+              <li><a accesskey="7" class="new-issue"
+                  href="https://nexdev.net/projects/nap-accounting-report/issues/new">New issue</a></li>
+              <li><a class="gantt" href="https://nexdev.net/projects/nap-accounting-report/issues/gantt">Gantt</a></li>
+              <li><a class="agile" href="https://nexdev.net/projects/nap-accounting-report/agile/board">Agile</a></li>
+              <li><a class="agile-backlog"
+                  href="https://nexdev.net/projects/nap-accounting-report/agile_versions">Backlog</a></li>
+              <li><a class="calendar"
+                  href="https://nexdev.net/projects/nap-accounting-report/issues/calendar">Calendar</a></li>
+              <li><a class="news" href="https://nexdev.net/projects/nap-accounting-report/news">News</a></li>
+              <li><a class="dmsf" href="https://nexdev.net/projects/nap-accounting-report/dmsf">DMSF</a></li>
+              <li><a class="documents" href="https://nexdev.net/projects/nap-accounting-report/documents">Documents</a>
+              </li>
+              <li><a class="wiki selected" href="https://nexdev.net/projects/nap-accounting-report/wiki">Wiki</a></li>
+              <li><a class="settings" href="https://nexdev.net/projects/nap-accounting-report/settings">Settings</a>
+              </li>
+            </ul>
+            <div class="tabs-buttons" style="display:none;">
+              <button class="tab-left" onclick="moveTabLeft(this); return false;"></button>
+              <button class="tab-right" onclick="moveTabRight(this); return false;"></button>
+            </div>
+          </div>
+        </div>
+
+        <div id="main" class="" style="visibility: visible;">
+          <div id="sidebar">
+
+            <h3>Wiki</h3>
+            <ul>
+              <li><a href="https://nexdev.net/projects/nap-accounting-report/wiki">Start page</a></li>
+              <li><a href="https://nexdev.net/projects/nap-accounting-report/wiki/index">Index by title</a></li>
+              <li><a href="https://nexdev.net/projects/nap-accounting-report/wiki/date_index">Index by date</a></li>
+            </ul>
+
+
+
+          </div>
+
+          <div id="content">
+
+            <div class="contextual">
+              <a class="icon icon-add" data-remote="true"
+                href="https://nexdev.net/projects/nap-accounting-report/wiki/new">New wiki page</a>
+              <a class="icon icon-edit" accesskey="e"
+                href="https://nexdev.net/projects/nap-accounting-report/wiki/House_Win_Loss_by_Products/edit">Edit</a>
+              <a class="wiki_page-1840-watcher icon icon-fav-off" data-remote="true" rel="nofollow" data-method="post"
+                href="https://nexdev.net/watchers/watch?object_id=1840&amp;object_type=wiki_page">Watch</a>
+              <a class="icon icon-lock" rel="nofollow" data-method="post"
+                href="https://nexdev.net/projects/nap-accounting-report/wiki/House_Win_Loss_by_Products/protect?protected=1">Lock</a>
+
+              <a class="icon icon-move"
+                href="https://nexdev.net/projects/nap-accounting-report/wiki/House_Win_Loss_by_Products/rename">Rename</a>
+
+              <a class="icon icon-history"
+                href="https://nexdev.net/projects/nap-accounting-report/wiki/House_Win_Loss_by_Products/history">History</a>
+            </div>
+
+
+
+            <div class="wiki wiki-page"><div>&nbsp;</div>
+
+<h1><span style="font-family:tahoma,geneva,sans-serif">Game Round Bet Limit Control - DB Structure</span></h1>
+
+<p><span style="font-family:tahoma,geneva,sans-serif"><span style="font-size:16px"><strong>Revision History</strong></span></span></p>
+
+<table border="1" cellpadding="0" cellspacing="0" style="font-size:12px">
+	<tbody>
+		<tr>
+			<td style="background-color:#0095cc; text-align:center; width:50px">
+			<p><span style="font-family:tahoma,geneva,sans-serif"><span style="color:#ffffff">Version</span></span></p>
+			</td>
+			<td style="background-color:#0095cc; text-align:center; width:90px">
+			<p><span style="font-family:tahoma,geneva,sans-serif"><span style="color:#ffffff">Date</span></span></p>
+			</td>
+			<td style="background-color:#0095cc; text-align:center; width:350px">
+			<p><span style="font-family:tahoma,geneva,sans-serif"><span style="color:#ffffff">Description</span></span></p>
+			</td>
+			<td style="background-color:#0095cc; text-align:center; width:120px">
+			<p><span style="font-family:tahoma,geneva,sans-serif"><span style="color:#ffffff">Author</span></span></p>
+			</td>
+			<td style="background-color:#0095cc; text-align:center; width:90px">
+			<p><span style="font-family:tahoma,geneva,sans-serif"><span style="color:#ffffff">Feature #</span></span></p>
+			</td>
+			<td style="background-color:#0095cc; text-align:center; width:90px"><span style="font-family:tahoma,geneva,sans-serif"><span style="color:#ffffff">PM</span></span></td>
+			<td style="background-color:#0095cc; text-align:center; width:90px"><span style="font-family:tahoma,geneva,sans-serif"><span style="color:#ffffff">BA</span></span></td>
+		</tr>
+		<tr>
+			<td style="text-align:center">
+			<p><span style="font-family:tahoma,geneva,sans-serif">&nbsp;</span></p>
+			</td>
+			<td style="text-align:center">
+			<p><span style="font-family:tahoma,geneva,sans-serif">&nbsp;7<span style="font-size:12px">- May- 2019</span></span></p>
+			</td>
+			<td>
+			<p>Initial</p>
+			</td>
+			<td style="text-align:center">
+			<p><span style="font-family:tahoma,geneva,sans-serif">Lena Huynh/Paul Tran</span></p>
+			</td>
+			<td style="text-align:center">
+			<p>&nbsp;</p>
+			</td>
+			<td style="text-align:center">Peter Tong</td>
+			<td style="text-align:center">Lena Huynh</td>
+		</tr>
+		<tr>
+			<td style="text-align:center">&nbsp;</td>
+			<td style="text-align:center">&nbsp;</td>
+			<td>&nbsp;</td>
+			<td style="text-align:center">&nbsp;</td>
+			<td style="text-align:center">&nbsp;</td>
+			<td style="text-align:center">&nbsp;</td>
+			<td style="text-align:center">&nbsp;</td>
+		</tr>
+	</tbody>
+</table>
+
+<p><span style="font-family:tahoma,geneva,sans-serif">&nbsp;</span></p>
+
+<p><span style="font-family:tahoma,geneva,sans-serif"><span style="font-size:16px"><strong>Contents</strong></span></span></p>
+
+<p><a href="#I"><span style="font-family:tahoma,geneva,sans-serif">I. Introduction</span></a></p>
+
+<p><a href="#II"><span style="font-family:tahoma,geneva,sans-serif">II. Company Win Limit Process</span></a></p>
+
+<p><a href="#III"><span style="font-family:tahoma,geneva,sans-serif">III. Database Structure</span></a></p>
+
+<p>&nbsp;</p>
+
+<hr>
+<p><span style="font-family:tahoma,geneva,sans-serif"><span style="color:#b22222; font-size:14px"><strong>I. Introduction</strong></span><a id="I" name="I"></a></span></p>
+
+<p><span style="font-family:tahoma,geneva,sans-serif">In order to reduce risk for Live Casino products, we support the Game Round Win Limit Control. Please refer to <a href="http://nexdev.net/projects/risk-and-control/wiki/Game_Round_Limit_Control">main specifiction</a> of this function</span></p>
+
+<p><span style="font-family:tahoma,geneva,sans-serif"><span style="color:#b22222; font-size:14px"><strong>II. Game Round Bet Limit checking process:</strong></span><a id="II" name="II"></a></span></p>
+
+<p><img alt="" data-rich-file-id="4560" src="../rich_files/000/004/560/original/GlobalTableLimitControl_Process.png"></p>
+
+<p>&nbsp;</p>
+
+<p><br>
+<span style="color:#b22222; font-family:tahoma,geneva,sans-serif; font-size:14px"><strong>III. Database Structure</strong></span><a id="III" name="III"></a></p>
+
+<p>https://docs.google.com/spreadsheets/d/1x32QXuCaZtnSHiDNAlu0i_naUj3hGNrernRSxyuiJkY/edit#gid=1325830030</p>
+
+<p>Data Tables:</p>
+
+<p><br>
+<meta name="generator" content="Sheets">
+<style type="text/css"><!--td {border: 1px solid #ccc;}br {mso-data-placement:same-cell;}-->
+</style>
+</p>
+
+<table border="1" cellpadding="0" cellspacing="0" dir="ltr" style="table-layout:fixed;font-size:10pt;font-family:arial,sans,sans-serif;width:0px;border-collapse:collapse;border:none" xmlns="http://www.w3.org/1999/xhtml">
+	<colgroup>
+		<col width="117">
+		<col width="258">
+		<col width="131">
+		<col width="130">
+		<col width="155">
+		<col width="100">
+		<col width="118">
+		<col width="127">
+		<col width="100">
+		<col width="100">
+		<col width="100">
+	</colgroup>
+	<tbody>
+		<tr style="height:21px;">
+			<td data-sheets-value="{&quot;1&quot;:2,&quot;2&quot;:&quot;DBTRANS.bodb02&quot;}" style="border-bottom:1px solid #000000;overflow:hidden;padding:2px 3px 2px 3px;vertical-align:bottom;background-color:#ff9900;">DBTRANS.bodb02</td>
+			<td colspan="3" data-sheets-value="{&quot;1&quot;:2,&quot;2&quot;:&quot;Intg_GameRoundBetStake&quot;}" rowspan="1" style="border-bottom:1px solid #000000;overflow:hidden;padding:2px 3px 2px 3px;vertical-align:bottom;background-color:#ff9900;text-align:center;">Intg_GameRoundBetStake</td>
+			<td style="overflow:hidden;padding:2px 3px 2px 3px;vertical-align:bottom;">&nbsp;</td>
+			<td style="overflow:hidden;padding:2px 3px 2px 3px;vertical-align:bottom;">&nbsp;</td>
+			<td style="overflow:hidden;padding:2px 3px 2px 3px;vertical-align:bottom;">&nbsp;</td>
+			<td style="overflow:hidden;padding:2px 3px 2px 3px;vertical-align:bottom;">&nbsp;</td>
+			<td style="overflow:hidden;padding:2px 3px 2px 3px;vertical-align:bottom;">&nbsp;</td>
+			<td style="overflow:hidden;padding:2px 3px 2px 3px;vertical-align:bottom;">&nbsp;</td>
+			<td style="overflow:hidden;padding:2px 3px 2px 3px;vertical-align:bottom;">&nbsp;</td>
+		</tr>
+		<tr style="height:21px;">
+			<td style="border-right:1px solid #000000;border-bottom:1px solid #000000;border-left:1px solid #000000;overflow:hidden;padding:2px 3px 2px 3px;vertical-align:bottom;">&nbsp;</td>
+			<td data-sheets-value="{&quot;1&quot;:2,&quot;2&quot;:&quot;ColumnName&quot;}" style="border-right:1px solid #000000;border-bottom:1px solid #000000;overflow:hidden;padding:2px 3px 2px 3px;vertical-align:bottom;font-weight:bold;">ColumnName</td>
+			<td data-sheets-value="{&quot;1&quot;:2,&quot;2&quot;:&quot;DataType&quot;}" style="border-right:1px solid #000000;border-bottom:1px solid #000000;overflow:hidden;padding:2px 3px 2px 3px;vertical-align:bottom;font-weight:bold;">DataType</td>
+			<td data-sheets-value="{&quot;1&quot;:2,&quot;2&quot;:&quot;IsNull&quot;}" style="border-right:1px solid #000000;border-bottom:1px solid #000000;overflow:hidden;padding:2px 3px 2px 3px;vertical-align:bottom;font-weight:bold;">IsNull</td>
+			<td style="overflow:hidden;padding:2px 3px 2px 3px;vertical-align:bottom;">&nbsp;</td>
+			<td style="overflow:hidden;padding:2px 3px 2px 3px;vertical-align:bottom;">&nbsp;</td>
+			<td style="overflow:hidden;padding:2px 3px 2px 3px;vertical-align:bottom;">&nbsp;</td>
+			<td style="overflow:hidden;padding:2px 3px 2px 3px;vertical-align:bottom;">&nbsp;</td>
+			<td style="overflow:hidden;padding:2px 3px 2px 3px;vertical-align:bottom;">&nbsp;</td>
+			<td style="overflow:hidden;padding:2px 3px 2px 3px;vertical-align:bottom;">&nbsp;</td>
+			<td style="overflow:hidden;padding:2px 3px 2px 3px;vertical-align:bottom;">&nbsp;</td>
+		</tr>
+		<tr style="height:21px;">
+			<td data-sheets-value="{&quot;1&quot;:2,&quot;2&quot;:&quot;PK&quot;}" style="border-right:1px solid #000000;border-bottom:1px solid #000000;border-left:1px solid #000000;overflow:hidden;padding:2px 3px 2px 3px;vertical-align:bottom;">PK</td>
+			<td data-sheets-value="{&quot;1&quot;:2,&quot;2&quot;:&quot;VendorId&quot;}" style="border-right:1px solid #000000;border-bottom:1px solid #000000;overflow:hidden;padding:2px 3px 2px 3px;vertical-align:bottom;">VendorId</td>
+			<td data-sheets-value="{&quot;1&quot;:2,&quot;2&quot;:&quot;smallint&quot;}" style="border-right:1px solid #000000;border-bottom:1px solid #000000;overflow:hidden;padding:2px 3px 2px 3px;vertical-align:bottom;">smallint</td>
+			<td style="border-right:1px solid #000000;border-bottom:1px solid #000000;overflow:hidden;padding:2px 3px 2px 3px;vertical-align:bottom;">&nbsp;</td>
+			<td style="overflow:hidden;padding:2px 3px 2px 3px;vertical-align:bottom;">&nbsp;</td>
+			<td style="overflow:hidden;padding:2px 3px 2px 3px;vertical-align:bottom;">&nbsp;</td>
+			<td style="overflow:hidden;padding:2px 3px 2px 3px;vertical-align:bottom;">&nbsp;</td>
+			<td style="overflow:hidden;padding:2px 3px 2px 3px;vertical-align:bottom;">&nbsp;</td>
+			<td style="overflow:hidden;padding:2px 3px 2px 3px;vertical-align:bottom;">&nbsp;</td>
+			<td style="overflow:hidden;padding:2px 3px 2px 3px;vertical-align:bottom;">&nbsp;</td>
+			<td style="overflow:hidden;padding:2px 3px 2px 3px;vertical-align:bottom;">&nbsp;</td>
+		</tr>
+		<tr style="height:21px;">
+			<td data-sheets-value="{&quot;1&quot;:2,&quot;2&quot;:&quot;PK&quot;}" style="border-right:1px solid #000000;border-bottom:1px solid #000000;border-left:1px solid #000000;overflow:hidden;padding:2px 3px 2px 3px;vertical-align:bottom;">PK</td>
+			<td data-sheets-value="{&quot;1&quot;:2,&quot;2&quot;:&quot;BetId&quot;}" style="border-right:1px solid #000000;border-bottom:1px solid #000000;overflow:hidden;padding:2px 3px 2px 3px;vertical-align:bottom;">BetId</td>
+			<td data-sheets-value="{&quot;1&quot;:2,&quot;2&quot;:&quot;varchar(50)&quot;}" style="border-right:1px solid #000000;border-bottom:1px solid #000000;overflow:hidden;padding:2px 3px 2px 3px;vertical-align:bottom;">varchar(50)</td>
+			<td style="border-right:1px solid #000000;border-bottom:1px solid #000000;overflow:hidden;padding:2px 3px 2px 3px;vertical-align:bottom;">&nbsp;</td>
+			<td data-sheets-value="{&quot;1&quot;:2,&quot;2&quot;:&quot;transid3rd&quot;}" style="overflow:hidden;padding:2px 3px 2px 3px;vertical-align:bottom;">transid3rd</td>
+			<td style="overflow:hidden;padding:2px 3px 2px 3px;vertical-align:bottom;">&nbsp;</td>
+			<td style="overflow:hidden;padding:2px 3px 2px 3px;vertical-align:bottom;">&nbsp;</td>
+			<td style="overflow:hidden;padding:2px 3px 2px 3px;vertical-align:bottom;">&nbsp;</td>
+			<td style="overflow:hidden;padding:2px 3px 2px 3px;vertical-align:bottom;">&nbsp;</td>
+			<td style="overflow:hidden;padding:2px 3px 2px 3px;vertical-align:bottom;">&nbsp;</td>
+			<td style="overflow:hidden;padding:2px 3px 2px 3px;vertical-align:bottom;">&nbsp;</td>
+		</tr>
+		<tr style="height:21px;">
+			<td data-sheets-value="{&quot;1&quot;:2,&quot;2&quot;:&quot;PK&quot;}" style="border-right:1px solid #000000;border-bottom:1px solid #000000;border-left:1px solid #000000;overflow:hidden;padding:2px 3px 2px 3px;vertical-align:bottom;">PK</td>
+			<td data-sheets-value="{&quot;1&quot;:2,&quot;2&quot;:&quot;GameRound&quot;}" style="border-right:1px solid #000000;border-bottom:1px solid #000000;overflow:hidden;padding:2px 3px 2px 3px;vertical-align:bottom;">GameRound</td>
+			<td data-sheets-value="{&quot;1&quot;:2,&quot;2&quot;:&quot;varchar(50)&quot;}" style="border-right:1px solid #000000;border-bottom:1px solid #000000;overflow:hidden;padding:2px 3px 2px 3px;vertical-align:bottom;">varchar(50)</td>
+			<td style="border-right:1px solid #000000;border-bottom:1px solid #000000;overflow:hidden;padding:2px 3px 2px 3px;vertical-align:bottom;">&nbsp;</td>
+			<td data-sheets-value="{&quot;1&quot;:2,&quot;2&quot;:&quot;gameid3rd&quot;}" style="overflow:hidden;padding:2px 3px 2px 3px;vertical-align:bottom;">gameid3rd</td>
+			<td style="overflow:hidden;padding:2px 3px 2px 3px;vertical-align:bottom;">&nbsp;</td>
+			<td style="overflow:hidden;padding:2px 3px 2px 3px;vertical-align:bottom;">&nbsp;</td>
+			<td style="overflow:hidden;padding:2px 3px 2px 3px;vertical-align:bottom;">&nbsp;</td>
+			<td style="overflow:hidden;padding:2px 3px 2px 3px;vertical-align:bottom;">&nbsp;</td>
+			<td style="overflow:hidden;padding:2px 3px 2px 3px;vertical-align:bottom;">&nbsp;</td>
+			<td style="overflow:hidden;padding:2px 3px 2px 3px;vertical-align:bottom;">&nbsp;</td>
+		</tr>
+		<tr style="height:21px;">
+			<td style="border-right:1px solid #000000;border-bottom:1px solid #000000;border-left:1px solid #000000;overflow:hidden;padding:2px 3px 2px 3px;vertical-align:bottom;">&nbsp;</td>
+			<td data-sheets-value="{&quot;1&quot;:2,&quot;2&quot;:&quot;GameType&quot;}" style="border-right:1px solid #000000;border-bottom:1px solid #000000;overflow:hidden;padding:2px 3px 2px 3px;vertical-align:bottom;">GameType</td>
+			<td data-sheets-value="{&quot;1&quot;:2,&quot;2&quot;:&quot;varchar(20)&quot;}" style="border-right:1px solid #000000;border-bottom:1px solid #000000;overflow:hidden;padding:2px 3px 2px 3px;vertical-align:bottom;">varchar(20)</td>
+			<td style="border-right:1px solid #000000;border-bottom:1px solid #000000;overflow:hidden;padding:2px 3px 2px 3px;vertical-align:bottom;">&nbsp;</td>
+			<td style="overflow:hidden;padding:2px 3px 2px 3px;vertical-align:bottom;">&nbsp;</td>
+			<td style="overflow:hidden;padding:2px 3px 2px 3px;vertical-align:bottom;">&nbsp;</td>
+			<td style="overflow:hidden;padding:2px 3px 2px 3px;vertical-align:bottom;">&nbsp;</td>
+			<td style="overflow:hidden;padding:2px 3px 2px 3px;vertical-align:bottom;">&nbsp;</td>
+			<td style="overflow:hidden;padding:2px 3px 2px 3px;vertical-align:bottom;">&nbsp;</td>
+			<td style="overflow:hidden;padding:2px 3px 2px 3px;vertical-align:bottom;">&nbsp;</td>
+			<td style="overflow:hidden;padding:2px 3px 2px 3px;vertical-align:bottom;">&nbsp;</td>
+		</tr>
+		<tr style="height:21px;">
+			<td style="border-right:1px solid #000000;border-bottom:1px solid #000000;border-left:1px solid #000000;overflow:hidden;padding:2px 3px 2px 3px;vertical-align:bottom;">&nbsp;</td>
+			<td data-sheets-value="{&quot;1&quot;:2,&quot;2&quot;:&quot;BetChoice&quot;}" style="border-right:1px solid #000000;border-bottom:1px solid #000000;overflow:hidden;padding:2px 3px 2px 3px;vertical-align:bottom;">BetChoice</td>
+			<td data-sheets-value="{&quot;1&quot;:2,&quot;2&quot;:&quot;varchar(20)&quot;}" style="border-right:1px solid #000000;border-bottom:1px solid #000000;overflow:hidden;padding:2px 3px 2px 3px;vertical-align:bottom;">varchar(20)</td>
+			<td style="border-right:1px solid #000000;border-bottom:1px solid #000000;overflow:hidden;padding:2px 3px 2px 3px;vertical-align:bottom;">&nbsp;</td>
+			<td style="overflow:hidden;padding:2px 3px 2px 3px;vertical-align:bottom;">&nbsp;</td>
+			<td style="overflow:hidden;padding:2px 3px 2px 3px;vertical-align:bottom;">&nbsp;</td>
+			<td style="overflow:hidden;padding:2px 3px 2px 3px;vertical-align:bottom;">&nbsp;</td>
+			<td style="overflow:hidden;padding:2px 3px 2px 3px;vertical-align:bottom;">&nbsp;</td>
+			<td style="overflow:hidden;padding:2px 3px 2px 3px;vertical-align:bottom;">&nbsp;</td>
+			<td style="overflow:hidden;padding:2px 3px 2px 3px;vertical-align:bottom;">&nbsp;</td>
+			<td style="overflow:hidden;padding:2px 3px 2px 3px;vertical-align:bottom;">&nbsp;</td>
+		</tr>
+		<tr style="height:21px;">
+			<td style="border-right:1px solid #000000;border-bottom:1px solid #000000;border-left:1px solid #000000;overflow:hidden;padding:2px 3px 2px 3px;vertical-align:bottom;">&nbsp;</td>
+			<td data-sheets-value="{&quot;1&quot;:2,&quot;2&quot;:&quot;CustId&quot;}" style="border-right:1px solid #000000;border-bottom:1px solid #000000;overflow:hidden;padding:2px 3px 2px 3px;vertical-align:bottom;">CustId</td>
+			<td data-sheets-value="{&quot;1&quot;:2,&quot;2&quot;:&quot;int&quot;}" style="border-right:1px solid #000000;border-bottom:1px solid #000000;overflow:hidden;padding:2px 3px 2px 3px;vertical-align:bottom;">int</td>
+			<td style="border-right:1px solid #000000;border-bottom:1px solid #000000;overflow:hidden;padding:2px 3px 2px 3px;vertical-align:bottom;">&nbsp;</td>
+			<td style="overflow:hidden;padding:2px 3px 2px 3px;vertical-align:bottom;">&nbsp;</td>
+			<td style="overflow:hidden;padding:2px 3px 2px 3px;vertical-align:bottom;">&nbsp;</td>
+			<td style="overflow:hidden;padding:2px 3px 2px 3px;vertical-align:bottom;">&nbsp;</td>
+			<td style="overflow:hidden;padding:2px 3px 2px 3px;vertical-align:bottom;">&nbsp;</td>
+			<td style="overflow:hidden;padding:2px 3px 2px 3px;vertical-align:bottom;">&nbsp;</td>
+			<td style="overflow:hidden;padding:2px 3px 2px 3px;vertical-align:bottom;">&nbsp;</td>
+			<td style="overflow:hidden;padding:2px 3px 2px 3px;vertical-align:bottom;">&nbsp;</td>
+		</tr>
+		<tr style="height:21px;">
+			<td style="border-right:1px solid #000000;border-bottom:1px solid #000000;border-left:1px solid #000000;overflow:hidden;padding:2px 3px 2px 3px;vertical-align:bottom;">&nbsp;</td>
+			<td data-sheets-value="{&quot;1&quot;:2,&quot;2&quot;:&quot;Stake&quot;}" style="border-right:1px solid #000000;border-bottom:1px solid #000000;overflow:hidden;padding:2px 3px 2px 3px;vertical-align:bottom;">Stake</td>
+			<td data-sheets-value="{&quot;1&quot;:2,&quot;2&quot;:&quot;money&quot;}" style="border-right:1px solid #000000;border-bottom:1px solid #000000;overflow:hidden;padding:2px 3px 2px 3px;vertical-align:bottom;">money</td>
+			<td style="border-right:1px solid #000000;border-bottom:1px solid #000000;overflow:hidden;padding:2px 3px 2px 3px;vertical-align:bottom;">&nbsp;</td>
+			<td data-sheets-value="{&quot;1&quot;:2,&quot;2&quot;:&quot;transfer to RM, to 4 digits&quot;}" style="overflow:hidden;padding:2px 3px 2px 3px;vertical-align:bottom;">transfer to RM, to 4 digits</td>
+			<td style="overflow:hidden;padding:2px 3px 2px 3px;vertical-align:bottom;">&nbsp;</td>
+			<td style="overflow:hidden;padding:2px 3px 2px 3px;vertical-align:bottom;">&nbsp;</td>
+			<td style="overflow:hidden;padding:2px 3px 2px 3px;vertical-align:bottom;">&nbsp;</td>
+			<td style="overflow:hidden;padding:2px 3px 2px 3px;vertical-align:bottom;">&nbsp;</td>
+			<td style="overflow:hidden;padding:2px 3px 2px 3px;vertical-align:bottom;">&nbsp;</td>
+			<td style="overflow:hidden;padding:2px 3px 2px 3px;vertical-align:bottom;">&nbsp;</td>
+		</tr>
+		<tr style="height:21px;">
+			<td style="border-right:1px solid #000000;border-bottom:1px solid #000000;border-left:1px solid #000000;overflow:hidden;padding:2px 3px 2px 3px;vertical-align:bottom;">&nbsp;</td>
+			<td data-sheets-value="{&quot;1&quot;:2,&quot;2&quot;:&quot;CreateDate&quot;}" style="border-right:1px solid #000000;border-bottom:1px solid #000000;overflow:hidden;padding:2px 3px 2px 3px;vertical-align:bottom;">CreateDate</td>
+			<td data-sheets-value="{&quot;1&quot;:2,&quot;2&quot;:&quot;datetime&quot;}" style="border-right:1px solid #000000;border-bottom:1px solid #000000;overflow:hidden;padding:2px 3px 2px 3px;vertical-align:bottom;">datetime</td>
+			<td style="border-right:1px solid #000000;border-bottom:1px solid #000000;overflow:hidden;padding:2px 3px 2px 3px;vertical-align:bottom;">&nbsp;</td>
+			<td style="overflow:hidden;padding:2px 3px 2px 3px;vertical-align:bottom;">&nbsp;</td>
+			<td style="overflow:hidden;padding:2px 3px 2px 3px;vertical-align:bottom;">&nbsp;</td>
+			<td style="overflow:hidden;padding:2px 3px 2px 3px;vertical-align:bottom;">&nbsp;</td>
+			<td style="overflow:hidden;padding:2px 3px 2px 3px;vertical-align:bottom;">&nbsp;</td>
+			<td style="overflow:hidden;padding:2px 3px 2px 3px;vertical-align:bottom;">&nbsp;</td>
+			<td style="overflow:hidden;padding:2px 3px 2px 3px;vertical-align:bottom;">&nbsp;</td>
+			<td style="overflow:hidden;padding:2px 3px 2px 3px;vertical-align:bottom;">&nbsp;</td>
+		</tr>
+		<tr style="height:21px;">
+			<td style="overflow:hidden;padding:2px 3px 2px 3px;vertical-align:bottom;">&nbsp;</td>
+			<td style="overflow:hidden;padding:2px 3px 2px 3px;vertical-align:bottom;">&nbsp;</td>
+			<td style="overflow:hidden;padding:2px 3px 2px 3px;vertical-align:bottom;">&nbsp;</td>
+			<td style="overflow:hidden;padding:2px 3px 2px 3px;vertical-align:bottom;">&nbsp;</td>
+			<td style="overflow:hidden;padding:2px 3px 2px 3px;vertical-align:bottom;">&nbsp;</td>
+			<td style="overflow:hidden;padding:2px 3px 2px 3px;vertical-align:bottom;">&nbsp;</td>
+			<td style="overflow:hidden;padding:2px 3px 2px 3px;vertical-align:bottom;">&nbsp;</td>
+			<td style="overflow:hidden;padding:2px 3px 2px 3px;vertical-align:bottom;">&nbsp;</td>
+			<td style="overflow:hidden;padding:2px 3px 2px 3px;vertical-align:bottom;">&nbsp;</td>
+			<td style="overflow:hidden;padding:2px 3px 2px 3px;vertical-align:bottom;">&nbsp;</td>
+			<td style="overflow:hidden;padding:2px 3px 2px 3px;vertical-align:bottom;">&nbsp;</td>
+		</tr>
+		<tr style="height:21px;">
+			<td style="overflow:hidden;padding:2px 3px 2px 3px;vertical-align:bottom;">&nbsp;</td>
+			<td style="overflow:hidden;padding:2px 3px 2px 3px;vertical-align:bottom;">&nbsp;</td>
+			<td style="overflow:hidden;padding:2px 3px 2px 3px;vertical-align:bottom;">&nbsp;</td>
+			<td style="overflow:hidden;padding:2px 3px 2px 3px;vertical-align:bottom;">&nbsp;</td>
+			<td style="overflow:hidden;padding:2px 3px 2px 3px;vertical-align:bottom;">&nbsp;</td>
+			<td style="overflow:hidden;padding:2px 3px 2px 3px;vertical-align:bottom;">&nbsp;</td>
+			<td style="overflow:hidden;padding:2px 3px 2px 3px;vertical-align:bottom;">&nbsp;</td>
+			<td style="overflow:hidden;padding:2px 3px 2px 3px;vertical-align:bottom;">&nbsp;</td>
+			<td style="overflow:hidden;padding:2px 3px 2px 3px;vertical-align:bottom;">&nbsp;</td>
+			<td style="overflow:hidden;padding:2px 3px 2px 3px;vertical-align:bottom;">&nbsp;</td>
+			<td style="overflow:hidden;padding:2px 3px 2px 3px;vertical-align:bottom;">&nbsp;</td>
+		</tr>
+		<tr style="height:21px;">
+			<td data-sheets-value="{&quot;1&quot;:2,&quot;2&quot;:&quot;IX&quot;}" style="overflow:hidden;padding:2px 3px 2px 3px;vertical-align:bottom;">IX</td>
+			<td data-sheets-value="{&quot;1&quot;:2,&quot;2&quot;:&quot;VendorId+GameRound+GameType&quot;}" style="overflow:hidden;padding:2px 3px 2px 3px;vertical-align:bottom;">VendorId+GameRound+GameType</td>
+			<td style="overflow:hidden;padding:2px 3px 2px 3px;vertical-align:bottom;">&nbsp;</td>
+			<td style="overflow:hidden;padding:2px 3px 2px 3px;vertical-align:bottom;">&nbsp;</td>
+			<td style="overflow:hidden;padding:2px 3px 2px 3px;vertical-align:bottom;">&nbsp;</td>
+			<td style="overflow:hidden;padding:2px 3px 2px 3px;vertical-align:bottom;">&nbsp;</td>
+			<td style="overflow:hidden;padding:2px 3px 2px 3px;vertical-align:bottom;">&nbsp;</td>
+			<td style="overflow:hidden;padding:2px 3px 2px 3px;vertical-align:bottom;">&nbsp;</td>
+			<td style="overflow:hidden;padding:2px 3px 2px 3px;vertical-align:bottom;">&nbsp;</td>
+			<td style="overflow:hidden;padding:2px 3px 2px 3px;vertical-align:bottom;">&nbsp;</td>
+			<td style="overflow:hidden;padding:2px 3px 2px 3px;vertical-align:bottom;">&nbsp;</td>
+		</tr>
+		<tr style="height:21px;">
+			<td data-sheets-value="{&quot;1&quot;:2,&quot;2&quot;:&quot;SP&quot;}" style="overflow:hidden;padding:2px 3px 2px 3px;vertical-align:bottom;">SP</td>
+			<td data-sheets-value="{&quot;1&quot;:2,&quot;2&quot;:&quot;Intg_GameRoundBetStake_Insert_Test&quot;}" style="overflow:hidden;padding:2px 3px 2px 3px;vertical-align:bottom;">Intg_GameRoundBetStake_Insert_Test</td>
+			<td style="overflow:hidden;padding:2px 3px 2px 3px;vertical-align:bottom;">&nbsp;</td>
+			<td style="overflow:hidden;padding:2px 3px 2px 3px;vertical-align:bottom;">&nbsp;</td>
+			<td style="overflow:hidden;padding:2px 3px 2px 3px;vertical-align:bottom;">&nbsp;</td>
+			<td style="overflow:hidden;padding:2px 3px 2px 3px;vertical-align:bottom;">&nbsp;</td>
+			<td style="overflow:hidden;padding:2px 3px 2px 3px;vertical-align:bottom;">&nbsp;</td>
+			<td style="overflow:hidden;padding:2px 3px 2px 3px;vertical-align:bottom;">&nbsp;</td>
+			<td style="overflow:hidden;padding:2px 3px 2px 3px;vertical-align:bottom;">&nbsp;</td>
+			<td style="overflow:hidden;padding:2px 3px 2px 3px;vertical-align:bottom;">&nbsp;</td>
+			<td style="overflow:hidden;padding:2px 3px 2px 3px;vertical-align:bottom;">&nbsp;</td>
+		</tr>
+		<tr style="height:21px;">
+			<td data-sheets-value="{&quot;1&quot;:2,&quot;2&quot;:&quot;SP&quot;}" style="overflow:hidden;padding:2px 3px 2px 3px;vertical-align:bottom;">SP</td>
+			<td data-sheets-value="{&quot;1&quot;:2,&quot;2&quot;:&quot;Intg_GetIntg_GameRoundBetStake_Test&quot;}" style="overflow:hidden;padding:2px 3px 2px 3px;vertical-align:bottom;">Intg_GetIntg_GameRoundBetStake_Test</td>
+			<td style="overflow:hidden;padding:2px 3px 2px 3px;vertical-align:bottom;">&nbsp;</td>
+			<td style="overflow:hidden;padding:2px 3px 2px 3px;vertical-align:bottom;">&nbsp;</td>
+			<td style="overflow:hidden;padding:2px 3px 2px 3px;vertical-align:bottom;">&nbsp;</td>
+			<td style="overflow:hidden;padding:2px 3px 2px 3px;vertical-align:bottom;">&nbsp;</td>
+			<td style="overflow:hidden;padding:2px 3px 2px 3px;vertical-align:bottom;">&nbsp;</td>
+			<td style="overflow:hidden;padding:2px 3px 2px 3px;vertical-align:bottom;">&nbsp;</td>
+			<td style="overflow:hidden;padding:2px 3px 2px 3px;vertical-align:bottom;">&nbsp;</td>
+			<td style="overflow:hidden;padding:2px 3px 2px 3px;vertical-align:bottom;">&nbsp;</td>
+			<td style="overflow:hidden;padding:2px 3px 2px 3px;vertical-align:bottom;">&nbsp;</td>
+		</tr>
+		<tr style="height:21px;">
+			<td style="overflow:hidden;padding:2px 3px 2px 3px;vertical-align:bottom;">&nbsp;</td>
+			<td style="overflow:hidden;padding:2px 3px 2px 3px;vertical-align:bottom;">&nbsp;</td>
+			<td style="overflow:hidden;padding:2px 3px 2px 3px;vertical-align:bottom;">&nbsp;</td>
+			<td style="overflow:hidden;padding:2px 3px 2px 3px;vertical-align:bottom;">&nbsp;</td>
+			<td style="overflow:hidden;padding:2px 3px 2px 3px;vertical-align:bottom;">&nbsp;</td>
+			<td style="overflow:hidden;padding:2px 3px 2px 3px;vertical-align:bottom;">&nbsp;</td>
+			<td style="overflow:hidden;padding:2px 3px 2px 3px;vertical-align:bottom;">&nbsp;</td>
+			<td style="overflow:hidden;padding:2px 3px 2px 3px;vertical-align:bottom;">&nbsp;</td>
+			<td style="overflow:hidden;padding:2px 3px 2px 3px;vertical-align:bottom;">&nbsp;</td>
+			<td style="overflow:hidden;padding:2px 3px 2px 3px;vertical-align:bottom;">&nbsp;</td>
+			<td style="overflow:hidden;padding:2px 3px 2px 3px;vertical-align:bottom;">&nbsp;</td>
+		</tr>
+		<tr style="height:21px;">
+			<td colspan="3" data-sheets-value="{&quot;1&quot;:2,&quot;2&quot;:&quot;Intg_GameRoundBetStake&quot;}" rowspan="1" style="overflow:hidden;padding:2px 3px 2px 3px;vertical-align:bottom;background-color:#ff9900;text-align:center;">Intg_GameRoundBetStake</td>
+			<td style="overflow:hidden;padding:2px 3px 2px 3px;vertical-align:bottom;">&nbsp;</td>
+			<td style="overflow:hidden;padding:2px 3px 2px 3px;vertical-align:bottom;">&nbsp;</td>
+			<td style="overflow:hidden;padding:2px 3px 2px 3px;vertical-align:bottom;">&nbsp;</td>
+			<td style="overflow:hidden;padding:2px 3px 2px 3px;vertical-align:bottom;">&nbsp;</td>
+			<td style="overflow:hidden;padding:2px 3px 2px 3px;vertical-align:bottom;">&nbsp;</td>
+			<td style="overflow:hidden;padding:2px 3px 2px 3px;vertical-align:bottom;">&nbsp;</td>
+			<td style="overflow:hidden;padding:2px 3px 2px 3px;vertical-align:bottom;">&nbsp;</td>
+			<td style="overflow:hidden;padding:2px 3px 2px 3px;vertical-align:bottom;">&nbsp;</td>
+		</tr>
+		<tr style="height:21px;">
+			<td data-sheets-value="{&quot;1&quot;:2,&quot;2&quot;:&quot;Sample Data&quot;}" style="border-bottom:1px solid #000000;overflow:hidden;padding:2px 3px 2px 3px;vertical-align:bottom;">Sample Data</td>
+			<td style="border-bottom:1px solid #000000;overflow:hidden;padding:2px 3px 2px 3px;vertical-align:bottom;">&nbsp;</td>
+			<td style="border-bottom:1px solid #000000;overflow:hidden;padding:2px 3px 2px 3px;vertical-align:bottom;">&nbsp;</td>
+			<td style="border-bottom:1px solid #000000;overflow:hidden;padding:2px 3px 2px 3px;vertical-align:bottom;">&nbsp;</td>
+			<td style="border-bottom:1px solid #000000;overflow:hidden;padding:2px 3px 2px 3px;vertical-align:bottom;">&nbsp;</td>
+			<td style="border-bottom:1px solid #000000;overflow:hidden;padding:2px 3px 2px 3px;vertical-align:bottom;">&nbsp;</td>
+			<td style="border-bottom:1px solid #000000;overflow:hidden;padding:2px 3px 2px 3px;vertical-align:bottom;">&nbsp;</td>
+			<td style="border-bottom:1px solid #000000;overflow:hidden;padding:2px 3px 2px 3px;vertical-align:bottom;">&nbsp;</td>
+			<td style="overflow:hidden;padding:2px 3px 2px 3px;vertical-align:bottom;">&nbsp;</td>
+			<td style="overflow:hidden;padding:2px 3px 2px 3px;vertical-align:bottom;">&nbsp;</td>
+			<td style="overflow:hidden;padding:2px 3px 2px 3px;vertical-align:bottom;">&nbsp;</td>
+		</tr>
+		<tr style="height:21px;">
+			<td data-sheets-value="{&quot;1&quot;:2,&quot;2&quot;:&quot;VendorId&quot;}" style="border-right:1px solid #000000;border-bottom:1px solid #000000;border-left:1px solid #000000;overflow:hidden;padding:2px 3px 2px 3px;vertical-align:bottom;background-color:#c9daf8;">VendorId</td>
+			<td data-sheets-value="{&quot;1&quot;:2,&quot;2&quot;:&quot;BetId&quot;}" style="border-right:1px solid #000000;border-bottom:1px solid #000000;overflow:hidden;padding:2px 3px 2px 3px;vertical-align:bottom;background-color:#c9daf8;">BetId</td>
+			<td data-sheets-value="{&quot;1&quot;:2,&quot;2&quot;:&quot;GameRound&quot;}" style="border-right:1px solid #000000;border-bottom:1px solid #000000;overflow:hidden;padding:2px 3px 2px 3px;vertical-align:bottom;background-color:#c9daf8;">GameRound</td>
+			<td data-sheets-value="{&quot;1&quot;:2,&quot;2&quot;:&quot;GameType&quot;}" style="border-right:1px solid #000000;border-bottom:1px solid #000000;overflow:hidden;padding:2px 3px 2px 3px;vertical-align:bottom;background-color:#c9daf8;">GameType</td>
+			<td data-sheets-value="{&quot;1&quot;:2,&quot;2&quot;:&quot;BetChoice&quot;}" style="border-right:1px solid #000000;border-bottom:1px solid #000000;overflow:hidden;padding:2px 3px 2px 3px;vertical-align:bottom;background-color:#c9daf8;">BetChoice</td>
+			<td data-sheets-value="{&quot;1&quot;:2,&quot;2&quot;:&quot;CustId&quot;}" style="border-right:1px solid #000000;border-bottom:1px solid #000000;overflow:hidden;padding:2px 3px 2px 3px;vertical-align:bottom;background-color:#c9daf8;">CustId</td>
+			<td data-sheets-value="{&quot;1&quot;:2,&quot;2&quot;:&quot;Stake&quot;}" style="border-right:1px solid #000000;border-bottom:1px solid #000000;overflow:hidden;padding:2px 3px 2px 3px;vertical-align:bottom;background-color:#c9daf8;">Stake</td>
+			<td data-sheets-value="{&quot;1&quot;:2,&quot;2&quot;:&quot;CreateDate&quot;}" style="border-right:1px solid #000000;border-bottom:1px solid #000000;overflow:hidden;padding:2px 3px 2px 3px;vertical-align:bottom;background-color:#c9daf8;">CreateDate</td>
+			<td style="overflow:hidden;padding:2px 3px 2px 3px;vertical-align:bottom;">&nbsp;</td>
+			<td style="overflow:hidden;padding:2px 3px 2px 3px;vertical-align:bottom;">&nbsp;</td>
+			<td style="overflow:hidden;padding:2px 3px 2px 3px;vertical-align:bottom;">&nbsp;</td>
+		</tr>
+		<tr style="height:21px;">
+			<td data-sheets-value="{&quot;1&quot;:3,&quot;3&quot;:11}" style="border-right:1px solid #000000;border-bottom:1px solid #000000;border-left:1px solid #000000;overflow:hidden;padding:2px 3px 2px 3px;vertical-align:bottom;text-align:right;">11</td>
+			<td data-sheets-value="{&quot;1&quot;:2,&quot;2&quot;:&quot;1099899091497914368&quot;}" style="border-right:1px solid #000000;border-bottom:1px solid #000000;overflow:hidden;padding:2px 3px 2px 3px;vertical-align:bottom;">1099899091497914368</td>
+			<td data-sheets-value="{&quot;1&quot;:3,&quot;3&quot;:288752938}" style="border-right:1px solid #000000;border-bottom:1px solid #000000;overflow:hidden;padding:2px 3px 2px 3px;vertical-align:bottom;text-align:right;">288752938</td>
+			<td data-sheets-value="{&quot;1&quot;:3,&quot;3&quot;:2401}" style="border-right:1px solid #000000;border-bottom:1px solid #000000;overflow:hidden;padding:2px 3px 2px 3px;vertical-align:bottom;text-align:right;">2401</td>
+			<td data-sheets-value="{&quot;1&quot;:3,&quot;3&quot;:3001}" style="border-right:1px solid #000000;border-bottom:1px solid #000000;overflow:hidden;padding:2px 3px 2px 3px;vertical-align:bottom;text-align:right;">3001</td>
+			<td data-sheets-value="{&quot;1&quot;:3,&quot;3&quot;:3529763}" style="border-right:1px solid #000000;border-bottom:1px solid #000000;overflow:hidden;padding:2px 3px 2px 3px;vertical-align:bottom;background-color:#ffffff;font-family:Roboto;font-weight:normal;color:#000000;text-align:right;">3529763</td>
+			<td data-sheets-value="{&quot;1&quot;:3,&quot;3&quot;:27.06}" style="border-right:1px solid #000000;border-bottom:1px solid #000000;overflow:hidden;padding:2px 3px 2px 3px;vertical-align:bottom;text-align:right;">27.06</td>
+			<td data-sheets-numberformat="[null,7,&quot;yyyy-mm-dd h:mm:ss&quot;,1]" data-sheets-value="{&quot;1&quot;:3,&quot;3&quot;:43521.04806712963}" style="border-right:1px solid #000000;border-bottom:1px solid #000000;overflow:hidden;padding:2px 3px 2px 3px;vertical-align:bottom;text-align:right;">2019-02-25 1:09:13</td>
+			<td style="overflow:hidden;padding:2px 3px 2px 3px;vertical-align:bottom;">&nbsp;</td>
+			<td style="overflow:hidden;padding:2px 3px 2px 3px;vertical-align:bottom;">&nbsp;</td>
+			<td style="overflow:hidden;padding:2px 3px 2px 3px;vertical-align:bottom;">&nbsp;</td>
+		</tr>
+		<tr style="height:21px;">
+			<td data-sheets-value="{&quot;1&quot;:3,&quot;3&quot;:11}" style="border-right:1px solid #000000;border-bottom:1px solid #000000;border-left:1px solid #000000;overflow:hidden;padding:2px 3px 2px 3px;vertical-align:bottom;text-align:right;">11</td>
+			<td data-sheets-value="{&quot;1&quot;:2,&quot;2&quot;:&quot;1099899091497914368&quot;}" style="border-right:1px solid #000000;border-bottom:1px solid #000000;overflow:hidden;padding:2px 3px 2px 3px;vertical-align:bottom;">1099899091497914368</td>
+			<td data-sheets-value="{&quot;1&quot;:3,&quot;3&quot;:288752938}" style="border-right:1px solid #000000;border-bottom:1px solid #000000;overflow:hidden;padding:2px 3px 2px 3px;vertical-align:bottom;text-align:right;">288752938</td>
+			<td data-sheets-value="{&quot;1&quot;:3,&quot;3&quot;:2401}" style="border-right:1px solid #000000;border-bottom:1px solid #000000;overflow:hidden;padding:2px 3px 2px 3px;vertical-align:bottom;text-align:right;">2401</td>
+			<td data-sheets-value="{&quot;1&quot;:3,&quot;3&quot;:3004}" style="border-right:1px solid #000000;border-bottom:1px solid #000000;overflow:hidden;padding:2px 3px 2px 3px;vertical-align:bottom;text-align:right;">3004</td>
+			<td data-sheets-value="{&quot;1&quot;:3,&quot;3&quot;:3529763}" style="border-right:1px solid #000000;border-bottom:1px solid #000000;overflow:hidden;padding:2px 3px 2px 3px;vertical-align:bottom;background-color:#ffffff;font-family:Roboto;font-weight:normal;color:#000000;text-align:right;">3529763</td>
+			<td data-sheets-value="{&quot;1&quot;:3,&quot;3&quot;:29.766}" style="border-right:1px solid #000000;border-bottom:1px solid #000000;overflow:hidden;padding:2px 3px 2px 3px;vertical-align:bottom;text-align:right;">29.766</td>
+			<td data-sheets-numberformat="[null,7,&quot;yyyy-mm-dd h:mm:ss&quot;,1]" data-sheets-value="{&quot;1&quot;:3,&quot;3&quot;:43521.04804398148}" style="border-right:1px solid #000000;border-bottom:1px solid #000000;overflow:hidden;padding:2px 3px 2px 3px;vertical-align:bottom;text-align:right;">2019-02-25 1:09:11</td>
+			<td style="overflow:hidden;padding:2px 3px 2px 3px;vertical-align:bottom;">&nbsp;</td>
+			<td style="overflow:hidden;padding:2px 3px 2px 3px;vertical-align:bottom;">&nbsp;</td>
+			<td style="overflow:hidden;padding:2px 3px 2px 3px;vertical-align:bottom;">&nbsp;</td>
+		</tr>
+		<tr style="height:21px;">
+			<td data-sheets-value="{&quot;1&quot;:3,&quot;3&quot;:11}" style="border-right:1px solid #000000;border-bottom:1px solid #000000;border-left:1px solid #000000;overflow:hidden;padding:2px 3px 2px 3px;vertical-align:bottom;text-align:right;">11</td>
+			<td data-sheets-value="{&quot;1&quot;:2,&quot;2&quot;:&quot;1099899727262126080&quot;}" style="border-right:1px solid #000000;border-bottom:1px solid #000000;overflow:hidden;padding:2px 3px 2px 3px;vertical-align:bottom;">1099899727262126080</td>
+			<td data-sheets-value="{&quot;1&quot;:3,&quot;3&quot;:288753081}" style="border-right:1px solid #000000;border-bottom:1px solid #000000;overflow:hidden;padding:2px 3px 2px 3px;vertical-align:bottom;text-align:right;">288753081</td>
+			<td data-sheets-value="{&quot;1&quot;:3,&quot;3&quot;:2401}" style="border-right:1px solid #000000;border-bottom:1px solid #000000;overflow:hidden;padding:2px 3px 2px 3px;vertical-align:bottom;text-align:right;">2401</td>
+			<td data-sheets-value="{&quot;1&quot;:3,&quot;3&quot;:3001}" style="border-right:1px solid #000000;border-bottom:1px solid #000000;overflow:hidden;padding:2px 3px 2px 3px;vertical-align:bottom;text-align:right;">3001</td>
+			<td data-sheets-value="{&quot;1&quot;:3,&quot;3&quot;:3529763}" style="border-right:1px solid #000000;border-bottom:1px solid #000000;overflow:hidden;padding:2px 3px 2px 3px;vertical-align:bottom;background-color:#ffffff;font-family:Roboto;font-weight:normal;color:#000000;text-align:right;">3529763</td>
+			<td data-sheets-value="{&quot;1&quot;:3,&quot;3&quot;:27.06}" style="border-right:1px solid #000000;border-bottom:1px solid #000000;overflow:hidden;padding:2px 3px 2px 3px;vertical-align:bottom;text-align:right;">27.06</td>
+			<td data-sheets-numberformat="[null,7,&quot;yyyy-mm-dd h:mm:ss&quot;,1]" data-sheets-value="{&quot;1&quot;:3,&quot;3&quot;:43521.04982638889}" style="border-right:1px solid #000000;border-bottom:1px solid #000000;overflow:hidden;padding:2px 3px 2px 3px;vertical-align:bottom;text-align:right;">2019-02-25 1:11:45</td>
+			<td style="overflow:hidden;padding:2px 3px 2px 3px;vertical-align:bottom;">&nbsp;</td>
+			<td style="overflow:hidden;padding:2px 3px 2px 3px;vertical-align:bottom;">&nbsp;</td>
+			<td style="overflow:hidden;padding:2px 3px 2px 3px;vertical-align:bottom;">&nbsp;</td>
+		</tr>
+		<tr style="height:21px;">
+			<td data-sheets-value="{&quot;1&quot;:3,&quot;3&quot;:11}" style="border-right:1px solid #000000;border-bottom:1px solid #000000;border-left:1px solid #000000;overflow:hidden;padding:2px 3px 2px 3px;vertical-align:bottom;text-align:right;">11</td>
+			<td data-sheets-value="{&quot;1&quot;:2,&quot;2&quot;:&quot;1099917587204149248&quot;}" style="border-right:1px solid #000000;border-bottom:1px solid #000000;overflow:hidden;padding:2px 3px 2px 3px;vertical-align:bottom;">1099917587204149248</td>
+			<td data-sheets-value="{&quot;1&quot;:3,&quot;3&quot;:288757353}" style="border-right:1px solid #000000;border-bottom:1px solid #000000;overflow:hidden;padding:2px 3px 2px 3px;vertical-align:bottom;text-align:right;">288757353</td>
+			<td data-sheets-value="{&quot;1&quot;:3,&quot;3&quot;:2401}" style="border-right:1px solid #000000;border-bottom:1px solid #000000;overflow:hidden;padding:2px 3px 2px 3px;vertical-align:bottom;text-align:right;">2401</td>
+			<td data-sheets-value="{&quot;1&quot;:3,&quot;3&quot;:1001}" style="border-right:1px solid #000000;border-bottom:1px solid #000000;overflow:hidden;padding:2px 3px 2px 3px;vertical-align:bottom;text-align:right;">1001</td>
+			<td data-sheets-value="{&quot;1&quot;:3,&quot;3&quot;:3529763}" style="border-right:1px solid #000000;border-bottom:1px solid #000000;overflow:hidden;padding:2px 3px 2px 3px;vertical-align:bottom;background-color:#ffffff;font-family:Roboto;font-weight:normal;color:#000000;text-align:right;">3529763</td>
+			<td data-sheets-value="{&quot;1&quot;:3,&quot;3&quot;:210}" style="border-right:1px solid #000000;border-bottom:1px solid #000000;overflow:hidden;padding:2px 3px 2px 3px;vertical-align:bottom;text-align:right;">210</td>
+			<td data-sheets-numberformat="[null,7,&quot;yyyy-mm-dd h:mm:ss&quot;,1]" data-sheets-value="{&quot;1&quot;:3,&quot;3&quot;:43521.0991087963}" style="border-right:1px solid #000000;border-bottom:1px solid #000000;overflow:hidden;padding:2px 3px 2px 3px;vertical-align:bottom;text-align:right;">2019-02-25 2:22:43</td>
+			<td style="overflow:hidden;padding:2px 3px 2px 3px;vertical-align:bottom;">&nbsp;</td>
+			<td style="overflow:hidden;padding:2px 3px 2px 3px;vertical-align:bottom;">&nbsp;</td>
+			<td style="overflow:hidden;padding:2px 3px 2px 3px;vertical-align:bottom;">&nbsp;</td>
+		</tr>
+		<tr style="height:21px;">
+			<td data-sheets-value="{&quot;1&quot;:3,&quot;3&quot;:11}" style="border-right:1px solid #000000;border-bottom:1px solid #000000;border-left:1px solid #000000;overflow:hidden;padding:2px 3px 2px 3px;vertical-align:bottom;text-align:right;">11</td>
+			<td data-sheets-value="{&quot;1&quot;:2,&quot;2&quot;:&quot;1099917602177814528&quot;}" style="border-right:1px solid #000000;border-bottom:1px solid #000000;overflow:hidden;padding:2px 3px 2px 3px;vertical-align:bottom;">1099917602177814528</td>
+			<td data-sheets-value="{&quot;1&quot;:3,&quot;3&quot;:288757353}" style="border-right:1px solid #000000;border-bottom:1px solid #000000;overflow:hidden;padding:2px 3px 2px 3px;vertical-align:bottom;text-align:right;">288757353</td>
+			<td data-sheets-value="{&quot;1&quot;:3,&quot;3&quot;:2401}" style="border-right:1px solid #000000;border-bottom:1px solid #000000;overflow:hidden;padding:2px 3px 2px 3px;vertical-align:bottom;text-align:right;">2401</td>
+			<td data-sheets-value="{&quot;1&quot;:3,&quot;3&quot;:1002}" style="border-right:1px solid #000000;border-bottom:1px solid #000000;overflow:hidden;padding:2px 3px 2px 3px;vertical-align:bottom;text-align:right;">1002</td>
+			<td data-sheets-value="{&quot;1&quot;:3,&quot;3&quot;:3529763}" style="border-right:1px solid #000000;border-bottom:1px solid #000000;overflow:hidden;padding:2px 3px 2px 3px;vertical-align:bottom;background-color:#ffffff;font-family:Roboto;font-weight:normal;color:#000000;text-align:right;">3529763</td>
+			<td data-sheets-value="{&quot;1&quot;:3,&quot;3&quot;:228}" style="border-right:1px solid #000000;border-bottom:1px solid #000000;overflow:hidden;padding:2px 3px 2px 3px;vertical-align:bottom;text-align:right;">228</td>
+			<td data-sheets-numberformat="[null,7,&quot;yyyy-mm-dd h:mm:ss&quot;,1]" data-sheets-value="{&quot;1&quot;:3,&quot;3&quot;:43521.09915509259}" style="border-right:1px solid #000000;border-bottom:1px solid #000000;overflow:hidden;padding:2px 3px 2px 3px;vertical-align:bottom;text-align:right;">2019-02-25 2:22:47</td>
+			<td style="overflow:hidden;padding:2px 3px 2px 3px;vertical-align:bottom;">&nbsp;</td>
+			<td style="overflow:hidden;padding:2px 3px 2px 3px;vertical-align:bottom;">&nbsp;</td>
+			<td style="overflow:hidden;padding:2px 3px 2px 3px;vertical-align:bottom;">&nbsp;</td>
+		</tr>
+		<tr style="height:21px;">
+			<td data-sheets-value="{&quot;1&quot;:3,&quot;3&quot;:11}" style="border-right:1px solid #000000;border-bottom:1px solid #000000;border-left:1px solid #000000;overflow:hidden;padding:2px 3px 2px 3px;vertical-align:bottom;text-align:right;">11</td>
+			<td data-sheets-value="{&quot;1&quot;:2,&quot;2&quot;:&quot;1099917603184447488&quot;}" style="border-right:1px solid #000000;border-bottom:1px solid #000000;overflow:hidden;padding:2px 3px 2px 3px;vertical-align:bottom;">1099917603184447488</td>
+			<td data-sheets-value="{&quot;1&quot;:3,&quot;3&quot;:288757353}" style="border-right:1px solid #000000;border-bottom:1px solid #000000;overflow:hidden;padding:2px 3px 2px 3px;vertical-align:bottom;text-align:right;">288757353</td>
+			<td data-sheets-value="{&quot;1&quot;:3,&quot;3&quot;:2401}" style="border-right:1px solid #000000;border-bottom:1px solid #000000;overflow:hidden;padding:2px 3px 2px 3px;vertical-align:bottom;text-align:right;">2401</td>
+			<td data-sheets-value="{&quot;1&quot;:3,&quot;3&quot;:1003}" style="border-right:1px solid #000000;border-bottom:1px solid #000000;overflow:hidden;padding:2px 3px 2px 3px;vertical-align:bottom;text-align:right;">1003</td>
+			<td data-sheets-value="{&quot;1&quot;:3,&quot;3&quot;:3529763}" style="border-right:1px solid #000000;border-bottom:1px solid #000000;overflow:hidden;padding:2px 3px 2px 3px;vertical-align:bottom;background-color:#ffffff;font-family:Roboto;font-weight:normal;color:#000000;text-align:right;">3529763</td>
+			<td data-sheets-value="{&quot;1&quot;:3,&quot;3&quot;:44}" style="border-right:1px solid #000000;border-bottom:1px solid #000000;overflow:hidden;padding:2px 3px 2px 3px;vertical-align:bottom;text-align:right;">44</td>
+			<td data-sheets-numberformat="[null,7,&quot;yyyy-mm-dd h:mm:ss&quot;,1]" data-sheets-value="{&quot;1&quot;:3,&quot;3&quot;:43521.09915509259}" style="border-right:1px solid #000000;border-bottom:1px solid #000000;overflow:hidden;padding:2px 3px 2px 3px;vertical-align:bottom;text-align:right;">2019-02-25 2:22:47</td>
+			<td style="overflow:hidden;padding:2px 3px 2px 3px;vertical-align:bottom;">&nbsp;</td>
+			<td style="overflow:hidden;padding:2px 3px 2px 3px;vertical-align:bottom;">&nbsp;</td>
+			<td style="overflow:hidden;padding:2px 3px 2px 3px;vertical-align:bottom;">&nbsp;</td>
+		</tr>
+		<tr style="height:21px;">
+			<td data-sheets-value="{&quot;1&quot;:3,&quot;3&quot;:11}" style="border-right:1px solid #000000;border-bottom:1px solid #000000;border-left:1px solid #000000;overflow:hidden;padding:2px 3px 2px 3px;vertical-align:bottom;text-align:right;">11</td>
+			<td data-sheets-value="{&quot;1&quot;:2,&quot;2&quot;:&quot;1099917608410550272&quot;}" style="border-right:1px solid #000000;border-bottom:1px solid #000000;overflow:hidden;padding:2px 3px 2px 3px;vertical-align:bottom;">1099917608410550272</td>
+			<td data-sheets-value="{&quot;1&quot;:3,&quot;3&quot;:288757353}" style="border-right:1px solid #000000;border-bottom:1px solid #000000;overflow:hidden;padding:2px 3px 2px 3px;vertical-align:bottom;text-align:right;">288757353</td>
+			<td data-sheets-value="{&quot;1&quot;:3,&quot;3&quot;:2401}" style="border-right:1px solid #000000;border-bottom:1px solid #000000;overflow:hidden;padding:2px 3px 2px 3px;vertical-align:bottom;text-align:right;">2401</td>
+			<td data-sheets-value="{&quot;1&quot;:3,&quot;3&quot;:1007}" style="border-right:1px solid #000000;border-bottom:1px solid #000000;overflow:hidden;padding:2px 3px 2px 3px;vertical-align:bottom;text-align:right;">1007</td>
+			<td data-sheets-value="{&quot;1&quot;:3,&quot;3&quot;:3529763}" style="border-right:1px solid #000000;border-bottom:1px solid #000000;overflow:hidden;padding:2px 3px 2px 3px;vertical-align:bottom;background-color:#ffffff;font-family:Roboto;font-weight:normal;color:#000000;text-align:right;">3529763</td>
+			<td data-sheets-value="{&quot;1&quot;:3,&quot;3&quot;:80}" style="border-right:1px solid #000000;border-bottom:1px solid #000000;overflow:hidden;padding:2px 3px 2px 3px;vertical-align:bottom;text-align:right;">80</td>
+			<td data-sheets-numberformat="[null,7,&quot;yyyy-mm-dd h:mm:ss&quot;,1]" data-sheets-value="{&quot;1&quot;:3,&quot;3&quot;:43521.09916666667}" style="border-right:1px solid #000000;border-bottom:1px solid #000000;overflow:hidden;padding:2px 3px 2px 3px;vertical-align:bottom;text-align:right;">2019-02-25 2:22:48</td>
+			<td style="overflow:hidden;padding:2px 3px 2px 3px;vertical-align:bottom;">&nbsp;</td>
+			<td style="overflow:hidden;padding:2px 3px 2px 3px;vertical-align:bottom;">&nbsp;</td>
+			<td style="overflow:hidden;padding:2px 3px 2px 3px;vertical-align:bottom;">&nbsp;</td>
+		</tr>
+		<tr style="height:21px;">
+			<td data-sheets-value="{&quot;1&quot;:3,&quot;3&quot;:2}" style="border-right:1px solid #000000;border-bottom:1px solid #000000;border-left:1px solid #000000;overflow:hidden;padding:2px 3px 2px 3px;vertical-align:bottom;text-align:right;">2</td>
+			<td data-sheets-value="{&quot;1&quot;:2,&quot;2&quot;:&quot;191009105704pF0h0SruaSr5lbdYKoPd&quot;}" style="border-right:1px solid #000000;border-bottom:1px solid #000000;overflow:hidden;padding:2px 3px 2px 3px;vertical-align:bottom;">191009105704pF0h0SruaSr5lbdYKoPd</td>
+			<td data-sheets-value="{&quot;1&quot;:2,&quot;2&quot;:&quot;B31810092429&quot;}" style="border-right:1px solid #000000;border-bottom:1px solid #000000;overflow:hidden;padding:2px 3px 2px 3px;vertical-align:bottom;">B31810092429</td>
+			<td data-sheets-value="{&quot;1&quot;:3,&quot;3&quot;:1701}" style="border-right:1px solid #000000;border-bottom:1px solid #000000;overflow:hidden;padding:2px 3px 2px 3px;vertical-align:bottom;text-align:right;">1701</td>
+			<td style="border-right:1px solid #000000;border-bottom:1px solid #000000;overflow:hidden;padding:2px 3px 2px 3px;vertical-align:bottom;">&nbsp;</td>
+			<td data-sheets-value="{&quot;1&quot;:3,&quot;3&quot;:3529763}" style="border-right:1px solid #000000;border-bottom:1px solid #000000;overflow:hidden;padding:2px 3px 2px 3px;vertical-align:bottom;background-color:#ffffff;font-family:Roboto;font-weight:normal;color:#000000;text-align:right;">3529763</td>
+			<td data-sheets-value="{&quot;1&quot;:3,&quot;3&quot;:10}" style="border-right:1px solid #000000;border-bottom:1px solid #000000;overflow:hidden;padding:2px 3px 2px 3px;vertical-align:bottom;text-align:right;">10</td>
+			<td data-sheets-numberformat="[null,7,&quot;yyyy-mm-dd h:mm:ss&quot;,1]" data-sheets-value="{&quot;1&quot;:3,&quot;3&quot;:43521.10215277778}" style="border-right:1px solid #000000;border-bottom:1px solid #000000;overflow:hidden;padding:2px 3px 2px 3px;vertical-align:bottom;text-align:right;">2019-02-25 2:27:06</td>
+			<td style="overflow:hidden;padding:2px 3px 2px 3px;vertical-align:bottom;">&nbsp;</td>
+			<td style="overflow:hidden;padding:2px 3px 2px 3px;vertical-align:bottom;">&nbsp;</td>
+			<td style="overflow:hidden;padding:2px 3px 2px 3px;vertical-align:bottom;">&nbsp;</td>
+		</tr>
+		<tr style="height:21px;">
+			<td data-sheets-value="{&quot;1&quot;:3,&quot;3&quot;:2}" style="border-right:1px solid #000000;border-bottom:1px solid #000000;border-left:1px solid #000000;overflow:hidden;padding:2px 3px 2px 3px;vertical-align:bottom;text-align:right;">2</td>
+			<td data-sheets-value="{&quot;1&quot;:2,&quot;2&quot;:&quot;1908091740193ppzDQhyJAIHFOpG4n4J&quot;}" style="border-right:1px solid #000000;border-bottom:1px solid #000000;overflow:hidden;padding:2px 3px 2px 3px;vertical-align:bottom;">1908091740193ppzDQhyJAIHFOpG4n4J</td>
+			<td data-sheets-value="{&quot;1&quot;:2,&quot;2&quot;:&quot;B31810092429&quot;}" style="border-right:1px solid #000000;border-bottom:1px solid #000000;overflow:hidden;padding:2px 3px 2px 3px;vertical-align:bottom;">B31810092429</td>
+			<td data-sheets-value="{&quot;1&quot;:3,&quot;3&quot;:1701}" style="border-right:1px solid #000000;border-bottom:1px solid #000000;overflow:hidden;padding:2px 3px 2px 3px;vertical-align:bottom;text-align:right;">1701</td>
+			<td style="border-right:1px solid #000000;border-bottom:1px solid #000000;overflow:hidden;padding:2px 3px 2px 3px;vertical-align:bottom;">&nbsp;</td>
+			<td data-sheets-value="{&quot;1&quot;:3,&quot;3&quot;:3529763}" style="border-right:1px solid #000000;border-bottom:1px solid #000000;overflow:hidden;padding:2px 3px 2px 3px;vertical-align:bottom;background-color:#ffffff;font-family:Roboto;font-weight:normal;color:#000000;text-align:right;">3529763</td>
+			<td data-sheets-value="{&quot;1&quot;:3,&quot;3&quot;:2}" style="border-right:1px solid #000000;border-bottom:1px solid #000000;overflow:hidden;padding:2px 3px 2px 3px;vertical-align:bottom;text-align:right;">2</td>
+			<td data-sheets-numberformat="[null,7,&quot;yyyy-mm-dd h:mm:ss&quot;,1]" data-sheets-value="{&quot;1&quot;:3,&quot;3&quot;:43521.10223379629}" style="border-right:1px solid #000000;border-bottom:1px solid #000000;overflow:hidden;padding:2px 3px 2px 3px;vertical-align:bottom;text-align:right;">2019-02-25 2:27:13</td>
+			<td style="overflow:hidden;padding:2px 3px 2px 3px;vertical-align:bottom;">&nbsp;</td>
+			<td style="overflow:hidden;padding:2px 3px 2px 3px;vertical-align:bottom;">&nbsp;</td>
+			<td style="overflow:hidden;padding:2px 3px 2px 3px;vertical-align:bottom;">&nbsp;</td>
+		</tr>
+		<tr style="height:21px;">
+			<td data-sheets-value="{&quot;1&quot;:3,&quot;3&quot;:2}" style="border-right:1px solid #000000;border-bottom:1px solid #000000;border-left:1px solid #000000;overflow:hidden;padding:2px 3px 2px 3px;vertical-align:bottom;text-align:right;">2</td>
+			<td data-sheets-value="{&quot;1&quot;:2,&quot;2&quot;:&quot;180831170509MeYwkuyQDylIv38CMYHx&quot;}" style="border-right:1px solid #000000;border-bottom:1px solid #000000;overflow:hidden;padding:2px 3px 2px 3px;vertical-align:bottom;">180831170509MeYwkuyQDylIv38CMYHx</td>
+			<td data-sheets-value="{&quot;1&quot;:2,&quot;2&quot;:&quot;I11808313563&quot;}" style="border-right:1px solid #000000;border-bottom:1px solid #000000;overflow:hidden;padding:2px 3px 2px 3px;vertical-align:bottom;">I11808313563</td>
+			<td data-sheets-value="{&quot;1&quot;:3,&quot;3&quot;:1705}" style="border-right:1px solid #000000;border-bottom:1px solid #000000;overflow:hidden;padding:2px 3px 2px 3px;vertical-align:bottom;text-align:right;">1705</td>
+			<td style="border-right:1px solid #000000;border-bottom:1px solid #000000;overflow:hidden;padding:2px 3px 2px 3px;vertical-align:bottom;">&nbsp;</td>
+			<td data-sheets-value="{&quot;1&quot;:3,&quot;3&quot;:3529763}" style="border-right:1px solid #000000;border-bottom:1px solid #000000;overflow:hidden;padding:2px 3px 2px 3px;vertical-align:bottom;background-color:#ffffff;font-family:Roboto;font-weight:normal;color:#000000;text-align:right;">3529763</td>
+			<td data-sheets-value="{&quot;1&quot;:3,&quot;3&quot;:100}" style="border-right:1px solid #000000;border-bottom:1px solid #000000;overflow:hidden;padding:2px 3px 2px 3px;vertical-align:bottom;text-align:right;">100</td>
+			<td data-sheets-numberformat="[null,7,&quot;yyyy-mm-dd h:mm:ss&quot;,1]" data-sheets-value="{&quot;1&quot;:3,&quot;3&quot;:43521.10386574074}" style="border-right:1px solid #000000;border-bottom:1px solid #000000;overflow:hidden;padding:2px 3px 2px 3px;vertical-align:bottom;text-align:right;">2019-02-25 2:29:34</td>
+			<td style="overflow:hidden;padding:2px 3px 2px 3px;vertical-align:bottom;">&nbsp;</td>
+			<td style="overflow:hidden;padding:2px 3px 2px 3px;vertical-align:bottom;">&nbsp;</td>
+			<td style="overflow:hidden;padding:2px 3px 2px 3px;vertical-align:bottom;">&nbsp;</td>
+		</tr>
+		<tr style="height:21px;">
+			<td data-sheets-value="{&quot;1&quot;:3,&quot;3&quot;:11}" style="border-right:1px solid #000000;border-bottom:1px solid #000000;border-left:1px solid #000000;overflow:hidden;padding:2px 3px 2px 3px;vertical-align:bottom;text-align:right;">11</td>
+			<td data-sheets-value="{&quot;1&quot;:2,&quot;2&quot;:&quot;1099926590390931456&quot;}" style="border-right:1px solid #000000;border-bottom:1px solid #000000;overflow:hidden;padding:2px 3px 2px 3px;vertical-align:bottom;">1099926590390931456</td>
+			<td data-sheets-value="{&quot;1&quot;:3,&quot;3&quot;:288759490}" style="border-right:1px solid #000000;border-bottom:1px solid #000000;overflow:hidden;padding:2px 3px 2px 3px;vertical-align:bottom;text-align:right;">288759490</td>
+			<td data-sheets-value="{&quot;1&quot;:3,&quot;3&quot;:2401}" style="border-right:1px solid #000000;border-bottom:1px solid #000000;overflow:hidden;padding:2px 3px 2px 3px;vertical-align:bottom;text-align:right;">2401</td>
+			<td data-sheets-value="{&quot;1&quot;:3,&quot;3&quot;:2001}" style="border-right:1px solid #000000;border-bottom:1px solid #000000;overflow:hidden;padding:2px 3px 2px 3px;vertical-align:bottom;text-align:right;">2001</td>
+			<td data-sheets-value="{&quot;1&quot;:3,&quot;3&quot;:3529763}" style="border-right:1px solid #000000;border-bottom:1px solid #000000;overflow:hidden;padding:2px 3px 2px 3px;vertical-align:bottom;background-color:#ffffff;font-family:Roboto;font-weight:normal;color:#000000;text-align:right;">3529763</td>
+			<td data-sheets-value="{&quot;1&quot;:3,&quot;3&quot;:86.205}" style="border-right:1px solid #000000;border-bottom:1px solid #000000;overflow:hidden;padding:2px 3px 2px 3px;vertical-align:bottom;text-align:right;">86.205</td>
+			<td data-sheets-numberformat="[null,7,&quot;yyyy-mm-dd h:mm:ss&quot;,1]" data-sheets-value="{&quot;1&quot;:3,&quot;3&quot;:43521.12383101852}" style="border-right:1px solid #000000;border-bottom:1px solid #000000;overflow:hidden;padding:2px 3px 2px 3px;vertical-align:bottom;text-align:right;">2019-02-25 2:58:19</td>
+			<td style="overflow:hidden;padding:2px 3px 2px 3px;vertical-align:bottom;">&nbsp;</td>
+			<td style="overflow:hidden;padding:2px 3px 2px 3px;vertical-align:bottom;">&nbsp;</td>
+			<td style="overflow:hidden;padding:2px 3px 2px 3px;vertical-align:bottom;">&nbsp;</td>
+		</tr>
+		<tr style="height:21px;">
+			<td data-sheets-value="{&quot;1&quot;:3,&quot;3&quot;:11}" style="border-right:1px solid #000000;border-bottom:1px solid #000000;border-left:1px solid #000000;overflow:hidden;padding:2px 3px 2px 3px;vertical-align:bottom;text-align:right;">11</td>
+			<td data-sheets-value="{&quot;1&quot;:2,&quot;2&quot;:&quot;1099926556798750720&quot;}" style="border-right:1px solid #000000;border-bottom:1px solid #000000;overflow:hidden;padding:2px 3px 2px 3px;vertical-align:bottom;">1099926556798750720</td>
+			<td data-sheets-value="{&quot;1&quot;:3,&quot;3&quot;:288759490}" style="border-right:1px solid #000000;border-bottom:1px solid #000000;overflow:hidden;padding:2px 3px 2px 3px;vertical-align:bottom;text-align:right;">288759490</td>
+			<td data-sheets-value="{&quot;1&quot;:3,&quot;3&quot;:2401}" style="border-right:1px solid #000000;border-bottom:1px solid #000000;overflow:hidden;padding:2px 3px 2px 3px;vertical-align:bottom;text-align:right;">2401</td>
+			<td data-sheets-value="{&quot;1&quot;:3,&quot;3&quot;:2002}" style="border-right:1px solid #000000;border-bottom:1px solid #000000;overflow:hidden;padding:2px 3px 2px 3px;vertical-align:bottom;text-align:right;">2002</td>
+			<td data-sheets-value="{&quot;1&quot;:3,&quot;3&quot;:3529763}" style="border-right:1px solid #000000;border-bottom:1px solid #000000;overflow:hidden;padding:2px 3px 2px 3px;vertical-align:bottom;background-color:#ffffff;font-family:Roboto;font-weight:normal;color:#000000;text-align:right;">3529763</td>
+			<td data-sheets-value="{&quot;1&quot;:3,&quot;3&quot;:100.08}" style="border-right:1px solid #000000;border-bottom:1px solid #000000;overflow:hidden;padding:2px 3px 2px 3px;vertical-align:bottom;text-align:right;">100.08</td>
+			<td data-sheets-numberformat="[null,7,&quot;yyyy-mm-dd h:mm:ss&quot;,1]" data-sheets-value="{&quot;1&quot;:3,&quot;3&quot;:43521.12386574074}" style="border-right:1px solid #000000;border-bottom:1px solid #000000;overflow:hidden;padding:2px 3px 2px 3px;vertical-align:bottom;text-align:right;">2019-02-25 2:58:22</td>
+			<td style="overflow:hidden;padding:2px 3px 2px 3px;vertical-align:bottom;">&nbsp;</td>
+			<td style="overflow:hidden;padding:2px 3px 2px 3px;vertical-align:bottom;">&nbsp;</td>
+			<td style="overflow:hidden;padding:2px 3px 2px 3px;vertical-align:bottom;">&nbsp;</td>
+		</tr>
+		<tr style="height:21px;">
+			<td data-sheets-value="{&quot;1&quot;:3,&quot;3&quot;:11}" style="border-right:1px solid #000000;border-bottom:1px solid #000000;border-left:1px solid #000000;overflow:hidden;padding:2px 3px 2px 3px;vertical-align:bottom;text-align:right;">11</td>
+			<td data-sheets-value="{&quot;1&quot;:2,&quot;2&quot;:&quot;1099926559235641344&quot;}" style="border-right:1px solid #000000;border-bottom:1px solid #000000;overflow:hidden;padding:2px 3px 2px 3px;vertical-align:bottom;">1099926559235641344</td>
+			<td data-sheets-value="{&quot;1&quot;:3,&quot;3&quot;:288759490}" style="border-right:1px solid #000000;border-bottom:1px solid #000000;overflow:hidden;padding:2px 3px 2px 3px;vertical-align:bottom;text-align:right;">288759490</td>
+			<td data-sheets-value="{&quot;1&quot;:3,&quot;3&quot;:2401}" style="border-right:1px solid #000000;border-bottom:1px solid #000000;overflow:hidden;padding:2px 3px 2px 3px;vertical-align:bottom;text-align:right;">2401</td>
+			<td data-sheets-value="{&quot;1&quot;:3,&quot;3&quot;:2002}" style="border-right:1px solid #000000;border-bottom:1px solid #000000;overflow:hidden;padding:2px 3px 2px 3px;vertical-align:bottom;text-align:right;">2002</td>
+			<td data-sheets-value="{&quot;1&quot;:3,&quot;3&quot;:3529763}" style="border-right:1px solid #000000;border-bottom:1px solid #000000;overflow:hidden;padding:2px 3px 2px 3px;vertical-align:bottom;background-color:#ffffff;font-family:Roboto;font-weight:normal;color:#000000;text-align:right;">3529763</td>
+			<td data-sheets-value="{&quot;1&quot;:3,&quot;3&quot;:5}" style="border-right:1px solid #000000;border-bottom:1px solid #000000;overflow:hidden;padding:2px 3px 2px 3px;vertical-align:bottom;text-align:right;">5</td>
+			<td data-sheets-numberformat="[null,7,&quot;yyyy-mm-dd h:mm:ss&quot;,1]" data-sheets-value="{&quot;1&quot;:3,&quot;3&quot;:43521.12386574074}" style="border-right:1px solid #000000;border-bottom:1px solid #000000;overflow:hidden;padding:2px 3px 2px 3px;vertical-align:bottom;text-align:right;">2019-02-25 2:58:22</td>
+			<td style="overflow:hidden;padding:2px 3px 2px 3px;vertical-align:bottom;">&nbsp;</td>
+			<td style="overflow:hidden;padding:2px 3px 2px 3px;vertical-align:bottom;">&nbsp;</td>
+			<td style="overflow:hidden;padding:2px 3px 2px 3px;vertical-align:bottom;">&nbsp;</td>
+		</tr>
+		<tr style="height:21px;">
+			<td data-sheets-value="{&quot;1&quot;:3,&quot;3&quot;:11}" style="border-right:1px solid #000000;border-bottom:1px solid #000000;border-left:1px solid #000000;overflow:hidden;padding:2px 3px 2px 3px;vertical-align:bottom;text-align:right;">11</td>
+			<td data-sheets-value="{&quot;1&quot;:2,&quot;2&quot;:&quot;1099926565199941632&quot;}" style="border-right:1px solid #000000;border-bottom:1px solid #000000;overflow:hidden;padding:2px 3px 2px 3px;vertical-align:bottom;">1099926565199941632</td>
+			<td data-sheets-value="{&quot;1&quot;:3,&quot;3&quot;:288759490}" style="border-right:1px solid #000000;border-bottom:1px solid #000000;overflow:hidden;padding:2px 3px 2px 3px;vertical-align:bottom;text-align:right;">288759490</td>
+			<td data-sheets-value="{&quot;1&quot;:3,&quot;3&quot;:2401}" style="border-right:1px solid #000000;border-bottom:1px solid #000000;overflow:hidden;padding:2px 3px 2px 3px;vertical-align:bottom;text-align:right;">2401</td>
+			<td data-sheets-value="{&quot;1&quot;:3,&quot;3&quot;:2001}" style="border-right:1px solid #000000;border-bottom:1px solid #000000;overflow:hidden;padding:2px 3px 2px 3px;vertical-align:bottom;text-align:right;">2001</td>
+			<td data-sheets-value="{&quot;1&quot;:3,&quot;3&quot;:3529763}" style="border-right:1px solid #000000;border-bottom:1px solid #000000;overflow:hidden;padding:2px 3px 2px 3px;vertical-align:bottom;background-color:#ffffff;font-family:Roboto;font-weight:normal;color:#000000;text-align:right;">3529763</td>
+			<td data-sheets-value="{&quot;1&quot;:3,&quot;3&quot;:287.35}" style="border-right:1px solid #000000;border-bottom:1px solid #000000;overflow:hidden;padding:2px 3px 2px 3px;vertical-align:bottom;text-align:right;">287.35</td>
+			<td data-sheets-numberformat="[null,7,&quot;yyyy-mm-dd h:mm:ss&quot;,1]" data-sheets-value="{&quot;1&quot;:3,&quot;3&quot;:43521.12388888889}" style="border-right:1px solid #000000;border-bottom:1px solid #000000;overflow:hidden;padding:2px 3px 2px 3px;vertical-align:bottom;text-align:right;">2019-02-25 2:58:24</td>
+			<td style="overflow:hidden;padding:2px 3px 2px 3px;vertical-align:bottom;">&nbsp;</td>
+			<td style="overflow:hidden;padding:2px 3px 2px 3px;vertical-align:bottom;">&nbsp;</td>
+			<td style="overflow:hidden;padding:2px 3px 2px 3px;vertical-align:bottom;">&nbsp;</td>
+		</tr>
+		<tr style="height:21px;">
+			<td data-sheets-value="{&quot;1&quot;:3,&quot;3&quot;:11}" style="border-right:1px solid #000000;border-bottom:1px solid #000000;border-left:1px solid #000000;overflow:hidden;padding:2px 3px 2px 3px;vertical-align:bottom;text-align:right;">11</td>
+			<td data-sheets-value="{&quot;1&quot;:2,&quot;2&quot;:&quot;1099926574817480704&quot;}" style="border-right:1px solid #000000;border-bottom:1px solid #000000;overflow:hidden;padding:2px 3px 2px 3px;vertical-align:bottom;">1099926574817480704</td>
+			<td data-sheets-value="{&quot;1&quot;:3,&quot;3&quot;:288759490}" style="border-right:1px solid #000000;border-bottom:1px solid #000000;overflow:hidden;padding:2px 3px 2px 3px;vertical-align:bottom;text-align:right;">288759490</td>
+			<td data-sheets-value="{&quot;1&quot;:3,&quot;3&quot;:2401}" style="border-right:1px solid #000000;border-bottom:1px solid #000000;overflow:hidden;padding:2px 3px 2px 3px;vertical-align:bottom;text-align:right;">2401</td>
+			<td data-sheets-value="{&quot;1&quot;:3,&quot;3&quot;:2003}" style="border-right:1px solid #000000;border-bottom:1px solid #000000;overflow:hidden;padding:2px 3px 2px 3px;vertical-align:bottom;text-align:right;">2003</td>
+			<td data-sheets-value="{&quot;1&quot;:3,&quot;3&quot;:3529763}" style="border-right:1px solid #000000;border-bottom:1px solid #000000;overflow:hidden;padding:2px 3px 2px 3px;vertical-align:bottom;background-color:#ffffff;font-family:Roboto;font-weight:normal;color:#000000;text-align:right;">3529763</td>
+			<td data-sheets-value="{&quot;1&quot;:3,&quot;3&quot;:57.47}" style="border-right:1px solid #000000;border-bottom:1px solid #000000;overflow:hidden;padding:2px 3px 2px 3px;vertical-align:bottom;text-align:right;">57.47</td>
+			<td data-sheets-numberformat="[null,7,&quot;yyyy-mm-dd h:mm:ss&quot;,1]" data-sheets-value="{&quot;1&quot;:3,&quot;3&quot;:43521.12391203704}" style="border-right:1px solid #000000;border-bottom:1px solid #000000;overflow:hidden;padding:2px 3px 2px 3px;vertical-align:bottom;text-align:right;">2019-02-25 2:58:26</td>
+			<td style="overflow:hidden;padding:2px 3px 2px 3px;vertical-align:bottom;">&nbsp;</td>
+			<td style="overflow:hidden;padding:2px 3px 2px 3px;vertical-align:bottom;">&nbsp;</td>
+			<td style="overflow:hidden;padding:2px 3px 2px 3px;vertical-align:bottom;">&nbsp;</td>
+		</tr>
+		<tr style="height:21px;">
+			<td data-sheets-value="{&quot;1&quot;:3,&quot;3&quot;:11}" style="border-right:1px solid #000000;border-bottom:1px solid #000000;border-left:1px solid #000000;overflow:hidden;padding:2px 3px 2px 3px;vertical-align:bottom;text-align:right;">11</td>
+			<td data-sheets-value="{&quot;1&quot;:2,&quot;2&quot;:&quot;1099926544681406464&quot;}" style="border-right:1px solid #000000;border-bottom:1px solid #000000;overflow:hidden;padding:2px 3px 2px 3px;vertical-align:bottom;">1099926544681406464</td>
+			<td data-sheets-value="{&quot;1&quot;:3,&quot;3&quot;:288759490}" style="border-right:1px solid #000000;border-bottom:1px solid #000000;overflow:hidden;padding:2px 3px 2px 3px;vertical-align:bottom;text-align:right;">288759490</td>
+			<td data-sheets-value="{&quot;1&quot;:3,&quot;3&quot;:2401}" style="border-right:1px solid #000000;border-bottom:1px solid #000000;overflow:hidden;padding:2px 3px 2px 3px;vertical-align:bottom;text-align:right;">2401</td>
+			<td data-sheets-value="{&quot;1&quot;:3,&quot;3&quot;:2001}" style="border-right:1px solid #000000;border-bottom:1px solid #000000;overflow:hidden;padding:2px 3px 2px 3px;vertical-align:bottom;text-align:right;">2001</td>
+			<td data-sheets-value="{&quot;1&quot;:3,&quot;3&quot;:3529764}" style="border-right:1px solid #000000;border-bottom:1px solid #000000;overflow:hidden;padding:2px 3px 2px 3px;vertical-align:bottom;background-color:#ffffff;font-family:Roboto;font-weight:normal;color:#000000;text-align:right;">3529764</td>
+			<td data-sheets-value="{&quot;1&quot;:3,&quot;3&quot;:287.35}" style="border-right:1px solid #000000;border-bottom:1px solid #000000;overflow:hidden;padding:2px 3px 2px 3px;vertical-align:bottom;text-align:right;">287.35</td>
+			<td data-sheets-numberformat="[null,7,&quot;yyyy-mm-dd h:mm:ss&quot;,1]" data-sheets-value="{&quot;1&quot;:3,&quot;3&quot;:43521.12395833333}" style="border-right:1px solid #000000;border-bottom:1px solid #000000;overflow:hidden;padding:2px 3px 2px 3px;vertical-align:bottom;text-align:right;">2019-02-25 2:58:30</td>
+			<td style="overflow:hidden;padding:2px 3px 2px 3px;vertical-align:bottom;">&nbsp;</td>
+			<td style="overflow:hidden;padding:2px 3px 2px 3px;vertical-align:bottom;">&nbsp;</td>
+			<td style="overflow:hidden;padding:2px 3px 2px 3px;vertical-align:bottom;">&nbsp;</td>
+		</tr>
+		<tr style="height:21px;">
+			<td style="overflow:hidden;padding:2px 3px 2px 3px;vertical-align:bottom;">&nbsp;</td>
+			<td style="overflow:hidden;padding:2px 3px 2px 3px;vertical-align:bottom;">&nbsp;</td>
+			<td style="overflow:hidden;padding:2px 3px 2px 3px;vertical-align:bottom;">&nbsp;</td>
+			<td style="overflow:hidden;padding:2px 3px 2px 3px;vertical-align:bottom;">&nbsp;</td>
+			<td style="overflow:hidden;padding:2px 3px 2px 3px;vertical-align:bottom;">&nbsp;</td>
+			<td style="overflow:hidden;padding:2px 3px 2px 3px;vertical-align:bottom;">&nbsp;</td>
+			<td style="overflow:hidden;padding:2px 3px 2px 3px;vertical-align:bottom;">&nbsp;</td>
+			<td style="overflow:hidden;padding:2px 3px 2px 3px;vertical-align:bottom;">&nbsp;</td>
+			<td style="overflow:hidden;padding:2px 3px 2px 3px;vertical-align:bottom;">&nbsp;</td>
+			<td style="overflow:hidden;padding:2px 3px 2px 3px;vertical-align:bottom;">&nbsp;</td>
+			<td style="overflow:hidden;padding:2px 3px 2px 3px;vertical-align:bottom;">&nbsp;</td>
+		</tr>
+		<tr style="height:21px;">
+			<td style="overflow:hidden;padding:2px 3px 2px 3px;vertical-align:bottom;">&nbsp;</td>
+			<td style="overflow:hidden;padding:2px 3px 2px 3px;vertical-align:bottom;">&nbsp;</td>
+			<td style="overflow:hidden;padding:2px 3px 2px 3px;vertical-align:bottom;">&nbsp;</td>
+			<td style="overflow:hidden;padding:2px 3px 2px 3px;vertical-align:bottom;">&nbsp;</td>
+			<td style="overflow:hidden;padding:2px 3px 2px 3px;vertical-align:bottom;">&nbsp;</td>
+			<td style="overflow:hidden;padding:2px 3px 2px 3px;vertical-align:bottom;">&nbsp;</td>
+			<td style="overflow:hidden;padding:2px 3px 2px 3px;vertical-align:bottom;">&nbsp;</td>
+			<td style="overflow:hidden;padding:2px 3px 2px 3px;vertical-align:bottom;">&nbsp;</td>
+			<td style="overflow:hidden;padding:2px 3px 2px 3px;vertical-align:bottom;">&nbsp;</td>
+			<td style="overflow:hidden;padding:2px 3px 2px 3px;vertical-align:bottom;">&nbsp;</td>
+			<td style="overflow:hidden;padding:2px 3px 2px 3px;vertical-align:bottom;">&nbsp;</td>
+		</tr>
+		<tr style="height:21px;">
+			<td data-sheets-value="{&quot;1&quot;:2,&quot;2&quot;:&quot;SP&quot;}" style="overflow:hidden;padding:2px 3px 2px 3px;vertical-align:bottom;">SP</td>
+			<td data-sheets-value="{&quot;1&quot;:2,&quot;2&quot;:&quot;NAP_GameRoundBetLimitSettingSel&quot;}" style="overflow:hidden;padding:2px 3px 2px 3px;vertical-align:bottom;">NAP_GameRoundBetLimitSettingSel</td>
+			<td style="overflow:hidden;padding:2px 3px 2px 3px;vertical-align:bottom;">&nbsp;</td>
+			<td style="overflow:hidden;padding:2px 3px 2px 3px;vertical-align:bottom;">&nbsp;</td>
+			<td style="overflow:hidden;padding:2px 3px 2px 3px;vertical-align:bottom;">&nbsp;</td>
+			<td style="overflow:hidden;padding:2px 3px 2px 3px;vertical-align:bottom;">&nbsp;</td>
+			<td style="overflow:hidden;padding:2px 3px 2px 3px;vertical-align:bottom;">&nbsp;</td>
+			<td style="overflow:hidden;padding:2px 3px 2px 3px;vertical-align:bottom;">&nbsp;</td>
+			<td style="overflow:hidden;padding:2px 3px 2px 3px;vertical-align:bottom;">&nbsp;</td>
+			<td style="overflow:hidden;padding:2px 3px 2px 3px;vertical-align:bottom;">&nbsp;</td>
+			<td style="overflow:hidden;padding:2px 3px 2px 3px;vertical-align:bottom;">&nbsp;</td>
+		</tr>
+		<tr style="height:21px;">
+			<td data-sheets-value="{&quot;1&quot;:2,&quot;2&quot;:&quot;DBCUST.CustDB&quot;}" style="border-bottom:1px solid #000000;overflow:hidden;padding:2px 3px 2px 3px;vertical-align:bottom;background-color:#ff9900;">DBCUST.CustDB</td>
+			<td colspan="3" data-sheets-value="{&quot;1&quot;:2,&quot;2&quot;:&quot;GameRoundBetLimitSettings&quot;}" rowspan="1" style="border-bottom:1px solid #000000;overflow:hidden;padding:2px 3px 2px 3px;vertical-align:bottom;background-color:#ff9900;text-align:center;">GameRoundBetLimitSettings</td>
+			<td data-sheets-value="{&quot;1&quot;:2,&quot;2&quot;:&quot;Pub: CustDB_DR_sync&quot;}" style="overflow:hidden;padding:2px 3px 2px 3px;vertical-align:bottom;">Pub: CustDB_DR_sync</td>
+			<td style="overflow:hidden;padding:2px 3px 2px 3px;vertical-align:bottom;">&nbsp;</td>
+			<td style="overflow:hidden;padding:2px 3px 2px 3px;vertical-align:bottom;">&nbsp;</td>
+			<td style="overflow:hidden;padding:2px 3px 2px 3px;vertical-align:bottom;">&nbsp;</td>
+			<td style="overflow:hidden;padding:2px 3px 2px 3px;vertical-align:bottom;">&nbsp;</td>
+			<td style="overflow:hidden;padding:2px 3px 2px 3px;vertical-align:bottom;">&nbsp;</td>
+			<td style="overflow:hidden;padding:2px 3px 2px 3px;vertical-align:bottom;">&nbsp;</td>
+		</tr>
+		<tr style="height:21px;">
+			<td style="border-right:1px solid #000000;border-bottom:1px solid #000000;border-left:1px solid #000000;overflow:hidden;padding:2px 3px 2px 3px;vertical-align:bottom;background-color:#c9daf8;">&nbsp;</td>
+			<td data-sheets-value="{&quot;1&quot;:2,&quot;2&quot;:&quot;ColumnName&quot;}" style="border-right:1px solid #000000;border-bottom:1px solid #000000;overflow:hidden;padding:2px 3px 2px 3px;vertical-align:bottom;background-color:#c9daf8;font-weight:bold;">ColumnName</td>
+			<td data-sheets-value="{&quot;1&quot;:2,&quot;2&quot;:&quot;DataType&quot;}" style="border-right:1px solid #000000;border-bottom:1px solid #000000;overflow:hidden;padding:2px 3px 2px 3px;vertical-align:bottom;background-color:#c9daf8;font-weight:bold;">DataType</td>
+			<td data-sheets-value="{&quot;1&quot;:2,&quot;2&quot;:&quot;IsNull&quot;}" style="border-right:1px solid #000000;border-bottom:1px solid #000000;overflow:hidden;padding:2px 3px 2px 3px;vertical-align:bottom;background-color:#c9daf8;font-weight:bold;">IsNull</td>
+			<td style="overflow:hidden;padding:2px 3px 2px 3px;vertical-align:bottom;">&nbsp;</td>
+			<td style="overflow:hidden;padding:2px 3px 2px 3px;vertical-align:bottom;">&nbsp;</td>
+			<td style="overflow:hidden;padding:2px 3px 2px 3px;vertical-align:bottom;">&nbsp;</td>
+			<td style="overflow:hidden;padding:2px 3px 2px 3px;vertical-align:bottom;">&nbsp;</td>
+			<td style="overflow:hidden;padding:2px 3px 2px 3px;vertical-align:bottom;">&nbsp;</td>
+			<td style="overflow:hidden;padding:2px 3px 2px 3px;vertical-align:bottom;">&nbsp;</td>
+			<td style="overflow:hidden;padding:2px 3px 2px 3px;vertical-align:bottom;">&nbsp;</td>
+		</tr>
+		<tr style="height:21px;">
+			<td data-sheets-value="{&quot;1&quot;:2,&quot;2&quot;:&quot;PK&quot;}" style="border-right:1px solid #000000;border-bottom:1px solid #000000;border-left:1px solid #000000;overflow:hidden;padding:2px 3px 2px 3px;vertical-align:bottom;">PK</td>
+			<td data-sheets-value="{&quot;1&quot;:2,&quot;2&quot;:&quot;SportType&quot;}" style="border-right:1px solid #000000;border-bottom:1px solid #000000;overflow:hidden;padding:2px 3px 2px 3px;vertical-align:bottom;">SportType</td>
+			<td data-sheets-value="{&quot;1&quot;:2,&quot;2&quot;:&quot;smallint&quot;}" style="border-right:1px solid #000000;border-bottom:1px solid #000000;overflow:hidden;padding:2px 3px 2px 3px;vertical-align:bottom;">smallint</td>
+			<td style="border-right:1px solid #000000;border-bottom:1px solid #000000;overflow:hidden;padding:2px 3px 2px 3px;vertical-align:bottom;">&nbsp;</td>
+			<td style="overflow:hidden;padding:2px 3px 2px 3px;vertical-align:bottom;">&nbsp;</td>
+			<td style="overflow:hidden;padding:2px 3px 2px 3px;vertical-align:bottom;">&nbsp;</td>
+			<td style="overflow:hidden;padding:2px 3px 2px 3px;vertical-align:bottom;">&nbsp;</td>
+			<td style="overflow:hidden;padding:2px 3px 2px 3px;vertical-align:bottom;">&nbsp;</td>
+			<td style="overflow:hidden;padding:2px 3px 2px 3px;vertical-align:bottom;">&nbsp;</td>
+			<td style="overflow:hidden;padding:2px 3px 2px 3px;vertical-align:bottom;">&nbsp;</td>
+			<td style="overflow:hidden;padding:2px 3px 2px 3px;vertical-align:bottom;">&nbsp;</td>
+		</tr>
+		<tr style="height:21px;">
+			<td data-sheets-value="{&quot;1&quot;:2,&quot;2&quot;:&quot;PK&quot;}" style="border-right:1px solid #000000;border-bottom:1px solid #000000;border-left:1px solid #000000;overflow:hidden;padding:2px 3px 2px 3px;vertical-align:bottom;">PK</td>
+			<td data-sheets-value="{&quot;1&quot;:2,&quot;2&quot;:&quot;BetType&quot;}" style="border-right:1px solid #000000;border-bottom:1px solid #000000;overflow:hidden;padding:2px 3px 2px 3px;vertical-align:bottom;">BetType</td>
+			<td data-sheets-value="{&quot;1&quot;:2,&quot;2&quot;:&quot;int&quot;}" style="border-right:1px solid #000000;border-bottom:1px solid #000000;overflow:hidden;padding:2px 3px 2px 3px;vertical-align:bottom;">int</td>
+			<td style="border-right:1px solid #000000;border-bottom:1px solid #000000;overflow:hidden;padding:2px 3px 2px 3px;vertical-align:bottom;">&nbsp;</td>
+			<td style="overflow:hidden;padding:2px 3px 2px 3px;vertical-align:bottom;">&nbsp;</td>
+			<td style="overflow:hidden;padding:2px 3px 2px 3px;vertical-align:bottom;">&nbsp;</td>
+			<td style="overflow:hidden;padding:2px 3px 2px 3px;vertical-align:bottom;">&nbsp;</td>
+			<td style="overflow:hidden;padding:2px 3px 2px 3px;vertical-align:bottom;">&nbsp;</td>
+			<td style="overflow:hidden;padding:2px 3px 2px 3px;vertical-align:bottom;">&nbsp;</td>
+			<td style="overflow:hidden;padding:2px 3px 2px 3px;vertical-align:bottom;">&nbsp;</td>
+			<td style="overflow:hidden;padding:2px 3px 2px 3px;vertical-align:bottom;">&nbsp;</td>
+		</tr>
+		<tr style="height:21px;">
+			<td style="border-right:1px solid #000000;border-bottom:1px solid #000000;border-left:1px solid #000000;overflow:hidden;padding:2px 3px 2px 3px;vertical-align:bottom;">&nbsp;</td>
+			<td data-sheets-value="{&quot;1&quot;:2,&quot;2&quot;:&quot;ProductID&quot;}" style="border-right:1px solid #000000;border-bottom:1px solid #000000;overflow:hidden;padding:2px 3px 2px 3px;vertical-align:bottom;">ProductID</td>
+			<td data-sheets-value="{&quot;1&quot;:2,&quot;2&quot;:&quot;tinyint&quot;}" style="border-right:1px solid #000000;border-bottom:1px solid #000000;overflow:hidden;padding:2px 3px 2px 3px;vertical-align:bottom;">tinyint</td>
+			<td style="border-right:1px solid #000000;border-bottom:1px solid #000000;overflow:hidden;padding:2px 3px 2px 3px;vertical-align:bottom;">&nbsp;</td>
+			<td style="overflow:hidden;padding:2px 3px 2px 3px;vertical-align:bottom;">&nbsp;</td>
+			<td style="overflow:hidden;padding:2px 3px 2px 3px;vertical-align:bottom;">&nbsp;</td>
+			<td style="overflow:hidden;padding:2px 3px 2px 3px;vertical-align:bottom;">&nbsp;</td>
+			<td style="overflow:hidden;padding:2px 3px 2px 3px;vertical-align:bottom;">&nbsp;</td>
+			<td style="overflow:hidden;padding:2px 3px 2px 3px;vertical-align:bottom;">&nbsp;</td>
+			<td style="overflow:hidden;padding:2px 3px 2px 3px;vertical-align:bottom;">&nbsp;</td>
+			<td style="overflow:hidden;padding:2px 3px 2px 3px;vertical-align:bottom;">&nbsp;</td>
+		</tr>
+		<tr style="height:21px;">
+			<td style="border-right:1px solid #000000;border-bottom:1px solid #000000;border-left:1px solid #000000;overflow:hidden;padding:2px 3px 2px 3px;vertical-align:bottom;">&nbsp;</td>
+			<td data-sheets-value="{&quot;1&quot;:2,&quot;2&quot;:&quot;GameRoundBetLimit&quot;}" style="border-right:1px solid #000000;border-bottom:1px solid #000000;overflow:hidden;padding:2px 3px 2px 3px;vertical-align:bottom;">GameRoundBetLimit</td>
+			<td data-sheets-value="{&quot;1&quot;:2,&quot;2&quot;:&quot;money&quot;}" style="border-right:1px solid #000000;border-bottom:1px solid #000000;overflow:hidden;padding:2px 3px 2px 3px;vertical-align:bottom;">money</td>
+			<td style="border-right:1px solid #000000;border-bottom:1px solid #000000;overflow:hidden;padding:2px 3px 2px 3px;vertical-align:bottom;">&nbsp;</td>
+			<td data-sheets-value="{&quot;1&quot;:2,&quot;2&quot;:&quot;RM, no digits, 0 is no limit&quot;}" style="overflow:hidden;padding:2px 3px 2px 3px;vertical-align:bottom;">RM, no digits, 0 is no limit</td>
+			<td style="overflow:hidden;padding:2px 3px 2px 3px;vertical-align:bottom;">&nbsp;</td>
+			<td style="overflow:hidden;padding:2px 3px 2px 3px;vertical-align:bottom;">&nbsp;</td>
+			<td style="overflow:hidden;padding:2px 3px 2px 3px;vertical-align:bottom;">&nbsp;</td>
+			<td style="overflow:hidden;padding:2px 3px 2px 3px;vertical-align:bottom;">&nbsp;</td>
+			<td style="overflow:hidden;padding:2px 3px 2px 3px;vertical-align:bottom;">&nbsp;</td>
+			<td style="overflow:hidden;padding:2px 3px 2px 3px;vertical-align:bottom;">&nbsp;</td>
+		</tr>
+		<tr style="height:21px;">
+			<td style="overflow:hidden;padding:2px 3px 2px 3px;vertical-align:bottom;">&nbsp;</td>
+			<td style="overflow:hidden;padding:2px 3px 2px 3px;vertical-align:bottom;">&nbsp;</td>
+			<td style="overflow:hidden;padding:2px 3px 2px 3px;vertical-align:bottom;">&nbsp;</td>
+			<td style="overflow:hidden;padding:2px 3px 2px 3px;vertical-align:bottom;">&nbsp;</td>
+			<td style="overflow:hidden;padding:2px 3px 2px 3px;vertical-align:bottom;">&nbsp;</td>
+			<td style="overflow:hidden;padding:2px 3px 2px 3px;vertical-align:bottom;">&nbsp;</td>
+			<td style="overflow:hidden;padding:2px 3px 2px 3px;vertical-align:bottom;">&nbsp;</td>
+			<td style="overflow:hidden;padding:2px 3px 2px 3px;vertical-align:bottom;">&nbsp;</td>
+			<td style="overflow:hidden;padding:2px 3px 2px 3px;vertical-align:bottom;">&nbsp;</td>
+			<td style="overflow:hidden;padding:2px 3px 2px 3px;vertical-align:bottom;">&nbsp;</td>
+			<td style="overflow:hidden;padding:2px 3px 2px 3px;vertical-align:bottom;">&nbsp;</td>
+		</tr>
+		<tr style="height:21px;">
+			<td data-sheets-value="{&quot;1&quot;:2,&quot;2&quot;:&quot;Sample data&quot;}" style="border-bottom:1px solid #000000;overflow:hidden;padding:2px 3px 2px 3px;vertical-align:bottom;">Sample data</td>
+			<td colspan="3" data-sheets-value="{&quot;1&quot;:2,&quot;2&quot;:&quot;GameRoundBetLimitSettings&quot;}" rowspan="1" style="border-bottom:1px solid #000000;overflow:hidden;padding:2px 3px 2px 3px;vertical-align:bottom;background-color:#ff9900;text-align:center;">GameRoundBetLimitSettings</td>
+			<td style="overflow:hidden;padding:2px 3px 2px 3px;vertical-align:bottom;">&nbsp;</td>
+			<td style="overflow:hidden;padding:2px 3px 2px 3px;vertical-align:bottom;">&nbsp;</td>
+			<td style="overflow:hidden;padding:2px 3px 2px 3px;vertical-align:bottom;">&nbsp;</td>
+			<td style="overflow:hidden;padding:2px 3px 2px 3px;vertical-align:bottom;">&nbsp;</td>
+			<td style="overflow:hidden;padding:2px 3px 2px 3px;vertical-align:bottom;">&nbsp;</td>
+			<td style="overflow:hidden;padding:2px 3px 2px 3px;vertical-align:bottom;">&nbsp;</td>
+			<td style="overflow:hidden;padding:2px 3px 2px 3px;vertical-align:bottom;">&nbsp;</td>
+		</tr>
+		<tr style="height:21px;">
+			<td data-sheets-value="{&quot;1&quot;:2,&quot;2&quot;:&quot;SportType&quot;}" style="border-right:1px solid #000000;border-bottom:1px solid #000000;border-left:1px solid #000000;overflow:hidden;padding:2px 3px 2px 3px;vertical-align:bottom;background-color:#c9daf8;font-weight:bold;">SportType</td>
+			<td data-sheets-value="{&quot;1&quot;:2,&quot;2&quot;:&quot;BetType&quot;}" style="border-right:1px solid #000000;border-bottom:1px solid #000000;overflow:hidden;padding:2px 3px 2px 3px;vertical-align:bottom;background-color:#c9daf8;font-weight:bold;">BetType</td>
+			<td data-sheets-value="{&quot;1&quot;:2,&quot;2&quot;:&quot;ProductID&quot;}" style="border-right:1px solid #000000;border-bottom:1px solid #000000;overflow:hidden;padding:2px 3px 2px 3px;vertical-align:bottom;background-color:#c9daf8;font-weight:bold;">ProductID</td>
+			<td data-sheets-value="{&quot;1&quot;:2,&quot;2&quot;:&quot;GameRoundBetLimit&quot;}" style="border-right:1px solid transparent;border-bottom:1px solid #000000;overflow:visible;padding:2px 3px 2px 3px;vertical-align:bottom;background-color:#c9daf8;font-weight:bold;">
+			<div style="white-space:nowrap;overflow:hidden;position:relative;width:281px;left:3px;">
+			<div style="float:left;">GameRoundBetLimit</div>
+			</div>
+			</td>
+			<td style="overflow:hidden;padding:2px 3px 2px 3px;vertical-align:bottom;">&nbsp;</td>
+			<td style="overflow:hidden;padding:2px 3px 2px 3px;vertical-align:bottom;">&nbsp;</td>
+			<td style="overflow:hidden;padding:2px 3px 2px 3px;vertical-align:bottom;">&nbsp;</td>
+			<td style="overflow:hidden;padding:2px 3px 2px 3px;vertical-align:bottom;">&nbsp;</td>
+			<td style="overflow:hidden;padding:2px 3px 2px 3px;vertical-align:bottom;">&nbsp;</td>
+			<td style="overflow:hidden;padding:2px 3px 2px 3px;vertical-align:bottom;">&nbsp;</td>
+			<td style="overflow:hidden;padding:2px 3px 2px 3px;vertical-align:bottom;">&nbsp;</td>
+		</tr>
+		<tr style="height:21px;">
+			<td data-sheets-value="{&quot;1&quot;:3,&quot;3&quot;:211}" style="overflow:hidden;padding:2px 3px 2px 3px;vertical-align:bottom;text-align:right;">211</td>
+			<td data-sheets-value="{&quot;1&quot;:3,&quot;3&quot;:2401}" style="overflow:hidden;padding:2px 3px 2px 3px;vertical-align:bottom;text-align:right;">2401</td>
+			<td data-sheets-value="{&quot;1&quot;:3,&quot;3&quot;:21}" style="overflow:hidden;padding:2px 3px 2px 3px;vertical-align:bottom;text-align:right;">21</td>
+			<td data-sheets-value="{&quot;1&quot;:3,&quot;3&quot;:10000}" style="overflow:hidden;padding:2px 3px 2px 3px;vertical-align:bottom;text-align:right;">10000</td>
+			<td style="overflow:hidden;padding:2px 3px 2px 3px;vertical-align:bottom;">&nbsp;</td>
+			<td style="overflow:hidden;padding:2px 3px 2px 3px;vertical-align:bottom;">&nbsp;</td>
+			<td style="overflow:hidden;padding:2px 3px 2px 3px;vertical-align:bottom;">&nbsp;</td>
+			<td style="overflow:hidden;padding:2px 3px 2px 3px;vertical-align:bottom;">&nbsp;</td>
+			<td style="overflow:hidden;padding:2px 3px 2px 3px;vertical-align:bottom;">&nbsp;</td>
+			<td style="overflow:hidden;padding:2px 3px 2px 3px;vertical-align:bottom;">&nbsp;</td>
+			<td style="overflow:hidden;padding:2px 3px 2px 3px;vertical-align:bottom;">&nbsp;</td>
+		</tr>
+		<tr style="height:21px;">
+			<td data-sheets-value="{&quot;1&quot;:3,&quot;3&quot;:211}" style="overflow:hidden;padding:2px 3px 2px 3px;vertical-align:bottom;text-align:right;">211</td>
+			<td data-sheets-value="{&quot;1&quot;:3,&quot;3&quot;:2402}" style="overflow:hidden;padding:2px 3px 2px 3px;vertical-align:bottom;text-align:right;">2402</td>
+			<td data-sheets-value="{&quot;1&quot;:3,&quot;3&quot;:21}" style="overflow:hidden;padding:2px 3px 2px 3px;vertical-align:bottom;text-align:right;">21</td>
+			<td data-sheets-value="{&quot;1&quot;:3,&quot;3&quot;:10000}" style="overflow:hidden;padding:2px 3px 2px 3px;vertical-align:bottom;text-align:right;">10000</td>
+			<td style="overflow:hidden;padding:2px 3px 2px 3px;vertical-align:bottom;">&nbsp;</td>
+			<td style="overflow:hidden;padding:2px 3px 2px 3px;vertical-align:bottom;">&nbsp;</td>
+			<td style="overflow:hidden;padding:2px 3px 2px 3px;vertical-align:bottom;">&nbsp;</td>
+			<td style="overflow:hidden;padding:2px 3px 2px 3px;vertical-align:bottom;">&nbsp;</td>
+			<td style="overflow:hidden;padding:2px 3px 2px 3px;vertical-align:bottom;">&nbsp;</td>
+			<td style="overflow:hidden;padding:2px 3px 2px 3px;vertical-align:bottom;">&nbsp;</td>
+			<td style="overflow:hidden;padding:2px 3px 2px 3px;vertical-align:bottom;">&nbsp;</td>
+		</tr>
+		<tr style="height:21px;">
+			<td data-sheets-value="{&quot;1&quot;:3,&quot;3&quot;:211}" style="overflow:hidden;padding:2px 3px 2px 3px;vertical-align:bottom;text-align:right;">211</td>
+			<td data-sheets-value="{&quot;1&quot;:3,&quot;3&quot;:2403}" style="overflow:hidden;padding:2px 3px 2px 3px;vertical-align:bottom;text-align:right;">2403</td>
+			<td data-sheets-value="{&quot;1&quot;:3,&quot;3&quot;:21}" style="overflow:hidden;padding:2px 3px 2px 3px;vertical-align:bottom;text-align:right;">21</td>
+			<td data-sheets-value="{&quot;1&quot;:3,&quot;3&quot;:10000}" style="overflow:hidden;padding:2px 3px 2px 3px;vertical-align:bottom;text-align:right;">10000</td>
+			<td style="overflow:hidden;padding:2px 3px 2px 3px;vertical-align:bottom;">&nbsp;</td>
+			<td style="overflow:hidden;padding:2px 3px 2px 3px;vertical-align:bottom;">&nbsp;</td>
+			<td style="overflow:hidden;padding:2px 3px 2px 3px;vertical-align:bottom;">&nbsp;</td>
+			<td style="overflow:hidden;padding:2px 3px 2px 3px;vertical-align:bottom;">&nbsp;</td>
+			<td style="overflow:hidden;padding:2px 3px 2px 3px;vertical-align:bottom;">&nbsp;</td>
+			<td style="overflow:hidden;padding:2px 3px 2px 3px;vertical-align:bottom;">&nbsp;</td>
+			<td style="overflow:hidden;padding:2px 3px 2px 3px;vertical-align:bottom;">&nbsp;</td>
+		</tr>
+		<tr style="height:21px;">
+			<td data-sheets-value="{&quot;1&quot;:3,&quot;3&quot;:211}" style="overflow:hidden;padding:2px 3px 2px 3px;vertical-align:bottom;text-align:right;">211</td>
+			<td data-sheets-value="{&quot;1&quot;:3,&quot;3&quot;:2404}" style="overflow:hidden;padding:2px 3px 2px 3px;vertical-align:bottom;text-align:right;">2404</td>
+			<td data-sheets-value="{&quot;1&quot;:3,&quot;3&quot;:21}" style="overflow:hidden;padding:2px 3px 2px 3px;vertical-align:bottom;text-align:right;">21</td>
+			<td data-sheets-value="{&quot;1&quot;:3,&quot;3&quot;:0}" style="overflow:hidden;padding:2px 3px 2px 3px;vertical-align:bottom;text-align:right;">0</td>
+			<td data-sheets-value="{&quot;1&quot;:2,&quot;2&quot;:&quot; = 0 :Unlimited&quot;}" style="overflow:hidden;padding:2px 3px 2px 3px;vertical-align:bottom;">= 0 :Unlimited</td>
+			<td style="overflow:hidden;padding:2px 3px 2px 3px;vertical-align:bottom;">&nbsp;</td>
+			<td style="overflow:hidden;padding:2px 3px 2px 3px;vertical-align:bottom;">&nbsp;</td>
+			<td style="overflow:hidden;padding:2px 3px 2px 3px;vertical-align:bottom;">&nbsp;</td>
+			<td style="overflow:hidden;padding:2px 3px 2px 3px;vertical-align:bottom;">&nbsp;</td>
+			<td style="overflow:hidden;padding:2px 3px 2px 3px;vertical-align:bottom;">&nbsp;</td>
+			<td style="overflow:hidden;padding:2px 3px 2px 3px;vertical-align:bottom;">&nbsp;</td>
+		</tr>
+		<tr style="height:21px;">
+			<td data-sheets-value="{&quot;1&quot;:3,&quot;3&quot;:211}" style="overflow:hidden;padding:2px 3px 2px 3px;vertical-align:bottom;text-align:right;">211</td>
+			<td data-sheets-value="{&quot;1&quot;:3,&quot;3&quot;:2405}" style="overflow:hidden;padding:2px 3px 2px 3px;vertical-align:bottom;text-align:right;">2405</td>
+			<td data-sheets-value="{&quot;1&quot;:3,&quot;3&quot;:21}" style="overflow:hidden;padding:2px 3px 2px 3px;vertical-align:bottom;text-align:right;">21</td>
+			<td data-sheets-value="{&quot;1&quot;:3,&quot;3&quot;:10000}" style="overflow:hidden;padding:2px 3px 2px 3px;vertical-align:bottom;text-align:right;">10000</td>
+			<td style="overflow:hidden;padding:2px 3px 2px 3px;vertical-align:bottom;">&nbsp;</td>
+			<td style="overflow:hidden;padding:2px 3px 2px 3px;vertical-align:bottom;">&nbsp;</td>
+			<td style="overflow:hidden;padding:2px 3px 2px 3px;vertical-align:bottom;">&nbsp;</td>
+			<td style="overflow:hidden;padding:2px 3px 2px 3px;vertical-align:bottom;">&nbsp;</td>
+			<td style="overflow:hidden;padding:2px 3px 2px 3px;vertical-align:bottom;">&nbsp;</td>
+			<td style="overflow:hidden;padding:2px 3px 2px 3px;vertical-align:bottom;">&nbsp;</td>
+			<td style="overflow:hidden;padding:2px 3px 2px 3px;vertical-align:bottom;">&nbsp;</td>
+		</tr>
+		<tr style="height:21px;">
+			<td data-sheets-value="{&quot;1&quot;:3,&quot;3&quot;:211}" style="overflow:hidden;padding:2px 3px 2px 3px;vertical-align:bottom;text-align:right;">211</td>
+			<td data-sheets-value="{&quot;1&quot;:3,&quot;3&quot;:2406}" style="overflow:hidden;padding:2px 3px 2px 3px;vertical-align:bottom;text-align:right;">2406</td>
+			<td data-sheets-value="{&quot;1&quot;:3,&quot;3&quot;:21}" style="overflow:hidden;padding:2px 3px 2px 3px;vertical-align:bottom;text-align:right;">21</td>
+			<td data-sheets-value="{&quot;1&quot;:3,&quot;3&quot;:10000}" style="overflow:hidden;padding:2px 3px 2px 3px;vertical-align:bottom;text-align:right;">10000</td>
+			<td style="overflow:hidden;padding:2px 3px 2px 3px;vertical-align:bottom;">&nbsp;</td>
+			<td style="overflow:hidden;padding:2px 3px 2px 3px;vertical-align:bottom;">&nbsp;</td>
+			<td style="overflow:hidden;padding:2px 3px 2px 3px;vertical-align:bottom;">&nbsp;</td>
+			<td style="overflow:hidden;padding:2px 3px 2px 3px;vertical-align:bottom;">&nbsp;</td>
+			<td style="overflow:hidden;padding:2px 3px 2px 3px;vertical-align:bottom;">&nbsp;</td>
+			<td style="overflow:hidden;padding:2px 3px 2px 3px;vertical-align:bottom;">&nbsp;</td>
+			<td style="overflow:hidden;padding:2px 3px 2px 3px;vertical-align:bottom;">&nbsp;</td>
+		</tr>
+		<tr style="height:21px;">
+			<td data-sheets-value="{&quot;1&quot;:3,&quot;3&quot;:255}" style="overflow:hidden;padding:2px 3px 2px 3px;vertical-align:bottom;text-align:right;">255</td>
+			<td data-sheets-value="{&quot;1&quot;:3,&quot;3&quot;:1701}" style="overflow:hidden;padding:2px 3px 2px 3px;vertical-align:bottom;text-align:right;">1701</td>
+			<td data-sheets-value="{&quot;1&quot;:3,&quot;3&quot;:12}" style="overflow:hidden;padding:2px 3px 2px 3px;vertical-align:bottom;text-align:right;">12</td>
+			<td data-sheets-value="{&quot;1&quot;:3,&quot;3&quot;:20000}" style="overflow:hidden;padding:2px 3px 2px 3px;vertical-align:bottom;text-align:right;">20000</td>
+			<td style="overflow:hidden;padding:2px 3px 2px 3px;vertical-align:bottom;">&nbsp;</td>
+			<td style="overflow:hidden;padding:2px 3px 2px 3px;vertical-align:bottom;">&nbsp;</td>
+			<td style="overflow:hidden;padding:2px 3px 2px 3px;vertical-align:bottom;">&nbsp;</td>
+			<td style="overflow:hidden;padding:2px 3px 2px 3px;vertical-align:bottom;">&nbsp;</td>
+			<td style="overflow:hidden;padding:2px 3px 2px 3px;vertical-align:bottom;">&nbsp;</td>
+			<td style="overflow:hidden;padding:2px 3px 2px 3px;vertical-align:bottom;">&nbsp;</td>
+			<td style="overflow:hidden;padding:2px 3px 2px 3px;vertical-align:bottom;">&nbsp;</td>
+		</tr>
+		<tr style="height:21px;">
+			<td data-sheets-value="{&quot;1&quot;:3,&quot;3&quot;:255}" style="overflow:hidden;padding:2px 3px 2px 3px;vertical-align:bottom;text-align:right;">255</td>
+			<td data-sheets-value="{&quot;1&quot;:3,&quot;3&quot;:1702}" style="overflow:hidden;padding:2px 3px 2px 3px;vertical-align:bottom;text-align:right;">1702</td>
+			<td data-sheets-value="{&quot;1&quot;:3,&quot;3&quot;:12}" style="overflow:hidden;padding:2px 3px 2px 3px;vertical-align:bottom;text-align:right;">12</td>
+			<td data-sheets-value="{&quot;1&quot;:3,&quot;3&quot;:20000}" style="overflow:hidden;padding:2px 3px 2px 3px;vertical-align:bottom;text-align:right;">20000</td>
+			<td style="overflow:hidden;padding:2px 3px 2px 3px;vertical-align:bottom;">&nbsp;</td>
+			<td style="overflow:hidden;padding:2px 3px 2px 3px;vertical-align:bottom;">&nbsp;</td>
+			<td style="overflow:hidden;padding:2px 3px 2px 3px;vertical-align:bottom;">&nbsp;</td>
+			<td style="overflow:hidden;padding:2px 3px 2px 3px;vertical-align:bottom;">&nbsp;</td>
+			<td style="overflow:hidden;padding:2px 3px 2px 3px;vertical-align:bottom;">&nbsp;</td>
+			<td style="overflow:hidden;padding:2px 3px 2px 3px;vertical-align:bottom;">&nbsp;</td>
+			<td style="overflow:hidden;padding:2px 3px 2px 3px;vertical-align:bottom;">&nbsp;</td>
+		</tr>
+		<tr style="height:21px;">
+			<td data-sheets-value="{&quot;1&quot;:3,&quot;3&quot;:255}" style="overflow:hidden;padding:2px 3px 2px 3px;vertical-align:bottom;text-align:right;">255</td>
+			<td data-sheets-value="{&quot;1&quot;:3,&quot;3&quot;:1703}" style="overflow:hidden;padding:2px 3px 2px 3px;vertical-align:bottom;text-align:right;">1703</td>
+			<td data-sheets-value="{&quot;1&quot;:3,&quot;3&quot;:12}" style="overflow:hidden;padding:2px 3px 2px 3px;vertical-align:bottom;text-align:right;">12</td>
+			<td data-sheets-value="{&quot;1&quot;:3,&quot;3&quot;:20000}" style="overflow:hidden;padding:2px 3px 2px 3px;vertical-align:bottom;text-align:right;">20000</td>
+			<td style="overflow:hidden;padding:2px 3px 2px 3px;vertical-align:bottom;">&nbsp;</td>
+			<td style="overflow:hidden;padding:2px 3px 2px 3px;vertical-align:bottom;">&nbsp;</td>
+			<td style="overflow:hidden;padding:2px 3px 2px 3px;vertical-align:bottom;">&nbsp;</td>
+			<td style="overflow:hidden;padding:2px 3px 2px 3px;vertical-align:bottom;">&nbsp;</td>
+			<td style="overflow:hidden;padding:2px 3px 2px 3px;vertical-align:bottom;">&nbsp;</td>
+			<td style="overflow:hidden;padding:2px 3px 2px 3px;vertical-align:bottom;">&nbsp;</td>
+			<td style="overflow:hidden;padding:2px 3px 2px 3px;vertical-align:bottom;">&nbsp;</td>
+		</tr>
+		<tr style="height:21px;">
+			<td data-sheets-value="{&quot;1&quot;:3,&quot;3&quot;:255}" style="overflow:hidden;padding:2px 3px 2px 3px;vertical-align:bottom;text-align:right;">255</td>
+			<td data-sheets-value="{&quot;1&quot;:3,&quot;3&quot;:1704}" style="overflow:hidden;padding:2px 3px 2px 3px;vertical-align:bottom;text-align:right;">1704</td>
+			<td data-sheets-value="{&quot;1&quot;:3,&quot;3&quot;:12}" style="overflow:hidden;padding:2px 3px 2px 3px;vertical-align:bottom;text-align:right;">12</td>
+			<td data-sheets-value="{&quot;1&quot;:3,&quot;3&quot;:20000}" style="overflow:hidden;padding:2px 3px 2px 3px;vertical-align:bottom;text-align:right;">20000</td>
+			<td style="overflow:hidden;padding:2px 3px 2px 3px;vertical-align:bottom;">&nbsp;</td>
+			<td style="overflow:hidden;padding:2px 3px 2px 3px;vertical-align:bottom;">&nbsp;</td>
+			<td style="overflow:hidden;padding:2px 3px 2px 3px;vertical-align:bottom;">&nbsp;</td>
+			<td style="overflow:hidden;padding:2px 3px 2px 3px;vertical-align:bottom;">&nbsp;</td>
+			<td style="overflow:hidden;padding:2px 3px 2px 3px;vertical-align:bottom;">&nbsp;</td>
+			<td style="overflow:hidden;padding:2px 3px 2px 3px;vertical-align:bottom;">&nbsp;</td>
+			<td style="overflow:hidden;padding:2px 3px 2px 3px;vertical-align:bottom;">&nbsp;</td>
+		</tr>
+		<tr style="height:21px;">
+			<td data-sheets-value="{&quot;1&quot;:3,&quot;3&quot;:255}" style="overflow:hidden;padding:2px 3px 2px 3px;vertical-align:bottom;text-align:right;">255</td>
+			<td data-sheets-value="{&quot;1&quot;:3,&quot;3&quot;:1705}" style="overflow:hidden;padding:2px 3px 2px 3px;vertical-align:bottom;text-align:right;">1705</td>
+			<td data-sheets-value="{&quot;1&quot;:3,&quot;3&quot;:12}" style="overflow:hidden;padding:2px 3px 2px 3px;vertical-align:bottom;text-align:right;">12</td>
+			<td data-sheets-value="{&quot;1&quot;:3,&quot;3&quot;:20000}" style="overflow:hidden;padding:2px 3px 2px 3px;vertical-align:bottom;text-align:right;">20000</td>
+			<td style="overflow:hidden;padding:2px 3px 2px 3px;vertical-align:bottom;">&nbsp;</td>
+			<td style="overflow:hidden;padding:2px 3px 2px 3px;vertical-align:bottom;">&nbsp;</td>
+			<td style="overflow:hidden;padding:2px 3px 2px 3px;vertical-align:bottom;">&nbsp;</td>
+			<td style="overflow:hidden;padding:2px 3px 2px 3px;vertical-align:bottom;">&nbsp;</td>
+			<td style="overflow:hidden;padding:2px 3px 2px 3px;vertical-align:bottom;">&nbsp;</td>
+			<td style="overflow:hidden;padding:2px 3px 2px 3px;vertical-align:bottom;">&nbsp;</td>
+			<td style="overflow:hidden;padding:2px 3px 2px 3px;vertical-align:bottom;">&nbsp;</td>
+		</tr>
+		<tr style="height:21px;">
+			<td style="overflow:hidden;padding:2px 3px 2px 3px;vertical-align:bottom;">&nbsp;</td>
+			<td style="overflow:hidden;padding:2px 3px 2px 3px;vertical-align:bottom;">&nbsp;</td>
+			<td style="overflow:hidden;padding:2px 3px 2px 3px;vertical-align:bottom;">&nbsp;</td>
+			<td style="overflow:hidden;padding:2px 3px 2px 3px;vertical-align:bottom;">&nbsp;</td>
+			<td style="overflow:hidden;padding:2px 3px 2px 3px;vertical-align:bottom;">&nbsp;</td>
+			<td style="overflow:hidden;padding:2px 3px 2px 3px;vertical-align:bottom;">&nbsp;</td>
+			<td style="overflow:hidden;padding:2px 3px 2px 3px;vertical-align:bottom;">&nbsp;</td>
+			<td style="overflow:hidden;padding:2px 3px 2px 3px;vertical-align:bottom;">&nbsp;</td>
+			<td style="overflow:hidden;padding:2px 3px 2px 3px;vertical-align:bottom;">&nbsp;</td>
+			<td style="overflow:hidden;padding:2px 3px 2px 3px;vertical-align:bottom;">&nbsp;</td>
+			<td style="overflow:hidden;padding:2px 3px 2px 3px;vertical-align:bottom;">&nbsp;</td>
+		</tr>
+		<tr style="height:21px;">
+			<td style="overflow:hidden;padding:2px 3px 2px 3px;vertical-align:bottom;">&nbsp;</td>
+			<td style="overflow:hidden;padding:2px 3px 2px 3px;vertical-align:bottom;">&nbsp;</td>
+			<td style="overflow:hidden;padding:2px 3px 2px 3px;vertical-align:bottom;">&nbsp;</td>
+			<td style="overflow:hidden;padding:2px 3px 2px 3px;vertical-align:bottom;">&nbsp;</td>
+			<td style="overflow:hidden;padding:2px 3px 2px 3px;vertical-align:bottom;">&nbsp;</td>
+			<td style="overflow:hidden;padding:2px 3px 2px 3px;vertical-align:bottom;">&nbsp;</td>
+			<td style="overflow:hidden;padding:2px 3px 2px 3px;vertical-align:bottom;">&nbsp;</td>
+			<td style="overflow:hidden;padding:2px 3px 2px 3px;vertical-align:bottom;">&nbsp;</td>
+			<td style="overflow:hidden;padding:2px 3px 2px 3px;vertical-align:bottom;">&nbsp;</td>
+			<td style="overflow:hidden;padding:2px 3px 2px 3px;vertical-align:bottom;">&nbsp;</td>
+			<td style="overflow:hidden;padding:2px 3px 2px 3px;vertical-align:bottom;">&nbsp;</td>
+		</tr>
+		<tr style="height:21px;">
+			<td data-sheets-value="{&quot;1&quot;:2,&quot;2&quot;:&quot;DBTRANS.bodb02&quot;}" style="border-bottom:1px solid #000000;overflow:hidden;padding:2px 3px 2px 3px;vertical-align:bottom;background-color:#ff9900;">DBTRANS.bodb02</td>
+			<td colspan="3" data-sheets-value="{&quot;1&quot;:2,&quot;2&quot;:&quot;GameRoundBetLimitSummary&quot;}" rowspan="1" style="border-bottom:1px solid #000000;overflow:hidden;padding:2px 3px 2px 3px;vertical-align:bottom;background-color:#ff9900;text-align:center;">GameRoundBetLimitSummary</td>
+			<td data-sheets-value="{&quot;1&quot;:2,&quot;2&quot;:&quot;Pub: DBTrans_API_Data&quot;}" style="overflow:hidden;padding:2px 3px 2px 3px;vertical-align:bottom;">Pub: DBTrans_API_Data</td>
+			<td style="overflow:hidden;padding:2px 3px 2px 3px;vertical-align:bottom;">&nbsp;</td>
+			<td style="overflow:hidden;padding:2px 3px 2px 3px;vertical-align:bottom;">&nbsp;</td>
+			<td style="overflow:hidden;padding:2px 3px 2px 3px;vertical-align:bottom;">&nbsp;</td>
+			<td style="overflow:hidden;padding:2px 3px 2px 3px;vertical-align:bottom;">&nbsp;</td>
+			<td style="overflow:hidden;padding:2px 3px 2px 3px;vertical-align:bottom;">&nbsp;</td>
+			<td style="overflow:hidden;padding:2px 3px 2px 3px;vertical-align:bottom;">&nbsp;</td>
+		</tr>
+		<tr style="height:21px;">
+			<td style="border-right:1px solid #000000;border-bottom:1px solid #000000;border-left:1px solid #000000;overflow:hidden;padding:2px 3px 2px 3px;vertical-align:bottom;background-color:#c9daf8;">&nbsp;</td>
+			<td data-sheets-value="{&quot;1&quot;:2,&quot;2&quot;:&quot;ColumnName&quot;}" style="border-right:1px solid #000000;border-bottom:1px solid #000000;overflow:hidden;padding:2px 3px 2px 3px;vertical-align:bottom;background-color:#c9daf8;font-weight:bold;">ColumnName</td>
+			<td data-sheets-value="{&quot;1&quot;:2,&quot;2&quot;:&quot;DataType&quot;}" style="border-right:1px solid #000000;border-bottom:1px solid #000000;overflow:hidden;padding:2px 3px 2px 3px;vertical-align:bottom;background-color:#c9daf8;font-weight:bold;">DataType</td>
+			<td data-sheets-value="{&quot;1&quot;:2,&quot;2&quot;:&quot;IsNull&quot;}" style="border-right:1px solid #000000;border-bottom:1px solid #000000;overflow:hidden;padding:2px 3px 2px 3px;vertical-align:bottom;background-color:#c9daf8;font-weight:bold;">IsNull</td>
+			<td style="overflow:hidden;padding:2px 3px 2px 3px;vertical-align:bottom;">&nbsp;</td>
+			<td style="overflow:hidden;padding:2px 3px 2px 3px;vertical-align:bottom;">&nbsp;</td>
+			<td style="overflow:hidden;padding:2px 3px 2px 3px;vertical-align:bottom;">&nbsp;</td>
+			<td style="overflow:hidden;padding:2px 3px 2px 3px;vertical-align:bottom;">&nbsp;</td>
+			<td style="overflow:hidden;padding:2px 3px 2px 3px;vertical-align:bottom;">&nbsp;</td>
+			<td style="overflow:hidden;padding:2px 3px 2px 3px;vertical-align:bottom;">&nbsp;</td>
+			<td style="overflow:hidden;padding:2px 3px 2px 3px;vertical-align:bottom;">&nbsp;</td>
+		</tr>
+		<tr style="height:21px;">
+			<td data-sheets-value="{&quot;1&quot;:2,&quot;2&quot;:&quot;PK&quot;}" style="border-right:1px solid #000000;border-bottom:1px solid #000000;border-left:1px solid #000000;overflow:hidden;padding:2px 3px 2px 3px;vertical-align:bottom;">PK</td>
+			<td data-sheets-value="{&quot;1&quot;:2,&quot;2&quot;:&quot;GameRound&quot;}" style="border-right:1px solid #000000;border-bottom:1px solid #000000;overflow:hidden;padding:2px 3px 2px 3px;vertical-align:bottom;">GameRound</td>
+			<td data-sheets-value="{&quot;1&quot;:2,&quot;2&quot;:&quot;varchar(50)&quot;}" style="border-right:1px solid #000000;border-bottom:1px solid #000000;overflow:hidden;padding:2px 3px 2px 3px;vertical-align:bottom;">varchar(50)</td>
+			<td style="border-right:1px solid #000000;border-bottom:1px solid #000000;overflow:hidden;padding:2px 3px 2px 3px;vertical-align:bottom;">&nbsp;</td>
+			<td style="overflow:hidden;padding:2px 3px 2px 3px;vertical-align:bottom;">&nbsp;</td>
+			<td style="overflow:hidden;padding:2px 3px 2px 3px;vertical-align:bottom;">&nbsp;</td>
+			<td style="overflow:hidden;padding:2px 3px 2px 3px;vertical-align:bottom;">&nbsp;</td>
+			<td style="overflow:hidden;padding:2px 3px 2px 3px;vertical-align:bottom;">&nbsp;</td>
+			<td style="overflow:hidden;padding:2px 3px 2px 3px;vertical-align:bottom;">&nbsp;</td>
+			<td style="overflow:hidden;padding:2px 3px 2px 3px;vertical-align:bottom;">&nbsp;</td>
+			<td style="overflow:hidden;padding:2px 3px 2px 3px;vertical-align:bottom;">&nbsp;</td>
+		</tr>
+		<tr style="height:21px;">
+			<td data-sheets-value="{&quot;1&quot;:2,&quot;2&quot;:&quot;PK&quot;}" style="border-right:1px solid #000000;border-bottom:1px solid #000000;border-left:1px solid #000000;overflow:hidden;padding:2px 3px 2px 3px;vertical-align:bottom;">PK</td>
+			<td data-sheets-value="{&quot;1&quot;:2,&quot;2&quot;:&quot;SportType&quot;}" style="border-right:1px solid #000000;border-bottom:1px solid #000000;overflow:hidden;padding:2px 3px 2px 3px;vertical-align:bottom;">SportType</td>
+			<td data-sheets-value="{&quot;1&quot;:2,&quot;2&quot;:&quot;smallint&quot;}" style="border-right:1px solid #000000;border-bottom:1px solid #000000;overflow:hidden;padding:2px 3px 2px 3px;vertical-align:bottom;">smallint</td>
+			<td style="border-right:1px solid #000000;border-bottom:1px solid #000000;overflow:hidden;padding:2px 3px 2px 3px;vertical-align:bottom;">&nbsp;</td>
+			<td style="overflow:hidden;padding:2px 3px 2px 3px;vertical-align:bottom;">&nbsp;</td>
+			<td style="overflow:hidden;padding:2px 3px 2px 3px;vertical-align:bottom;">&nbsp;</td>
+			<td style="overflow:hidden;padding:2px 3px 2px 3px;vertical-align:bottom;">&nbsp;</td>
+			<td style="overflow:hidden;padding:2px 3px 2px 3px;vertical-align:bottom;">&nbsp;</td>
+			<td style="overflow:hidden;padding:2px 3px 2px 3px;vertical-align:bottom;">&nbsp;</td>
+			<td style="overflow:hidden;padding:2px 3px 2px 3px;vertical-align:bottom;">&nbsp;</td>
+			<td style="overflow:hidden;padding:2px 3px 2px 3px;vertical-align:bottom;">&nbsp;</td>
+		</tr>
+		<tr style="height:21px;">
+			<td data-sheets-value="{&quot;1&quot;:2,&quot;2&quot;:&quot;PK&quot;}" style="border-right:1px solid #000000;border-bottom:1px solid #000000;border-left:1px solid #000000;overflow:hidden;padding:2px 3px 2px 3px;vertical-align:bottom;">PK</td>
+			<td data-sheets-value="{&quot;1&quot;:2,&quot;2&quot;:&quot;BetType&quot;}" style="border-right:1px solid #000000;border-bottom:1px solid #000000;overflow:hidden;padding:2px 3px 2px 3px;vertical-align:bottom;">BetType</td>
+			<td data-sheets-value="{&quot;1&quot;:2,&quot;2&quot;:&quot;int&quot;}" style="border-right:1px solid #000000;border-bottom:1px solid #000000;overflow:hidden;padding:2px 3px 2px 3px;vertical-align:bottom;">int</td>
+			<td style="border-right:1px solid #000000;border-bottom:1px solid #000000;overflow:hidden;padding:2px 3px 2px 3px;vertical-align:bottom;">&nbsp;</td>
+			<td style="overflow:hidden;padding:2px 3px 2px 3px;vertical-align:bottom;">&nbsp;</td>
+			<td style="overflow:hidden;padding:2px 3px 2px 3px;vertical-align:bottom;">&nbsp;</td>
+			<td style="overflow:hidden;padding:2px 3px 2px 3px;vertical-align:bottom;">&nbsp;</td>
+			<td style="overflow:hidden;padding:2px 3px 2px 3px;vertical-align:bottom;">&nbsp;</td>
+			<td style="overflow:hidden;padding:2px 3px 2px 3px;vertical-align:bottom;">&nbsp;</td>
+			<td style="overflow:hidden;padding:2px 3px 2px 3px;vertical-align:bottom;">&nbsp;</td>
+			<td style="overflow:hidden;padding:2px 3px 2px 3px;vertical-align:bottom;">&nbsp;</td>
+		</tr>
+		<tr style="height:21px;">
+			<td style="border-right:1px solid #000000;border-bottom:1px solid #000000;border-left:1px solid #000000;overflow:hidden;padding:2px 3px 2px 3px;vertical-align:bottom;">&nbsp;</td>
+			<td data-sheets-value="{&quot;1&quot;:2,&quot;2&quot;:&quot;ProductID&quot;}" style="border-right:1px solid #000000;border-bottom:1px solid #000000;overflow:hidden;padding:2px 3px 2px 3px;vertical-align:bottom;">ProductID</td>
+			<td data-sheets-value="{&quot;1&quot;:2,&quot;2&quot;:&quot;tinyint&quot;}" style="border-right:1px solid #000000;border-bottom:1px solid #000000;overflow:hidden;padding:2px 3px 2px 3px;vertical-align:bottom;">tinyint</td>
+			<td style="border-right:1px solid #000000;border-bottom:1px solid #000000;overflow:hidden;padding:2px 3px 2px 3px;vertical-align:bottom;">&nbsp;</td>
+			<td style="overflow:hidden;padding:2px 3px 2px 3px;vertical-align:bottom;">&nbsp;</td>
+			<td style="overflow:hidden;padding:2px 3px 2px 3px;vertical-align:bottom;">&nbsp;</td>
+			<td style="overflow:hidden;padding:2px 3px 2px 3px;vertical-align:bottom;">&nbsp;</td>
+			<td style="overflow:hidden;padding:2px 3px 2px 3px;vertical-align:bottom;">&nbsp;</td>
+			<td style="overflow:hidden;padding:2px 3px 2px 3px;vertical-align:bottom;">&nbsp;</td>
+			<td style="overflow:hidden;padding:2px 3px 2px 3px;vertical-align:bottom;">&nbsp;</td>
+			<td style="overflow:hidden;padding:2px 3px 2px 3px;vertical-align:bottom;">&nbsp;</td>
+		</tr>
+		<tr style="height:21px;">
+			<td style="border-right:1px solid #000000;border-bottom:1px solid #000000;border-left:1px solid #000000;overflow:hidden;padding:2px 3px 2px 3px;vertical-align:bottom;">&nbsp;</td>
+			<td data-sheets-value="{&quot;1&quot;:2,&quot;2&quot;:&quot;GameRoundBetLimit&quot;}" style="border-right:1px solid #000000;border-bottom:1px solid #000000;overflow:hidden;padding:2px 3px 2px 3px;vertical-align:bottom;">GameRoundBetLimit</td>
+			<td data-sheets-value="{&quot;1&quot;:2,&quot;2&quot;:&quot;money&quot;}" style="border-right:1px solid #000000;border-bottom:1px solid #000000;overflow:hidden;padding:2px 3px 2px 3px;vertical-align:bottom;">money</td>
+			<td style="border-right:1px solid #000000;border-bottom:1px solid #000000;overflow:hidden;padding:2px 3px 2px 3px;vertical-align:bottom;">&nbsp;</td>
+			<td style="overflow:hidden;padding:2px 3px 2px 3px;vertical-align:bottom;">&nbsp;</td>
+			<td style="overflow:hidden;padding:2px 3px 2px 3px;vertical-align:bottom;">&nbsp;</td>
+			<td style="overflow:hidden;padding:2px 3px 2px 3px;vertical-align:bottom;">&nbsp;</td>
+			<td style="overflow:hidden;padding:2px 3px 2px 3px;vertical-align:bottom;">&nbsp;</td>
+			<td style="overflow:hidden;padding:2px 3px 2px 3px;vertical-align:bottom;">&nbsp;</td>
+			<td style="overflow:hidden;padding:2px 3px 2px 3px;vertical-align:bottom;">&nbsp;</td>
+			<td style="overflow:hidden;padding:2px 3px 2px 3px;vertical-align:bottom;">&nbsp;</td>
+		</tr>
+		<tr style="height:21px;">
+			<td style="border-right:1px solid #000000;border-bottom:1px solid #000000;border-left:1px solid #000000;overflow:hidden;padding:2px 3px 2px 3px;vertical-align:bottom;">&nbsp;</td>
+			<td data-sheets-value="{&quot;1&quot;:2,&quot;2&quot;:&quot;BetCount&quot;}" style="border-right:1px solid #000000;border-bottom:1px solid #000000;overflow:hidden;padding:2px 3px 2px 3px;vertical-align:bottom;">BetCount</td>
+			<td data-sheets-value="{&quot;1&quot;:2,&quot;2&quot;:&quot;int&quot;}" style="border-right:1px solid #000000;border-bottom:1px solid #000000;overflow:hidden;padding:2px 3px 2px 3px;vertical-align:bottom;">int</td>
+			<td style="border-right:1px solid #000000;border-bottom:1px solid #000000;overflow:hidden;padding:2px 3px 2px 3px;vertical-align:bottom;">&nbsp;</td>
+			<td style="overflow:hidden;padding:2px 3px 2px 3px;vertical-align:bottom;">&nbsp;</td>
+			<td style="overflow:hidden;padding:2px 3px 2px 3px;vertical-align:bottom;">&nbsp;</td>
+			<td style="overflow:hidden;padding:2px 3px 2px 3px;vertical-align:bottom;">&nbsp;</td>
+			<td style="overflow:hidden;padding:2px 3px 2px 3px;vertical-align:bottom;">&nbsp;</td>
+			<td style="overflow:hidden;padding:2px 3px 2px 3px;vertical-align:bottom;">&nbsp;</td>
+			<td style="overflow:hidden;padding:2px 3px 2px 3px;vertical-align:bottom;">&nbsp;</td>
+			<td style="overflow:hidden;padding:2px 3px 2px 3px;vertical-align:bottom;">&nbsp;</td>
+		</tr>
+		<tr style="height:21px;">
+			<td style="border-right:1px solid #000000;border-bottom:1px solid #000000;border-left:1px solid #000000;overflow:hidden;padding:2px 3px 2px 3px;vertical-align:bottom;">&nbsp;</td>
+			<td data-sheets-value="{&quot;1&quot;:2,&quot;2&quot;:&quot;NoOfPlayers&quot;}" style="border-right:1px solid #000000;border-bottom:1px solid #000000;overflow:hidden;padding:2px 3px 2px 3px;vertical-align:bottom;">NoOfPlayers</td>
+			<td data-sheets-value="{&quot;1&quot;:2,&quot;2&quot;:&quot;int&quot;}" style="border-right:1px solid #000000;border-bottom:1px solid #000000;overflow:hidden;padding:2px 3px 2px 3px;vertical-align:bottom;">int</td>
+			<td style="border-right:1px solid #000000;border-bottom:1px solid #000000;overflow:hidden;padding:2px 3px 2px 3px;vertical-align:bottom;">&nbsp;</td>
+			<td style="overflow:hidden;padding:2px 3px 2px 3px;vertical-align:bottom;">&nbsp;</td>
+			<td style="overflow:hidden;padding:2px 3px 2px 3px;vertical-align:bottom;">&nbsp;</td>
+			<td style="overflow:hidden;padding:2px 3px 2px 3px;vertical-align:bottom;">&nbsp;</td>
+			<td style="overflow:hidden;padding:2px 3px 2px 3px;vertical-align:bottom;">&nbsp;</td>
+			<td style="overflow:hidden;padding:2px 3px 2px 3px;vertical-align:bottom;">&nbsp;</td>
+			<td style="overflow:hidden;padding:2px 3px 2px 3px;vertical-align:bottom;">&nbsp;</td>
+			<td style="overflow:hidden;padding:2px 3px 2px 3px;vertical-align:bottom;">&nbsp;</td>
+		</tr>
+		<tr style="height:21px;">
+			<td style="border-right:1px solid #000000;border-bottom:1px solid #000000;border-left:1px solid #000000;overflow:hidden;padding:2px 3px 2px 3px;vertical-align:bottom;">&nbsp;</td>
+			<td data-sheets-value="{&quot;1&quot;:2,&quot;2&quot;:&quot;TotalStake&quot;}" style="border-right:1px solid #000000;border-bottom:1px solid #000000;overflow:hidden;padding:2px 3px 2px 3px;vertical-align:bottom;">TotalStake</td>
+			<td data-sheets-value="{&quot;1&quot;:2,&quot;2&quot;:&quot;money&quot;}" style="border-right:1px solid #000000;border-bottom:1px solid #000000;overflow:hidden;padding:2px 3px 2px 3px;vertical-align:bottom;">money</td>
+			<td style="border-right:1px solid #000000;border-bottom:1px solid #000000;overflow:hidden;padding:2px 3px 2px 3px;vertical-align:bottom;">&nbsp;</td>
+			<td data-sheets-value="{&quot;1&quot;:2,&quot;2&quot;:&quot;RM, 4 digits&quot;}" style="overflow:hidden;padding:2px 3px 2px 3px;vertical-align:bottom;">RM, 4 digits</td>
+			<td style="overflow:hidden;padding:2px 3px 2px 3px;vertical-align:bottom;">&nbsp;</td>
+			<td style="overflow:hidden;padding:2px 3px 2px 3px;vertical-align:bottom;">&nbsp;</td>
+			<td style="overflow:hidden;padding:2px 3px 2px 3px;vertical-align:bottom;">&nbsp;</td>
+			<td style="overflow:hidden;padding:2px 3px 2px 3px;vertical-align:bottom;">&nbsp;</td>
+			<td style="overflow:hidden;padding:2px 3px 2px 3px;vertical-align:bottom;">&nbsp;</td>
+			<td style="overflow:hidden;padding:2px 3px 2px 3px;vertical-align:bottom;">&nbsp;</td>
+		</tr>
+		<tr style="height:21px;">
+			<td style="border-right:1px solid #000000;border-bottom:1px solid #000000;border-left:1px solid #000000;overflow:hidden;padding:2px 3px 2px 3px;vertical-align:bottom;">&nbsp;</td>
+			<td data-sheets-value="{&quot;1&quot;:2,&quot;2&quot;:&quot;ReachedLimitTime&quot;}" style="border-right:1px solid #000000;border-bottom:1px solid #000000;overflow:hidden;padding:2px 3px 2px 3px;vertical-align:bottom;">ReachedLimitTime</td>
+			<td data-sheets-value="{&quot;1&quot;:2,&quot;2&quot;:&quot;datetime&quot;}" style="border-right:1px solid #000000;border-bottom:1px solid #000000;overflow:hidden;padding:2px 3px 2px 3px;vertical-align:bottom;">datetime</td>
+			<td style="border-right:1px solid #000000;border-bottom:1px solid #000000;overflow:hidden;padding:2px 3px 2px 3px;vertical-align:bottom;">&nbsp;</td>
+			<td style="overflow:hidden;padding:2px 3px 2px 3px;vertical-align:bottom;">&nbsp;</td>
+			<td style="overflow:hidden;padding:2px 3px 2px 3px;vertical-align:bottom;">&nbsp;</td>
+			<td style="overflow:hidden;padding:2px 3px 2px 3px;vertical-align:bottom;">&nbsp;</td>
+			<td style="overflow:hidden;padding:2px 3px 2px 3px;vertical-align:bottom;">&nbsp;</td>
+			<td style="overflow:hidden;padding:2px 3px 2px 3px;vertical-align:bottom;">&nbsp;</td>
+			<td style="overflow:hidden;padding:2px 3px 2px 3px;vertical-align:bottom;">&nbsp;</td>
+			<td style="overflow:hidden;padding:2px 3px 2px 3px;vertical-align:bottom;">&nbsp;</td>
+		</tr>
+		<tr style="height:21px;">
+			<td style="border-right:1px solid #000000;border-bottom:1px solid #000000;border-left:1px solid #000000;overflow:hidden;padding:2px 3px 2px 3px;vertical-align:bottom;">&nbsp;</td>
+			<td data-sheets-value="{&quot;1&quot;:2,&quot;2&quot;:&quot;IsNotified&quot;}" style="border-right:1px solid #000000;border-bottom:1px solid #000000;overflow:hidden;padding:2px 3px 2px 3px;vertical-align:bottom;">IsNotified</td>
+			<td data-sheets-value="{&quot;1&quot;:2,&quot;2&quot;:&quot;bit&quot;}" style="border-right:1px solid #000000;border-bottom:1px solid #000000;overflow:hidden;padding:2px 3px 2px 3px;vertical-align:bottom;">bit</td>
+			<td style="border-right:1px solid #000000;border-bottom:1px solid #000000;overflow:hidden;padding:2px 3px 2px 3px;vertical-align:bottom;">&nbsp;</td>
+			<td data-sheets-value="{&quot;1&quot;:2,&quot;2&quot;:&quot;default value: 0&quot;}" style="overflow:hidden;padding:2px 3px 2px 3px;vertical-align:bottom;">default value: 0</td>
+			<td style="overflow:hidden;padding:2px 3px 2px 3px;vertical-align:bottom;">&nbsp;</td>
+			<td style="overflow:hidden;padding:2px 3px 2px 3px;vertical-align:bottom;">&nbsp;</td>
+			<td style="overflow:hidden;padding:2px 3px 2px 3px;vertical-align:bottom;">&nbsp;</td>
+			<td style="overflow:hidden;padding:2px 3px 2px 3px;vertical-align:bottom;">&nbsp;</td>
+			<td style="overflow:hidden;padding:2px 3px 2px 3px;vertical-align:bottom;">&nbsp;</td>
+			<td style="overflow:hidden;padding:2px 3px 2px 3px;vertical-align:bottom;">&nbsp;</td>
+		</tr>
+		<tr style="height:21px;">
+			<td style="border-right:1px solid #000000;border-bottom:1px solid #000000;border-left:1px solid #000000;overflow:hidden;padding:2px 3px 2px 3px;vertical-align:bottom;">&nbsp;</td>
+			<td data-sheets-value="{&quot;1&quot;:2,&quot;2&quot;:&quot;IsTest&quot;}" style="border-right:1px solid #000000;border-bottom:1px solid #000000;overflow:hidden;padding:2px 3px 2px 3px;vertical-align:bottom;">IsTest</td>
+			<td data-sheets-value="{&quot;1&quot;:2,&quot;2&quot;:&quot;bit&quot;}" style="border-right:1px solid #000000;border-bottom:1px solid #000000;overflow:hidden;padding:2px 3px 2px 3px;vertical-align:bottom;">bit</td>
+			<td style="border-right:1px solid #000000;border-bottom:1px solid #000000;overflow:hidden;padding:2px 3px 2px 3px;vertical-align:bottom;">&nbsp;</td>
+			<td data-sheets-value="{&quot;1&quot;:2,&quot;2&quot;:&quot;default value: 0&quot;}" style="overflow:hidden;padding:2px 3px 2px 3px;vertical-align:bottom;">default value: 0</td>
+			<td style="overflow:hidden;padding:2px 3px 2px 3px;vertical-align:bottom;">&nbsp;</td>
+			<td style="overflow:hidden;padding:2px 3px 2px 3px;vertical-align:bottom;">&nbsp;</td>
+			<td style="overflow:hidden;padding:2px 3px 2px 3px;vertical-align:bottom;">&nbsp;</td>
+			<td style="overflow:hidden;padding:2px 3px 2px 3px;vertical-align:bottom;">&nbsp;</td>
+			<td style="overflow:hidden;padding:2px 3px 2px 3px;vertical-align:bottom;">&nbsp;</td>
+			<td style="overflow:hidden;padding:2px 3px 2px 3px;vertical-align:bottom;">&nbsp;</td>
+		</tr>
+		<tr style="height:21px;">
+			<td style="overflow:hidden;padding:2px 3px 2px 3px;vertical-align:bottom;">&nbsp;</td>
+			<td style="overflow:hidden;padding:2px 3px 2px 3px;vertical-align:bottom;">&nbsp;</td>
+			<td style="overflow:hidden;padding:2px 3px 2px 3px;vertical-align:bottom;">&nbsp;</td>
+			<td style="overflow:hidden;padding:2px 3px 2px 3px;vertical-align:bottom;">&nbsp;</td>
+			<td style="overflow:hidden;padding:2px 3px 2px 3px;vertical-align:bottom;">&nbsp;</td>
+			<td style="overflow:hidden;padding:2px 3px 2px 3px;vertical-align:bottom;">&nbsp;</td>
+			<td style="overflow:hidden;padding:2px 3px 2px 3px;vertical-align:bottom;">&nbsp;</td>
+			<td style="overflow:hidden;padding:2px 3px 2px 3px;vertical-align:bottom;">&nbsp;</td>
+			<td style="overflow:hidden;padding:2px 3px 2px 3px;vertical-align:bottom;">&nbsp;</td>
+			<td style="overflow:hidden;padding:2px 3px 2px 3px;vertical-align:bottom;">&nbsp;</td>
+			<td style="overflow:hidden;padding:2px 3px 2px 3px;vertical-align:bottom;">&nbsp;</td>
+		</tr>
+		<tr style="height:21px;">
+			<td data-sheets-value="{&quot;1&quot;:2,&quot;2&quot;:&quot;IX (Clustered)&quot;}" style="overflow:hidden;padding:2px 3px 2px 3px;vertical-align:bottom;">IX (Clustered)</td>
+			<td data-sheets-value="{&quot;1&quot;:2,&quot;2&quot;:&quot;ReachedLimitTime+ProductID+BetType&quot;}" style="overflow:hidden;padding:2px 3px 2px 3px;vertical-align:bottom;">ReachedLimitTime+ProductID+BetType</td>
+			<td style="overflow:hidden;padding:2px 3px 2px 3px;vertical-align:bottom;">&nbsp;</td>
+			<td style="overflow:hidden;padding:2px 3px 2px 3px;vertical-align:bottom;">&nbsp;</td>
+			<td style="overflow:hidden;padding:2px 3px 2px 3px;vertical-align:bottom;">&nbsp;</td>
+			<td style="overflow:hidden;padding:2px 3px 2px 3px;vertical-align:bottom;">&nbsp;</td>
+			<td style="overflow:hidden;padding:2px 3px 2px 3px;vertical-align:bottom;">&nbsp;</td>
+			<td style="overflow:hidden;padding:2px 3px 2px 3px;vertical-align:bottom;">&nbsp;</td>
+			<td style="overflow:hidden;padding:2px 3px 2px 3px;vertical-align:bottom;">&nbsp;</td>
+			<td style="overflow:hidden;padding:2px 3px 2px 3px;vertical-align:bottom;">&nbsp;</td>
+			<td style="overflow:hidden;padding:2px 3px 2px 3px;vertical-align:bottom;">&nbsp;</td>
+		</tr>
+		<tr style="height:21px;">
+			<td data-sheets-value="{&quot;1&quot;:2,&quot;2&quot;:&quot;SP&quot;}" style="overflow:hidden;padding:2px 3px 2px 3px;vertical-align:bottom;">SP</td>
+			<td data-sheets-value="{&quot;1&quot;:2,&quot;2&quot;:&quot;NAP_GameRoundBetLimitSummary_Insert&quot;}" style="overflow:hidden;padding:2px 3px 2px 3px;vertical-align:bottom;">NAP_GameRoundBetLimitSummary_Insert</td>
+			<td style="overflow:hidden;padding:2px 3px 2px 3px;vertical-align:bottom;">&nbsp;</td>
+			<td style="overflow:hidden;padding:2px 3px 2px 3px;vertical-align:bottom;">&nbsp;</td>
+			<td style="overflow:hidden;padding:2px 3px 2px 3px;vertical-align:bottom;">&nbsp;</td>
+			<td style="overflow:hidden;padding:2px 3px 2px 3px;vertical-align:bottom;">&nbsp;</td>
+			<td style="overflow:hidden;padding:2px 3px 2px 3px;vertical-align:bottom;">&nbsp;</td>
+			<td style="overflow:hidden;padding:2px 3px 2px 3px;vertical-align:bottom;">&nbsp;</td>
+			<td style="overflow:hidden;padding:2px 3px 2px 3px;vertical-align:bottom;">&nbsp;</td>
+			<td style="overflow:hidden;padding:2px 3px 2px 3px;vertical-align:bottom;">&nbsp;</td>
+			<td style="overflow:hidden;padding:2px 3px 2px 3px;vertical-align:bottom;">&nbsp;</td>
+		</tr>
+		<tr style="height:21px;">
+			<td style="overflow:hidden;padding:2px 3px 2px 3px;vertical-align:bottom;">&nbsp;</td>
+			<td style="overflow:hidden;padding:2px 3px 2px 3px;vertical-align:bottom;">&nbsp;</td>
+			<td style="overflow:hidden;padding:2px 3px 2px 3px;vertical-align:bottom;">&nbsp;</td>
+			<td style="overflow:hidden;padding:2px 3px 2px 3px;vertical-align:bottom;">&nbsp;</td>
+			<td style="overflow:hidden;padding:2px 3px 2px 3px;vertical-align:bottom;">&nbsp;</td>
+			<td style="overflow:hidden;padding:2px 3px 2px 3px;vertical-align:bottom;">&nbsp;</td>
+			<td style="overflow:hidden;padding:2px 3px 2px 3px;vertical-align:bottom;">&nbsp;</td>
+			<td style="overflow:hidden;padding:2px 3px 2px 3px;vertical-align:bottom;">&nbsp;</td>
+			<td style="overflow:hidden;padding:2px 3px 2px 3px;vertical-align:bottom;">&nbsp;</td>
+			<td style="overflow:hidden;padding:2px 3px 2px 3px;vertical-align:bottom;">&nbsp;</td>
+			<td style="overflow:hidden;padding:2px 3px 2px 3px;vertical-align:bottom;">&nbsp;</td>
+		</tr>
+		<tr style="height:21px;">
+			<td data-sheets-value="{&quot;1&quot;:2,&quot;2&quot;:&quot;Sample data&quot;}" style="border-bottom:1px solid #000000;overflow:hidden;padding:2px 3px 2px 3px;vertical-align:bottom;">Sample data</td>
+			<td colspan="3" data-sheets-value="{&quot;1&quot;:2,&quot;2&quot;:&quot;GameRoundBetLimitSummary&quot;}" rowspan="1" style="border-bottom:1px solid #000000;overflow:hidden;padding:2px 3px 2px 3px;vertical-align:bottom;background-color:#ff9900;text-align:center;">GameRoundBetLimitSummary</td>
+			<td style="border-bottom:1px solid #000000;overflow:hidden;padding:2px 3px 2px 3px;vertical-align:bottom;">&nbsp;</td>
+			<td style="border-bottom:1px solid #000000;overflow:hidden;padding:2px 3px 2px 3px;vertical-align:bottom;">&nbsp;</td>
+			<td style="border-bottom:1px solid #000000;overflow:hidden;padding:2px 3px 2px 3px;vertical-align:bottom;">&nbsp;</td>
+			<td style="border-bottom:1px solid #000000;overflow:hidden;padding:2px 3px 2px 3px;vertical-align:bottom;">&nbsp;</td>
+			<td style="border-bottom:1px solid #000000;overflow:hidden;padding:2px 3px 2px 3px;vertical-align:bottom;">&nbsp;</td>
+			<td style="border-bottom:1px solid #000000;overflow:hidden;padding:2px 3px 2px 3px;vertical-align:bottom;">&nbsp;</td>
+			<td style="border-bottom:1px solid #000000;overflow:hidden;padding:2px 3px 2px 3px;vertical-align:bottom;">&nbsp;</td>
+		</tr>
+		<tr style="height:21px;">
+			<td data-sheets-value="{&quot;1&quot;:2,&quot;2&quot;:&quot;GameRound&quot;}" style="border-right:1px solid #000000;border-bottom:1px solid #000000;border-left:1px solid #000000;overflow:hidden;padding:2px 3px 2px 3px;vertical-align:bottom;background-color:#c9daf8;font-weight:bold;">GameRound</td>
+			<td data-sheets-value="{&quot;1&quot;:2,&quot;2&quot;:&quot;SportType&quot;}" style="border-right:1px solid #000000;border-bottom:1px solid #000000;overflow:hidden;padding:2px 3px 2px 3px;vertical-align:bottom;background-color:#c9daf8;font-weight:bold;">SportType</td>
+			<td data-sheets-value="{&quot;1&quot;:2,&quot;2&quot;:&quot;BetType&quot;}" style="border-right:1px solid #000000;border-bottom:1px solid #000000;overflow:hidden;padding:2px 3px 2px 3px;vertical-align:bottom;background-color:#c9daf8;font-weight:bold;">BetType</td>
+			<td data-sheets-value="{&quot;1&quot;:2,&quot;2&quot;:&quot;ProductID&quot;}" style="border-right:1px solid #000000;border-bottom:1px solid #000000;overflow:hidden;padding:2px 3px 2px 3px;vertical-align:bottom;background-color:#c9daf8;font-weight:bold;">ProductID</td>
+			<td data-sheets-value="{&quot;1&quot;:2,&quot;2&quot;:&quot;GameRoundBetLimit&quot;}" style="border-right:1px solid #000000;border-bottom:1px solid #000000;overflow:hidden;padding:2px 3px 2px 3px;vertical-align:bottom;background-color:#c9daf8;font-weight:bold;">GameRoundBetLimit</td>
+			<td data-sheets-value="{&quot;1&quot;:2,&quot;2&quot;:&quot;BetCount&quot;}" style="border-right:1px solid #000000;border-bottom:1px solid #000000;overflow:hidden;padding:2px 3px 2px 3px;vertical-align:bottom;background-color:#c9daf8;font-weight:bold;">BetCount</td>
+			<td data-sheets-value="{&quot;1&quot;:2,&quot;2&quot;:&quot;NoOfPlayers&quot;}" style="border-right:1px solid #000000;border-bottom:1px solid #000000;overflow:hidden;padding:2px 3px 2px 3px;vertical-align:bottom;background-color:#c9daf8;font-weight:bold;">NoOfPlayers</td>
+			<td data-sheets-value="{&quot;1&quot;:2,&quot;2&quot;:&quot;TotalStake&quot;}" style="border-right:1px solid #000000;border-bottom:1px solid #000000;overflow:hidden;padding:2px 3px 2px 3px;vertical-align:bottom;background-color:#c9daf8;font-weight:bold;">TotalStake</td>
+			<td data-sheets-value="{&quot;1&quot;:2,&quot;2&quot;:&quot;ReachedLimitTime&quot;}" style="border-right:1px solid #000000;border-bottom:1px solid #000000;overflow:hidden;padding:2px 3px 2px 3px;vertical-align:bottom;background-color:#c9daf8;font-weight:bold;">ReachedLimitTime</td>
+			<td data-sheets-value="{&quot;1&quot;:2,&quot;2&quot;:&quot;IsNotified&quot;}" style="border-right:1px solid #000000;border-bottom:1px solid #000000;overflow:hidden;padding:2px 3px 2px 3px;vertical-align:bottom;background-color:#c9daf8;font-weight:bold;">IsNotified</td>
+			<td data-sheets-value="{&quot;1&quot;:2,&quot;2&quot;:&quot;IsTest&quot;}" style="border-right:1px solid #000000;border-bottom:1px solid #000000;overflow:hidden;padding:2px 3px 2px 3px;vertical-align:bottom;background-color:#c9daf8;font-weight:bold;">IsTest</td>
+		</tr>
+		<tr style="height:21px;">
+			<td data-sheets-value="{&quot;1&quot;:3,&quot;3&quot;:75656580}" style="border-right:1px solid #000000;border-bottom:1px solid #000000;border-left:1px solid #000000;overflow:hidden;padding:2px 3px 2px 3px;vertical-align:bottom;text-align:right;">75656580</td>
+			<td data-sheets-value="{&quot;1&quot;:3,&quot;3&quot;:211}" style="border-right:1px solid #000000;border-bottom:1px solid #000000;overflow:hidden;padding:2px 3px 2px 3px;vertical-align:bottom;text-align:right;">211</td>
+			<td data-sheets-value="{&quot;1&quot;:3,&quot;3&quot;:2401}" style="border-right:1px solid #000000;border-bottom:1px solid #000000;overflow:hidden;padding:2px 3px 2px 3px;vertical-align:bottom;text-align:right;">2401</td>
+			<td data-sheets-value="{&quot;1&quot;:3,&quot;3&quot;:21}" style="border-right:1px solid #000000;border-bottom:1px solid #000000;overflow:hidden;padding:2px 3px 2px 3px;vertical-align:bottom;text-align:right;">21</td>
+			<td data-sheets-value="{&quot;1&quot;:3,&quot;3&quot;:10000}" style="border-right:1px solid #000000;border-bottom:1px solid #000000;overflow:hidden;padding:2px 3px 2px 3px;vertical-align:bottom;text-align:right;">10000</td>
+			<td data-sheets-value="{&quot;1&quot;:3,&quot;3&quot;:35}" style="border-right:1px solid #000000;border-bottom:1px solid #000000;overflow:hidden;padding:2px 3px 2px 3px;vertical-align:bottom;text-align:right;">35</td>
+			<td data-sheets-value="{&quot;1&quot;:3,&quot;3&quot;:16}" style="border-right:1px solid #000000;border-bottom:1px solid #000000;overflow:hidden;padding:2px 3px 2px 3px;vertical-align:bottom;text-align:right;">16</td>
+			<td data-sheets-value="{&quot;1&quot;:3,&quot;3&quot;:10100}" style="border-right:1px solid #000000;border-bottom:1px solid #000000;overflow:hidden;padding:2px 3px 2px 3px;vertical-align:bottom;text-align:right;">10100</td>
+			<td data-sheets-numberformat="[null,7,&quot;m/d/yyyy h:mm:ss&quot;,1]" data-sheets-value="{&quot;1&quot;:3,&quot;3&quot;:43483.192824074074}" style="border-right:1px solid #000000;border-bottom:1px solid #000000;overflow:hidden;padding:2px 3px 2px 3px;vertical-align:bottom;text-align:right;">1/18/2019 4:37:40</td>
+			<td data-sheets-value="{&quot;1&quot;:3,&quot;3&quot;:0}" style="border-right:1px solid #000000;border-bottom:1px solid #000000;overflow:hidden;padding:2px 3px 2px 3px;vertical-align:bottom;text-align:right;">0</td>
+			<td data-sheets-value="{&quot;1&quot;:3,&quot;3&quot;:1}" style="border-right:1px solid #000000;border-bottom:1px solid #000000;overflow:hidden;padding:2px 3px 2px 3px;vertical-align:bottom;text-align:right;">1</td>
+		</tr>
+	</tbody>
+</table>
+
+<p>&nbsp;</p>
+</div>
+            <div class="attachments">
+                            
+                        </div>
+
+
+
+            <div id="wiki_add_attachment">
+              <p><a onclick="$(&#39;#add_attachment_form&#39;).show(); return false;" id="attach_files_link"
+                  href="https://nexdev.net/projects/nap-accounting-report/wiki/House_Win_Loss_by_Products">New file</a>
+              </p>
+              <form id="add_attachment_form" style="display:none;" enctype="multipart/form-data"
+                action="https://nexdev.net/projects/nap-accounting-report/wiki/House_Win_Loss_by_Products/add_attachment"
+                accept-charset="UTF-8" method="post"><input name="utf8" type="hidden" value="✓"><input type="hidden"
+                  name="authenticity_token"
+                  value="6VGqJ1DwTdNlPFfWjbVHp3cM8z2L3QlWaqr+CAtMGHlPI9swJCBiWra6pk19aSlTqL+fGuMHLTiFFubgsCN0ZQ==">
+                <div class="box">
+                  <p><span id="attachments_fields">
+                    </span>
+                    <span class="add_attachment">
+                      <input type="file" name="attachments[dummy][file]" class="file_selector" multiple="multiple"
+                        onchange="addInputFiles(this);" data-max-file-size="15728640"
+                        data-max-file-size-message="This file cannot be uploaded because it exceeds the maximum allowed file size (15 MB)"
+                        data-max-concurrent-uploads="2" data-upload-path="/uploads.js"
+                        data-description-placeholder="Optional description">
+                      (Maximum size: 15 MB)
+                    </span><span id="cbp_images_form">
+                      <span id="cbp_image_fields"></span>
+                      <span class="add_attachment"><a
+                          href="https://nexdev.net/projects/nap-accounting-report/wiki/House_Win_Loss_by_Products#"
+                          onclick="cbImagePaste.showPasteDialog(); return false;; return false;"
+                          class="add_attachment">Add picture from clipboard</a>
+                        (Maximum size: 15 MB)</span>
+                    </span>
+
+                  </p>
+                </div>
+                <input type="submit" name="commit" value="Add">
+                <a onclick="$(&#39;#add_attachment_form&#39;).hide(); return false;"
+                  href="https://nexdev.net/projects/nap-accounting-report/wiki/House_Win_Loss_by_Products">Cancel</a>
+              </form>
+            </div>
+
+            <p class="other-formats">Also available in: <span><a class="pdf" rel="nofollow"
+                  href="https://nexdev.net/projects/nap-accounting-report/wiki/House_Win_Loss_by_Products.pdf">PDF</a></span>
+              <span><a class="html" rel="nofollow"
+                  href="https://nexdev.net/projects/nap-accounting-report/wiki/House_Win_Loss_by_Products.html">HTML</a></span>
+              <span><a class="txt" rel="nofollow"
+                  href="https://nexdev.net/projects/nap-accounting-report/wiki/House_Win_Loss_by_Products.txt">TXT</a></span>
+            </p>
+
+
+            <div id="sidebarHandler">
+              <div id="hideSidebarButton" onclick="hideSideBar()"></div>
+            </div>
+
+            <div style="clear:both;"></div>
+          </div>
+        </div>
+      </div>
+
+      <div id="ajax-indicator" style="display:none;"><span>Loading...</span></div>
+      <div id="ajax-modal" style="display:none;"></div>
+
+      <div id="footer">
+        <div class="bgl">
+          <div class="bgr">
+            Powered by <a href="https://www.redmine.org/">Redmine</a> © 2006-2017 Jean-Philippe Lang
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div style="display: none" id="custom_queries">
+    <h3>My custom queries</h3>
+    <ul class="queries">
+      <li><a class="query" href="https://nexdev.net/issues?query_id=193">My Features</a></li>
+      <li><a class="query" href="https://nexdev.net/issues?query_id=1364">Wabi Sabi Query</a></li>
+    </ul>
+    <h3>Custom queries</h3>
+    <ul class="queries">
+      <li><a class="query" href="https://nexdev.net/issues?query_id=742">All hotfixes_LastMonth</a></li>
+      <li><a class="query" href="https://nexdev.net/issues?query_id=138">All Projects - Deployment Tickets</a></li>
+      <li><a class="query" href="https://nexdev.net/issues?query_id=777">Alpha, NAP, ExtNAP: Closed Features &amp;
+          Hotfixes last week</a></li>
+      <li><a class="query" href="https://nexdev.net/issues?query_id=774">Alpha, NAP, ExtNAP: Open Features &amp; Hotfix
+          - Other PMs</a></li>
+      <li><a class="query" href="https://nexdev.net/issues?query_id=1501">Alpha, NAP, ExtNAP: Release in the next 30
+          days</a></li>
+      <li><a class="query" href="https://nexdev.net/issues?query_id=776">Alpha, NAP, ExtNAP: Release Plan in a month</a>
+      </li>
+      <li><a class="query" href="https://nexdev.net/issues?query_id=1833">Audit: Orphaned Trackers</a></li>
+      <li><a class="query" href="https://nexdev.net/issues?query_id=1613">Ben Deploying Schedule</a></li>
+      <li><a class="query" href="https://nexdev.net/issues?query_id=1854">BU Assignment</a></li>
+      <li><a class="query" href="https://nexdev.net/issues?query_id=809">Bug, Hotfix are Wont Fix or Fixed Later</a>
+      </li>
+      <li><a class="query" href="https://nexdev.net/issues?query_id=822">Business Request - Last 30 Days</a></li>
+      <li><a class="query" href="https://nexdev.net/issues?query_id=824">Business Request: Open Features</a></li>
+      <li><a class="query" href="https://nexdev.net/issues?query_id=1614">Candy - Deploying Schedule</a></li>
+      <li><a class="query" href="https://nexdev.net/issues?query_id=1498">Candy's Reports</a></li>
+      <li><a class="query" href="https://nexdev.net/issues?query_id=817">CSD Request - Last 30 days Report</a></li>
+      <li><a class="query" href="https://nexdev.net/issues?query_id=803">CSD Request - Open Issues</a></li>
+      <li><a class="query" href="https://nexdev.net/issues?query_id=858">Design Team - Open Tasks</a></li>
+      <li><a class="query" href="https://nexdev.net/issues?query_id=44">Group By Projects</a></li>
+      <li><a class="query" href="https://nexdev.net/issues?query_id=631">Hotfix - Updated Last Week</a></li>
+      <li><a class="query" href="https://nexdev.net/issues?query_id=812">Hotfix for Alpha, NAP, ExtNAP</a></li>
+      <li><a class="query" href="https://nexdev.net/issues?query_id=732">Incidents_LastMonth</a></li>
+      <li><a class="query" href="https://nexdev.net/issues?query_id=863">Iris Team - Open Tasks</a></li>
+      <li><a class="query" href="https://nexdev.net/issues?query_id=1679">Julien - Upcoming Release</a></li>
+      <li><a class="query" href="https://nexdev.net/issues?query_id=1391">Monthly - Feature/Hotfix/Support - Data
+          Epic</a></li>
+      <li><a class="query" href="https://nexdev.net/issues?query_id=902">NSD - Open Features</a></li>
+      <li><a class="query" href="https://nexdev.net/issues?query_id=859">Olympus Team - Open Tasks</a></li>
+      <li><a class="query" href="https://nexdev.net/issues?query_id=804">OPS Request - Open Issues</a></li>
+      <li><a class="query" href="https://nexdev.net/issues?query_id=1853">Orphaned Trackers</a></li>
+      <li><a class="query" href="https://nexdev.net/issues?query_id=1738">Pioneers - Task Management by Assignee</a>
+      </li>
+      <li><a class="query" href="https://nexdev.net/issues?query_id=1739">Pioneers Task Management by Project</a></li>
+      <li><a class="query" href="https://nexdev.net/issues?query_id=1845">Pioneers – BU Assignment Review</a></li>
+      <li><a class="query" href="https://nexdev.net/issues?query_id=1021">PMO - Open Features without Release Date</a>
+      </li>
+      <li><a class="query" href="https://nexdev.net/issues?query_id=802">Request list - Group by Department (CSD, OPS,
+          Finance, etc.)</a></li>
+      <li><a class="query" href="https://nexdev.net/issues?query_id=1865">Sprint Meeting</a></li>
+      <li><a class="query" href="https://nexdev.net/issues?query_id=1360">Task Management</a></li>
+      <li><a class="query" href="https://nexdev.net/issues?query_id=1798">Weekly Report</a></li>
+    </ul>
+
+  </div>
+
+  <link rel="stylesheet" media="all" href="../assets/dropit.css">
+  <script src="../assets/dropit.js"></script>
+  <script src="../assets/jquery.cookie.js"></script>
+  <script src="../assets/top_menu.js"></script>
+  <script>
+    var relative_url_root = '';
+  </script>
+
+  <div style="display: none" id="spent_time_queries">
+
+
+    <a
+      href="https://nexdev.net/time_entries?utf8=%E2%9C%93&amp;f[]=spent_on&amp;op[spent_on]=%3Et-&amp;v[spent_on][]=14&amp;f[]=&amp;c[]=project&amp;c[]=spent_on&amp;c[]=user&amp;c[]=activity&amp;c[]=issue&amp;c[]=comments&amp;c[]=hours&amp;query[group_by]=project&amp;v[query]=last%202%20weeks%20spent%20time%20group%20by%20project">
+      Last 2 weeks spent time group by project
+    </a>
+    <a
+      href="https://nexdev.net/time_entries?utf8=%E2%9C%93&amp;f[]=spent_on&amp;op[spent_on]=w&amp;f[]=user_id&amp;op[user_id]==&amp;v[user_id][]=me&amp;f[]=&amp;c[]=project&amp;c[]=spent_on&amp;c[]=user&amp;c[]=activity&amp;c[]=issue&amp;c[]=comments&amp;c[]=hours&amp;query[group_by]=user&amp;v[query]=Candy%20Spenttime">
+      Your spent time this week
+    </a>
+    <a
+      href="https://nexdev.net/time_entries?f[]=spent_on&amp;op[spent_on]=m&amp;f[]=user_id&amp;op[user_id]==&amp;v[user_id][]=me&amp;f[]=&amp;c[]=project&amp;c[]=spent_on&amp;c[]=user&amp;c[]=activity&amp;c[]=issue&amp;c[]=comments&amp;c[]=hours&amp;query[group_by]=spent_on&amp;v[query]=Your%20spent%20time%20this%20month">
+      Your spent time this month
+    </a>
+    <a
+      href="https://nexdev.net/time_entries?f[]=spent_on&amp;op[spent_on]=lm&amp;f[]=user_id&amp;op[user_id]==&amp;v[user_id][]=me&amp;f[]=&amp;c[]=project&amp;c[]=spent_on&amp;c[]=user&amp;c[]=activity&amp;c[]=issue&amp;c[]=comments&amp;c[]=hours&amp;query[group_by]=spent_on&amp;v[query]=Your%20spent%20time%20last%20month">
+      Your spent time last month
+    </a>
+    <a
+      href="https://nexdev.net/time_entries/report?criteria[]=user&amp;f[]=spent_on&amp;op[spent_on]=lm&amp;f[]=user_id&amp;op[user_id]=*&amp;f[]=&amp;c[]=project&amp;c[]=spent_on&amp;c[]=user&amp;c[]=activity&amp;c[]=issue&amp;c[]=comments&amp;c[]=hours&amp;query[group_by]=&amp;columns=day&amp;criteria[]=&amp;v[query]=Spent%20Time%20of%20All">
+      Spent Time of All
+    </a>
+
+
+  </div>
+
+  <link rel="stylesheet" media="all" href="../assets/dropit(1).css">
+  <script src="../assets/dropit(1).js"></script>
+  <script src="../assets/save_spent_time_queries.js"></script>
+  <script>
+    //<![CDATA[
+    setSelect2Filter('issue_tags', { "url": "https://nexdev.net/auto_completes/redmine_tags" });
+    //]]>
+  </script>
+
+
+
+  <!-- input field span inspired by redmine/app/views/attachments/_form.html.erb -->
+
+
+  <!-- clipboard paste dialog -->
+  <div id="cbp_paste_dlg" title="Add picture from clipboard" style="display:none">
+    <script type="text/javascript">
+      // translated labels go here (inside namespace)
+      (function (cbImagePaste, $, undefined) {
+        cbImagePaste.cbp_txt_crop_box = "crop box:  x={1}  y={2}  width={3}  height={4}";
+        cbImagePaste.cbp_txt_print = "Use PrintScreen key and then Ctrl+V.";
+        cbImagePaste.cbp_txt_select = "Use mouse to select specific part of the image.";
+        cbImagePaste.cbp_txt_deselect = "Click outside selection to deselect.";
+        cbImagePaste.cbp_txt_empty_cb = "The clipboard is empty. Try PrintScreen key again.";
+        cbImagePaste.cbp_txt_no_image_cb = "No image found in the clipboard. Try PrintScreen key again.";
+        cbImagePaste.cbp_txt_no_image_pst = "No image has been pasted yet. Insert some first.";
+        cbImagePaste.cbp_txt_too_many_files = "Cannot add another attachment. Number of file attachments allowed for one update is limited to 10.";
+        cbImagePaste.cbp_txt_wrong_browser = "Your current browser cannot paste pictures. Please use Mozilla Firefox ver. >= 5, Google Chrome ver. >= 13 or Internet Explorer ver. >= 11.";
+        cbImagePaste.cbp_txt_btn_ok = "Ok";
+        cbImagePaste.cbp_txt_btn_cancel = "Cancel";
+        cbImagePaste.cbp_txt_too_big_image = "This file cannot be uploaded because it exceeds the maximum allowed file size (15 MB)";
+        cbImagePaste.cbp_max_attach_size = 15728640;
+        cbImagePaste.cbp_max_attachments = 10;
+        cbImagePaste.cbp_min_chrome_ver = 535;
+        cbImagePaste.cbp_min_firefox_ver = 5;
+        cbImagePaste.cbp_min_ie_ver = 11;
+        cbImagePaste.cbp_act_update_id = 244;
+      }(window.cbImagePaste = window.cbImagePaste || {}, j$cbp));
+    </script>
+
+    <div id="cbp_header_box">
+      <!-- canvas id="cbp_thumbnail" width="60" height="60"></canvas -->
+      <div id="cbp_instructions">&nbsp;</div>
+    </div>
+    <div id="cbp_panel_box">
+      <!-- place for pasted image editor -->
+    </div>
+  </div>
+
+  <!-- dialog to copy image link for wiki -->
+  <div id="cbp_link_dlg" title="Copy image and thumbnail link" style="display:none">
+    <input type="text" id="cbp_image_link" readonly="">
+    <p></p>
+    <input type="text" id="cbp_thumbnail_link" readonly="">
+  </div>
+
+  <script type="text/javascript">
+    if (field_formats === undefined) {
+      var field_formats = ['people']
+      var contact_filter_urls = { 'people': "/people/new/autocomplete_for_manager" };
+    } else {
+      field_formats.push('people');
+      contact_filter_urls['people'] = "/people/new/autocomplete_for_manager";
+    }
+  </script>
+
+
+
+
+</body>
+
+</html>

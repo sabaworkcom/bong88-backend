@@ -1,0 +1,19 @@
+ SELECT rptdate [Date],
+		case when isDeposit = 1 then 'Deposit' else 'Credit' end Division,
+		s.Site,
+		e.Currency,
+		SUM(winlossibc) WinlossIBC,
+		SUM(Turnoveribc) TurnoverIBC
+ FROM bodb_account.dbo.rptCube b WITH (NOLOCK)
+	LEFT JOIN bodb02.dbo.exchange e WITH (NOLOCK) ON  b.currency = e.exchangeid
+	LEFT JOIN bodb_account.dbo.tbl_site s WITH (NOLOCK) ON  s.siteid = b.site
+ WHERE rptdate between '2012-1-1' AND '2012-6-30'
+	AND b.customercategory NOT IN (27,28)
+	AND (((b.bettype NOT BETWEEN 31 AND 120) AND b.bettype <=999  OR b.bettype BETWEEN 1301 AND 1334)  OR b.bettype = 18999)
+	AND b.[Status] NOT IN (-1,18,9,10,14)  
+	and b.currency <> 20
+GROUP BY rptdate,
+	case when isDeposit = 1 then 'Deposit' else 'Credit' end,
+	s.site,
+	e.currency
+ORDER BY rptdate,s.site, e.currency

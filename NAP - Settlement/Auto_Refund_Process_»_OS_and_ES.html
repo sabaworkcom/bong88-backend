@@ -1,0 +1,2725 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <title>Auto_Refund_Process_»_OS_and_ES</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+  <meta name="description" content="Redmine">
+  <meta name="keywords" content="issue,bug,tracker">
+  <meta name="csrf-param" content="authenticity_token">
+  <meta name="csrf-token"
+    content="6VGqJ1DwTdNlPFfWjbVHp3cM8z2L3QlWaqr+CAtMGHlPI9swJCBiWra6pk19aSlTqL+fGuMHLTiFFubgsCN0ZQ==">
+  <link rel="shortcut icon" href="https://nexdev.net/favicon.ico">
+  <link rel="stylesheet" media="all" href="../assets/jquery-ui-1.11.0.css">
+  <link rel="stylesheet" media="all" href="../assets/application.css">
+  <link rel="stylesheet" media="all" href="../assets/responsive.css">
+
+  <script src="../assets/jquery-1.11.1-ui-1.11.0-ujs-3.1.4.js"></script>
+  <script src="../assets/application.js"></script>
+  <script src="../assets/responsive.js"></script>
+  <script>
+    //<![CDATA[
+    $(window).load(function () { warnLeavingUnsaved('The current page contains unsaved text that will be lost if you leave this page.'); });
+    //]]>
+  </script>
+  <script src="../assets/theme.js"></script>
+
+  <link rel="stylesheet" media="screen" href="../assets/hint.css">
+  <link rel="stylesheet" media="screen" href="../assets/a_common_styles.css">
+  <link rel="stylesheet" media="screen" href="../assets/rmp_settings.css">
+  <script src="../assets/utils.js"></script>
+
+
+
+
+
+
+  <script src="../assets/select2.js"></script>
+  <link rel="stylesheet" media="screen" href="../assets/select2.css">
+  <script src="../assets/a_common_libs.js"></script>
+  <script src="../assets/select2_extentions.js"></script>
+
+
+
+
+
+
+  <script type="text/javascript">
+    RMPlus.Utils = (function (my) {
+      var my = my || {};
+
+      my.combobox_placeholder = 'Please, enter or select data';
+      my.combobox_404 = '404 error, URL not found';
+      my.combobox_error = 'Server error, please try again later';
+      my.relative_url_root = '';
+      my.redmine_version = '3.3.3.stable';
+      my.mobile = false
+
+      my.locale = {
+        clearButton: 'Clear',
+        closeButton: 'Close',
+        monthNames: ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"],
+        quarterNames: ["I qr.", "II qr.", "III qr.", "IV qr."]
+      };
+
+      return my;
+    })(RMPlus.Utils || {});
+  </script>
+
+
+
+
+  <script src="../assets/layout_enhance.js"></script>
+  <link rel="stylesheet" media="screen" href="../assets/layout_enhance.css">
+  <link rel="stylesheet" media="screen" href="../assets/redmine_agile.css">
+  <link rel="stylesheet" media="screen" href="../assets/redmine_dmsf.css">
+  <link rel="stylesheet" media="screen" href="../assets/select2.min.css">
+  <script src="../assets/select2.min.js"></script>
+  <script src="../assets/redmine_dmsf.js"></script>
+  <script src="../assets/attachments_dmsf.js"></script>
+  <link rel="stylesheet" media="screen" href="../assets/vs.css">
+  <link rel="stylesheet" media="screen" href="../assets/fixes.css">
+  <script src="../assets/highlight.pack.min.js"></script>
+  <script src="../assets/loader.js"></script>
+  <script src="../assets/issue-history-tabs.js"></script>
+  <link rel="stylesheet" media="screen" href="../assets/issue_templates.css">
+  <link rel="stylesheet" media="screen" href="../assets/questions.css">
+  <link rel="stylesheet" media="screen" href="../assets/spent_time_query.css">
+  <script src="../assets/slides.js"></script>
+  <link rel="stylesheet" media="screen" href="../assets/style.css">
+  <link rel="stylesheet" media="all" href="../assets/sidebar_hide.css">
+  <script src="../assets/sidebar_hide.js"></script>
+  <link rel="stylesheet" media="all" href="../assets/jquery.Jcrop-0.9.12.min.css">
+  <link rel="stylesheet" media="all" href="../assets/clipboard_image_paste.css">
+  <script src="../assets/jcrop-0.9.12-p1.min.js"></script>
+  <script src="../assets/clipboard_image_paste.js"></script>
+  <script type="text/javascript">
+    var j$cbp = $;
+  </script>
+  <script src="../assets/checklists.js"></script>
+  <link rel="stylesheet" media="screen" href="../assets/checklists.css">
+  <link rel="stylesheet" media="screen" href="../assets/redmine_people.css">
+  <script src="../assets/people_select2.js"></script>
+  <!-- page specific tags -->
+  <script src="../assets/attachments.js"></script>
+  <link rel="stylesheet" media="screen" href="../assets/redmine_tags.css">
+  <script src="../assets/redmine_tags.js"></script>
+  <script src="../assets/select2(1).js"></script>
+  <link rel="stylesheet" media="screen" href="../assets/select2(1).css">
+  <script src="../assets/select2_helpers.js"></script>
+</head>
+
+<body class="theme-A1 project-nap-accounting-report controller-wiki action-show">
+
+  <div id="wrapper">
+
+    <div class="flyout-menu js-flyout-menu">
+
+
+      <div class="flyout-menu__search">
+        <form action="https://nexdev.net/projects/nap-accounting-report/search" accept-charset="UTF-8" method="get">
+          <input name="utf8" type="hidden" value="✓">
+          <input type="hidden" name="wiki_pages" value="1">
+          <label class="search-magnifier search-magnifier--flyout" for="flyout-search">⚲</label>
+          <input type="text" name="q" id="flyout-search" class="small js-search-input" placeholder="Search">
+        </form>
+      </div>
+
+      <div class="flyout-menu__avatar ">
+        <a href="https://nexdev.net/users/17"><img default="default" rating="PG" alt="" title="" class="gravatar"
+            ssl="false" width="80" height="80" src="../assets/ronny.nguyen.jpg"></a>
+        <a href="https://nexdev.net/people/17">ronny.nguyen</a>
+      </div>
+
+      <h3>Project</h3>
+      <span class="js-project-menu"></span>
+
+      <h3>General</h3>
+      <span class="js-general-menu"></span>
+
+      <span class="js-sidebar flyout-menu__sidebar"></span>
+
+      <h3>Profile</h3>
+      <span class="js-profile-menu"></span>
+
+    </div>
+
+    <div id="wrapper2">
+      <div id="wrapper3">
+        <div id="top-menu" style="visibility: visible;">
+          <div id="account">
+            <ul class="dropit">
+              <li><a class="my-account" href="https://nexdev.net/my/account">My account</a></li>
+              <li><a class="logout" rel="nofollow" data-method="post" href="https://nexdev.net/logout">Sign out</a></li>
+            </ul>
+          </div>
+          <div id="loggedas"><img id="toggle_img" src="../assets/navigation-up.png"
+              style="     position: absolute;     z-index: 99999;     right: 310px;     top: -3px;     width: 30px;     cursor: pointer 	">Logged
+            in as <a href="https://nexdev.net/people/17">ronny.nguyen</a></div>
+          <ul class="dropit">
+            <li><a class="home" href="https://nexdev.net/welcome">Home</a></li>
+            <li><a class="my-page" href="https://nexdev.net/my/page">My page</a></li>
+            <li><a class="projects" href="https://nexdev.net/projects">Projects</a></li>
+            <li class="dropit-trigger"><a class="custom-queries-menu"
+                href="https://nexdev.net/projects/nap-accounting-report/wiki/House_Win_Loss_by_Products#">Custom queries
+                ▽</a>
+              <ul class="queries dropit-submenu dropit" style="display: none;">
+                <li><a class="query" href="https://nexdev.net/issues?query_id=742">All hotfixes_LastMonth</a></li>
+                <li><a class="query" href="https://nexdev.net/issues?query_id=138">All Projects - Deployment Tickets</a>
+                </li>
+                <li><a class="query" href="https://nexdev.net/issues?query_id=777">Alpha, NAP, ExtNAP: Closed Features
+                    &amp; Hotfixes last week</a></li>
+                <li><a class="query" href="https://nexdev.net/issues?query_id=774">Alpha, NAP, ExtNAP: Open Features
+                    &amp; Hotfix - Other PMs</a></li>
+                <li><a class="query" href="https://nexdev.net/issues?query_id=1501">Alpha, NAP, ExtNAP: Release in the
+                    next 30 days</a></li>
+                <li><a class="query" href="https://nexdev.net/issues?query_id=776">Alpha, NAP, ExtNAP: Release Plan in a
+                    month</a></li>
+                <li><a class="query" href="https://nexdev.net/issues?query_id=1833">Audit: Orphaned Trackers</a></li>
+                <li><a class="query" href="https://nexdev.net/issues?query_id=1613">Ben Deploying Schedule</a></li>
+                <li><a class="query" href="https://nexdev.net/issues?query_id=1854">BU Assignment</a></li>
+                <li><a class="query" href="https://nexdev.net/issues?query_id=809">Bug, Hotfix are Wont Fix or Fixed
+                    Later</a></li>
+                <li><a class="query" href="https://nexdev.net/issues?query_id=822">Business Request - Last 30 Days</a>
+                </li>
+                <li><a class="query" href="https://nexdev.net/issues?query_id=824">Business Request: Open Features</a>
+                </li>
+                <li><a class="query" href="https://nexdev.net/issues?query_id=1614">Candy - Deploying Schedule</a></li>
+                <li><a class="query" href="https://nexdev.net/issues?query_id=1498">Candy's Reports</a></li>
+                <li><a class="query" href="https://nexdev.net/issues?query_id=817">CSD Request - Last 30 days Report</a>
+                </li>
+                <li><a class="query" href="https://nexdev.net/issues?query_id=803">CSD Request - Open Issues</a></li>
+                <li><a class="query" href="https://nexdev.net/issues?query_id=858">Design Team - Open Tasks</a></li>
+                <li><a class="query" href="https://nexdev.net/issues?query_id=44">Group By Projects</a></li>
+                <li><a class="query" href="https://nexdev.net/issues?query_id=631">Hotfix - Updated Last Week</a></li>
+                <li><a class="query" href="https://nexdev.net/issues?query_id=812">Hotfix for Alpha, NAP, ExtNAP</a>
+                </li>
+                <li><a class="query" href="https://nexdev.net/issues?query_id=732">Incidents_LastMonth</a></li>
+                <li><a class="query" href="https://nexdev.net/issues?query_id=863">Iris Team - Open Tasks</a></li>
+                <li><a class="query" href="https://nexdev.net/issues?query_id=1679">Julien - Upcoming Release</a></li>
+                <li><a class="query" href="https://nexdev.net/issues?query_id=1391">Monthly - Feature/Hotfix/Support -
+                    Data Epic</a></li>
+                <li><a class="query" href="https://nexdev.net/issues?query_id=902">NSD - Open Features</a></li>
+                <li><a class="query" href="https://nexdev.net/issues?query_id=859">Olympus Team - Open Tasks</a></li>
+                <li><a class="query" href="https://nexdev.net/issues?query_id=804">OPS Request - Open Issues</a></li>
+                <li><a class="query" href="https://nexdev.net/issues?query_id=1853">Orphaned Trackers</a></li>
+                <li><a class="query" href="https://nexdev.net/issues?query_id=1738">Pioneers - Task Management by
+                    Assignee</a></li>
+                <li><a class="query" href="https://nexdev.net/issues?query_id=1739">Pioneers Task Management by
+                    Project</a></li>
+                <li><a class="query" href="https://nexdev.net/issues?query_id=1845">Pioneers – BU Assignment Review</a>
+                </li>
+                <li><a class="query" href="https://nexdev.net/issues?query_id=1021">PMO - Open Features without Release
+                    Date</a></li>
+                <li><a class="query" href="https://nexdev.net/issues?query_id=802">Request list - Group by Department
+                    (CSD, OPS, Finance, etc.)</a></li>
+                <li><a class="query" href="https://nexdev.net/issues?query_id=1865">Sprint Meeting</a></li>
+                <li><a class="query" href="https://nexdev.net/issues?query_id=1360">Task Management</a></li>
+                <li><a class="query" href="https://nexdev.net/issues?query_id=1798">Weekly Report</a></li>
+              </ul>
+            </li>
+            <li class="dropit-trigger"><a class="my-queries-menu"
+                href="https://nexdev.net/projects/nap-accounting-report/wiki/House_Win_Loss_by_Products#">My queries
+                ▽</a>
+              <ul class="queries dropit-submenu dropit" style="display: none;">
+                <li><a class="query" href="https://nexdev.net/issues?query_id=193">My Features</a></li>
+                <li><a class="query" href="https://nexdev.net/issues?query_id=1364">Wabi Sabi Query</a></li>
+              </ul>
+            </li>
+            <li><a class="people" href="https://nexdev.net/people">People</a></li>
+            <li class="dropit-trigger"><a class="spent-time-query"
+                href="https://nexdev.net/projects/House_Win_Loss_by_Products/spent_time_query">Spent time queries ▽</a>
+              <ul class="dropit-submenu dropit" style="display: none;">
+                <li><a
+                    href="https://nexdev.net/time_entries?utf8=%E2%9C%93&amp;f[]=spent_on&amp;op[spent_on]=%3Et-&amp;v[spent_on][]=14&amp;f[]=&amp;c[]=project&amp;c[]=spent_on&amp;c[]=user&amp;c[]=activity&amp;c[]=issue&amp;c[]=comments&amp;c[]=hours&amp;query[group_by]=project&amp;v[query]=last%202%20weeks%20spent%20time%20group%20by%20project">
+                    Last 2 weeks spent time group by project
+                  </a></li>
+                <li><a
+                    href="https://nexdev.net/time_entries?utf8=%E2%9C%93&amp;f[]=spent_on&amp;op[spent_on]=w&amp;f[]=user_id&amp;op[user_id]==&amp;v[user_id][]=me&amp;f[]=&amp;c[]=project&amp;c[]=spent_on&amp;c[]=user&amp;c[]=activity&amp;c[]=issue&amp;c[]=comments&amp;c[]=hours&amp;query[group_by]=user&amp;v[query]=Candy%20Spenttime">
+                    Your spent time this week
+                  </a></li>
+                <li><a
+                    href="https://nexdev.net/time_entries?f[]=spent_on&amp;op[spent_on]=m&amp;f[]=user_id&amp;op[user_id]==&amp;v[user_id][]=me&amp;f[]=&amp;c[]=project&amp;c[]=spent_on&amp;c[]=user&amp;c[]=activity&amp;c[]=issue&amp;c[]=comments&amp;c[]=hours&amp;query[group_by]=spent_on&amp;v[query]=Your%20spent%20time%20this%20month">
+                    Your spent time this month
+                  </a></li>
+                <li><a
+                    href="https://nexdev.net/time_entries?f[]=spent_on&amp;op[spent_on]=lm&amp;f[]=user_id&amp;op[user_id]==&amp;v[user_id][]=me&amp;f[]=&amp;c[]=project&amp;c[]=spent_on&amp;c[]=user&amp;c[]=activity&amp;c[]=issue&amp;c[]=comments&amp;c[]=hours&amp;query[group_by]=spent_on&amp;v[query]=Your%20spent%20time%20last%20month">
+                    Your spent time last month
+                  </a></li>
+                <li><a
+                    href="https://nexdev.net/time_entries/report?criteria[]=user&amp;f[]=spent_on&amp;op[spent_on]=lm&amp;f[]=user_id&amp;op[user_id]=*&amp;f[]=&amp;c[]=project&amp;c[]=spent_on&amp;c[]=user&amp;c[]=activity&amp;c[]=issue&amp;c[]=comments&amp;c[]=hours&amp;query[group_by]=&amp;columns=day&amp;criteria[]=&amp;v[query]=Spent%20Time%20of%20All">
+                    Spent Time of All
+                  </a></li>
+              </ul>
+            </li>
+            <li><a class="WorkLoad" href="https://nexdev.net/work_load/show">Workload</a></li>
+            <li><a class="questions" href="https://nexdev.net/questions">Help &amp; Support</a></li>
+          </ul>
+        </div>
+
+        <div id="header">
+
+          <a href="https://nexdev.net/projects/nap-accounting-report/wiki/House_Win_Loss_by_Products#"
+            class="mobile-toggle-button js-flyout-menu-toggle-button"></a>
+
+          <div id="main-menu" class="tabs">
+            <ul>
+              <li><a class="overview" href="https://nexdev.net/projects/nap-accounting-report">Overview</a></li>
+              <li><a class="activity" href="https://nexdev.net/projects/nap-accounting-report/activity">Activity</a>
+              </li>
+              <li><a class="s2b-lists"
+                  href="https://nexdev.net/lists/index?project_id=nap-accounting-report">Taskboard</a></li>
+              <li><a class="roadmap" href="https://nexdev.net/projects/nap-accounting-report/roadmap">Roadmap</a></li>
+              <li><a class="issues" href="https://nexdev.net/projects/nap-accounting-report/issues">Issues</a></li>
+              <li><a accesskey="7" class="new-issue"
+                  href="https://nexdev.net/projects/nap-accounting-report/issues/new">New issue</a></li>
+              <li><a class="gantt" href="https://nexdev.net/projects/nap-accounting-report/issues/gantt">Gantt</a></li>
+              <li><a class="agile" href="https://nexdev.net/projects/nap-accounting-report/agile/board">Agile</a></li>
+              <li><a class="agile-backlog"
+                  href="https://nexdev.net/projects/nap-accounting-report/agile_versions">Backlog</a></li>
+              <li><a class="calendar"
+                  href="https://nexdev.net/projects/nap-accounting-report/issues/calendar">Calendar</a></li>
+              <li><a class="news" href="https://nexdev.net/projects/nap-accounting-report/news">News</a></li>
+              <li><a class="dmsf" href="https://nexdev.net/projects/nap-accounting-report/dmsf">DMSF</a></li>
+              <li><a class="documents" href="https://nexdev.net/projects/nap-accounting-report/documents">Documents</a>
+              </li>
+              <li><a class="wiki selected" href="https://nexdev.net/projects/nap-accounting-report/wiki">Wiki</a></li>
+              <li><a class="settings" href="https://nexdev.net/projects/nap-accounting-report/settings">Settings</a>
+              </li>
+            </ul>
+            <div class="tabs-buttons" style="display:none;">
+              <button class="tab-left" onclick="moveTabLeft(this); return false;"></button>
+              <button class="tab-right" onclick="moveTabRight(this); return false;"></button>
+            </div>
+          </div>
+        </div>
+
+        <div id="main" class="" style="visibility: visible;">
+          <div id="sidebar">
+
+            <h3>Wiki</h3>
+            <ul>
+              <li><a href="https://nexdev.net/projects/nap-accounting-report/wiki">Start page</a></li>
+              <li><a href="https://nexdev.net/projects/nap-accounting-report/wiki/index">Index by title</a></li>
+              <li><a href="https://nexdev.net/projects/nap-accounting-report/wiki/date_index">Index by date</a></li>
+            </ul>
+
+
+
+          </div>
+
+          <div id="content">
+
+            <div class="contextual">
+              <a class="icon icon-add" data-remote="true"
+                href="https://nexdev.net/projects/nap-accounting-report/wiki/new">New wiki page</a>
+              <a class="icon icon-edit" accesskey="e"
+                href="https://nexdev.net/projects/nap-accounting-report/wiki/House_Win_Loss_by_Products/edit">Edit</a>
+              <a class="wiki_page-1840-watcher icon icon-fav-off" data-remote="true" rel="nofollow" data-method="post"
+                href="https://nexdev.net/watchers/watch?object_id=1840&amp;object_type=wiki_page">Watch</a>
+              <a class="icon icon-lock" rel="nofollow" data-method="post"
+                href="https://nexdev.net/projects/nap-accounting-report/wiki/House_Win_Loss_by_Products/protect?protected=1">Lock</a>
+
+              <a class="icon icon-move"
+                href="https://nexdev.net/projects/nap-accounting-report/wiki/House_Win_Loss_by_Products/rename">Rename</a>
+
+              <a class="icon icon-history"
+                href="https://nexdev.net/projects/nap-accounting-report/wiki/House_Win_Loss_by_Products/history">History</a>
+            </div>
+
+
+
+            <div class="wiki wiki-page"><!doctype html>
+<html lang="en">
+<!-- －－－－－ －－－－－ －－－－－ －－－－－ －－－－－ <HEAD> -->
+	<head>
+		<meta charset="utf-8">
+		<title>Auto Refund - OS</title>
+		<!-- CSS » Local File For Testing -->
+		<link rel="stylesheet" type="text/css" href="../../../../../NC%C2%BBDocument/Template/Template-CSS/nc.css">
+		<link rel="stylesheet" type="text/css" href="../../../../../NC%C2%BBDocument/Template/Template-CSS/jquerysctipttop.css">
+
+		<!-- JS » Local File for Testing -->
+		<script src="../../../../../NC%C2%BBDocument/Template/Template-Script/jquery-3.4.1.min.js"></script>
+		<!-- CSS » Online File for Use-->
+		<!-- JS » Online File for Use-->
+		<style>
+			/* In-file Style／CSS */
+			/* Included:
+				- NC.
+				- Style for content: Columns display for normal content: Create X equal columns that floats next to each other.
+						<div class="row">
+							<div class="column">--content--</div>
+							<div class="column">--content--</div>
+						</div>
+				- Style for content: Tooltip display.
+				- Style for Table: set Header to sticky (Auto apply to all table)
+				- Style for Table: Add Row-number to the first column.
+					Add to <table> tag: class="rowCount".
+				- Style for Table: Add Filter on Table Columns.
+					<div class="panel panel-primary filterable">
+						<table class="rowCount table table-bordered table-striped" style="border-collapse:collapse;border:1px solid #888888;padding:0;margin:0">
+							<thead>
+								<tr>
+									<th style="padding:0.5em">#</th>
+									<th style="padding:0.5em">Col Name</th>
+									<th style="padding:0.5em">Col Name</th>
+									<th style="padding:0.5em">Col Name</th>
+									<th style="padding:0.5em">Col Name</th>
+								</tr>
+								<tr class="filters">
+									<th style="padding:0.5em"><input type="text" class="form-control" size="3" placeholder="#"></th>
+									<th style="padding:0.5em"><input type="text" class="form-control" size="10" placeholder="Col Name"></th>
+									<th style="padding:0.5em"><input type="text" class="form-control" size="10" placeholder="Col Name"></th>
+									<th style="padding:0.5em"><input type="text" class="form-control" size="10" placeholder="Col Name"></th>
+									<th style="padding:0.5em"><input type="text" class="form-control" size="10" placeholder="Col Name"></th>
+								</tr>
+							</thead>
+							<tbody>
+								<td style="padding:0.5em">&nbps;</td>
+								<td style="padding:0.5em">&nbps;</td>
+								<td style="padding:0.5em">&nbps;</td>
+								<td style="padding:0.5em">&nbps;</td>
+								<td style="padding:0.5em">&nbps;</td>
+							</tbody>
+						</table>
+					</div>
+				- Style for Expand/Collapse button: to collapse/expand the section below the control.
+					<ul style="list-style:none">
+						<li><button class="collapse_button">2.1 » 2022-03-10- Cricket AiO » Phase 2</button>
+							<div></div>
+							<table></table>
+						</li>
+						<li>Text Area</li>
+					</ul>
+					⟹ Press the button shall collapse/expand the content of <div> and <table> |  <li>Text Area</li> shall not be affected.
+			*/
+			* { font-family:"Verdana"; }
+			html{ scroll-behavior:smooth; }
+			body{
+				font-family: "Verdana";
+				font-size:12px;
+				font-weight:normal;
+				color:#000000;
+				line-height: 1.5em}
+			.a_variable{ color:#6AA84F; }
+			.a_variable1{ color:#0095CC; }
+			.a_variable2{ color:#E71426; }
+			.a_variable3{ color:#EF0DED; }
+			/* －－－－－－－－－－－－－－－－－－－－－－－－－－－－－－ Document Related */
+			._1_FFCCCC{ background-color:#FFCCCC; }
+			._2_FFFFCC{ background-color:#FFFFCC; }
+			._3_FCD5B4{ background-color:#FCD5B4; }
+			._4_D8E4BC{ background-color:#D8E4BC; }
+			._5_FBBDFB{ background-color:#FBBDFB; }
+			._6_CCCCCC{ background-color:#CCCCCC; }
+			._Scratch_{
+				text-decoration:line-through;
+				opacity:0.5; }
+			._TBD_FF0000{
+				color:#FFFFFF;
+				background-color:#FF0000; }
+			.bg_APStatus_Success{ background-color:#00B050; }
+			.bg_APStatus_Failed{ background-color:#E17356; }
+			.body{
+				font-family: "Verdana";
+				font-size:12px;
+				font-weight:normal;
+				color:#000000;
+				padding-top:0;
+				padding-bottom:0; }
+			.sub{
+				font-family: "Verdana";
+				color:#FFFFFF;
+				background-color:#0095CC;
+				text-align:center;
+				text-emphasis:none; }
+			br{
+			   display:block;
+			   margin:10px 0; }
+			/* －－－－－－－－－－－－－－－－－－－－－－－－－－－－－－ Cell- Event Status */
+			.bg_level_golden_ffd700{ background-color:#ffd700; }
+			.bg_level_green_00ff00{ background-color:#00ff00; }
+			.bg_EventStatus_Postponed_FDFD87{ background-color:#FDFD87; }
+			.bg_EventStatus_ResultPending_FFFF00{ background-color:#FFFF00; }
+			.bg_EventStatus_Completed_Running_FBBDFB{ background-color:#FBBDFB; }
+			.bg_EventStatus_Running_Exclude_F38B76{ background-color:#F38B76; }
+			.bg_EventStatus_Waiting{
+				color:#800080;
+				font-weight:bold; }
+			.bg_EventStatus_Calculating_FF0000{ color:#FF0000; }
+			/* －－－－－－－－－－－－－－－－－－－－－－－－－－－－－－ Cell- Early Settle Status */
+			.bg_Result_Calculated_DAC093_DAC093{ background-color:#DAC093; }
+			.bg_Result_Calculated_DAC093_Running_FFCCCC{ background-color:#FFCCCC; }
+
+			/* －－－－－－－－－－－－－－－－－－－－－－－－－－－－－－ Cell-Fast Market */
+			.bg_FMStatus_Completed_DAC093{ background-color:#DAC093; }
+			.bg_FMStatus_Completed_FM-Running_FFCCCC{ background-color:#FFCCCC; }
+			.bg_FMStatus_AutoOFF_Running_FF8261{ background-color:#FF8261; }
+			/* －－－－－－－－－－－－－－－－－－－－－－－－－－－－－－ PA-Auto Calculate » column- Reference Action */
+			.bg_ReferenceAction_Success_2296BD{
+				color:#FFFFFF;
+				background-color:#2296BD;
+			}
+			.bg_ReferenceAction_Failed_FF0000{
+				color:#FFFFFF;
+				background-color:#FF0000; }
+			/* －－－－－－－－－－－－－－－－－－－－－－－－－－－－－－ Pages » Match Row */
+			.bg_MatchRow_MTDHold_F8D7D7{ background-color:#F8D7D7; }
+			.bg_MatchRow_Posponed_FDFD87{
+				color:#333333;
+				background:#FDFD87; }
+			.bg_MatchRow_ResultPending_FFFF00{
+				color:#333333;
+				background:#FFFF00; }
+			/* －－－－－－－－－－－－－－－－－－－－－－－－－－－－－－ Result Related Status */
+			/* RESULT */
+			.bg_Result_Calculated_DAC093{
+				color:#333333;
+				background:#DAC093; }
+			.bg_Result_Error_FF0000{
+				color:#FFFFFF;
+				background-color:#FF0000; }
+			.bg_result_NotTaken_EEE8AA{ background-color:#EEE8AA; }
+			.bg_Result_Ready_to_Calculate_6FCF97{
+				color:#333333;
+				background:#6FCF97; }
+			.bg_Result_Refunded_AEEFF9{
+				color:#333333;
+				background:#AEEFF9; }
+			.bg_Result_to_Refund_SDT_FFFF00{ background-color:#FFFF00; }
+			/* －－－－－－－－－－－－－－－－－－－－－－－－－－－－－－ Ticket Related State */
+			.bg_Ticket_Exclude_Only_FF0000{
+				color:#FFFFFF;
+				background-color:#FF0000; }
+			/* －－－－－－－－－－－－－－－－－－－－－－－－－－－－－－ Document Settlement Matrix */
+			.Matrix_DRAW_E2EFDA{
+				color:#333333;
+				background:#E2EFDA; }
+			.Matrix_LOSE_FFFFFF{ background-color:#F5F5F5; }
+			.Matrix_LOSE_HALF_F5F5F5{ background-color:#F5F5F5; }
+			.Matrix_REFUND_E2EFDA{
+				color:#333333;
+				background:#E2EFDA; }
+			.Matrix_WON_FFCC99{ background-color:#FFCC99; }
+			.Matrix_WON_HALF_FFE6CC{ /*FCD5B4*/ background-color:#FFE6CC; }
+			/* －－－－－－－－－－－－－－－－－－－－－－－－－－－－－－ HTML */
+			/* ELEMENT */
+			thead tr.first th, thead tr.first td {
+				font-family:"Verdana";
+				position: sticky;
+				position: -webkit-sticky; /* Safari */
+				top: 0; }
+			thead tr.second th, thead tr.second td {
+				font-family:"Verdana";
+				position: sticky;
+				position: -webkit-sticky; /* Safari */ }
+			table{
+				font-family:"Verdana";
+				font-size:1em;
+				border:2px solid #dadcdd;
+				border-collapse:collapse;
+				margin-top:0.5em;
+				margin-right:0;
+				margin-left:0;
+				margin-bottom:0.5em; }
+			th{
+				font-family:"Verdana";
+				font-size:1em;
+				border:1px solid #dadcdd;
+				border-collapse:collapse;
+				color:#FFFFFF;
+				background-color:#0095cc;
+				text-align:center;
+				padding:0.5em; }
+			.ravth{
+				font-family:"Verdana";
+				font-size:1em;
+				border:1px solid #dadcdd;
+				border-collapse:collapse;
+				color:#FFFFFF;
+				background-color:#0095cc;
+				text-align:center;
+				padding-top:0.5em;
+				padding-bottom:0.5em;
+				padding-left:1em;
+				padding-right:1em; }
+			td{
+				font-family:"Verdana";
+				font-size:1em;
+				border:1px solid #dadcdd;
+				border-collapse:collapse;
+				padding:0.5em 1em 0.5em 1em; }
+			.ravtd{
+				font-family:"Verdana";
+				padding-top:0.5em;
+				padding-bottom:0.5em;
+				padding-left:1em;
+				padding-right:1em; }
+			.cell-clean{ background-color:transparent; }
+			pre{
+				font-family:"Consolas", "Andale Mono", "Lucida Console", "Lucida Sans Typewriter", "Monaco", "Courier New", "monospace";
+				font-size:1em;
+				white-space:pre;
+				background:#DDDDDD;
+				color:#000000;
+				margin:0;
+				padding-left:0.5em; }
+			.pre{
+				font-family:"Consolas", "Andale Mono", "Lucida Console", "Lucida Sans Typewriter", "Monaco", "Courier New", "monospace";
+				font-size:1em;
+				background:#DDDDDD;
+				color:#000000;
+				margin:0;
+				padding-left:0.5em; }
+			.ravtitle{
+				font-family:"Verdana";
+				font-size:1.7em;
+				font-weight:bold;
+				color:#2D9CDB;
+				display:block;
+				padding:0;
+				margin:0; }
+			.ravtitlesub{
+				font-size:1.5em;
+				font-weight:bold;
+				font-style:italic;
+				color:#2D9CDB;
+				display:block;
+				padding-top:0;
+				padding-bottom:0.5em;
+				margin:0; }
+			.ravhI{
+				font-size:1.1em;
+				font-weight:bold;
+				color:#b22222;
+				line-height:1.1em;
+				display:block;
+				padding:0.5em 0.5em 0.5em 2em;
+				margin:0;
+				list-style-type:upper-roman;
+				list-style-position:inside; }
+			.ravh1{
+				font-size:1.0em;
+				font-weight:bold;
+				color:#365f91;
+				line-height:1.0em;
+				display:block;
+				padding:0.5em 0.5em 0.5em 2em;
+				margin:0;
+				list-style-position:inside; }
+			.ravh2{
+				font-size:1em;
+				font-weight:bold;
+				color:#b22222;
+				line-height:1em;
+				display:block;
+				padding:0.5em 0.5em 0.5em 2em;
+				margin:0;
+				list-style-position:inside; }
+			.ravh3{
+				font-size:1em;
+				font-weight:bold;
+				color:#000000;
+				line-height:1em;
+				display:block;
+				padding:0.5em 0.5em 0.5em 2em;
+				margin:0;
+				list-style-position:inside; }
+			.ravh4{
+				font-size:1em;
+				font-weight:bold;
+				color:#000000;
+				line-height:1em;
+				display:block;
+				padding:0.5em 0.5em 0.5em 2em;
+				margin:0;
+				list-style-position:inside; }
+			ol{
+				padding:0.5em 0.5em 0.5em 2.5em;
+				margin:0;
+				list-style-position:inside; }
+			ul{
+				padding:0.5em 0.5em 0.5em 2.5em;
+				margin:0;
+				list-style-position:inside; }
+			li{ padding:0.5em 0.5em 0.2em 0em; }
+			a:link{ color:#0000FF; }				/* Colour to identify a link: general */
+			a:visited{ color:#0000FF; }				/* Colour to identify a link: visited/clicked #6600A6 */
+			a:hover{ color:#00FF00; }				/* Colour to identify a link: on hover */
+			a:active{ color:#FF0000; }				/* Colour to identify a link: in process/during press */
+
+			/* a::before{ content: "\1F517 "; } */					/* Text before the link label. */
+			/* a::after{ content: " (" attr(href) ")"; } */			/* Text after the link label */
+
+			/* Style for Table-Row-On-Hover */
+			.hover_Table_Row, tr:hover{ background-color:#fde9d9; }
+			.hover{ background:#E4DFEC; }
+			/* END */
+
+			/* Style for Table-Row_&_Column-On-Hover 
+			table { overflow: hidden; }
+			td, th {
+				padding: 10px;
+				position: relative;
+				outline: 0; }
+			body:not(.nohover) tbody tr:hover {
+				background-color: #E4DFEC; }
+			td:hover::after, td:focus::after, thead th:not(:empty):hover::after, thead th:not(:empty):focus::after { 
+				content: '';
+				height: 10000px;
+				left: 0;
+				position: absolute;
+				top: -5000px;
+				width: 100%;
+				z-index: -1; }
+			td:hover::after,
+			th:hover::after {
+				background-color: #E4DFEC; }
+			td:focus::after,
+			th:focus::after {
+				background-color: lightblue; }
+			END */
+
+			/* Style for 2-Column Layout: Create X equal columns that floats next to each other */
+			.column{
+				float: left;
+				padding-right:3em;
+				margin:0; }
+			/* Clear floats after the columns */
+			.row:after{
+				content: "";
+				display: table;
+				clear: both; }
+			/* Sample
+				<div class="row">
+					<div class="column">
+					</div>
+					<div class="column">
+					</div>
+				</div>
+			*/
+			/* END */
+
+			/* Style for Table: Add Row number to the first column */
+			.rowCount { counter-reset: rowNumber; }
+			.rowCount tr > td:first-child { counter-increment: rowNumber; }
+			.rowCount tr td:first-child::before { content: counter(rowNumber); }
+			/* END */
+
+			/* Style for Table: Sticky Header */
+			table thead tr th{
+			  /* you could also change td instead th depending your html code */
+			  position: sticky;
+			  z-index: 100;
+			  margin: 0; }
+			/* END */
+
+			/* Style for Content: add tooltip content. */
+			/* Tooltip class */
+			/* Tooltip container */
+			.tooltip {
+				position: relative;
+				display: inline-block;
+				border-bottom: 1px dotted black; /* If you want dots under the hoverable text */ }
+
+			/* Tooltip text */
+			.tooltip .tooltiptext {
+				visibility: hidden;
+				width: 120px;
+				bottom: 100%;  /* set to TOP */
+				background-color: black;
+				color: #fff;
+				text-align: left;
+				padding: 5px;
+				border-radius: 6px;
+
+				/* Position the tooltip text - see examples below! */
+				position: absolute;
+				z-index: 1; }
+
+			/* Show the tooltip text when you mouse over the tooltip container */
+			.tooltip:hover .tooltiptext { visibility: visible; }
+			/* END */
+
+			/* Button to Collapse ←→ Expand Content */
+			.collapse_button {
+				background-color:#EEEEEE;
+				color:#000000;
+				cursor:pointer;
+				width:auto;
+				height:auto;
+				border:none;
+				text-align:center;
+				outline:none;
+				margin:0;
+				white-space:nowrap;
+				float:left;
+				margin-left:-2em;
+				margin-top:-0.17em;  }
+			.active { background-color:#CCCCCC; }
+			.collapse_button:hover { background-color:#AAAAAA; }
+			.collapse_button:after {
+				content:"\2212";
+				color:#000000;
+				font-weight:bolder;
+				/* to make the text floating to the left-center-right of the container */
+				float:center;}
+			.active:after { content:"\002B"; }
+			.collapse_content {
+				display:inline-block;
+				overflow:hidden;
+				background-color:#FFFFFF;
+				padding:0;
+				margin:0; }
+			/* END */
+
+			/* Filter for Table */
+			.filterable { margin-top:15px; }
+			.filterable .panel-heading .pull-right { margin-top:-20px; }
+			.filterable .filters input[disabled] {
+				background-color:transparent;
+				border:none;
+				cursor:auto;
+				box-shadow:none;
+				padding:0;
+				height:auto; }
+			.filterable .filters input[disabled]::-webkit-input-placeholder { color:#333; }
+			.filterable .filters input[disabled]::-moz-placeholder { color:#333; }
+			.filterable .filters input[disabled]::-ms-input-placeholder { color:#333; }
+			/* END */
+
+			/* Numeric Based Order in 1.1 → 1.1 → 1.1.1 */
+			/* Level 1 » */
+			ol.d1 { counter-reset:sec1; list-style-type:none; }
+			ol.d1 li.d1 {
+				list-style-type:none;
+				list-style-position:inside; }
+			ol.d1 li.d1:before {
+				counter-increment:sec1;
+				content:counter(sec1) " » "; }
+			/* Level 1.1 » */
+			ol.d1 li.d1 ol.d2 { counter-reset:sec2; }
+			ol.d1 li.d1 ol.d2 li.d2 {
+				list-style-type:none;
+				list-style-position:inside; }
+			ol.d1 li.d1 ol.d2 li.d2:before {
+				counter-increment:sec2;
+				content:counter(sec1) "." counter(sec2) " » "; }
+			/* Level 1.1.1 » */
+			ol.d1 li.d1 ol.d2 li.d2 ol.d3 { counter-reset:sec3; }
+			ol.d1 li.d1 ol.d2 li.d2 ol.d3 li.d3 {
+				list-style-type:none;
+				list-style-position:inside; }
+			ol.d1 li.d1 ol.d2 li.d2 ol.d3 li.d3:before {
+				counter-increment:sec3;
+				content:counter(sec1) "." counter(sec2) "." counter(sec3) " » "; }
+			/* END */
+		</style>
+</head>
+<!-- －－－－－ －－－－－ －－－－－ －－－－－ －－－－－ </HEAD> -->
+<!-- －－－－－ －－－－－ －－－－－ －－－－－ －－－－－ <BODY> -->
+<body>
+	<span class="ravtitle">Sportsbook » Auto Payout » Auto Refund Process » Other Sports ＆ eSports</span>
+	<hr>
+	<ul class="ravh3" style="list-style:none;">
+		<li><button class="collapse_button"></button>Revision History
+			<ul class="body" style="list-style:none">
+				<li>
+					<table style="border-collapse:collapse;border:1px solid #888888;padding:0">
+						<thead>
+							<tr>
+								<th style="padding:0.5em">Date</th>
+								<th style="padding:0.5em">Description</th>
+								<th style="padding:0.5em">Feature #</th>
+								<th style="padding:0.5em">BA</th>
+								<th style="padding:0.5em">PM</th>
+							</tr>
+						</thead>
+						<tbody>
+							<tr>
+								<td style="padding:0.5em">2023.Jan.18</td>
+								<td style="padding:0.5em">Create the specification.</td>
+								<td>Current State</td>
+								<td>Raven Ton</td>
+								<td>Michael Nguyen</td>
+							</tr>
+							<tr>
+								<td style="padding:0.5em">2024.Feb.26</td>
+								<td style="padding:0.5em">Support ES Maps.</td>
+								<td>#201368</td>
+								<td>Raven Ton</td>
+								<td>Richard Truong ＆ Jolie Luong</td>
+							</tr>
+							<tr>
+								<td style="padding:0.5em">2024.Oct.03</td>
+								<td style="padding:0.5em">Support Baseball Series.</td>
+								<td>#211632</td>
+								<td>Raven Ton</td>
+								<td>Richard Truong ＆ Jolie Luong</td>
+							</tr>
+							<tr>
+								<td style="padding:0.5em">2024.Nov.25</td>
+								<td style="padding:0.5em">Support Auto Refund after execute AP2 for Table Tennis.</td>
+								<td>#214409</td>
+								<td>Raven Ton</td>
+								<td>Jolie Luong</td>
+							</tr>
+							<tr class="_2_FFFFCC">
+								<td style="padding:0.5em">2025.Jan.15</td>
+								<td style="padding:0.5em">Support Auto Refund after execute AP2 for Beach Volleyball.</td>
+								<td>#216955</td>
+								<td>Raven</td>
+								<td>Jolie Luong</td>
+							</tr>
+						</tbody>
+					</table>
+				</li>
+			</ul>
+		</li>
+		<li><button class="collapse_button"></button>Table of Contents
+			<ol class="body" style="list-style:upper-roman;list-style-position:inside">
+				<li><a href="#ID_I">Introduction</a>.</li>
+				<li><a href="#ID_II">Specific Requirements</a>
+					<ol class="body d1" style="list-style-position:outside;">
+						<li><a href="#ID_DIAGRAM">Diagram.</a></li>
+						<li><a href="#ID_AR_Process">Auto Refund Process.</a></li>
+					</ol>
+				</li>
+				<li><a href="#ID_III">Technical Note.</a>
+					<ol class="body d1" style="list-style-position:outside;">
+						<li><a href="#ID_TERM">Term &amp; Definition (for this document).</a></li>
+						<li><a href="#FT_INTV_RULE">FT Consistency Rule » Interval Winner Sports.</a><br>(Badminton, Tennis, Volleyball, ＆ Baseball-Series)<br></li>
+						<li><a href="#FT_INTV_RULE_ES">FT Consistency Rule » eSports Map.</a></li>
+						<li><a href="#ID_DATABASE">Database Structure.</a></li>
+						<li><a href="https://nexdev.net/projects/accounting-settlement/wiki/Message_Information">Message Information (External Link).</a></li>
+					</ol>
+				</li>
+			</ol>
+		</li>
+	</ul>
+	<ol class="ravhI">
+		<li id="ID_I"><button class="collapse_button"></button>Introduction
+			<ol class="ravh1 d1">
+				<li class="d1" id="ID_I_1"><button class="collapse_button"></button>Purpose
+					<ul class="body" style="list-style:disc">
+						<li>This document describes the Current State and Expected State of Auto Payout » Auto Refund process.</li>
+					</ul>
+				</li>
+				<li class="d1" id="ID_I_2"><button class="collapse_button"></button>Scope of Work
+					<ul class="body" style="list-style:disc">
+						<li>Product: Sportsbook.</li>
+						<li>Sport types &amp; Result Types:
+							<ul class="body" style="list-style:none">
+								<li>
+									<table class="rowCount" style="border-collapse:collapse;border:1px solid #888888;padding:0;margin:0">
+										<thead>
+											<tr>
+												<th rowspan="2" style="padding:0.5em">#</th>
+												<th colspan="2" style="padding:0.5em">Sport Type</th>
+												<th rowspan="2" style="padding:0.5em">Match Types</th>
+												<th colspan="2" style="padding:0.5em">Result Type</th>
+												<th style="padding:0.5em">Support Function</th>
+											</tr>
+											<tr>
+												<th style="padding:0.5em">ID</th>
+												<th style="padding:0.5em">Name</th>
+												<th style="padding:0.5em">ID</th>
+												<th style="padding:0.5em">Name</th>
+												<th style="padding:0.5em">Auto Refund</th>
+											</tr>
+										</thead>
+										<tbody>
+											<tr>
+												<td style="padding:0.5em">&nbsp;</td>
+												<td rowspan="5" style="padding:0.5em">5</td>
+												<td rowspan="5" style="padding:0.5em;text-align:left">Tennis</td>
+												<td rowspan="5" style="padding:0.5em">«any»</td>
+												<td style="padding:0.5em">01</td>
+												<td style="padding:0.5em">Set 1</td>
+												<td rowspan="15" style="padding:0.5em">Yes</td>
+											</tr>
+											<tr>
+												<td style="padding:0.5em">&nbsp;</td>
+												<td style="padding:0.5em">02</td>
+												<td style="padding:0.5em">Set 2</td>
+											</tr>
+											<tr>
+												<td style="padding:0.5em">&nbsp;</td>
+												<td style="padding:0.5em">03</td>
+												<td style="padding:0.5em">Set 3</td>
+											</tr>
+											<tr>
+												<td style="padding:0.5em">&nbsp;</td>
+												<td style="padding:0.5em">04</td>
+												<td style="padding:0.5em">Set 4</td>
+											</tr>
+											<tr>
+												<td style="padding:0.5em">&nbsp;</td>
+												<td style="padding:0.5em">05</td>
+												<td style="padding:0.5em">Set 5</td>
+											</tr>
+											<tr>
+												<td style="padding:0.5em">&nbsp;</td>
+												<td rowspan="5" style="padding:0.5em">6</td>
+												<td rowspan="5" style="padding:0.5em;text-align:left">Volleyball</td>
+												<td rowspan="5" style="padding:0.5em">«any»</td>
+												<td style="padding:0.5em">0101</td>
+												<td style="padding:0.5em">Set 1</td>
+											</tr>
+											<tr>
+												<td style="padding:0.5em">&nbsp;</td>
+												<td style="padding:0.5em">0102</td>
+												<td style="padding:0.5em">Set 2</td>
+											</tr>
+											<tr>
+												<td style="padding:0.5em">&nbsp;</td>
+												<td style="padding:0.5em">0103</td>
+												<td style="padding:0.5em">Set 3</td>
+											</tr>
+											<tr>
+												<td style="padding:0.5em">&nbsp;</td>
+												<td style="padding:0.5em">0104</td>
+												<td style="padding:0.5em">Set 4</td>
+											</tr>
+											<tr>
+												<td style="padding:0.5em">&nbsp;</td>
+												<td style="padding:0.5em">0105</td>
+												<td style="padding:0.5em">Set 5</td>
+											</tr>
+											<tr>
+												<td style="padding:0.5em">&nbsp;</td>
+												<td rowspan="5" style="padding:0.5em">9</td>
+												<td rowspan="5" style="padding:0.5em;text-align:left">Badminton</td>
+												<td rowspan="5" style="padding:0.5em">«any»</td>
+												<td style="padding:0.5em">0101</td>
+												<td style="padding:0.5em">Game 1</td>
+											</tr>
+											<tr>
+												<td style="padding:0.5em">&nbsp;</td>
+												<td style="padding:0.5em">0102</td>
+												<td style="padding:0.5em">Game 2</td>
+											</tr>
+											<tr>
+												<td style="padding:0.5em">&nbsp;</td>
+												<td style="padding:0.5em">0103</td>
+												<td style="padding:0.5em">Game 3</td>
+											</tr>
+											<tr>
+												<td style="padding:0.5em">&nbsp;</td>
+												<td style="padding:0.5em">0104</td>
+												<td style="padding:0.5em">Game 4</td>
+											</tr>
+											<tr>
+												<td style="padding:0.5em">&nbsp;</td>
+												<td style="padding:0.5em">0105</td>
+												<td style="padding:0.5em">Game 5</td>
+											</tr>
+											<tr>
+												<td style="padding:0.5em">&nbsp;</td>
+												<td rowspan="7" style="padding:0.5em">18</td>
+												<td rowspan="7" style="padding:0.5em;text-align:left">Table Tennis</td>
+												<td rowspan="7" style="padding:0.5em">«any»</td>
+												<td style="padding:0.5em">0101</td>
+												<td style="padding:0.5em">Set 1</td>
+												<td rowspan="7" style="padding:0.5em">&nbsp;</td>
+											</tr>
+											<tr>
+												<td style="padding:0.5em">&nbsp;</td>
+												<td style="padding:0.5em">0102</td>
+												<td style="padding:0.5em">Set 2</td>
+											</tr>
+											<tr>
+												<td style="padding:0.5em">&nbsp;</td>
+												<td style="padding:0.5em">0103</td>
+												<td style="padding:0.5em">Set 3</td>
+											</tr>
+											<tr>
+												<td style="padding:0.5em">&nbsp;</td>
+												<td style="padding:0.5em">0104</td>
+												<td style="padding:0.5em">Set 4</td>
+											</tr>
+											<tr>
+												<td style="padding:0.5em">&nbsp;</td>
+												<td style="padding:0.5em">0105</td>
+												<td style="padding:0.5em">Set 5</td>
+											</tr>
+											<tr>
+												<td style="padding:0.5em">&nbsp;</td>
+												<td style="padding:0.5em">0106</td>
+												<td style="padding:0.5em">Set 6</td>
+											</tr>
+											<tr>
+												<td style="padding:0.5em">&nbsp;</td>
+												<td style="padding:0.5em">0104</td>
+												<td style="padding:0.5em">Set 7</td>
+											</tr>
+											<tr>
+												<td style="padding:0.5em">&nbsp;</td>
+												<td rowspan="6" style="padding:0.5em">43</td>
+												<td rowspan="6" style="padding:0.5em">eSports</td>
+												<td rowspan="6" style="padding:0.5em">«any»</td>
+												<td style="padding:0.5em">M1</td>
+												<td style="padding:0.5em">Map 1</td>
+												<td rowspan="6" style="padding:0.5em">#201368</td>
+											</tr>
+											<tr>
+												<td style="padding:0.5em">&nbsp;</td>
+												<td style="padding:0.5em">M2</td>
+												<td style="padding:0.5em">Map 2</td>
+											</tr>
+											<tr>
+												<td style="padding:0.5em">&nbsp;</td>
+												<td style="padding:0.5em">M3</td>
+												<td style="padding:0.5em">Map 3</td>
+											</tr>
+											<tr>
+												<td style="padding:0.5em">&nbsp;</td>
+												<td style="padding:0.5em">...</td>
+												<td style="padding:0.5em">...</td>
+											</tr>
+											<tr>
+												<td style="padding:0.5em">&nbsp;</td>
+												<td style="padding:0.5em">M29</td>
+												<td style="padding:0.5em">Map 29</td>
+											</tr>
+											<tr>
+												<td style="padding:0.5em">&nbsp;</td>
+												<td style="padding:0.5em">M30</td>
+												<td style="padding:0.5em">Map 30</td>
+											</tr>
+											<tr>
+												<td style="padding:0.5em">&nbsp;</td>
+												<td rowspan="6" style="padding:0.5em">8</td>
+												<td rowspan="6" style="padding:0.5em">Baseball</td>
+												<td rowspan="6" style="padding:0.5em">Series</td>
+												<td style="padding:0.5em">0101</td>
+												<td style="padding:0.5em">1st Game</td>
+												<td rowspan="6" style="padding:0.5em">#211632</td>
+											</tr>
+											<tr>
+												<td style="padding:0.5em">&nbsp;</td>
+												<td style="padding:0.5em">0102</td>
+												<td style="padding:0.5em">2nd Game</td>
+											</tr>
+											<tr>
+												<td style="padding:0.5em">&nbsp;</td>
+												<td style="padding:0.5em">0103</td>
+												<td style="padding:0.5em">3rd Game</td>
+											</tr>
+											<tr>
+												<td style="padding:0.5em">&nbsp;</td>
+												<td style="padding:0.5em">...</td>
+												<td style="padding:0.5em">...</td>
+											</tr>
+											<tr>
+												<td style="padding:0.5em">&nbsp;</td>
+												<td style="padding:0.5em">0106</td>
+												<td style="padding:0.5em">6th Game</td>
+											</tr>
+											<tr>
+												<td style="padding:0.5em">&nbsp;</td>
+												<td style="padding:0.5em">0107</td>
+												<td style="padding:0.5em">7th Game</td>
+											</tr>
+											<tr class="_2_FFFFCC">
+												<td style="padding:0.5em">&nbsp;</td>
+												<td rowspan="3" style="padding:0.5em">45</td>
+												<td rowspan="3" style="padding:0.5em">Beach Volleyball</td>
+												<td rowspan="3" style="padding:0.5em">«any»</td>
+												<td style="padding:0.5em">0101</td>
+												<td style="padding:0.5em">Set 1</td>
+												<td rowspan="3" style="padding:0.5em">#216955</td>
+											</tr>
+											<tr class="_2_FFFFCC">
+												<td style="padding:0.5em">&nbsp;</td>
+												<td style="padding:0.5em">0102</td>
+												<td style="padding:0.5em">Set 2</td>
+											</tr>
+											<tr class="_2_FFFFCC">
+												<td style="padding:0.5em">&nbsp;</td>
+												<td style="padding:0.5em">0103</td>
+												<td style="padding:0.5em">Set 3</td>
+											</tr>
+										</tbody>
+									</table>
+								</li>
+							</ul>
+						</li>
+					</ul>
+				</li>
+				<li class="d1" id="ID_I_3"><button class="collapse_button"></button>Reference
+					<ul class="body" style="list-style:disc">
+						<li>Reference Document
+							<ul class="body" style="list-style:circle">
+								<li><a href="https://nexdev.net/projects/accounting-settlement/wiki/Auto_Payout_Process_1_%C2%BB_OS" target="new">Sportsbook » Auto Payout » Auto Payout Process » Other Sports</a>.</li>
+								<li><a href="https://nexdev.net/projects/accounting-settlement/wiki/202107-_Implement_SOP-Refund-_Apply_for_ES_TEN" target="new">Sportsbook » All Sports » Implement SOP » Apply Refund SOP for eSports and Tennis</a>.</li>
+								<li><a title="Updated 6 months ago" href="https://nexdev.net/projects/accounting-settlement/wiki/(202310-195768)_Auto_Payout_Process_2-_Cricket">(202310-195768) Auto Payout Process 2- Cricket</a>.</li>
+								<li><a title="Updated 17 minutes ago" href="https://nexdev.net/projects/accounting-settlement/wiki/(202311-196768)_Auto_Payout_Process_2-_Tennis">(202311-196768) Auto Payout Process 2- Tennis</a>.</li>
+								<li><a title="Updated 6 months ago" href="https://nexdev.net/projects/accounting-settlement/wiki/(202402-191875)_Auto_Payout_Process_2-_eSports">(202402-191875) Auto Payout Process 2- eSports</a>.</li>
+								<li><a title="Updated 4 months ago" href="https://nexdev.net/projects/accounting-settlement/wiki/(202403-202948)_Auto_Payout_Process_2-_eSports-_Enhance_1">(202403-202948) Auto Payout Process 2- eSports- Enhance 1</a>.</li>
+								<li><a title="Updated 2 days ago" href="https://nexdev.net/projects/accounting-settlement/wiki/(202405-203520)_Auto_Payout_Process_2-_Basketball">(202405-203520) Auto Payout Process 2- Basketball</a>.</li>
+								<li><a title="Updated about 1 month ago" href="https://nexdev.net/projects/accounting-settlement/wiki/(202408-209415)_Auto_Payout_Process_2-_Support_Auto_Payout_on_Trader_Only_(Direct_Payout)">(202408-209415) Auto Payout Process 2- Support Auto Payout on Trader Only (Direct Payout)</a>.</li>
+								<li><a title="Updated 7 minutes ago" href="https://nexdev.net/projects/accounting-settlement/wiki/(202410-211632)_Auto_Payout_Process_2-_Baseball">(202410-211632) Auto Payout Process 2- Baseball</a>.</li>
+								<li class="_2_FFFFCC"><a title="Updated 19 days ago" href="https://nexdev.net/projects/accounting-settlement/wiki/202405-_Table_Tennis-_SOP-_Implementation">202405- Table Tennis- SOP- Implementation</a>.</li>
+							</ul>
+						</li>
+					</ul>
+				</li>
+			</ol>
+		</li>
+		<li id="ID_II"><button class="collapse_button"></button>Specific Requirements
+			<ol class="ravh1 d1">
+				<li class="d1" id="ID_DIAGRAM"><button class="collapse_button"></button>Diagram
+					<ul class="body" style="list-style:none">
+						<li>(TBD: need info from tech-team)</li>
+					</ul>
+				</li>
+				<li class="d1" id="ID_AR_Process"><button class="collapse_button"></button>Auto Refund Process
+					<ol class="ravh2 d2">
+						<li class="d2">Pre-Condition
+							<ul class="body" style="list-style:disc">
+								<li>Auto Payout 1 or 2 process started and ended successfully.</li>
+								<li>Auto Payout 1 or 2 added a record
+									<ul class="body" style="list-style:circle;list-style-position:outside;">
+										<li>for Badminton, Tennis, Volleyball, Baseball (Series), ＆ Table Tennis: added a record to [AutoRefundResultOS] table.</li>
+										<li>for eSports: added a record to [AutoRefundResultES] table.</li>
+									</ul>
+								</li>
+							</ul>
+						</li>
+						<li class="d2">Task AR-1: Process Result to Auto Refund.
+							<ul class="body" style="list-style:none">
+								<li><u>For each record to process, get all corresponding <span class="bg_Result_Refunded_AEEFF9">@AR_result</span> then verify following conditions:</u>
+									<ul class="body" style="list-style:disc">
+										<li>Validation actions and rules:
+											<ul class="body" style="list-style:none">
+												<li>
+													<table class="rowCount" style="border-collapse:collapse;border:1px solid #888888;padding:0;margin:0">
+														<thead>
+															<tr>
+																<th rowspan="2" style="padding:0.5em">#</th>
+																<th colspan="2" style="padding:0.5em">Contidion</th>
+																<th colspan="2" style="padding:0.5em">System Response</th>
+															</tr>
+															<tr>
+																<th style="padding:0.5em">What to Validate</th>
+																<th style="padding:0.5em">Valid State/Value to Continue</th>
+																<th style="padding:0.5em">when a rule 'failed'</th>
+																<th style="padding:0.5em">when all rules 'passed'</th>
+															</tr>
+														</thead>
+														<tbody>
+															<tr>
+																<td style="padding:0.5em">&nbsp;</td>
+																<td style="padding:0.5em">all <span class="bg_Result_Refunded_AEEFF9">@AR_result</span> statuses.</td>
+																<td style="padding:0.5em">must be ['Running &amp; not-Uncalculated'] OR 'Refunded'.</td>
+																<td style="padding:0.5em">write failed log <a href="https://nexdev.net/projects/accounting-settlement/wiki/Message_Information#ID_MSG_Log_Noti#ERR_L5">ERR_L5</a>.</td>
+																<td rowspan="3" style="padding:0.5em">add a corresponding command to queue</td>
+															</tr>
+															<tr>
+																<td style="padding:0.5em">&nbsp;</td>
+																<td style="padding:0.5em">all <span class="bg_Result_Refunded_AEEFF9">@AR_result</span> related odds status.</td>
+																<td style="padding:0.5em">must be 'closed'.</td>
+																<td style="padding:0.5em">
+																	<ul class="body" style="list-style:disc;padding-left:1.5em;margin:0em;list-style-position:outside;">
+																		<li>failed on first check: start retry 1 minute over 3 minutes (3 times).</li>
+																		<li>failed all retries: write failed log <a href="https://nexdev.net/projects/accounting-settlement/wiki/Message_Information#ID_MSG_Log_Noti#ERR_L7">ERR_L7</a>.</li>
+																	</ul>
+																</td>
+															</tr>
+															<tr>
+																<td style="padding:0.5em">&nbsp;</td>
+																<td style="padding:0.5em">other command from the match is already in queue.</td>
+																<td style="padding:0.5em">must not exist.</td>
+																<td style="padding:0.5em">
+																	<ul class="body" style="list-style:disc;padding-left:1.5em;margin:0em;list-style-position:outside;">
+																		<li>failed on first check: start retry every 3 seconds over 3 minutes.</li>
+																		<li>failed all retries: write failed log <a href="https://nexdev.net/projects/accounting-settlement/wiki/Message_Information#ID_MSG_Log_Noti#ERR_L12">ERR_L12</a>.</li>
+																	</ul>
+																</td>
+															</tr>
+														</tbody>
+													</table>
+												</li>
+											</ul>
+										</li>
+										<li>In case any condition failed and failed log has been written:
+											<ul class="body" style="list-style:circle">
+												<li>mark the match as 'Auto Payout executed' and 'Auto Payout Failed'.</li>
+												<li>end the process for current pool item.</li>
+											</ul>
+										</li>
+									</ul>
+								</li>
+							</ul>
+						</li>
+						<li class="d2">Task AR-2: Call SP to Refund Processed Result.
+							<ol class="ravh3 d3" style="list-style-position:outside;">
+								<li class="d3"><button class="collapse_button"></button>AR-2.1 » Get an Auto Refund command to execute refund:
+									<ul class="body" style="list-style:disc;list-style-position:outside;">
+										<li>Mark the corresponding record as 'in-process'.</li>
+									</ul>
+								</li>
+								<li class="d3"><button class="collapse_button"></button>AR-2.2 » Call SP to execute Refund for <span class="bg_Result_Refunded_AEEFF9">@AR_result</span>:
+									<ul class="body" style="list-style:disc;list-style-position:outside;">
+										<li>Process on current match:
+											<ul class="body" style="list-style:none;list-style-position:outside;">
+												<li>
+													<table class="rowCount" style="border-collapse:collapse;border:1px solid #888888;padding:0;margin:0">
+														<thead>
+															<tr>
+																<th style="padding:0.5em">#</th>
+																<th style="padding:0.5em">Process Outcome</th>
+																<th style="padding:0.5em">System Response</th>
+															</tr>
+														</thead>
+														<tbody>
+															<tr>
+																<td style="padding:0.5em">&nbsp;</td>
+																<td style="padding:0.5em">success</td>
+																<td style="padding:0.5em">
+																	<ul class="body" style="list-style:disc;padding-left:1.5em;margin:0em;list-style-position:outside;">
+																		<li>write corresponding Auto Refund success log.</li>
+																		<li>mark the corresponding record from Auto Refund pool as 'success'.</li>
+																	</ul>
+																</td>
+															</tr>
+															<tr>
+																<td style="padding:0.5em">&nbsp;</td>
+																<td style="padding:0.5em">failed</td>
+																<td style="padding:0.5em">
+																	<ul class="body" style="list-style:disc;padding-left:1.5em;margin:0em;list-style-position:outside;">
+																		<li>write corresponding Auto Refund failed log.</li>
+																		<li>mark the corresponding record from Auto Refund pool as 'failed'.</li>
+																	</ul>
+																</td>
+															</tr>
+														</tbody>
+													</table>
+												</li>
+											</ul>
+										</li>
+										<li class="_2_FFFFCC">Process on Child-match Set Winner.
+											<ul class="body" style="list-style:circle;list-style-position:outside;">
+												<li>Only apply for corresponding child-match Xth Set Winner.</li>
+												<li>Impact List:
+													<ul class="body" style="list-style:none;list-style-position:outside;">
+														<li>
+															<table class="rowCount" style="border-collapse:collapse;border:1px solid #888888;padding:0;margin:0;text-align:inherit">
+																<thead>
+																	<tr>
+																		<th style="padding:0.4em" rowspan="2">＃</th>
+																		<th style="padding:0.4em" colspan="2">Sport Type</th>
+																		<th style="padding:0.4em" colspan="2">Child-match Information</th>
+																		<th rowspan="2" style="padding:0.4em">Trigger Calculate FT when Corresponding<br>Main-match result got Calculated Successfully</th>
+																		<th rowspan="2" style="padding:0.4em">Trigger Refund when Corresponding<br>Main-match result got Refunded Successfully</th>
+																		<th style="padding:0.4em" rowspan="2">Notes</th>
+																	</tr>
+																	<tr>
+																		<th style="padding:0.4em">ID</th>
+																		<th style="padding:0.4em">Name</th>
+																		<th style="padding:0.4em">[ChildMatchType]</th>
+																		<th style="padding:0.4em">League Name</th>
+																	</tr>
+																</thead>
+																<tbody>
+																	<tr>
+																		<td style="padding:0.4em">&nbsp;</td>
+																		<td rowspan="8" style="padding:0.4em">[18]</td>
+																		<td rowspan="8" style="padding:0.4em">Table Tennis</td>
+																		<td style="padding:0.4em">11</td>
+																		<td style="padding:0.4em">Points Handicap</td>
+																		<td style="padding:0.4em">[00] FT</td>
+																		<td style="padding:0.4em">Any of 1st→7th Set or FT.</td>
+																		<td style="padding:0.4em">&nbsp;</td>
+																	</tr>
+																	<tr>
+																		<td style="padding:0.4em">&nbsp;</td>
+																		<td style="padding:0.4em">12</td>
+																		<td style="padding:0.4em">First Set Winner</td>
+																		<td style="padding:0.4em">[0101] 1st Set</td>
+																		<td style="padding:0.4em">1st Set</td>
+																		<td style="padding:0.4em">&nbsp;</td>
+																	</tr>
+																	<tr>
+																		<td style="padding:0.4em">&nbsp;</td>
+																		<td style="padding:0.4em">14</td>
+																		<td style="padding:0.4em">Second Set Winner</td>
+																		<td style="padding:0.4em">[0102] 2nd Set</td>
+																		<td style="padding:0.4em">1st or 2nd Set</td>
+																		<td style="padding:0.4em">&nbsp;</td>
+																	</tr>
+																	<tr>
+																		<td style="padding:0.4em">&nbsp;</td>
+																		<td style="padding:0.4em">15</td>
+																		<td style="padding:0.4em">Third Set Winner</td>
+																		<td style="padding:0.4em">[0103] 3rd Set</td>
+																		<td style="padding:0.4em">any of 1st→3rd Set</td>
+																		<td style="padding:0.4em">&nbsp;</td>
+																	</tr>
+																	<tr>
+																		<td style="padding:0.4em">&nbsp;</td>
+																		<td style="padding:0.4em">16</td>
+																		<td style="padding:0.4em">Fourth Set Winner</td>
+																		<td style="padding:0.4em">[0104] 4th Set</td>
+																		<td style="padding:0.4em">any of 1st→4th Set</td>
+																		<td style="padding:0.4em">&nbsp;</td>
+																	</tr>
+																	<tr>
+																		<td style="padding:0.4em">&nbsp;</td>
+																		<td style="padding:0.4em">17</td>
+																		<td style="padding:0.4em">Fifth Set Winner</td>
+																		<td style="padding:0.4em">[0105] 5th Set</td>
+																		<td style="padding:0.4em">any of 1st→5th Set</td>
+																		<td style="padding:0.4em">&nbsp;</td>
+																	</tr>
+																	<tr>
+																		<td style="padding:0.4em">&nbsp;</td>
+																		<td style="padding:0.4em">18</td>
+																		<td style="padding:0.4em">Sixth Set Winer</td>
+																		<td style="padding:0.4em">[0106] 6th Set</td>
+																		<td style="padding:0.4em">any of 1st→6th Set</td>
+																		<td style="padding:0.4em">&nbsp;</td>
+																	</tr>
+																	<tr>
+																		<td style="padding:0.4em">&nbsp;</td>
+																		<td style="padding:0.4em">19</td>
+																		<td style="padding:0.4em">Seventh Set Winner</td>
+																		<td style="padding:0.4em">[0107] 7th Set</td>
+																		<td style="padding:0.4em">any of 1st→7th Set</td>
+																		<td style="padding:0.4em">&nbsp;</td>
+																	</tr>
+																	<tr>
+																		<td style="padding:0.4em">&nbsp;</td>
+																		<td rowspan="4" style="padding:0.4em">[45]</td>
+																		<td rowspan="4" style="padding:0.4em">Beach Volleyball</td>
+																		<td style="padding:0.4em">11</td>
+																		<td style="padding:0.4em">Points Handicap</td>
+																		<td style="padding:0.4em">[00] FT</td>
+																		<td style="padding:0.4em">Any of 1st→3rd Set or FT.</td>
+																		<td style="padding:0.4em">&nbsp;</td>
+																	</tr>
+																	<tr>
+																		<td style="padding:0.4em">&nbsp;</td>
+																		<td style="padding:0.4em">12</td>
+																		<td style="padding:0.4em">First Set Winner</td>
+																		<td style="padding:0.4em">[0101] 1st Set</td>
+																		<td style="padding:0.4em">1st Set</td>
+																		<td style="padding:0.4em">&nbsp;</td>
+																	</tr>
+																	<tr>
+																		<td style="padding:0.4em">&nbsp;</td>
+																		<td style="padding:0.4em">14</td>
+																		<td style="padding:0.4em">Second Set Winner</td>
+																		<td style="padding:0.4em">[0102] 2nd Set</td>
+																		<td style="padding:0.4em">1st or 2nd Set</td>
+																		<td style="padding:0.4em">&nbsp;</td>
+																	</tr>
+																	<tr>
+																		<td style="padding:0.4em">&nbsp;</td>
+																		<td style="padding:0.4em">15</td>
+																		<td style="padding:0.4em">Third Set Winner</td>
+																		<td style="padding:0.4em">[0103] 3rd Set</td>
+																		<td style="padding:0.4em">any of 1st→3rd Set</td>
+																		<td style="padding:0.4em">&nbsp;</td>
+																	</tr>
+																</tbody>
+															</table>
+														</li>
+													</ul>
+												</li>
+											</ul>
+										</li>
+									</ul>
+								</li>
+							</ol>
+						</li>
+					</ol>
+				</li>
+			</ol>
+		</li>
+		<li id="ID_III"><button class="collapse_button"></button>Technical Note
+			<ol class="ravh1 d1">
+				<li class="d1" id="ID_TERM"><button class="collapse_button"></button>Terms and Definition Used Within This Document
+					<ul class="body" style="list-style:disc">
+						<li>Main result:
+							<ul class="body" style="list-style:circle">
+								<li>is referred to Full-Time score, Game／Set／Period score.</li>
+								<li>Table Tennis - have intervals in real-life but system only support FT.</li>
+							</ul>
+						</li>
+						<li>Interval: is referred to Game, Set, or Period, Inning, etc. score based on Sport-type.</li>
+						<li>OW／Trader／Suspender／Confirmed／Admin-site result:
+							<ul class="body" style="list-style:circle">
+								<li>refer to result confirmed by Admin-site user.</li>
+								<li>&quot;user&quot; my be real-human for auto-functions.</li>
+							</ul>
+						</li>
+						<li>(Result) Provider:
+							<ul class="body" style="list-style:circle">
+								<li>the service which provide results for the match.</li>
+								<li>As of 2023.Jan, Provider only send Main results at the end of the match for for Badminton and Volleyball.</li>
+							</ul>
+						</li>
+						<li><span class="bg_Result_Calculated_DAC093">@AP_result</span>:
+							<ul class="body" style="list-style:circle">
+								<li>a set of results which is in selecting, in-process, executing Auto Payout on.</li>
+								<li><span class="bg_Result_Calculated_DAC093">@AP_result</span> may get changed (add/remove) during the whole Auto Payout process.</li>
+							</ul>
+						</li>
+						<li><span class="_3_FCD5B4">@DP_result</span>:
+							<ul class="body" style="list-style:circle">
+								<li>a set of results which is in selecting, in-process, executing Direct Payout on.</li>
+								<li><span class="_3_FCD5B4">@DP_result</span> may get changed (add/remove) during the whole Direct Payout process.</li>
+							</ul>
+						</li>
+						<li><span class="bg_Result_Refunded_AEEFF9">@AR_result</span>:
+							<ul class="body" style="list-style:circle">
+								<li>a set of results which is selecting, in-process, executing Refund Payout on.</li>
+								<li><span class="bg_Result_Refunded_AEEFF9">@AR_result</span> may get changed (add/remove) during the whole Auto Refund process.</li>
+							</ul>
+						</li>
+					</ul>
+				</li>
+				<li class="d1" id="FT_INTV_RULE"><button class="collapse_button"></button>FT Consistency Rule » Interval Winner Sports. (Badminton, Tennis, Volleyball, Baseball (Series) ＆ Table Tennis.
+					<ul class="body" style="list-style:disc;list-style-position:outside;">
+						<li>Impacted Sports
+							<ul class="body" style="list-style:none;list-style-position:outside;">
+								<li>
+									<table class="rowCount" style="border-collapse:collapse;border:1px solid #888888;padding:0;margin:0">
+										<thead>
+											<tr>
+												<th rowspan="2" style="padding:0.5em">#</th>
+												<th colspan="2" style="padding:0.5em">Sport Type</th>
+												<th rowspan="2" style="padding:0.5em">Match Types</th>
+												<th colspan="2" style="padding:0.5em">Result Type</th>
+												<th style="padding:0.5em">Support Function</th>
+											</tr>
+											<tr>
+												<th style="padding:0.5em">ID</th>
+												<th style="padding:0.5em">Name</th>
+												<th style="padding:0.5em">ID</th>
+												<th style="padding:0.5em">Name</th>
+												<th style="padding:0.5em">Auto Refund</th>
+											</tr>
+										</thead>
+										<tbody>
+											<tr>
+												<td style="padding:0.5em">&nbsp;</td>
+												<td rowspan="5" style="padding:0.5em">5</td>
+												<td rowspan="5" style="padding:0.5em;text-align:left">Tennis</td>
+												<td rowspan="5" style="padding:0.5em">«any»</td>
+												<td style="padding:0.5em">01</td>
+												<td style="padding:0.5em">Set 1</td>
+												<td rowspan="15" style="padding:0.5em">Yes</td>
+											</tr>
+											<tr>
+												<td style="padding:0.5em">&nbsp;</td>
+												<td style="padding:0.5em">02</td>
+												<td style="padding:0.5em">Set 2</td>
+											</tr>
+											<tr>
+												<td style="padding:0.5em">&nbsp;</td>
+												<td style="padding:0.5em">03</td>
+												<td style="padding:0.5em">Set 3</td>
+											</tr>
+											<tr>
+												<td style="padding:0.5em">&nbsp;</td>
+												<td style="padding:0.5em">04</td>
+												<td style="padding:0.5em">Set 4</td>
+											</tr>
+											<tr>
+												<td style="padding:0.5em">&nbsp;</td>
+												<td style="padding:0.5em">05</td>
+												<td style="padding:0.5em">Set 5</td>
+											</tr>
+											<tr>
+												<td style="padding:0.5em">&nbsp;</td>
+												<td rowspan="5" style="padding:0.5em">6</td>
+												<td rowspan="5" style="padding:0.5em;text-align:left">Volleyball</td>
+												<td rowspan="5" style="padding:0.5em">«any»</td>
+												<td style="padding:0.5em">0101</td>
+												<td style="padding:0.5em">Set 1</td>
+											</tr>
+											<tr>
+												<td style="padding:0.5em">&nbsp;</td>
+												<td style="padding:0.5em">0102</td>
+												<td style="padding:0.5em">Set 2</td>
+											</tr>
+											<tr>
+												<td style="padding:0.5em">&nbsp;</td>
+												<td style="padding:0.5em">0103</td>
+												<td style="padding:0.5em">Set 3</td>
+											</tr>
+											<tr>
+												<td style="padding:0.5em">&nbsp;</td>
+												<td style="padding:0.5em">0104</td>
+												<td style="padding:0.5em">Set 4</td>
+											</tr>
+											<tr>
+												<td style="padding:0.5em">&nbsp;</td>
+												<td style="padding:0.5em">0105</td>
+												<td style="padding:0.5em">Set 5</td>
+											</tr>
+											<tr>
+												<td style="padding:0.5em">&nbsp;</td>
+												<td rowspan="5" style="padding:0.5em">9</td>
+												<td rowspan="5" style="padding:0.5em;text-align:left">Badminton</td>
+												<td rowspan="5" style="padding:0.5em">«any»</td>
+												<td style="padding:0.5em">0101</td>
+												<td style="padding:0.5em">Game 1</td>
+											</tr>
+											<tr>
+												<td style="padding:0.5em">&nbsp;</td>
+												<td style="padding:0.5em">0102</td>
+												<td style="padding:0.5em">Game 2</td>
+											</tr>
+											<tr>
+												<td style="padding:0.5em">&nbsp;</td>
+												<td style="padding:0.5em">0103</td>
+												<td style="padding:0.5em">Game 3</td>
+											</tr>
+											<tr>
+												<td style="padding:0.5em">&nbsp;</td>
+												<td style="padding:0.5em">0104</td>
+												<td style="padding:0.5em">Game 4</td>
+											</tr>
+											<tr>
+												<td style="padding:0.5em">&nbsp;</td>
+												<td style="padding:0.5em">0105</td>
+												<td style="padding:0.5em">Game 5</td>
+											</tr>
+											<tr>
+												<td style="padding:0.5em">&nbsp;</td>
+												<td rowspan="7" style="padding:0.5em">18</td>
+												<td rowspan="7" style="padding:0.5em;text-align:left">Table Tennis</td>
+												<td rowspan="7" style="padding:0.5em">«any»</td>
+												<td style="padding:0.5em">0101</td>
+												<td style="padding:0.5em">Set 1</td>
+												<td rowspan="7" style="padding:0.5em">&nbsp;</td>
+											</tr>
+											<tr>
+												<td style="padding:0.5em">&nbsp;</td>
+												<td style="padding:0.5em">0102</td>
+												<td style="padding:0.5em">Set 2</td>
+											</tr>
+											<tr>
+												<td style="padding:0.5em">&nbsp;</td>
+												<td style="padding:0.5em">0103</td>
+												<td style="padding:0.5em">Set 3</td>
+											</tr>
+											<tr>
+												<td style="padding:0.5em">&nbsp;</td>
+												<td style="padding:0.5em">0104</td>
+												<td style="padding:0.5em">Set 4</td>
+											</tr>
+											<tr>
+												<td style="padding:0.5em">&nbsp;</td>
+												<td style="padding:0.5em">0105</td>
+												<td style="padding:0.5em">Set 5</td>
+											</tr>
+											<tr>
+												<td style="padding:0.5em">&nbsp;</td>
+												<td style="padding:0.5em">0106</td>
+												<td style="padding:0.5em">Set 6</td>
+											</tr>
+											<tr>
+												<td style="padding:0.5em">&nbsp;</td>
+												<td style="padding:0.5em">0104</td>
+												<td style="padding:0.5em">Set 7</td>
+											</tr>
+											<tr>
+												<td style="padding:0.5em">&nbsp;</td>
+												<td rowspan="6" style="padding:0.5em">43</td>
+												<td rowspan="6" style="padding:0.5em">eSports</td>
+												<td rowspan="6" style="padding:0.5em">«any»</td>
+												<td style="padding:0.5em">M1</td>
+												<td style="padding:0.5em">Map 1</td>
+												<td rowspan="6" style="padding:0.5em">#201368</td>
+											</tr>
+											<tr>
+												<td style="padding:0.5em">&nbsp;</td>
+												<td style="padding:0.5em">M2</td>
+												<td style="padding:0.5em">Map 2</td>
+											</tr>
+											<tr>
+												<td style="padding:0.5em">&nbsp;</td>
+												<td style="padding:0.5em">M3</td>
+												<td style="padding:0.5em">Map 3</td>
+											</tr>
+											<tr>
+												<td style="padding:0.5em">&nbsp;</td>
+												<td style="padding:0.5em">...</td>
+												<td style="padding:0.5em">...</td>
+											</tr>
+											<tr>
+												<td style="padding:0.5em">&nbsp;</td>
+												<td style="padding:0.5em">M29</td>
+												<td style="padding:0.5em">Map 29</td>
+											</tr>
+											<tr>
+												<td style="padding:0.5em">&nbsp;</td>
+												<td style="padding:0.5em">M30</td>
+												<td style="padding:0.5em">Map 30</td>
+											</tr>
+											<tr>
+												<td style="padding:0.5em">&nbsp;</td>
+												<td rowspan="6" style="padding:0.5em">8</td>
+												<td rowspan="6" style="padding:0.5em">Baseball</td>
+												<td rowspan="6" style="padding:0.5em">Series</td>
+												<td style="padding:0.5em">0101</td>
+												<td style="padding:0.5em">1st Game</td>
+												<td rowspan="6" style="padding:0.5em">#211632</td>
+											</tr>
+											<tr>
+												<td style="padding:0.5em">&nbsp;</td>
+												<td style="padding:0.5em">0102</td>
+												<td style="padding:0.5em">2nd Game</td>
+											</tr>
+											<tr>
+												<td style="padding:0.5em">&nbsp;</td>
+												<td style="padding:0.5em">0103</td>
+												<td style="padding:0.5em">3rd Game</td>
+											</tr>
+											<tr>
+												<td style="padding:0.5em">&nbsp;</td>
+												<td style="padding:0.5em">...</td>
+												<td style="padding:0.5em">...</td>
+											</tr>
+											<tr>
+												<td style="padding:0.5em">&nbsp;</td>
+												<td style="padding:0.5em">0106</td>
+												<td style="padding:0.5em">6th Game</td>
+											</tr>
+											<tr>
+												<td style="padding:0.5em">&nbsp;</td>
+												<td style="padding:0.5em">0107</td>
+												<td style="padding:0.5em">7th Game</td>
+											</tr>
+											<tr class="_2_FFFFCC">
+												<td style="padding:0.5em">&nbsp;</td>
+												<td rowspan="3" style="padding:0.5em">45</td>
+												<td rowspan="3" style="padding:0.5em">Beach Volleyball</td>
+												<td rowspan="3" style="padding:0.5em">«any»</td>
+												<td style="padding:0.5em">0101</td>
+												<td style="padding:0.5em">Set 1</td>
+												<td rowspan="3" style="padding:0.5em">#216955</td>
+											</tr>
+											<tr class="_2_FFFFCC">
+												<td style="padding:0.5em">&nbsp;</td>
+												<td style="padding:0.5em">0102</td>
+												<td style="padding:0.5em">Set 2</td>
+											</tr>
+											<tr class="_2_FFFFCC">
+												<td style="padding:0.5em">&nbsp;</td>
+												<td style="padding:0.5em">0103</td>
+												<td style="padding:0.5em">Set 3</td>
+											</tr>
+										</tbody>
+									</table>
+								</li>
+							</ul>
+						</li>
+						<li>Best-Of Rule
+							<ul class="body" style="list-style:none">
+								<li>
+									<table class="rowCount" style="border-collapse:collapse;border:1px solid #888888;padding:0;margin:0;text-align:inherit">
+										<thead>
+											<tr>
+												<th rowspan="2" style="padding:0.5em">#</th>
+												<th rowspan="2" style="padding:0.5em">[League].<br>[GameSession]</th>
+												<th rowspan="2" style="padding:0.5em">Valid<br>FT<br>Value</th>
+												<th colspan="7" style="padding:0.5em">Interval Result</th>
+												<th colspan="2" style="padding:0.5em">Home Team Interval Outcome</th>
+												<th colspan="2" style="padding:0.5em">Result Valid for Auto Action</th>
+											</tr>
+											<tr>
+												<th style="padding:0.5em">1</th>
+												<th style="padding:0.5em">2</th>
+												<th style="padding:0.5em">3</th>
+												<th style="padding:0.5em">4</th>
+												<th style="padding:0.5em">5</th>
+												<th style="padding:0.5em">6</th>
+												<th style="padding:0.5em">7</th>
+												<th style="padding:0.5em">Intv Won</th>
+												<th style="padding:0.5em">Intv Lost</th>
+												<th style="padding:0.5em">Auto Payout </th>
+												<th style="padding:0.5em">Auto Refund</th>
+											</tr>
+										</thead>
+										<tbody>
+											<tr>
+												<td style="padding:0.5em">&nbsp;</td>
+												<td rowspan="4" style="padding:0.5em">3</td>
+												<td style="padding:0.5em">2:0</td>
+												<td style="padding:0.5em;text-align:center" class="bg_Completed_DAC093">played</td>
+												<td style="padding:0.5em;text-align:center" class="bg_Completed_DAC093">played</td>
+												<td style="padding:0.5em;text-align:center" class="bg_Result_Refunded_AEEFF9">not play</td>
+												<td style="padding:0.5em;text-align:center">not exist</td>
+												<td style="padding:0.5em;text-align:center">not exist</td>
+												<td style="padding:0.5em;text-align:center">not exist</td>
+												<td style="padding:0.5em;text-align:center">not exist</td>
+												<td style="padding:0.5em">1st ＆ 2nd</td>
+												<td style="padding:0.5em">－</td>
+												<td rowspan="2" style="padding:0.5em">FT &amp; 1st→2nd intvs</td>
+												<td rowspan="2" style="padding:0.5em">3rd intv</td>
+											</tr>
+											<tr>
+												<td style="padding:0.5em">&nbsp;</td>
+												<td style="padding:0.5em">0:2</td>
+												<td style="padding:0.5em;text-align:center" class="bg_Completed_DAC093">played</td>
+												<td style="padding:0.5em;text-align:center" class="bg_Completed_DAC093">played</td>
+												<td style="padding:0.5em;text-align:center" class="bg_Result_Refunded_AEEFF9">not play</td>
+												<td style="padding:0.5em;text-align:center">not exist</td>
+												<td style="padding:0.5em;text-align:center">not exist</td>
+												<td style="padding:0.5em;text-align:center">not exist</td>
+												<td style="padding:0.5em;text-align:center">not exist</td>
+												<td style="padding:0.5em">－</td>
+												<td style="padding:0.5em">1st ＆ 2nd</td>
+											</tr>
+											<tr>
+												<td style="padding:0.5em">&nbsp;</td>
+												<td style="padding:0.5em">2:1</td>
+												<td style="padding:0.5em;text-align:center" class="bg_Completed_DAC093">played</td>
+												<td style="padding:0.5em;text-align:center" class="bg_Completed_DAC093">played</td>
+												<td style="padding:0.5em;text-align:center" class="bg_Completed_DAC093">played (H won)</td>
+												<td style="padding:0.5em;text-align:center">not exist</td>
+												<td style="padding:0.5em;text-align:center">not exist</td>
+												<td style="padding:0.5em;text-align:center">not exist</td>
+												<td style="padding:0.5em;text-align:center">not exist</td>
+												<td style="padding:0.5em">2 intvs</td>
+												<td style="padding:0.5em">1st or 2nd</td>
+												<td rowspan="2" style="padding:0.5em">FT &amp; 1st→3rd intvs</td>
+												<td rowspan="2" style="padding:0.5em">«none»</td>
+											</tr>
+											<tr>
+												<td style="padding:0.5em">&nbsp;</td>
+												<td style="padding:0.5em">1:2</td>
+												<td style="padding:0.5em;text-align:center" class="bg_Completed_DAC093">played</td>
+												<td style="padding:0.5em;text-align:center" class="bg_Completed_DAC093">played</td>
+												<td style="padding:0.5em;text-align:center" class="bg_Completed_DAC093">played (A won)</td>
+												<td style="padding:0.5em;text-align:center">not exist</td>
+												<td style="padding:0.5em;text-align:center">not exist</td>
+												<td style="padding:0.5em;text-align:center">not exist</td>
+												<td style="padding:0.5em;text-align:center">not exist</td>
+												<td style="padding:0.5em">1st or 2nd</td>
+												<td style="padding:0.5em">2 intvs</td>
+											</tr>
+											<tr>
+												<td style="padding:0.5em">&nbsp;</td>
+												<td rowspan="6" style="padding:0.5em">5</td>
+												<td style="padding:0.5em">3:0</td>
+												<td style="padding:0.5em;text-align:center" class="bg_Completed_DAC093">played</td>
+												<td style="padding:0.5em;text-align:center" class="bg_Completed_DAC093">played</td>
+												<td style="padding:0.5em;text-align:center" class="bg_Completed_DAC093">played</td>
+												<td style="padding:0.5em;text-align:center" class="bg_Result_Refunded_AEEFF9">not play</td>
+												<td style="padding:0.5em;text-align:center" class="bg_Result_Refunded_AEEFF9">not play</td>
+												<td style="padding:0.5em;text-align:center">not exist</td>
+												<td style="padding:0.5em;text-align:center">not exist</td>
+												<td style="padding:0.5em">1st, 2nd, ＆ 3rd</td>
+												<td style="padding:0.5em">－</td>
+												<td rowspan="2" style="padding:0.5em">FT &amp; 1st→3rd intv</td>
+												<td rowspan="2" style="padding:0.5em">4th→5th intvs</td>
+											</tr>
+											<tr>
+												<td style="padding:0.5em">&nbsp;</td>
+												<td style="padding:0.5em">0:3</td>
+												<td style="padding:0.5em;text-align:center" class="bg_Completed_DAC093">played</td>
+												<td style="padding:0.5em;text-align:center" class="bg_Completed_DAC093">played</td>
+												<td style="padding:0.5em;text-align:center" class="bg_Completed_DAC093">played</td>
+												<td style="padding:0.5em;text-align:center" class="bg_Result_Refunded_AEEFF9">not play</td>
+												<td style="padding:0.5em;text-align:center" class="bg_Result_Refunded_AEEFF9">not play</td>
+												<td style="padding:0.5em;text-align:center">not exist</td>
+												<td style="padding:0.5em;text-align:center">not exist</td>
+												<td style="padding:0.5em">－</td>
+												<td style="padding:0.5em">1st, 2nd, ＆ 3rd</td>
+											</tr>
+											<tr>
+												<td style="padding:0.5em">&nbsp;</td>
+												<td style="padding:0.5em">3:1</td>
+												<td style="padding:0.5em;text-align:center" class="bg_Completed_DAC093">played</td>
+												<td style="padding:0.5em;text-align:center" class="bg_Completed_DAC093">played</td>
+												<td style="padding:0.5em;text-align:center" class="bg_Completed_DAC093">played</td>
+												<td style="padding:0.5em;text-align:center" class="bg_Completed_DAC093">played (H won)</td>
+												<td style="padding:0.5em;text-align:center" class="bg_Result_Refunded_AEEFF9">not play</td>
+												<td style="padding:0.5em;text-align:center">not exist</td>
+												<td style="padding:0.5em;text-align:center">not exist</td>
+												<td style="padding:0.5em">3 intvs</td>
+												<td style="padding:0.5em">1st, 2nd, or 3rd</td>
+												<td rowspan="2" style="padding:0.5em">FT &amp; 1st→4th intvs</td>
+												<td rowspan="2" style="padding:0.5em">5th intv</td>
+											</tr>
+											<tr>
+												<td style="padding:0.5em">&nbsp;</td>
+												<td style="padding:0.5em">1:3</td>
+												<td style="padding:0.5em;text-align:center" class="bg_Completed_DAC093">played</td>
+												<td style="padding:0.5em;text-align:center" class="bg_Completed_DAC093">played</td>
+												<td style="padding:0.5em;text-align:center" class="bg_Completed_DAC093">played</td>
+												<td style="padding:0.5em;text-align:center" class="bg_Completed_DAC093">played (A won)</td>
+												<td style="padding:0.5em;text-align:center" class="bg_Result_Refunded_AEEFF9">not play</td>
+												<td style="padding:0.5em;text-align:center">not exist</td>
+												<td style="padding:0.5em;text-align:center">not exist</td>
+												<td style="padding:0.5em">1st, 2nd, or 3rd</td>
+												<td style="padding:0.5em">3 intvs</td>
+											</tr>
+											<tr>
+												<td style="padding:0.5em">&nbsp;</td>
+												<td style="padding:0.5em">3:2</td>
+												<td style="padding:0.5em;text-align:center" class="bg_Completed_DAC093">played</td>
+												<td style="padding:0.5em;text-align:center" class="bg_Completed_DAC093">played</td>
+												<td style="padding:0.5em;text-align:center" class="bg_Completed_DAC093">played</td>
+												<td style="padding:0.5em;text-align:center" class="bg_Completed_DAC093">played</td>
+												<td style="padding:0.5em;text-align:center" class="bg_Completed_DAC093">played (H won)</td>
+												<td style="padding:0.5em;text-align:center">not exist</td>
+												<td style="padding:0.5em;text-align:center">not exist</td>
+												<td style="padding:0.5em">3 intv, incl. 5th</td>
+												<td style="padding:0.5em">2 intvs</td>
+												<td rowspan="2" style="padding:0.5em">FT &amp; 1st→5th intvs</td>
+												<td rowspan="2" style="padding:0.5em">«none»</td>
+											</tr>
+											<tr>
+												<td style="padding:0.5em">&nbsp;</td>
+												<td style="padding:0.5em">2:3</td>
+												<td style="padding:0.5em;text-align:center" class="bg_Completed_DAC093">played</td>
+												<td style="padding:0.5em;text-align:center" class="bg_Completed_DAC093">played</td>
+												<td style="padding:0.5em;text-align:center" class="bg_Completed_DAC093">played</td>
+												<td style="padding:0.5em;text-align:center" class="bg_Completed_DAC093">played</td>
+												<td style="padding:0.5em;text-align:center" class="bg_Completed_DAC093">played (A won)</td>
+												<td style="padding:0.5em;text-align:center">not exist</td>
+												<td style="padding:0.5em;text-align:center">not exist</td>
+												<td style="padding:0.5em">2 intvs</td>
+												<td style="padding:0.5em">3 intv, incl. 5th</td>
+											</tr>
+											<tr>
+												<td style="padding:0.5em">&nbsp;</td>
+												<td rowspan="8" id="ID_BO7_RULE" style="padding:0.5em">7</td>
+												<td style="padding:0.5em">4:0</td>
+												<td style="padding:0.5em;text-align:center" class="bg_Completed_DAC093">played</td>
+												<td style="padding:0.5em;text-align:center" class="bg_Completed_DAC093">played</td>
+												<td style="padding:0.5em;text-align:center" class="bg_Completed_DAC093">played</td>
+												<td style="padding:0.5em;text-align:center" class="bg_Completed_DAC093">played</td>
+												<td style="padding:0.5em;text-align:center" class="bg_Result_Refunded_AEEFF9">not play</td>
+												<td style="padding:0.5em;text-align:center" class="bg_Result_Refunded_AEEFF9">not play</td>
+												<td style="padding:0.5em;text-align:center" class="bg_Result_Refunded_AEEFF9">not play</td>
+												<td style="padding:0.5em">1st→4th</td>
+												<td style="padding:0.5em">－</td>
+												<td rowspan="2" style="padding:0.5em">FT &amp; 1st→4th intvs</td>
+												<td rowspan="2" style="padding:0.5em">5th→7th intvs</td>
+											</tr>
+											<tr>
+												<td style="padding:0.5em">&nbsp;</td>
+												<td style="padding:0.5em">0:4</td>
+												<td style="padding:0.5em;text-align:center" class="bg_Completed_DAC093">played</td>
+												<td style="padding:0.5em;text-align:center" class="bg_Completed_DAC093">played</td>
+												<td style="padding:0.5em;text-align:center" class="bg_Completed_DAC093">played</td>
+												<td style="padding:0.5em;text-align:center" class="bg_Completed_DAC093">played</td>
+												<td style="padding:0.5em;text-align:center" class="bg_Result_Refunded_AEEFF9">not play</td>
+												<td style="padding:0.5em;text-align:center" class="bg_Result_Refunded_AEEFF9">not play</td>
+												<td style="padding:0.5em;text-align:center" class="bg_Result_Refunded_AEEFF9">not play</td>
+												<td style="padding:0.5em">－</td>
+												<td style="padding:0.5em">1st→4th</td>
+											</tr>
+											<tr>
+												<td style="padding:0.5em">&nbsp;</td>
+												<td style="padding:0.5em">4:1</td>
+												<td style="padding:0.5em;text-align:center" class="bg_Completed_DAC093">played</td>
+												<td style="padding:0.5em;text-align:center" class="bg_Completed_DAC093">played</td>
+												<td style="padding:0.5em;text-align:center" class="bg_Completed_DAC093">played</td>
+												<td style="padding:0.5em;text-align:center" class="bg_Completed_DAC093">played</td>
+												<td style="padding:0.5em;text-align:center" class="bg_Completed_DAC093">played (H won)</td>
+												<td style="padding:0.5em;text-align:center" class="bg_Result_Refunded_AEEFF9">not play</td>
+												<td style="padding:0.5em;text-align:center" class="bg_Result_Refunded_AEEFF9">not play</td>
+												<td style="padding:0.5em">4 intvs</td>
+												<td style="padding:0.5em">1st, 2nd, 3rd, or 4th</td>
+												<td rowspan="2" style="padding:0.5em">FT &amp; 1st→5th intvs</td>
+												<td rowspan="2" style="padding:0.5em">6th→7th intvs</td>
+											</tr>
+											<tr>
+												<td style="padding:0.5em">&nbsp;</td>
+												<td style="padding:0.5em">1:4</td>
+												<td style="padding:0.5em;text-align:center" class="bg_Completed_DAC093">played</td>
+												<td style="padding:0.5em;text-align:center" class="bg_Completed_DAC093">played</td>
+												<td style="padding:0.5em;text-align:center" class="bg_Completed_DAC093">played</td>
+												<td style="padding:0.5em;text-align:center" class="bg_Completed_DAC093">played</td>
+												<td style="padding:0.5em;text-align:center" class="bg_Completed_DAC093">played (A won)</td>
+												<td style="padding:0.5em;text-align:center" class="bg_Result_Refunded_AEEFF9">not play</td>
+												<td style="padding:0.5em;text-align:center" class="bg_Result_Refunded_AEEFF9">not play</td>
+												<td style="padding:0.5em">1st, 2nd, 3rd, or 4th</td>
+												<td style="padding:0.5em">4 intvs</td>
+											</tr>
+											<tr>
+												<td style="padding:0.5em">&nbsp;</td>
+												<td style="padding:0.5em">4:2</td>
+												<td style="padding:0.5em;text-align:center" class="bg_Completed_DAC093">played</td>
+												<td style="padding:0.5em;text-align:center" class="bg_Completed_DAC093">played</td>
+												<td style="padding:0.5em;text-align:center" class="bg_Completed_DAC093">played</td>
+												<td style="padding:0.5em;text-align:center" class="bg_Completed_DAC093">played</td>
+												<td style="padding:0.5em;text-align:center" class="bg_Completed_DAC093">played</td>
+												<td style="padding:0.5em;text-align:center" class="bg_Completed_DAC093">played (H won)</td>
+												<td style="padding:0.5em;text-align:center" class="bg_Result_Refunded_AEEFF9">not play</td>
+												<td style="padding:0.5em">4 intvs</td>
+												<td style="padding:0.5em">any 2 of 1st→5th</td>
+												<td rowspan="2" style="padding:0.5em">FT &amp; 1st→6th intvs</td>
+												<td rowspan="2" style="padding:0.5em">7 intv</td>
+											</tr>
+											<tr>
+												<td style="padding:0.5em">&nbsp;</td>
+												<td style="padding:0.5em">2:4</td>
+												<td style="padding:0.5em;text-align:center" class="bg_Completed_DAC093">played</td>
+												<td style="padding:0.5em;text-align:center" class="bg_Completed_DAC093">played</td>
+												<td style="padding:0.5em;text-align:center" class="bg_Completed_DAC093">played</td>
+												<td style="padding:0.5em;text-align:center" class="bg_Completed_DAC093">played</td>
+												<td style="padding:0.5em;text-align:center" class="bg_Completed_DAC093">played</td>
+												<td style="padding:0.5em;text-align:center" class="bg_Completed_DAC093">played (A won)</td>
+												<td style="padding:0.5em;text-align:center" class="bg_Result_Refunded_AEEFF9">not play</td>
+												<td style="padding:0.5em">any 2 of 1st→5th</td>
+												<td style="padding:0.5em">4 intvs</td>
+											</tr>
+											<tr>
+												<td style="padding:0.5em">&nbsp;</td>
+												<td style="padding:0.5em">4:3</td>
+												<td style="padding:0.5em;text-align:center" class="bg_Completed_DAC093">played</td>
+												<td style="padding:0.5em;text-align:center" class="bg_Completed_DAC093">played</td>
+												<td style="padding:0.5em;text-align:center" class="bg_Completed_DAC093">played</td>
+												<td style="padding:0.5em;text-align:center" class="bg_Completed_DAC093">played</td>
+												<td style="padding:0.5em;text-align:center" class="bg_Completed_DAC093">played</td>
+												<td style="padding:0.5em;text-align:center" class="bg_Completed_DAC093">played</td>
+												<td style="padding:0.5em;text-align:center" class="bg_Completed_DAC093">played (H won)</td>
+												<td style="padding:0.5em">4 intvs</td>
+												<td style="padding:0.5em">any 3 intvs of 1st→6th</td>
+												<td rowspan="2" style="padding:0.5em">FT &amp; 1st→7th intvs</td>
+												<td rowspan="2" style="padding:0.5em">«none»</td>
+											</tr>
+											<tr>
+												<td style="padding:0.5em">&nbsp;</td>
+												<td style="padding:0.5em">3:4</td>
+												<td style="padding:0.5em;text-align:center" class="bg_Completed_DAC093">played</td>
+												<td style="padding:0.5em;text-align:center" class="bg_Completed_DAC093">played</td>
+												<td style="padding:0.5em;text-align:center" class="bg_Completed_DAC093">played</td>
+												<td style="padding:0.5em;text-align:center" class="bg_Completed_DAC093">played</td>
+												<td style="padding:0.5em;text-align:center" class="bg_Completed_DAC093">played</td>
+												<td style="padding:0.5em;text-align:center" class="bg_Completed_DAC093">played</td>
+												<td style="padding:0.5em;text-align:center" class="bg_Completed_DAC093">played (A won)</td>
+												<td style="padding:0.5em">any 3 intvs of 1st→6th</td>
+												<td style="padding:0.5em">4 intvs</td>
+											</tr>
+										</tbody>
+									</table>
+								</li>
+							</ul>
+						</li>
+						<li>Rule for Auto Payout Process
+							<ul class="body" style="list-style:none;list-style-position:outside;">
+								<li>
+									<table class="rowCount" style="border-collapse:collapse;border:1px solid #888888;padding:0;margin:0;text-align:inherit">
+										<thead>
+											<tr>
+												<th style="padding:0.4em">＃</th>
+												<th style="padding:0.4em">Result Group</th>
+												<th style="padding:0.4em">Valid State/Value</th>
+												<th style="padding:0.4em">Notes</th>
+											</tr>
+										</thead>
+										<tbody>
+											<tr>
+												<td style="padding:0.4em">&nbsp;</td>
+												<td rowspan="4" style="padding:0.4em"><span class="bg_Result_Calculated_DAC093">@AP_result</span></td>
+												<td style="padding:0.4em">The results must exist.</td>
+												<td rowspan="6" style="padding:0.4em">
+													<ul class="body" style="list-style:disc;padding-left:1.5em;margin:0em;list-style-position:outside;">
+														<li>system only calculate [Running &amp; not Uncalculated] AP results.</li>
+														<li>system shall not re-calculate calculated <span class="bg_Result_Calculated_DAC093">@AP_result</span>.</li>
+													</ul>
+												</td>
+											</tr>
+											<tr>
+												<td style="padding:0.4em">&nbsp;</td>
+												<td style="padding:0.4em">
+													<ul class="body" style="list-style:disc;padding-left:1.5em;margin:0em;list-style-position:outside;">
+														<li>FT must be confirmed;</li>
+														<li>FT must not have been Un-Calculated, Calculated, nor Refunded.</li>
+													</ul>
+												</td>
+											</tr>
+											<tr>
+												<td style="padding:0.4em">&nbsp;</td>
+												<td style="padding:0.4em">
+													<ul class="body" style="list-style:disc;padding-left:1.5em;margin:0em;list-style-position:outside;">
+														<li>Interval results must be Confirmed or Calculated;</li>
+														<li>interval results must NOT have been Un-Calculated nor Refunded. </li>
+													</ul>
+												</td>
+											</tr>
+											<tr>
+												<td style="padding:0.4em">&nbsp;</td>
+												<td style="padding:0.4em">the Interval Outcome must be satisfied.</td>
+											</tr>
+											<tr>
+												<td style="padding:0.4em">&nbsp;</td>
+												<td rowspan="2" style="padding:0.4em"><span class="bg_Result_Refunded_AEEFF9">@AR_result</span></td>
+												<td style="padding:0.4em">
+													<ul class="body" style="list-style:disc;padding-left:1.5em;margin:0em;list-style-position:outside;">
+														<li>the result does not exist; OR</li>
+														<li>the result exist AND has been Refunded; OR</li>
+													</ul>
+												</td>
+											</tr>
+											<tr>
+												<td style="padding:0.4em">&nbsp;</td>
+												<td style="padding:0.4em">
+													<ul class="body" style="list-style:disc;padding-left:1.5em;margin:0em;list-style-position:outside;">
+														<li>the result exist AND is Running and has no value; OR</li>
+														<li>the result may get Un-Calculated.</li>
+													</ul>
+												</td>
+											</tr>
+										</tbody>
+									</table>
+								</li>
+							</ul>
+						</li>
+						<li>Rule for Auto Refund Process
+							<ul class="body" style="list-style:none;list-style-position:outside;">
+								<li>
+									<table class="rowCount" style="border-collapse:collapse;border:1px solid #888888;padding:0;margin:0;text-align:inherit">
+										<thead>
+											<tr>
+												<th style="padding:0.4em" rowspan="2">＃</th>
+												<th style="padding:0.4em" colspan="2">Condition</th>
+												<th style="padding:0.4em" rowspan="2">Notes</th>
+											</tr>
+											<tr>
+												<th style="padding:0.4em">Result Group</th>
+												<th style="padding:0.4em">Valid State/Value</th>
+											</tr>
+										</thead>
+										<tbody>
+											<tr>
+												<td style="padding:0.4em">&nbsp;</td>
+												<td style="padding:0.4em"><span class="bg_Result_Calculated_DAC093">@AP_result</span>:</td>
+												<td style="padding:0.4em">there is no specific rules yet.</td>
+												<td rowspan="2" style="padding:0.4em">
+													<ul class="body" style="list-style:disc;padding-left:1.5em;margin:0em;list-style-position:outside;">
+														<li>system shall only allow refund [Running &amp; not-uncalculated] <span class="bg_Result_Refunded_AEEFF9">@AR_result</span> when validating.</li>
+														<li>when executing refund, system shall refund gain in case the result has been refunded<br>(after validate and before execute auto refund).</li>
+													</ul>
+												</td>
+											</tr>
+											<tr>
+												<td style="padding:0.4em">&nbsp;</td>
+												<td style="padding:0.4em"><span class="bg_Result_Refunded_AEEFF9">@AR_result</span>:</td>
+												<td style="padding:0.4em">
+													<ul class="body" style="list-style:disc;padding-left:1.5em;margin:0em;list-style-position:outside;">
+														<li>the result does not exist; OR</li>
+														<li>the result exist AND has been Refunded; OR</li>
+														<li>the result exist AND is Running AND has not been Un-Calculated.</li>
+													</ul>
+												</td>
+											</tr>
+										</tbody>
+									</table>
+								</li>
+							</ul>
+						</li>
+					</ul>
+				</li>
+				<li class="d1" id="FT_INTV_RULE_ES"><button class="collapse_button"></button>FT Consistency Rule » eSports Map.
+					<ul class="body" style="list-style:none;padding-left:1.5em;margin:0em;list-style-position:outside;">
+						<li>see <a href="https://nexdev.net/issues/191875">Sportsbook » Auto Payout 2 » Apply to eSports</a>.</li>
+					</ul>
+				</li>
+				<li class="d1" id="ID_DATABASE"><button class="collapse_button"></button>Database Structure
+					<ol class="ravh2 d2">
+						<li class="d2" id="ID_TABLE_AUTO_ONOFF"><button class="collapse_button"></button>Auto Payout ON/OFF Setting ／ [League/Match].[AutoSetting]
+							<ul class="body" style="list-style:none">
+								<li>
+									<table class="rowCount" style="border-collapse:collapse;border:1px solid #888888;padding:0;margin:0">
+										<thead>
+											<tr>
+												<th rowspan="2" style="padding:0.5em">#</th>
+												<th rowspan="2" style="padding:0.5em">Auto Payout<br>Service</th>
+												<th colspan="3" style="padding:0.5em">Table [League]／[Match]</th>
+											</tr>
+											<tr>
+												<th style="padding:0.5em">[AutoSetting]</th>
+												<th style="padding:0.5em">＝ '0'</th>
+												<th style="padding:0.5em">＝ '1'</th>
+											</tr>
+										</thead>
+										<tbody>
+											<tr>
+												<td style="padding:0.5em">&nbsp;</td>
+												<td style="padding:0.5em">Auto Payout</td>
+												<td style="padding:0.5em">bit[1]</td>
+												<td rowspan="2" style="padding:0.5em">OFF／<br>unchecked</td>
+												<td rowspan="2" style="padding:0.5em">ON／<br>checked</td>
+											</tr>
+											<tr>
+												<td style="padding:0.5em">&nbsp;</td>
+												<td style="padding:0.5em">Direct Payout</td>
+												<td style="padding:0.5em">bit[5]</td>
+											</tr>
+										</tbody>
+									</table>
+								</li>
+							</ul>
+						</li>
+						<li class="d2" id="ID_TABLE_WAITINGTIME"><button class="collapse_button"></button>Auto Payout Waiting Time Setting [SettlementSetting]
+							<ul class="body" style="list-style:none">
+								<li>
+									<table class="rowCount" style="border-collapse:collapse;border:1px solid #888888;padding:0;margin:0">
+										<thead>
+											<tr>
+												<th style="padding:0.5em">#</th>
+												<th style="padding:0.5em">Column</th>
+												<th style="padding:0.5em">Data-type</th>
+												<th style="padding:0.5em">Description</th>
+												<th style="padding:0.5em">is Key</th>
+											</tr>
+										</thead>
+										<tbody>
+											<tr>
+												<td style="padding:0.5em">&nbsp;</td>
+												<td style="padding:0.5em">ID</td>
+												<td style="padding:0.5em">int</td>
+												<td style="padding:0.5em">record ID</td>
+												<td style="padding:0.5em">yes</td>
+											</tr>
+											<tr>
+												<td style="padding:0.5em">&nbsp;</td>
+												<td style="padding:0.5em">LeagueID</td>
+												<td style="padding:0.5em">int</td>
+												<td style="padding:0.5em">League ID</td>
+												<td style="padding:0.5em">－</td>
+											</tr>
+											<tr>
+												<td style="padding:0.5em">&nbsp;</td>
+												<td style="padding:0.5em">AutoType</td>
+												<td style="padding:0.5em">tinyInt</td>
+												<td style="padding:0.5em">
+													<ul class="body" style="list-style:none;padding-left:1.5em;margin:0">
+														<li>＝ 0: default is ≠ 0</li>
+														<li>＝ 1: Auto Payout</li>
+														<li>＝ 2: Instant Calculation</li>
+														<li>＝ 3: Fast Market</li>
+														<li>＝ 4: Bet Builder</li>
+														<li>＝ 5: Direct Payout</li>
+													</ul>
+												</td>
+												<td style="padding:0.5em">－</td>
+											</tr>
+											<tr>
+												<td style="padding:0.5em">&nbsp;</td>
+												<td style="padding:0.5em">WaitingTime</td>
+												<td style="padding:0.5em">int</td>
+												<td style="padding:0.5em">the waiting time in seconds</td>
+												<td style="padding:0.5em">－</td>
+											</tr>
+										</tbody>
+									</table>
+								</li>
+							</ul>
+						</li>
+						<li class="d2"><button class="collapse_button"></button>Hold Setting for Match ／ [Match].[SettlementStatus]
+							<ul class="body" style="list-style:none">
+								<li>
+									<table class="rowCount" style="border-collapse:collapse;border:1px solid #888888;padding:0;margin:0">
+										<thead>
+											<tr>
+												<th rowspan="2" style="padding:0.5em">#</th>
+												<th style="padding:0.5em">Description</th>
+												<th colspan="3" style="padding:0.5em">[Match].[SettlementStatus]</th>
+												<th style="padding:0.5em">Display on Confirm Message</th>
+												<th rowspan="2" style="padding:0.5em">Notes</th>
+											</tr>
+											<tr>
+												<th style="padding:0.5em">Button</th>
+												<th style="padding:0.5em">bit</th>
+												<th style="padding:0.5em">＝ '0'</th>
+												<th style="padding:0.5em">＝ '1'</th>
+												<th style="padding:0.5em">@hold_type</th>
+											</tr>
+										</thead>
+										<tbody>
+											<tr>
+												<td style="padding:0.5em">&nbsp;</td>
+												<td style="padding:0.5em">&quot;Pending&quot;</td>
+												<td style="padding:0.5em">bit[1]</td>
+												<td rowspan="6" style="padding:0.5em">OFF／Not on-hold</td>
+												<td rowspan="6" style="padding:0.5em">ON／On-hold.</td>
+												<td style="padding:0.5em">PENDING</td>
+												<td style="padding:0.5em">&nbsp;</td>
+											</tr>
+											<tr>
+												<td style="padding:0.5em">&nbsp;</td>
+												<td style="padding:0.5em">&quot;Undecided&quot;</td>
+												<td style="padding:0.5em">bit[2]</td>
+												<td style="padding:0.5em">UNDECIDED</td>
+												<td style="padding:0.5em">&nbsp;</td>
+											</tr>
+											<tr>
+												<td style="padding:0.5em">&nbsp;</td>
+												<td style="padding:0.5em">&quot;Under Settlement&quot;</td>
+												<td style="padding:0.5em">bit[3]</td>
+												<td style="padding:0.5em">UNDER SETTLEMENT</td>
+												<td style="padding:0.5em">&nbsp;</td>
+											</tr>
+											<tr>
+												<td style="padding:0.5em">&nbsp;</td>
+												<td style="padding:0.5em">&quot;System Settlement&quot;</td>
+												<td style="padding:0.5em">bit[4]</td>
+												<td style="padding:0.5em">－</td>
+												<td style="padding:0.5em">&nbsp;</td>
+											</tr>
+											<tr>
+												<td style="padding:0.5em">&nbsp;</td>
+												<td style="padding:0.5em">&quot;MTD Hold&quot;</td>
+												<td style="padding:0.5em">bit[5]</td>
+												<td style="padding:0.5em">MTD Hold</td>
+												<td style="padding:0.5em">&nbsp;</td>
+											</tr>
+											<tr>
+												<td style="padding:0.5em">&nbsp;</td>
+												<td style="padding:0.5em">&quot;Hold Key&quot;</td>
+												<td style="padding:0.5em">bit[7]</td>
+												<td style="padding:0.5em">－</td>
+												<td style="padding:0.5em">settlement-site cannot change this status, use Admin-site instead.</td>
+											</tr>
+											<tr>
+												<td style="padding:0.5em">&nbsp;</td>
+												<td style="padding:0.5em">confirmed &quot;Refund All&quot;</td>
+												<td style="padding:0.5em">bit[6]</td>
+												<td style="padding:0.5em">OFF／Not Confirmed Refund All</td>
+												<td style="padding:0.5em">ON／Confirmed Refund All</td>
+												<td style="padding:0.5em">－</td>
+												<td style="padding:0.5em">Allow &quot;Refund All (Pos)&quot; action.</td>
+											</tr>
+											<tr>
+												<td style="padding:0.5em">&nbsp;</td>
+												<td style="padding:0.5em">«not in use»</td>
+												<td style="padding:0.5em">bit[8]</td>
+												<td style="padding:0.5em">－</td>
+												<td style="padding:0.5em">－</td>
+												<td style="padding:0.5em">－</td>
+												<td style="padding:0.5em">&nbsp;</td>
+											</tr>
+										</tbody>
+									</table>
+								</li>
+							</ul>
+						</li>
+						<li class="d2"><button class="collapse_button"></button>Result Status [ResultDetailOS].[ResultStatusID] ／ [ResultDetailES].[ResultStatusID]
+							<ul class="body" style="list-style:none">
+								<li>
+									<table class="rowCount" style="border-collapse:collapse;border:1px solid #888888;padding:0;margin:0">
+										<thead>
+											<tr>
+												<th style="padding:0.5em">#</th>
+												<th style="padding:0.5em">Value</th>
+												<th style="padding:0.5em">Description</th>
+												<th style="padding:0.5em">Notes</th>
+											</tr>
+										</thead>
+										<tbody>
+											<tr>
+												<td style="padding:0.5em">&nbsp;</td>
+												<td style="padding:0.5em">0</td>
+												<td style="padding:0.5em">Initial</td>
+												<td style="padding:0.5em">&nbsp;</td>
+											</tr>
+											<tr>
+												<td style="padding:0.5em">&nbsp;</td>
+												<td style="padding:0.5em">1</td>
+												<td style="padding:0.5em">Running</td>
+												<td style="padding:0.5em">&nbsp;</td>
+											</tr>
+											<tr>
+												<td style="padding:0.5em">&nbsp;</td>
+												<td style="padding:0.5em">2</td>
+												<td style="padding:0.5em">Auto settled</td>
+												<td style="padding:0.5em">&nbsp;</td>
+											</tr>
+											<tr>
+												<td style="padding:0.5em">&nbsp;</td>
+												<td style="padding:0.5em">3</td>
+												<td style="padding:0.5em">Manually updated value</td>
+												<td style="padding:0.5em">from Admin-site or by Save Trader Score function.</td>
+											</tr>
+											<tr>
+												<td style="padding:0.5em">&nbsp;</td>
+												<td style="padding:0.5em">4</td>
+												<td style="padding:0.5em">Undo-settled</td>
+												<td style="padding:0.5em">&nbsp;</td>
+											</tr>
+											<tr>
+												<td style="padding:0.5em">&nbsp;</td>
+												<td style="padding:0.5em">5</td>
+												<td style="padding:0.5em">Manual settled</td>
+												<td style="padding:0.5em">&nbsp;</td>
+											</tr>
+										</tbody>
+									</table>
+								</li>
+							</ul>
+						</li>
+						<li class="d2"><button class="collapse_button"></button>Auto Refund Record Status [AutoRefundResultOS].[StatusID] ／ [AutoRefundResultES].[StatusID]
+							<ul class="body" style="list-style:none">
+								<li>
+									<table class="rowCount" style="border-collapse:collapse;border:1px solid #888888;padding:0;margin:0">
+										<thead>
+											<tr>
+												<th style="padding:0.5em">#</th>
+												<th style="padding:0.5em">Value</th>
+												<th style="padding:0.5em">Description</th>
+												<th style="padding:0.5em">Notes</th>
+											</tr>
+										</thead>
+										<tbody>
+											<tr>
+												<td style="padding:0.5em">&nbsp;</td>
+												<td style="padding:0.5em">0</td>
+												<td style="padding:0.5em">Initial</td>
+												<td style="padding:0.5em">in process</td>
+											</tr>
+											<tr>
+												<td style="padding:0.5em">&nbsp;</td>
+												<td style="padding:0.5em">1</td>
+												<td style="padding:0.5em">Running</td>
+												<td style="padding:0.5em">success</td>
+											</tr>
+											<tr>
+												<td style="padding:0.5em">&nbsp;</td>
+												<td style="padding:0.5em">2</td>
+												<td style="padding:0.5em">Auto settled</td>
+												<td style="padding:0.5em">failed</td>
+											</tr>
+										</tbody>
+									</table>
+								</li>
+							</ul>
+						</li>
+					</ol>
+				</li>
+				<li class="d1"><button class="collapse_button"></button>Message Information
+					<ul class="body" style="list-style:none">
+						<li><a href="https://nexdev.net/projects/accounting-settlement/wiki/Message_Information">Go to this document for more infomration</a>.</li>
+					</ul>
+				</li>
+			</ol>
+		</li>
+</ol>
+	<hr>
+	<!--  SCRIPT -->
+	<script>/* Script to: Collapse and Expand content when clicked on Headers */
+		var coll = document.getElementsByClassName("collapse_button");
+		var i;
+
+		for (i = 0; i < coll.length; i++)
+		{
+			coll[i].addEventListener("click",	function()
+												{
+													this.classList.toggle("active");
+													var content = this.nextElementSibling;
+													if (content.style.display === "none")
+													{
+														content.style.display = "block";
+													}
+													else
+													{
+														content.style.display = "none";
+													}
+												}
+									);
+		}
+		/* END */
+
+		/* SCRIPT to: Display buttons when scroll down XX pixcels */
+		/* When User scroll down 500px from the top of the document, display: */
+		/* – Button:{Top} at Bottom-Right */
+		/* – Button:{TOC} at Top-Right */
+		window.onscroll = function() {function_scroll()};
+		function function_scroll()
+		{
+			if (document.body.scrollTop > 300 || document.documentElement.scrollTop > 300)
+			{
+				document.getElementById("button_top").style.display = "block";
+				document.getElementById("button_toc").style.display = "block";
+			}
+			else
+			{
+				document.getElementById("button_top").style.display = "none";
+				document.getElementById("button_toc").style.display = "none";
+			}
+		}
+	</script>
+	<script>/* Script to: Auto Images Carousel */
+		var slideIndex = 0;
+		carousel();
+
+		function carousel() {
+			var i;
+			var x = document.getElementsByClassName("mySlides");
+			for (i = 0; i < x.length; i++) {
+				x[i].style.display = "none";
+			}
+			slideIndex++;
+			if (slideIndex > x.length) {slideIndex = 1}
+			x[slideIndex-1].style.display = "block";
+			setTimeout(carousel, 500); // Change image every 2 seconds
+		}
+
+		/* Sample HTML
+		<div class="w3-content w3-section" style="max-width:500px">
+			<img class="mySlides" src="img_la.jpg" style="width:100%">
+			<img class="mySlides" src="img_ny.jpg" style="width:100%">
+			<img class="mySlides" src="img_chicago.jpg" style="width:100%">
+		</div
+		*/
+		/*END*/
+	</script>
+	<script>/* Script to: Add filter to table columns */
+		/* Please consider that the JS part isn't production ready at all, I just code it to show the concept of merging filters and titles together ! V1.3 By Prakhar Srivastava */
+		function checkval(){1==$("tbody tr:visible").length&&"No result found"==$("tbody tr:visible td").html()?$("#rowcount").html("0"):$("#rowcount").html($("tr:visible").length-1)}$(document).ready(function(){$("#rowcount").html($(".filterable tr").length-1),$(".filterable .btn-filter").click(function(){var t=$(this).parents(".filterable"),e=t.find(".filters input"),l=t.find(".table tbody");1==e.prop("disabled")?(e.prop("disabled",!1),e.first().focus()):(e.val("").prop("disabled",!0),l.find(".no-result").remove(),l.find("tr").show()),$("#rowcount").html($(".filterable tr").length-1)}),$(".filterable .filters input").keyup(function(t){if("9"!=(t.keyCode||t.which)){var e=$(this),l=e.val().toLowerCase(),n=e.parents(".filterable"),i=n.find(".filters th").index(e.parents("th")),r=n.find(".table"),o=r.find("tbody tr"),d=o.filter(function(){return-1===$(this).find("td").eq(i).text().toLowerCase().indexOf(l)});r.find("tbody .no-result").remove(),o.show(),d.hide(),d.length===o.length&&r.find("tbody").prepend($('<tr class="no-result text-center"><td colspan="'+r.find(".filters th").length+'">No result found</td></tr>'))}$("#rowcount").html($("tr:visible").length-1),checkval()})});
+	</script>
+</body>
+</html></div>
+            <div class="attachments">
+                            
+                        </div>
+
+
+
+            <div id="wiki_add_attachment">
+              <p><a onclick="$(&#39;#add_attachment_form&#39;).show(); return false;" id="attach_files_link"
+                  href="https://nexdev.net/projects/nap-accounting-report/wiki/House_Win_Loss_by_Products">New file</a>
+              </p>
+              <form id="add_attachment_form" style="display:none;" enctype="multipart/form-data"
+                action="https://nexdev.net/projects/nap-accounting-report/wiki/House_Win_Loss_by_Products/add_attachment"
+                accept-charset="UTF-8" method="post"><input name="utf8" type="hidden" value="✓"><input type="hidden"
+                  name="authenticity_token"
+                  value="6VGqJ1DwTdNlPFfWjbVHp3cM8z2L3QlWaqr+CAtMGHlPI9swJCBiWra6pk19aSlTqL+fGuMHLTiFFubgsCN0ZQ==">
+                <div class="box">
+                  <p><span id="attachments_fields">
+                    </span>
+                    <span class="add_attachment">
+                      <input type="file" name="attachments[dummy][file]" class="file_selector" multiple="multiple"
+                        onchange="addInputFiles(this);" data-max-file-size="15728640"
+                        data-max-file-size-message="This file cannot be uploaded because it exceeds the maximum allowed file size (15 MB)"
+                        data-max-concurrent-uploads="2" data-upload-path="/uploads.js"
+                        data-description-placeholder="Optional description">
+                      (Maximum size: 15 MB)
+                    </span><span id="cbp_images_form">
+                      <span id="cbp_image_fields"></span>
+                      <span class="add_attachment"><a
+                          href="https://nexdev.net/projects/nap-accounting-report/wiki/House_Win_Loss_by_Products#"
+                          onclick="cbImagePaste.showPasteDialog(); return false;; return false;"
+                          class="add_attachment">Add picture from clipboard</a>
+                        (Maximum size: 15 MB)</span>
+                    </span>
+
+                  </p>
+                </div>
+                <input type="submit" name="commit" value="Add">
+                <a onclick="$(&#39;#add_attachment_form&#39;).hide(); return false;"
+                  href="https://nexdev.net/projects/nap-accounting-report/wiki/House_Win_Loss_by_Products">Cancel</a>
+              </form>
+            </div>
+
+            <p class="other-formats">Also available in: <span><a class="pdf" rel="nofollow"
+                  href="https://nexdev.net/projects/nap-accounting-report/wiki/House_Win_Loss_by_Products.pdf">PDF</a></span>
+              <span><a class="html" rel="nofollow"
+                  href="https://nexdev.net/projects/nap-accounting-report/wiki/House_Win_Loss_by_Products.html">HTML</a></span>
+              <span><a class="txt" rel="nofollow"
+                  href="https://nexdev.net/projects/nap-accounting-report/wiki/House_Win_Loss_by_Products.txt">TXT</a></span>
+            </p>
+
+
+            <div id="sidebarHandler">
+              <div id="hideSidebarButton" onclick="hideSideBar()"></div>
+            </div>
+
+            <div style="clear:both;"></div>
+          </div>
+        </div>
+      </div>
+
+      <div id="ajax-indicator" style="display:none;"><span>Loading...</span></div>
+      <div id="ajax-modal" style="display:none;"></div>
+
+      <div id="footer">
+        <div class="bgl">
+          <div class="bgr">
+            Powered by <a href="https://www.redmine.org/">Redmine</a> © 2006-2017 Jean-Philippe Lang
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div style="display: none" id="custom_queries">
+    <h3>My custom queries</h3>
+    <ul class="queries">
+      <li><a class="query" href="https://nexdev.net/issues?query_id=193">My Features</a></li>
+      <li><a class="query" href="https://nexdev.net/issues?query_id=1364">Wabi Sabi Query</a></li>
+    </ul>
+    <h3>Custom queries</h3>
+    <ul class="queries">
+      <li><a class="query" href="https://nexdev.net/issues?query_id=742">All hotfixes_LastMonth</a></li>
+      <li><a class="query" href="https://nexdev.net/issues?query_id=138">All Projects - Deployment Tickets</a></li>
+      <li><a class="query" href="https://nexdev.net/issues?query_id=777">Alpha, NAP, ExtNAP: Closed Features &amp;
+          Hotfixes last week</a></li>
+      <li><a class="query" href="https://nexdev.net/issues?query_id=774">Alpha, NAP, ExtNAP: Open Features &amp; Hotfix
+          - Other PMs</a></li>
+      <li><a class="query" href="https://nexdev.net/issues?query_id=1501">Alpha, NAP, ExtNAP: Release in the next 30
+          days</a></li>
+      <li><a class="query" href="https://nexdev.net/issues?query_id=776">Alpha, NAP, ExtNAP: Release Plan in a month</a>
+      </li>
+      <li><a class="query" href="https://nexdev.net/issues?query_id=1833">Audit: Orphaned Trackers</a></li>
+      <li><a class="query" href="https://nexdev.net/issues?query_id=1613">Ben Deploying Schedule</a></li>
+      <li><a class="query" href="https://nexdev.net/issues?query_id=1854">BU Assignment</a></li>
+      <li><a class="query" href="https://nexdev.net/issues?query_id=809">Bug, Hotfix are Wont Fix or Fixed Later</a>
+      </li>
+      <li><a class="query" href="https://nexdev.net/issues?query_id=822">Business Request - Last 30 Days</a></li>
+      <li><a class="query" href="https://nexdev.net/issues?query_id=824">Business Request: Open Features</a></li>
+      <li><a class="query" href="https://nexdev.net/issues?query_id=1614">Candy - Deploying Schedule</a></li>
+      <li><a class="query" href="https://nexdev.net/issues?query_id=1498">Candy's Reports</a></li>
+      <li><a class="query" href="https://nexdev.net/issues?query_id=817">CSD Request - Last 30 days Report</a></li>
+      <li><a class="query" href="https://nexdev.net/issues?query_id=803">CSD Request - Open Issues</a></li>
+      <li><a class="query" href="https://nexdev.net/issues?query_id=858">Design Team - Open Tasks</a></li>
+      <li><a class="query" href="https://nexdev.net/issues?query_id=44">Group By Projects</a></li>
+      <li><a class="query" href="https://nexdev.net/issues?query_id=631">Hotfix - Updated Last Week</a></li>
+      <li><a class="query" href="https://nexdev.net/issues?query_id=812">Hotfix for Alpha, NAP, ExtNAP</a></li>
+      <li><a class="query" href="https://nexdev.net/issues?query_id=732">Incidents_LastMonth</a></li>
+      <li><a class="query" href="https://nexdev.net/issues?query_id=863">Iris Team - Open Tasks</a></li>
+      <li><a class="query" href="https://nexdev.net/issues?query_id=1679">Julien - Upcoming Release</a></li>
+      <li><a class="query" href="https://nexdev.net/issues?query_id=1391">Monthly - Feature/Hotfix/Support - Data
+          Epic</a></li>
+      <li><a class="query" href="https://nexdev.net/issues?query_id=902">NSD - Open Features</a></li>
+      <li><a class="query" href="https://nexdev.net/issues?query_id=859">Olympus Team - Open Tasks</a></li>
+      <li><a class="query" href="https://nexdev.net/issues?query_id=804">OPS Request - Open Issues</a></li>
+      <li><a class="query" href="https://nexdev.net/issues?query_id=1853">Orphaned Trackers</a></li>
+      <li><a class="query" href="https://nexdev.net/issues?query_id=1738">Pioneers - Task Management by Assignee</a>
+      </li>
+      <li><a class="query" href="https://nexdev.net/issues?query_id=1739">Pioneers Task Management by Project</a></li>
+      <li><a class="query" href="https://nexdev.net/issues?query_id=1845">Pioneers – BU Assignment Review</a></li>
+      <li><a class="query" href="https://nexdev.net/issues?query_id=1021">PMO - Open Features without Release Date</a>
+      </li>
+      <li><a class="query" href="https://nexdev.net/issues?query_id=802">Request list - Group by Department (CSD, OPS,
+          Finance, etc.)</a></li>
+      <li><a class="query" href="https://nexdev.net/issues?query_id=1865">Sprint Meeting</a></li>
+      <li><a class="query" href="https://nexdev.net/issues?query_id=1360">Task Management</a></li>
+      <li><a class="query" href="https://nexdev.net/issues?query_id=1798">Weekly Report</a></li>
+    </ul>
+
+  </div>
+
+  <link rel="stylesheet" media="all" href="../assets/dropit.css">
+  <script src="../assets/dropit.js"></script>
+  <script src="../assets/jquery.cookie.js"></script>
+  <script src="../assets/top_menu.js"></script>
+  <script>
+    var relative_url_root = '';
+  </script>
+
+  <div style="display: none" id="spent_time_queries">
+
+
+    <a
+      href="https://nexdev.net/time_entries?utf8=%E2%9C%93&amp;f[]=spent_on&amp;op[spent_on]=%3Et-&amp;v[spent_on][]=14&amp;f[]=&amp;c[]=project&amp;c[]=spent_on&amp;c[]=user&amp;c[]=activity&amp;c[]=issue&amp;c[]=comments&amp;c[]=hours&amp;query[group_by]=project&amp;v[query]=last%202%20weeks%20spent%20time%20group%20by%20project">
+      Last 2 weeks spent time group by project
+    </a>
+    <a
+      href="https://nexdev.net/time_entries?utf8=%E2%9C%93&amp;f[]=spent_on&amp;op[spent_on]=w&amp;f[]=user_id&amp;op[user_id]==&amp;v[user_id][]=me&amp;f[]=&amp;c[]=project&amp;c[]=spent_on&amp;c[]=user&amp;c[]=activity&amp;c[]=issue&amp;c[]=comments&amp;c[]=hours&amp;query[group_by]=user&amp;v[query]=Candy%20Spenttime">
+      Your spent time this week
+    </a>
+    <a
+      href="https://nexdev.net/time_entries?f[]=spent_on&amp;op[spent_on]=m&amp;f[]=user_id&amp;op[user_id]==&amp;v[user_id][]=me&amp;f[]=&amp;c[]=project&amp;c[]=spent_on&amp;c[]=user&amp;c[]=activity&amp;c[]=issue&amp;c[]=comments&amp;c[]=hours&amp;query[group_by]=spent_on&amp;v[query]=Your%20spent%20time%20this%20month">
+      Your spent time this month
+    </a>
+    <a
+      href="https://nexdev.net/time_entries?f[]=spent_on&amp;op[spent_on]=lm&amp;f[]=user_id&amp;op[user_id]==&amp;v[user_id][]=me&amp;f[]=&amp;c[]=project&amp;c[]=spent_on&amp;c[]=user&amp;c[]=activity&amp;c[]=issue&amp;c[]=comments&amp;c[]=hours&amp;query[group_by]=spent_on&amp;v[query]=Your%20spent%20time%20last%20month">
+      Your spent time last month
+    </a>
+    <a
+      href="https://nexdev.net/time_entries/report?criteria[]=user&amp;f[]=spent_on&amp;op[spent_on]=lm&amp;f[]=user_id&amp;op[user_id]=*&amp;f[]=&amp;c[]=project&amp;c[]=spent_on&amp;c[]=user&amp;c[]=activity&amp;c[]=issue&amp;c[]=comments&amp;c[]=hours&amp;query[group_by]=&amp;columns=day&amp;criteria[]=&amp;v[query]=Spent%20Time%20of%20All">
+      Spent Time of All
+    </a>
+
+
+  </div>
+
+  <link rel="stylesheet" media="all" href="../assets/dropit(1).css">
+  <script src="../assets/dropit(1).js"></script>
+  <script src="../assets/save_spent_time_queries.js"></script>
+  <script>
+    //<![CDATA[
+    setSelect2Filter('issue_tags', { "url": "https://nexdev.net/auto_completes/redmine_tags" });
+    //]]>
+  </script>
+
+
+
+  <!-- input field span inspired by redmine/app/views/attachments/_form.html.erb -->
+
+
+  <!-- clipboard paste dialog -->
+  <div id="cbp_paste_dlg" title="Add picture from clipboard" style="display:none">
+    <script type="text/javascript">
+      // translated labels go here (inside namespace)
+      (function (cbImagePaste, $, undefined) {
+        cbImagePaste.cbp_txt_crop_box = "crop box:  x={1}  y={2}  width={3}  height={4}";
+        cbImagePaste.cbp_txt_print = "Use PrintScreen key and then Ctrl+V.";
+        cbImagePaste.cbp_txt_select = "Use mouse to select specific part of the image.";
+        cbImagePaste.cbp_txt_deselect = "Click outside selection to deselect.";
+        cbImagePaste.cbp_txt_empty_cb = "The clipboard is empty. Try PrintScreen key again.";
+        cbImagePaste.cbp_txt_no_image_cb = "No image found in the clipboard. Try PrintScreen key again.";
+        cbImagePaste.cbp_txt_no_image_pst = "No image has been pasted yet. Insert some first.";
+        cbImagePaste.cbp_txt_too_many_files = "Cannot add another attachment. Number of file attachments allowed for one update is limited to 10.";
+        cbImagePaste.cbp_txt_wrong_browser = "Your current browser cannot paste pictures. Please use Mozilla Firefox ver. >= 5, Google Chrome ver. >= 13 or Internet Explorer ver. >= 11.";
+        cbImagePaste.cbp_txt_btn_ok = "Ok";
+        cbImagePaste.cbp_txt_btn_cancel = "Cancel";
+        cbImagePaste.cbp_txt_too_big_image = "This file cannot be uploaded because it exceeds the maximum allowed file size (15 MB)";
+        cbImagePaste.cbp_max_attach_size = 15728640;
+        cbImagePaste.cbp_max_attachments = 10;
+        cbImagePaste.cbp_min_chrome_ver = 535;
+        cbImagePaste.cbp_min_firefox_ver = 5;
+        cbImagePaste.cbp_min_ie_ver = 11;
+        cbImagePaste.cbp_act_update_id = 244;
+      }(window.cbImagePaste = window.cbImagePaste || {}, j$cbp));
+    </script>
+
+    <div id="cbp_header_box">
+      <!-- canvas id="cbp_thumbnail" width="60" height="60"></canvas -->
+      <div id="cbp_instructions">&nbsp;</div>
+    </div>
+    <div id="cbp_panel_box">
+      <!-- place for pasted image editor -->
+    </div>
+  </div>
+
+  <!-- dialog to copy image link for wiki -->
+  <div id="cbp_link_dlg" title="Copy image and thumbnail link" style="display:none">
+    <input type="text" id="cbp_image_link" readonly="">
+    <p></p>
+    <input type="text" id="cbp_thumbnail_link" readonly="">
+  </div>
+
+  <script type="text/javascript">
+    if (field_formats === undefined) {
+      var field_formats = ['people']
+      var contact_filter_urls = { 'people': "/people/new/autocomplete_for_manager" };
+    } else {
+      field_formats.push('people');
+      contact_filter_urls['people'] = "/people/new/autocomplete_for_manager";
+    }
+  </script>
+
+
+
+
+</body>
+
+</html>

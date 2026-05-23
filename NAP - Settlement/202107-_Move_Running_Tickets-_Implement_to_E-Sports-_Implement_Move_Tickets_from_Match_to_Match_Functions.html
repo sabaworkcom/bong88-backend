@@ -1,0 +1,2100 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <title>202107-_Move_Running_Tickets-_Implement_to_E-Sports-_Implement_Move_Tickets_from_Match_to_Match_Functions</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+  <meta name="description" content="Redmine">
+  <meta name="keywords" content="issue,bug,tracker">
+  <meta name="csrf-param" content="authenticity_token">
+  <meta name="csrf-token"
+    content="6VGqJ1DwTdNlPFfWjbVHp3cM8z2L3QlWaqr+CAtMGHlPI9swJCBiWra6pk19aSlTqL+fGuMHLTiFFubgsCN0ZQ==">
+  <link rel="shortcut icon" href="https://nexdev.net/favicon.ico">
+  <link rel="stylesheet" media="all" href="../assets/jquery-ui-1.11.0.css">
+  <link rel="stylesheet" media="all" href="../assets/application.css">
+  <link rel="stylesheet" media="all" href="../assets/responsive.css">
+
+  <script src="../assets/jquery-1.11.1-ui-1.11.0-ujs-3.1.4.js"></script>
+  <script src="../assets/application.js"></script>
+  <script src="../assets/responsive.js"></script>
+  <script>
+    //<![CDATA[
+    $(window).load(function () { warnLeavingUnsaved('The current page contains unsaved text that will be lost if you leave this page.'); });
+    //]]>
+  </script>
+  <script src="../assets/theme.js"></script>
+
+  <link rel="stylesheet" media="screen" href="../assets/hint.css">
+  <link rel="stylesheet" media="screen" href="../assets/a_common_styles.css">
+  <link rel="stylesheet" media="screen" href="../assets/rmp_settings.css">
+  <script src="../assets/utils.js"></script>
+
+
+
+
+
+
+  <script src="../assets/select2.js"></script>
+  <link rel="stylesheet" media="screen" href="../assets/select2.css">
+  <script src="../assets/a_common_libs.js"></script>
+  <script src="../assets/select2_extentions.js"></script>
+
+
+
+
+
+
+  <script type="text/javascript">
+    RMPlus.Utils = (function (my) {
+      var my = my || {};
+
+      my.combobox_placeholder = 'Please, enter or select data';
+      my.combobox_404 = '404 error, URL not found';
+      my.combobox_error = 'Server error, please try again later';
+      my.relative_url_root = '';
+      my.redmine_version = '3.3.3.stable';
+      my.mobile = false
+
+      my.locale = {
+        clearButton: 'Clear',
+        closeButton: 'Close',
+        monthNames: ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"],
+        quarterNames: ["I qr.", "II qr.", "III qr.", "IV qr."]
+      };
+
+      return my;
+    })(RMPlus.Utils || {});
+  </script>
+
+
+
+
+  <script src="../assets/layout_enhance.js"></script>
+  <link rel="stylesheet" media="screen" href="../assets/layout_enhance.css">
+  <link rel="stylesheet" media="screen" href="../assets/redmine_agile.css">
+  <link rel="stylesheet" media="screen" href="../assets/redmine_dmsf.css">
+  <link rel="stylesheet" media="screen" href="../assets/select2.min.css">
+  <script src="../assets/select2.min.js"></script>
+  <script src="../assets/redmine_dmsf.js"></script>
+  <script src="../assets/attachments_dmsf.js"></script>
+  <link rel="stylesheet" media="screen" href="../assets/vs.css">
+  <link rel="stylesheet" media="screen" href="../assets/fixes.css">
+  <script src="../assets/highlight.pack.min.js"></script>
+  <script src="../assets/loader.js"></script>
+  <script src="../assets/issue-history-tabs.js"></script>
+  <link rel="stylesheet" media="screen" href="../assets/issue_templates.css">
+  <link rel="stylesheet" media="screen" href="../assets/questions.css">
+  <link rel="stylesheet" media="screen" href="../assets/spent_time_query.css">
+  <script src="../assets/slides.js"></script>
+  <link rel="stylesheet" media="screen" href="../assets/style.css">
+  <link rel="stylesheet" media="all" href="../assets/sidebar_hide.css">
+  <script src="../assets/sidebar_hide.js"></script>
+  <link rel="stylesheet" media="all" href="../assets/jquery.Jcrop-0.9.12.min.css">
+  <link rel="stylesheet" media="all" href="../assets/clipboard_image_paste.css">
+  <script src="../assets/jcrop-0.9.12-p1.min.js"></script>
+  <script src="../assets/clipboard_image_paste.js"></script>
+  <script type="text/javascript">
+    var j$cbp = $;
+  </script>
+  <script src="../assets/checklists.js"></script>
+  <link rel="stylesheet" media="screen" href="../assets/checklists.css">
+  <link rel="stylesheet" media="screen" href="../assets/redmine_people.css">
+  <script src="../assets/people_select2.js"></script>
+  <!-- page specific tags -->
+  <script src="../assets/attachments.js"></script>
+  <link rel="stylesheet" media="screen" href="../assets/redmine_tags.css">
+  <script src="../assets/redmine_tags.js"></script>
+  <script src="../assets/select2(1).js"></script>
+  <link rel="stylesheet" media="screen" href="../assets/select2(1).css">
+  <script src="../assets/select2_helpers.js"></script>
+</head>
+
+<body class="theme-A1 project-nap-accounting-report controller-wiki action-show">
+
+  <div id="wrapper">
+
+    <div class="flyout-menu js-flyout-menu">
+
+
+      <div class="flyout-menu__search">
+        <form action="https://nexdev.net/projects/nap-accounting-report/search" accept-charset="UTF-8" method="get">
+          <input name="utf8" type="hidden" value="✓">
+          <input type="hidden" name="wiki_pages" value="1">
+          <label class="search-magnifier search-magnifier--flyout" for="flyout-search">⚲</label>
+          <input type="text" name="q" id="flyout-search" class="small js-search-input" placeholder="Search">
+        </form>
+      </div>
+
+      <div class="flyout-menu__avatar ">
+        <a href="https://nexdev.net/users/17"><img default="default" rating="PG" alt="" title="" class="gravatar"
+            ssl="false" width="80" height="80" src="../assets/ronny.nguyen.jpg"></a>
+        <a href="https://nexdev.net/people/17">ronny.nguyen</a>
+      </div>
+
+      <h3>Project</h3>
+      <span class="js-project-menu"></span>
+
+      <h3>General</h3>
+      <span class="js-general-menu"></span>
+
+      <span class="js-sidebar flyout-menu__sidebar"></span>
+
+      <h3>Profile</h3>
+      <span class="js-profile-menu"></span>
+
+    </div>
+
+    <div id="wrapper2">
+      <div id="wrapper3">
+        <div id="top-menu" style="visibility: visible;">
+          <div id="account">
+            <ul class="dropit">
+              <li><a class="my-account" href="https://nexdev.net/my/account">My account</a></li>
+              <li><a class="logout" rel="nofollow" data-method="post" href="https://nexdev.net/logout">Sign out</a></li>
+            </ul>
+          </div>
+          <div id="loggedas"><img id="toggle_img" src="../assets/navigation-up.png"
+              style="     position: absolute;     z-index: 99999;     right: 310px;     top: -3px;     width: 30px;     cursor: pointer 	">Logged
+            in as <a href="https://nexdev.net/people/17">ronny.nguyen</a></div>
+          <ul class="dropit">
+            <li><a class="home" href="https://nexdev.net/welcome">Home</a></li>
+            <li><a class="my-page" href="https://nexdev.net/my/page">My page</a></li>
+            <li><a class="projects" href="https://nexdev.net/projects">Projects</a></li>
+            <li class="dropit-trigger"><a class="custom-queries-menu"
+                href="https://nexdev.net/projects/nap-accounting-report/wiki/House_Win_Loss_by_Products#">Custom queries
+                ▽</a>
+              <ul class="queries dropit-submenu dropit" style="display: none;">
+                <li><a class="query" href="https://nexdev.net/issues?query_id=742">All hotfixes_LastMonth</a></li>
+                <li><a class="query" href="https://nexdev.net/issues?query_id=138">All Projects - Deployment Tickets</a>
+                </li>
+                <li><a class="query" href="https://nexdev.net/issues?query_id=777">Alpha, NAP, ExtNAP: Closed Features
+                    &amp; Hotfixes last week</a></li>
+                <li><a class="query" href="https://nexdev.net/issues?query_id=774">Alpha, NAP, ExtNAP: Open Features
+                    &amp; Hotfix - Other PMs</a></li>
+                <li><a class="query" href="https://nexdev.net/issues?query_id=1501">Alpha, NAP, ExtNAP: Release in the
+                    next 30 days</a></li>
+                <li><a class="query" href="https://nexdev.net/issues?query_id=776">Alpha, NAP, ExtNAP: Release Plan in a
+                    month</a></li>
+                <li><a class="query" href="https://nexdev.net/issues?query_id=1833">Audit: Orphaned Trackers</a></li>
+                <li><a class="query" href="https://nexdev.net/issues?query_id=1613">Ben Deploying Schedule</a></li>
+                <li><a class="query" href="https://nexdev.net/issues?query_id=1854">BU Assignment</a></li>
+                <li><a class="query" href="https://nexdev.net/issues?query_id=809">Bug, Hotfix are Wont Fix or Fixed
+                    Later</a></li>
+                <li><a class="query" href="https://nexdev.net/issues?query_id=822">Business Request - Last 30 Days</a>
+                </li>
+                <li><a class="query" href="https://nexdev.net/issues?query_id=824">Business Request: Open Features</a>
+                </li>
+                <li><a class="query" href="https://nexdev.net/issues?query_id=1614">Candy - Deploying Schedule</a></li>
+                <li><a class="query" href="https://nexdev.net/issues?query_id=1498">Candy's Reports</a></li>
+                <li><a class="query" href="https://nexdev.net/issues?query_id=817">CSD Request - Last 30 days Report</a>
+                </li>
+                <li><a class="query" href="https://nexdev.net/issues?query_id=803">CSD Request - Open Issues</a></li>
+                <li><a class="query" href="https://nexdev.net/issues?query_id=858">Design Team - Open Tasks</a></li>
+                <li><a class="query" href="https://nexdev.net/issues?query_id=44">Group By Projects</a></li>
+                <li><a class="query" href="https://nexdev.net/issues?query_id=631">Hotfix - Updated Last Week</a></li>
+                <li><a class="query" href="https://nexdev.net/issues?query_id=812">Hotfix for Alpha, NAP, ExtNAP</a>
+                </li>
+                <li><a class="query" href="https://nexdev.net/issues?query_id=732">Incidents_LastMonth</a></li>
+                <li><a class="query" href="https://nexdev.net/issues?query_id=863">Iris Team - Open Tasks</a></li>
+                <li><a class="query" href="https://nexdev.net/issues?query_id=1679">Julien - Upcoming Release</a></li>
+                <li><a class="query" href="https://nexdev.net/issues?query_id=1391">Monthly - Feature/Hotfix/Support -
+                    Data Epic</a></li>
+                <li><a class="query" href="https://nexdev.net/issues?query_id=902">NSD - Open Features</a></li>
+                <li><a class="query" href="https://nexdev.net/issues?query_id=859">Olympus Team - Open Tasks</a></li>
+                <li><a class="query" href="https://nexdev.net/issues?query_id=804">OPS Request - Open Issues</a></li>
+                <li><a class="query" href="https://nexdev.net/issues?query_id=1853">Orphaned Trackers</a></li>
+                <li><a class="query" href="https://nexdev.net/issues?query_id=1738">Pioneers - Task Management by
+                    Assignee</a></li>
+                <li><a class="query" href="https://nexdev.net/issues?query_id=1739">Pioneers Task Management by
+                    Project</a></li>
+                <li><a class="query" href="https://nexdev.net/issues?query_id=1845">Pioneers – BU Assignment Review</a>
+                </li>
+                <li><a class="query" href="https://nexdev.net/issues?query_id=1021">PMO - Open Features without Release
+                    Date</a></li>
+                <li><a class="query" href="https://nexdev.net/issues?query_id=802">Request list - Group by Department
+                    (CSD, OPS, Finance, etc.)</a></li>
+                <li><a class="query" href="https://nexdev.net/issues?query_id=1865">Sprint Meeting</a></li>
+                <li><a class="query" href="https://nexdev.net/issues?query_id=1360">Task Management</a></li>
+                <li><a class="query" href="https://nexdev.net/issues?query_id=1798">Weekly Report</a></li>
+              </ul>
+            </li>
+            <li class="dropit-trigger"><a class="my-queries-menu"
+                href="https://nexdev.net/projects/nap-accounting-report/wiki/House_Win_Loss_by_Products#">My queries
+                ▽</a>
+              <ul class="queries dropit-submenu dropit" style="display: none;">
+                <li><a class="query" href="https://nexdev.net/issues?query_id=193">My Features</a></li>
+                <li><a class="query" href="https://nexdev.net/issues?query_id=1364">Wabi Sabi Query</a></li>
+              </ul>
+            </li>
+            <li><a class="people" href="https://nexdev.net/people">People</a></li>
+            <li class="dropit-trigger"><a class="spent-time-query"
+                href="https://nexdev.net/projects/House_Win_Loss_by_Products/spent_time_query">Spent time queries ▽</a>
+              <ul class="dropit-submenu dropit" style="display: none;">
+                <li><a
+                    href="https://nexdev.net/time_entries?utf8=%E2%9C%93&amp;f[]=spent_on&amp;op[spent_on]=%3Et-&amp;v[spent_on][]=14&amp;f[]=&amp;c[]=project&amp;c[]=spent_on&amp;c[]=user&amp;c[]=activity&amp;c[]=issue&amp;c[]=comments&amp;c[]=hours&amp;query[group_by]=project&amp;v[query]=last%202%20weeks%20spent%20time%20group%20by%20project">
+                    Last 2 weeks spent time group by project
+                  </a></li>
+                <li><a
+                    href="https://nexdev.net/time_entries?utf8=%E2%9C%93&amp;f[]=spent_on&amp;op[spent_on]=w&amp;f[]=user_id&amp;op[user_id]==&amp;v[user_id][]=me&amp;f[]=&amp;c[]=project&amp;c[]=spent_on&amp;c[]=user&amp;c[]=activity&amp;c[]=issue&amp;c[]=comments&amp;c[]=hours&amp;query[group_by]=user&amp;v[query]=Candy%20Spenttime">
+                    Your spent time this week
+                  </a></li>
+                <li><a
+                    href="https://nexdev.net/time_entries?f[]=spent_on&amp;op[spent_on]=m&amp;f[]=user_id&amp;op[user_id]==&amp;v[user_id][]=me&amp;f[]=&amp;c[]=project&amp;c[]=spent_on&amp;c[]=user&amp;c[]=activity&amp;c[]=issue&amp;c[]=comments&amp;c[]=hours&amp;query[group_by]=spent_on&amp;v[query]=Your%20spent%20time%20this%20month">
+                    Your spent time this month
+                  </a></li>
+                <li><a
+                    href="https://nexdev.net/time_entries?f[]=spent_on&amp;op[spent_on]=lm&amp;f[]=user_id&amp;op[user_id]==&amp;v[user_id][]=me&amp;f[]=&amp;c[]=project&amp;c[]=spent_on&amp;c[]=user&amp;c[]=activity&amp;c[]=issue&amp;c[]=comments&amp;c[]=hours&amp;query[group_by]=spent_on&amp;v[query]=Your%20spent%20time%20last%20month">
+                    Your spent time last month
+                  </a></li>
+                <li><a
+                    href="https://nexdev.net/time_entries/report?criteria[]=user&amp;f[]=spent_on&amp;op[spent_on]=lm&amp;f[]=user_id&amp;op[user_id]=*&amp;f[]=&amp;c[]=project&amp;c[]=spent_on&amp;c[]=user&amp;c[]=activity&amp;c[]=issue&amp;c[]=comments&amp;c[]=hours&amp;query[group_by]=&amp;columns=day&amp;criteria[]=&amp;v[query]=Spent%20Time%20of%20All">
+                    Spent Time of All
+                  </a></li>
+              </ul>
+            </li>
+            <li><a class="WorkLoad" href="https://nexdev.net/work_load/show">Workload</a></li>
+            <li><a class="questions" href="https://nexdev.net/questions">Help &amp; Support</a></li>
+          </ul>
+        </div>
+
+        <div id="header">
+
+          <a href="https://nexdev.net/projects/nap-accounting-report/wiki/House_Win_Loss_by_Products#"
+            class="mobile-toggle-button js-flyout-menu-toggle-button"></a>
+
+          <div id="main-menu" class="tabs">
+            <ul>
+              <li><a class="overview" href="https://nexdev.net/projects/nap-accounting-report">Overview</a></li>
+              <li><a class="activity" href="https://nexdev.net/projects/nap-accounting-report/activity">Activity</a>
+              </li>
+              <li><a class="s2b-lists"
+                  href="https://nexdev.net/lists/index?project_id=nap-accounting-report">Taskboard</a></li>
+              <li><a class="roadmap" href="https://nexdev.net/projects/nap-accounting-report/roadmap">Roadmap</a></li>
+              <li><a class="issues" href="https://nexdev.net/projects/nap-accounting-report/issues">Issues</a></li>
+              <li><a accesskey="7" class="new-issue"
+                  href="https://nexdev.net/projects/nap-accounting-report/issues/new">New issue</a></li>
+              <li><a class="gantt" href="https://nexdev.net/projects/nap-accounting-report/issues/gantt">Gantt</a></li>
+              <li><a class="agile" href="https://nexdev.net/projects/nap-accounting-report/agile/board">Agile</a></li>
+              <li><a class="agile-backlog"
+                  href="https://nexdev.net/projects/nap-accounting-report/agile_versions">Backlog</a></li>
+              <li><a class="calendar"
+                  href="https://nexdev.net/projects/nap-accounting-report/issues/calendar">Calendar</a></li>
+              <li><a class="news" href="https://nexdev.net/projects/nap-accounting-report/news">News</a></li>
+              <li><a class="dmsf" href="https://nexdev.net/projects/nap-accounting-report/dmsf">DMSF</a></li>
+              <li><a class="documents" href="https://nexdev.net/projects/nap-accounting-report/documents">Documents</a>
+              </li>
+              <li><a class="wiki selected" href="https://nexdev.net/projects/nap-accounting-report/wiki">Wiki</a></li>
+              <li><a class="settings" href="https://nexdev.net/projects/nap-accounting-report/settings">Settings</a>
+              </li>
+            </ul>
+            <div class="tabs-buttons" style="display:none;">
+              <button class="tab-left" onclick="moveTabLeft(this); return false;"></button>
+              <button class="tab-right" onclick="moveTabRight(this); return false;"></button>
+            </div>
+          </div>
+        </div>
+
+        <div id="main" class="" style="visibility: visible;">
+          <div id="sidebar">
+
+            <h3>Wiki</h3>
+            <ul>
+              <li><a href="https://nexdev.net/projects/nap-accounting-report/wiki">Start page</a></li>
+              <li><a href="https://nexdev.net/projects/nap-accounting-report/wiki/index">Index by title</a></li>
+              <li><a href="https://nexdev.net/projects/nap-accounting-report/wiki/date_index">Index by date</a></li>
+            </ul>
+
+
+
+          </div>
+
+          <div id="content">
+
+            <div class="contextual">
+              <a class="icon icon-add" data-remote="true"
+                href="https://nexdev.net/projects/nap-accounting-report/wiki/new">New wiki page</a>
+              <a class="icon icon-edit" accesskey="e"
+                href="https://nexdev.net/projects/nap-accounting-report/wiki/House_Win_Loss_by_Products/edit">Edit</a>
+              <a class="wiki_page-1840-watcher icon icon-fav-off" data-remote="true" rel="nofollow" data-method="post"
+                href="https://nexdev.net/watchers/watch?object_id=1840&amp;object_type=wiki_page">Watch</a>
+              <a class="icon icon-lock" rel="nofollow" data-method="post"
+                href="https://nexdev.net/projects/nap-accounting-report/wiki/House_Win_Loss_by_Products/protect?protected=1">Lock</a>
+
+              <a class="icon icon-move"
+                href="https://nexdev.net/projects/nap-accounting-report/wiki/House_Win_Loss_by_Products/rename">Rename</a>
+
+              <a class="icon icon-history"
+                href="https://nexdev.net/projects/nap-accounting-report/wiki/House_Win_Loss_by_Products/history">History</a>
+            </div>
+
+
+
+            <div class="wiki wiki-page"><meta charset="utf-8">
+<title></title>
+<!-- CSS File -->
+<link href="../../../Document/Template/Template-CSS/nc.css" rel="stylesheet" type="text/css"><!-- Script --><script src="https://nexdev.net/attachments/download/57453/ncjs.jss"></script><!-- Style／CSS -->
+<style type="text/css">.sub{
+				color:#FFFFFF;
+				background-color:#0095CC;
+				text-align:center;
+				text-emphasis:none;
+			}
+			/* HIGHLIGHT */
+			.History_1_FDE9D9{
+				color:#000000;
+				background-color:#FDE9D9;
+			}
+			.History_2_FFFFCC{
+				color:#000000;
+				background-color:#FFFFCC;
+			}
+			.History_3_E5EBF2{
+				color:#000000;
+				background-color:#E5EBF2;
+			}
+			.History_4_EEEEEE{
+				color:#333333;
+				background:#EEEEEE;
+			}
+			.HL__FBBDFB{
+				color:#000000;
+				background-color:#FBBDFB;
+			}
+			.HL__FFFF00{
+				color:#000000;
+				background-color:#FFFF00;
+			}
+			.HL__FF0000{
+				color:#FFFFFF;
+				background-color:#FF0000;
+			}
+			.HL__FFCCCC{
+				color:#000000;
+				background-color:#FFCCCC;
+			}
+			.HL__FCD5B4{
+				color:#000000;
+				background-color:#FCD5B4;
+			}
+			.HL__D8E4BC{
+				color:#000000;
+				background-color:#D8E4BC;
+			}
+			.HL__EBF1DE{
+				color:#000000;
+				background-color:#EBF1DE;
+			}
+			.HL__FFCC99{
+				color:#333333;
+				background:#FFCC99;
+			}
+			.HL__E2EFDA{
+				color:#333333;
+				background:#E2EFDA;
+			}
+			.HL__CCCCCC{
+				color:#333333;
+				background:#CCCCCC;
+			}
+			.HL__2296BD{
+				color:#FFFFFF;
+				background:#2296BD;
+			}
+			.HL__RAVEN_RED_{
+				color:#333333;
+				background:#FF0000;
+				font-weight:bold;
+				font-size:2em;
+			}
+			.HL__RAVEN_Scratch_{
+				text-decoration:line-through;
+				opacity:0.5;
+			}
+			/* Ref Action */
+			.HL_RefAct_Success_2296BD{
+				color:#FFFFFF;
+				background-color:#2296BD;
+			}
+			.HL_RefAct_Failed_FF0000{
+				color:#FFFFFF;
+				background-color:#FF0000;
+			}
+			/* MATCH */
+			.HL_Match_Completed_DAC093{
+				color:#333333;
+				background:#DAC093;
+			}
+			.HL_Match_Completed_w_Running_Ticket_FBBDFB{
+				color:#000000;
+				background-color:#FBBDFB;
+			}
+			.HL_Match_Marked_Ticket_FF8261{
+				color:#000000;
+				background-color:#FF8261;
+			}
+			.HL_Match_MTD_Hold_F8D7D7{
+				color:#000000;
+				background-color:#F8D7D7;
+			}
+			.HL_Match_Posponed_FDFD87{
+				color:#333333;
+				background:#FDFD87;
+			}
+			.HL_Match_Refunded_AEEFF9{
+				color:#000000;
+				background-color:#AEEFF9;
+			}
+			.HL_Match_Result_Pending_FFFF00{
+				color:#333333;
+				background:#FFFF00;
+			}
+			.HL_Match_Running_FFFFFF{
+				color:#000000;
+				background-color:#FFFFFF;
+			}
+			/* RESULT */
+			.HL_Result_Calculated_DAC093{
+				color:#333333;
+				background:#DAC093;
+			}
+			.HL_Result_Error_FF0000{
+				color:#000000;
+				background-color:#FF0000;
+			}
+			.HL_Result_Marked_Ticket_FF0000{
+				color:#000000;
+				background-color:#FF0000;
+			}
+			.HL_Result_No_Result_FFFFFF{
+				color:#000000;
+				background-color:#FFFFFF;
+			}
+			.HL_Result_Running_FFFFFF{
+				color:#000000;
+				background-color:#FFFFFF;
+			}
+			.HL_Result_SDT_FFFF00{
+				color:#000000;
+				background-color:#FFFF00;
+			}
+			/* TICKET */
+			.HL_Ticket_DRAW_E2EFDA{
+				color:#333333;
+				background:#E2EFDA;
+			}
+			.HL_Ticket_LOSE_FFFFFF{
+				color:#000000;
+				background-color:#F5F5F5;
+			}
+			.HL_Ticket_LOSE_HALF_F5F5F5{
+				color:#000000;
+				background-color:#F5F5F5;
+			}
+			.HL_Ticket_REFUND_E2EFDA{
+				color:#333333;
+				background:#E2EFDA;
+			}
+			.HL_Ticket_WON_FFCC99{
+				color:#000000;
+				background-color:#FFCC99;
+			}
+			.HL_Ticket_WON_HALF_FFE6CC{ /*FCD5B4*/
+				color:#000000;
+				background-color:#FFE6CC;
+			}
+			/* ELEMENT */
+			body{
+				font-size:12px;
+				color:#000000;
+				padding-top:0;
+				padding-bottom:0;
+			}
+			.body{
+				font-size:12px;
+				padding-top:0;
+				padding-bottom:0;
+			}
+			p{
+				padding-top:0.3em;
+				padding-bottom:0.3em;
+				margin-top:0.3em;
+				margin-bottom:0.3em;
+			}
+			thead tr.first th, thead tr.first td {
+				position: sticky;
+				position: -webkit-sticky; /* Safari */
+				top: 0;
+			}
+			thead tr.second th, thead tr.second td {
+				position: sticky;
+				position: -webkit-sticky; /* Safari */
+			}
+			table{
+				font-size:1em;
+				border:2px solid #E0E0E0;
+				border-collapse:collapse;
+				margin-top:0.5em;
+				margin-right:0;
+				margin-left:0;
+				margin-bottom:0.5em;
+			}
+			th{
+				font-size:1em;
+				border:1px solid #E0E0E0;
+				border-collapse:collapse;
+				color:#FFFFFF;
+				background-color:#0095cc;
+				text-align:center;
+				padding:0.5em;
+			}
+			.ravth{
+				font-size:1em;
+				border:1px solid #E0E0E0;
+				border-collapse:collapse;
+				color:#FFFFFF;
+				background-color:#0095cc;
+				text-align:center;
+				padding-top:0.5em;
+				padding-bottom:0.5em;
+				padding-left:1em;
+				padding-right:1em;
+			}
+			td{
+				font-size:1em;
+				border:1px solid #E0E0E0;
+				border-collapse:collapse;
+				padding-top:0.5em;
+				padding-bottom:0.5em;
+				padding-left:1em;
+				padding-right:1em;
+			}
+			tfoot{
+				font-size:1em;
+				font-style:italic;
+				border:1px solid #E0E0E0;
+				border-collapse:collapse;
+				padding:0.5em;
+			}
+			.ravtd{
+				padding-top:0.5em;
+				padding-bottom:0.5em;
+				padding-left:1em;
+				padding-right:1em;
+			}
+			.cell-clean{ background-color:transparent; }
+			.pre{
+				font-family:"Consolas", "Andale Mono", "Lucida Console", "Lucida Sans Typewriter", "Monaco", "Courier New", "monospace";
+				font-size:1em;
+				white-space:pre;
+				background:#DDDDDD;
+				color:#000000;
+			}
+			ravtitle{
+				font-size:1.7em;
+				font-weight:bold;
+				color:#2D9CDB;
+				display:block;
+				padding-top:0;
+				padding-bottom:0.5em;
+				margin:0;
+			}
+			.ravtitle{
+				font-size:1.7em;
+				font-weight:bold;
+				color:#2D9CDB;
+				display:block;
+				padding-top:0;
+				padding-bottom:0.5em;
+				margin:0;
+			}
+			.ravtitlesub{
+				font-size:1.5em;
+				font-weight:bold;
+				font-style:italic;
+				color:#2D9CDB;
+				display:block;
+				padding-top:0;
+				padding-bottom:0.5em;
+				margin:0;
+			}
+			ravh1{
+				font-size:1.2em;
+				font-weight:bold;
+				color:#b22222;
+				line-height:1.2em;
+				display:block;
+				padding-top:0.5em;
+				padding-bottom:0.5em;
+				margin:0;
+			}
+			.ravh1{
+				font-size:1.2em;
+				font-weight:bold;
+				color:#b22222;
+				display:block;
+				padding-top:0.5em;
+				padding-bottom:0.5em;
+				margin:0;
+			}
+			ravh2{
+				font-size:1.1em;
+				font-weight:bold;
+				color:#365f91;
+				line-height:1.1em;
+				display:block;
+				padding-top:0.5em;
+				padding-bottom:0.5em; 
+				margin:0;
+			}
+			.ravh2{
+				font-size:1.1em;
+				font-weight:bold;
+				color:#365f91;
+				line-height:1.1em;
+				display:block;
+				padding-top:0.5em;
+				padding-bottom:0.5em; 
+				margin:0;
+			}
+			ravh3{
+				font-size:1em;
+				font-weight:bold;
+				color:#b22222;
+				line-height:1em;
+				display:block;
+				padding-top:0.5em;
+				padding-bottom:0.5em;
+				margin:0;
+			}
+			.ravh3{
+				font-size:1em;
+				font-weight:bold;
+				color:#b22222;
+				line-height:1em;
+				display:inline-block;
+				padding-top:0.5em;
+				padding-bottom:0.5em;
+				margin:0;
+			}
+			ravh4{
+				font-size:1em;
+				font-weight:bold;
+				color:#000000;
+				line-height:1em;
+				display:block;
+				padding-top:0.5em;
+				padding-bottom:0.5em;
+				margin:0;
+			}
+			.ravh4{
+				font-size:1em;
+				font-weight:bold;
+				color:#000000;
+				line-height:1em;
+				display:block;
+				padding-top:0.5em;
+				padding-bottom:0.5em;
+				margin:0;
+			}
+			ravh5{
+				font-size:1em;
+				font-weight:bold;
+				color:#000000;
+				line-height:1em;
+				display:block;
+				padding-top:0.5em;
+				padding-bottom:0.5em;
+				margin:0;
+			}
+			.ravh5{
+				font-size:1em;
+				font-weight:bold;
+				color:#000000;
+				line-height:1em;
+				display:inline-block;
+				padding-top:0.5em;
+				padding-bottom:0.5em;
+				margin:0;
+			}
+			ravh6{
+				font-size:1em;
+				font-weight:bold;
+				color:#000000;
+				line-height:1em;
+				display:block;
+				padding-top:0.5em;
+				padding-bottom:0.5em;
+				margin:0;
+			}
+			.ravh6{
+				font-size:1em;
+				font-weight:bold;
+				color:#000000;
+				line-height:1em;
+				display:block;
+				padding-top:0.5em;
+				padding-bottom:0.5em;
+				margin:0;
+			}
+			ol{
+				/* list-style:none; */
+				padding-top:0;
+				padding-bottom:0;
+				margin:0;
+			}
+			ul{
+				/* list-style:none; */
+				padding-top:0;
+				padding-bottom:0;
+				margin:0;
+			}
+			li{
+				padding-top:0.5em;
+				padding-bottom:0em;
+				margin:0;
+			}	
+			a:link{ color:#0000FF; }
+			a:visited{ color:#6600A6; }
+			a:hover{ color:#00FF00; }
+			a:active{ color:#FF0000; }
+			pre{
+				font-family:"Consolas", "Andale Mono", "Lucida Console", "Lucida Sans Typewriter", "Monaco", "Courier New", "monospace";
+				font-size:1em;
+				white-space:pre;
+				background:#DDDDDD;
+				color:#000000;
+				padding:1.5em;
+				margin-top:0.5em;
+				margin-right:0;
+				margin-bottom:0.5em;
+				margin-left:0;
+			}
+			/* Style for Table-Row-On-Hover */
+			.hover_Table_Row tr:hover{ background:#FFFFCC; }
+			.hover{ background:#E4DFEC; }
+			/* END */
+
+			/* 2-Column Layout: Create X equal columns that floats next to each other */
+			.column{
+				float: left;
+				padding-right:3em;
+				margin:0;
+			}
+			/* Clear floats after the columns */
+			.row:after{
+				content: "";
+				display: table;
+				clear: both;
+			}
+			/* Sample
+				<div class="row">
+					<div class="column">
+					</div>
+					<div class="column">
+					</div>
+				</div>
+			*/
+			/* END */
+
+			/* Table: Add Row number to the first column */
+			.rowCount { counter-reset: rowNumber; }
+			.rowCount tr > td:first-child { counter-increment: rowNumber; }
+			.rowCount tr td:first-child::before { content: counter(rowNumber); }
+			/* END */
+			table thead tr th {
+			  /* you could also change td instead th depending your html code */
+			  position: sticky;
+			  z-index: 100;
+			  top: 0;
+			}
+
+			/* Tooltip class */
+			/* Tooltip container */
+			.tooltip {
+				position: relative;
+				display: inline-block;
+				border-bottom: 1px dotted black; /* If you want dots under the hoverable text */
+			}
+
+			/* Tooltip text */
+			.tooltip .tooltiptext {
+				visibility: hidden;
+				width: 120px;
+				bottom: 100%;  /* set to TOP */ 
+				background-color: black;
+				color: #fff;
+				text-align: left;
+				padding: 5px;
+				border-radius: 6px;
+
+				/* Position the tooltip text - see examples below! */
+				position: absolute;
+				z-index: 1;
+			}
+
+			/* Show the tooltip text when you mouse over the tooltip container */
+			.tooltip:hover .tooltiptext {
+				visibility: visible;
+			}
+			/* END */
+</style>
+<ul style="list-style:none;padding-left:0">
+	<li><!-- TITLE --><span class="ravtitle"><span style="color:#000000;">Nap Settlement &raquo; Sportsbook &raquo; Implement Move Running Tickets from Match to Match&nbsp;Functions</span></span>
+	<hr></li>
+	<li><!-- REVISION HISTORY --><strong>Revision History</strong>
+	<ul style="list-style:none">
+		<li>
+		<table class="rowCount" style="border-collapse:collapse;border:1px solid #888888;padding:0;margin:0">
+			<thead>
+				<tr>
+					<th style="padding:0.5em 1em">#</th>
+					<th style="padding:0.5em 1em">Date</th>
+					<th style="padding:0.5em 1em">Description</th>
+					<th style="padding:0.5em 1em">Feature #</th>
+					<th style="padding:0.5em 1em">BA</th>
+					<th style="padding:0.5em 1em">PM</th>
+				</tr>
+			</thead>
+			<tbody>
+				<tr>
+					<td style="padding:0.5em 1em">&nbsp;</td>
+					<td style="padding:0.5em 1em">Jul 30, 2021</td>
+					<td style="padding:0.5em 1em">- Create the specification.</td>
+					<td style="padding:0.5em 1em"><a href="https://nexdev.net/issues/159271">#159271</a></td>
+					<td style="padding:0.5em 1em">Jeremy Nguyen</td>
+					<td style="padding:0.5em 1em">Michael Nguyen</td>
+				</tr>
+				<tr>
+					<td style="padding:0.5em 1em">&nbsp;</td>
+					<td style="padding:0.5em 1em">&nbsp;</td>
+					<td style="padding:0.5em 1em">- KO meeting</td>
+					<td style="padding:0.5em 1em"><a href="https://nexdev.net/issues/159271">#159271</a></td>
+					<td style="padding:0.5em 1em">Jeremy Nguyen</td>
+					<td style="padding:0.5em 1em">Michael Nguyen</td>
+				</tr>
+				<tr>
+					<td style="padding:0.5em 1em">&nbsp;</td>
+					<td style="padding:0.5em 1em">Oct 06, 2021</td>
+					<td style="padding:0.5em 1em">Note more impact</td>
+					<td style="padding:0.5em 1em"><a href="https://nexdev.net/issues/159271">#159271</a></td>
+					<td style="padding:0.5em 1em">Jeremy Nguyen</td>
+					<td style="padding:0.5em 1em">Michael Nguyen</td>
+				</tr>
+				<tr>
+					<td style="padding:0.5em 1em">&nbsp;</td>
+					<td style="padding:0.5em 1em">Nov 15, 2021</td>
+					<td style="padding:0.5em 1em">
+					<p>- Match per match: Table XXX</p>
+
+					<p>- Check more condition:&nbsp;Source Match <span style="color: rgb(0, 0, 0); font-family: Arial; font-size: 13px; font-style: normal; font-variant-ligatures: normal; font-variant-caps: normal; font-weight: 400; letter-spacing: normal; orphans: 2; text-align: left; text-indent: 0px; text-transform: none; white-space: pre-wrap; widows: 2; word-spacing: 0px; -webkit-text-stroke-width: 0px; background-color: rgb(255, 255, 255); text-decoration-thickness: initial; text-decoration-style: initial; text-decoration-color: initial; display: inline !important; float: none;">does NOT have</span> waiting tickets</p>
+					</td>
+					<td style="padding:0.5em 1em"><a href="https://nexdev.net/issues/159271">#159271</a></td>
+					<td style="padding:0.5em 1em">Jeremy Nguyen</td>
+					<td style="padding:0.5em 1em">Michael Nguyen</td>
+				</tr>
+				<tr>
+					<td style="padding:0.5em 1em">&nbsp;</td>
+					<td style="padding:0.5em 1em">Dec 08, 2021</td>
+					<td style="padding:0.5em 1em">Changes to Move Ticket permission structure</td>
+					<td style="padding:0.5em 1em"><a href="https://nexdev.net/issues/159271">#159271</a></td>
+					<td style="padding:0.5em 1em">Raven</td>
+					<td style="padding:0.5em 1em">Michael Nguyen</td>
+					</tr>
+			</tbody>
+		</table>
+		</li>
+	</ul>
+	</li>
+	<li><!-- TABLE OF CONTENT --><strong>Table of Contents</strong>
+	<hr>
+	<ul style="list-style:none">
+		<li><a href="#ID_I">I &raquo; Introduction</a></li>
+		<li><a href="#ID_II">II &raquo; Specific Requirements</a>
+		<ul style="list-style:none">
+			<li><a href="#ID_II_1">1 &raquo; Changes on Main Menu.</a></li>
+			<li><a href="#ID_II_2">2 &raquo; Add a New &quot;Move Tickets&quot; Page.</a></li>
+			<li><a href="#ID_II_3">3 &raquo; Changes on Settlement Log Page/Pop-up.</a></li>
+			<li><a href="#ID_II_4">4 &raquo; Changes on Move Tickets Permissions Structure.</a></li>
+		</ul>
+		</li>
+	</ul>
+	</li>
+	<li><!-- INTRODUCTION --><span class="ravh1" id="ID_I">I. Introduction</span>
+	<ul style="list-style:none">
+		<li id="ID_I_1"><span class="ravh2">1 &raquo; Purpose</span>
+		<ul style="list-style:disc">
+			<li>Story:
+			<ul>
+				<li>Source Match:
+				<ul>
+					<li>Match having status: Close or&nbsp;Postponed or Internal</li>
+					<li>Do Not have child matches
+					<ul>
+						<li>=&gt; In this&nbsp;match, for tickets having status: running
+						<ul>
+							<li>Allow move running tikets from Source Match&nbsp;to Target Match</li>
+						</ul>
+						</li>
+					</ul>
+					</li>
+				</ul>
+				</li>
+				<li>Source Match&nbsp;and Target Match:
+				<ul>
+					<li>Same Leagueid</li>
+					<li>Same Teamid</li>
+					<li>Same Eventdate</li>
+					<li>Different&nbsp;Matchid</li>
+				</ul>
+				</li>
+			</ul>
+			</li>
+			<li>Solution:
+			<ul>
+				<li>System shall consider&nbsp;Source Match&nbsp;and Target Match being&nbsp;separate matches, and support to calculate&nbsp;separately.</li>
+			</ul>
+			</li>
+		</ul>
+		</li>
+		<li id="ID_I_2"><span class="ravh2">2 &raquo; Scope of Work</span>
+		<ul style="list-style:disc">
+			<li>Sport type: <span style="background-color:#ffff00;">E-sports</span></li>
+		</ul>
+		</li>
+	</ul>
+	</li>
+</ul>
+
+<p style="margin-left: 40px;"><span class="ravh2">3 &raquo; Business Process</span></p>
+
+<p style="margin-left: 80px;">1. create new event with match status = closed</p>
+
+<p style="margin-left: 80px;">2. move all single running tickets from old event to new event (Note: If new event has&nbsp;running or settled&nbsp;tickets =&gt; Not allow to move)</p>
+
+<p style="margin-left: 80px;">3. double check all running tickets have been moved</p>
+
+<p style="margin-left: 80px;">4. update the old event match code &quot;betdaq+same match code as new event&quot; (system do)</p>
+
+<p style="margin-left: 80px;">5. change new event status from closed to running</p>
+
+<p style="margin-left: 80px;">6. inform traders the match is ready for business</p>
+
+<p style="margin-left: 80px;"><span style="background-color:#ffff00;">Note: Only move running single, not move parlay</span></p>
+
+<ul style="list-style:none;padding-left:0">
+	<li><!-- SPECIFICATION --><span class="ravh1" id="ID_II">II. Specific Requirements</span>
+
+	<ul style="list-style:none">
+		<li><span class="ravh2" id="ID_II_1">1 &raquo; Changes on Main Menu</span>
+
+		<ul style="list-style:none">
+			<li><span class="ravh3">&raquo; Expected State</span>:
+
+			<ul style="list-style:disc">
+				<li>Add &#39;2 new Sub-Menu&#39; to&nbsp;Menu &#39;Move Tickets&#39;
+				<ul style="list-style:circle">
+					<li>Cricket:
+					<ul>
+						<li>Name: &quot;Cricket&quot;.</li>
+						<li>Placement: see mock-up.</li>
+						<li>On press: open page Move settled tickets of Cricket like current.</li>
+					</ul>
+					</li>
+					<li>Move&nbsp;running tickets:
+					<ul>
+						<li>Name: &quot;Move Running Tickets&quot;.</li>
+						<li>Placement: see mock-up.</li>
+						<li>On press: open page Move Running Tickets.</li>
+					</ul>
+					</li>
+				</ul>
+				</li>
+			</ul>
+			</li>
+		</ul>
+		</li>
+		<li><span class="ravh2" id="ID_II_2">2 &raquo; Add a New &quot;Move Running Tickets&quot; Page</span>
+		<ul style="list-style:none">
+			<li><span class="ravh3">2.1 &raquo; Sub Menu</span>
+			<ul style="list-style:none">
+				<li><img alt="ERROR! Please check links." src="../files/2021/08/210802151838_menu.png"></li>
+			</ul>
+			</li>
+			<li><span class="ravh3">2.2&nbsp;&raquo; Press &#39;Move Running Tickets&#39;</span>
+			<ul style="list-style:none">
+				<li><img alt="ERROR! Please check links." src="../files/2021/11/211103061934_1.png" style="width: 1276px; height: 196px;"></li>
+				<li>Description: Show info like above mockup
+				<ul>
+					<li>Pattern: &#39;Source Match ID&#39; and &#39;Target Match ID&#39;</li>
+					<li>Text:&nbsp;Move running tickets from Source Match to Target Match</li>
+					<li>Default: Disable button &#39;Check Matches&#39;</li>
+					<li>Default: Disable&nbsp;button &#39;Move&#39;</li>
+					<li>Allow user to enter 2 corresponding matchid
+					<ul>
+						<li>When user enter fully 2 matchid into 2 textboxes =&gt; Enable button &#39;Check Matches&#39;
+						<ul>
+							<li><img alt="ERROR! Please check links." src="../files/2021/11/211103062600_2.png" style="width: 486px; height: 129px;"></li>
+						</ul>
+						</li>
+						<li>When user do NOT enter fully 2 matchid into 2 textboxes, system shall show notify &#39;Source/Target Match ID is required&#39;
+						<ul>
+							<li><img alt="ERROR! Please check links." src="../files/2021/11/211103062812_3.png" style="width: 473px; height: 129px;"></li>
+						</ul>
+						</li>
+					</ul>
+					</li>
+				</ul>
+				</li>
+			</ul>
+			</li>
+			<li><span class="ravh3">2.3&nbsp;&raquo; User enter 2 Matchid and press &#39;Check Matches&#39; button</span>
+			<ul style="list-style:none">
+				<li>Description: When user press &#39;Check Matches&#39; button, system shall validate ALL below conditions:
+				<ul>
+					<li><span style="color: rgb(0, 0, 0); font-family: Arial; font-size: 13px; font-style: normal; font-variant-ligatures: normal; font-variant-caps: normal; font-weight: 400; letter-spacing: normal; orphans: 2; text-align: left; text-indent: 0px; text-transform: none; white-space: pre-wrap; widows: 2; word-spacing: 0px; -webkit-text-stroke-width: 0px; background-color: rgb(255, 255, 255); text-decoration-thickness: initial; text-decoration-style: initial; text-decoration-color: initial; display: inline !important; float: none;">Matchid of 2 matches: be different</span></li>
+					<li>Check is both matches exists</li>
+					<li><span style="color: rgb(0, 0, 0); font-family: Arial; font-size: 13px; font-style: normal; font-variant-ligatures: normal; font-variant-caps: normal; font-weight: 400; letter-spacing: normal; orphans: 2; text-align: left; text-indent: 0px; text-transform: none; white-space: pre-wrap; widows: 2; word-spacing: 0px; -webkit-text-stroke-width: 0px; background-color: rgb(255, 255, 255); text-decoration-thickness: initial; text-decoration-style: initial; text-decoration-color: initial; display: inline !important; float: none;">Status of Source Match: must be close or postponed or internal</span></li>
+					<li><span style="color: rgb(0, 0, 0); font-family: Arial; font-size: 13px; font-style: normal; font-variant-ligatures: normal; font-variant-caps: normal; font-weight: 400; letter-spacing: normal; orphans: 2; text-align: left; text-indent: 0px; text-transform: none; white-space: pre-wrap; widows: 2; word-spacing: 0px; -webkit-text-stroke-width: 0px; background-color: rgb(255, 255, 255); text-decoration-thickness: initial; text-decoration-style: initial; text-decoration-color: initial; display: inline !important; float: none;">Leagueid of 2 matches: be the same</span></li>
+					<li><span style="color: rgb(0, 0, 0); font-family: Arial; font-size: 13px; font-style: normal; font-variant-ligatures: normal; font-variant-caps: normal; font-weight: 400; letter-spacing: normal; orphans: 2; text-align: left; text-indent: 0px; text-transform: none; white-space: pre-wrap; widows: 2; word-spacing: 0px; -webkit-text-stroke-width: 0px; background-color: rgb(255, 255, 255); text-decoration-thickness: initial; text-decoration-style: initial; text-decoration-color: initial; display: inline !important; float: none;">Teamid of 2 matches: be the same</span></li>
+					<li><span style="color: rgb(0, 0, 0); font-family: Arial; font-size: 13px; font-style: normal; font-variant-ligatures: normal; font-variant-caps: normal; font-weight: 400; letter-spacing: normal; orphans: 2; text-align: left; text-indent: 0px; text-transform: none; white-space: pre-wrap; widows: 2; word-spacing: 0px; -webkit-text-stroke-width: 0px; background-color: rgb(255, 255, 255); text-decoration-thickness: initial; text-decoration-style: initial; text-decoration-color: initial; display: inline !important; float: none;">Eventdate of 2 matches: be the same</span></li>
+					<li><span style="color: rgb(0, 0, 0); font-family: Arial; font-size: 13px; font-style: normal; font-variant-ligatures: normal; font-variant-caps: normal; font-weight: 400; letter-spacing: normal; orphans: 2; text-align: left; text-indent: 0px; text-transform: none; white-space: pre-wrap; widows: 2; word-spacing: 0px; -webkit-text-stroke-width: 0px; background-color: rgb(255, 255, 255); text-decoration-thickness: initial; text-decoration-style: initial; text-decoration-color: initial; display: inline !important; float: none;">Source Match does NOT have child matches</span></li>
+					<li>Target Match <span style="color: rgb(0, 0, 0); font-family: Arial; font-size: 13px; font-style: normal; font-variant-ligatures: normal; font-variant-caps: normal; font-weight: 400; letter-spacing: normal; orphans: 2; text-align: left; text-indent: 0px; text-transform: none; white-space: pre-wrap; widows: 2; word-spacing: 0px; -webkit-text-stroke-width: 0px; background-color: rgb(255, 255, 255); text-decoration-thickness: initial; text-decoration-style: initial; text-decoration-color: initial; display: inline !important; float: none;">does NOT have</span>&nbsp;running or settled&nbsp;tickets</li>
+					<li>Source Match MUST have at least 1 running&nbsp;Single-ticket to move</li>
+					<li>Source Match <span style="color: rgb(0, 0, 0); font-family: Arial; font-size: 13px; font-style: normal; font-variant-ligatures: normal; font-variant-caps: normal; font-weight: 400; letter-spacing: normal; orphans: 2; text-align: left; text-indent: 0px; text-transform: none; white-space: pre-wrap; widows: 2; word-spacing: 0px; -webkit-text-stroke-width: 0px; background-color: rgb(255, 255, 255); text-decoration-thickness: initial; text-decoration-style: initial; text-decoration-color: initial; display: inline !important; float: none;">does NOT have</span> waiting tickets</li>
+					<li>Check Oddsid:
+					<ul>
+						<li>If&nbsp;&#39;running single ticket&#39; in old match bets on Bettype &#39;X&#39;, new match MUST have the Corresponding Oddsid for that Bettype (Live ball or dead ball)</li>
+						<li>If No having&nbsp;Corresponding Oddsid =&gt; Not allow to move</li>
+					</ul>
+					</li>
+				</ul>
+				</li>
+			</ul>
+			</li>
+		</ul>
+		</li>
+	</ul>
+	</li>
+</ul>
+
+<p style="margin-left: 120px;"><span class="ravh3">Case 1:</span>&nbsp;<span style="color: rgb(0, 0, 0); font-family: Arial; font-size: 13px; font-style: normal; font-variant-ligatures: normal; font-variant-caps: normal; font-weight: 400; letter-spacing: normal; orphans: 2; text-align: left; text-indent: 0px; text-transform: none; white-space: pre-wrap; widows: 2; word-spacing: 0px; -webkit-text-stroke-width: 0px; background-color: rgb(255, 255, 255); text-decoration-thickness: initial; text-decoration-style: initial; text-decoration-color: initial; display: inline !important; float: none;">If pass ALL 8 above conditions: </span></p>
+
+<p style="margin-left: 160px;"><img alt="ERROR! Please check links." src="../files/2021/11/211103064830_5.png" style="width: 956px; height: 409px;"></p>
+
+<p style="margin-left: 160px;">Description:</p>
+
+<ul>
+	<li style="margin-left: 160px;">Show Text: &quot;Ready to move&quot; to notify user</li>
+	<li style="margin-left: 160px;">Show CheckBox: &quot;Override Results&quot;</li>
+	<li style="margin-left: 240px;">Default: Checked</li>
+	<li style="margin-left: 240px;">Checked: Because some results in source match have different values in target match =&gt; system shall&nbsp;override results</li>
+	<li style="margin-left: 240px;">Unchecked: Not override</li>
+	<li style="margin-left: 160px;">Enable &#39;Move&#39; button</li>
+	<li style="margin-left: 160px;">Source Match -&gt; Match Code: link to settlement log popup</li>
+	<li style="margin-left: 160px;">Show info of 2 Matches
+	<table style="border-collapse:collapse; width:595pt; margin-right:0in; padding-bottom:0in; padding-top:0in; border:none" width="793">
+		<tbody>
+			<tr height="19" style="height:14.4pt">
+				<td class="xl63" height="19" style="border:0.5pt solid windowtext; height:14.4pt; width:48pt; text-align:center; vertical-align:middle; white-space:normal; padding-top:1px; padding-right:1px; padding-left:1px" width="64"><span style="font-size:11pt"><span style="font-weight:700"><span style="color:black"><span style="font-style:normal"><span style="text-decoration:none"><span style="font-family:Calibri,sans-serif">#</span></span></span></span></span></span></td>
+				<td class="xl63" style="border:0.5pt solid windowtext; border-left:none; width:123pt; text-align:center; vertical-align:middle; white-space:normal; padding-top:1px; padding-right:1px; padding-left:1px" width="164"><span style="font-size:11pt"><span style="font-weight:700"><span style="color:black"><span style="font-style:normal"><span style="text-decoration:none"><span style="font-family:Calibri,sans-serif">Column</span></span></span></span></span></span></td>
+				<td class="xl63" style="border:0.5pt solid windowtext; border-left:none; width:206pt; text-align:center; vertical-align:middle; white-space:normal; padding-top:1px; padding-right:1px; padding-left:1px" width="275"><span style="font-size:11pt"><span style="font-weight:700"><span style="color:black"><span style="font-style:normal"><span style="text-decoration:none"><span style="font-family:Calibri,sans-serif">Description</span></span></span></span></span></span></td>
+				<td class="xl63" style="border:0.5pt solid windowtext; border-left:none; width:218pt; text-align:center; vertical-align:middle; white-space:normal; padding-top:1px; padding-right:1px; padding-left:1px" width="290"><span style="font-size:11pt"><span style="font-weight:700"><span style="color:black"><span style="font-style:normal"><span style="text-decoration:none"><span style="font-family:Calibri,sans-serif">Remark</span></span></span></span></span></span></td>
+			</tr>
+			<tr height="19" style="height:14.4pt">
+				<td class="xl64" height="19" style="border:0.5pt solid windowtext; height:14.4pt; border-top:none; width:48pt; padding-bottom:.5em; padding-top:.5em; vertical-align:middle; white-space:normal; padding-right:1px; padding-left:1px" width="64"><span style="font-size:11pt"><span style="color:black"><span style="font-weight:400"><span style="font-style:normal"><span style="text-decoration:none"><span style="font-family:Calibri,sans-serif">&nbsp;1</span></span></span></span></span></span></td>
+				<td class="xl64" style="border:0.5pt solid windowtext; border-top:none; border-left:none; width:123pt; padding-bottom:.5em; padding-top:.5em; vertical-align:middle; white-space:normal; padding-right:1px; padding-left:1px" width="164"><span style="font-size:11pt"><span style="color:black"><span style="font-weight:400"><span style="font-style:normal"><span style="text-decoration:none"><span style="font-family:Calibri,sans-serif">Match Code/ID</span></span></span></span></span></span></td>
+				<td class="xl64" style="border:0.5pt solid windowtext; border-top:none; border-left:none; width:206pt; padding-bottom:.5em; padding-top:.5em; vertical-align:middle; white-space:normal; padding-right:1px; padding-left:1px" width="275"><span style="font-size:11pt"><span style="color:black"><span style="font-weight:400"><span style="font-style:normal"><span style="text-decoration:none"><span style="font-family:Calibri,sans-serif">&nbsp;</span></span></span></span></span></span></td>
+				<td class="xl64" style="border:0.5pt solid windowtext; border-top:none; border-left:none; width:218pt; padding-bottom:.5em; padding-top:.5em; vertical-align:middle; white-space:normal; padding-right:1px; padding-left:1px" width="290"><span style="font-size:11pt"><span style="color:black"><span style="font-weight:400"><span style="font-style:normal"><span style="text-decoration:none"><span style="font-family:Calibri,sans-serif">&nbsp;</span></span></span></span></span></span></td>
+			</tr>
+			<tr height="19" style="height:14.4pt">
+				<td class="xl64" height="19" style="border:0.5pt solid windowtext; height:14.4pt; border-top:none; width:48pt; padding-bottom:.5em; padding-top:.5em; vertical-align:middle; white-space:normal; padding-right:1px; padding-left:1px" width="64"><span style="font-size:11pt"><span style="color:black"><span style="font-weight:400"><span style="font-style:normal"><span style="text-decoration:none"><span style="font-family:Calibri,sans-serif">&nbsp;2</span></span></span></span></span></span></td>
+				<td class="xl64" style="border:0.5pt solid windowtext; border-top:none; border-left:none; width:123pt; padding-bottom:.5em; padding-top:.5em; vertical-align:middle; white-space:normal; padding-right:1px; padding-left:1px" width="164"><span style="font-size:11pt"><span style="color:black"><span style="font-weight:400"><span style="font-style:normal"><span style="text-decoration:none"><span style="font-family:Calibri,sans-serif">KO Time</span></span></span></span></span></span></td>
+				<td class="xl64" style="border:0.5pt solid windowtext; border-top:none; border-left:none; width:206pt; vertical-align:middle; white-space:normal; padding-top:1px; padding-right:1px; padding-left:1px" width="275"><span style="font-size:11pt"><span style="color:black"><span style="font-weight:400"><span style="font-style:normal"><span style="text-decoration:none"><span style="font-family:Calibri,sans-serif">&nbsp;</span></span></span></span></span></span></td>
+				<td class="xl64" style="border:0.5pt solid windowtext; border-top:none; border-left:none; width:218pt; padding-bottom:.5em; padding-top:.5em; vertical-align:middle; white-space:normal; padding-right:1px; padding-left:1px" width="290"><span style="font-size:11pt"><span style="color:black"><span style="font-weight:400"><span style="font-style:normal"><span style="text-decoration:none"><span style="font-family:Calibri,sans-serif">&nbsp;</span></span></span></span></span></span></td>
+			</tr>
+			<tr height="19" style="height:14.4pt">
+				<td class="xl64" height="19" style="border:0.5pt solid windowtext; height:14.4pt; border-top:none; width:48pt; vertical-align:middle; white-space:normal; padding-top:1px; padding-right:1px; padding-left:1px" width="64"><span style="font-size:11pt"><span style="color:black"><span style="font-weight:400"><span style="font-style:normal"><span style="text-decoration:none"><span style="font-family:Calibri,sans-serif">&nbsp;3</span></span></span></span></span></span></td>
+				<td class="xl64" style="border:0.5pt solid windowtext; border-top:none; border-left:none; width:123pt; vertical-align:middle; white-space:normal; padding-top:1px; padding-right:1px; padding-left:1px" width="164"><span style="font-size:11pt"><span style="color:black"><span style="font-weight:400"><span style="font-style:normal"><span style="text-decoration:none"><span style="font-family:Calibri,sans-serif">Team Name</span></span></span></span></span></span></td>
+				<td class="xl64" style="border:0.5pt solid windowtext; border-top:none; border-left:none; width:206pt; vertical-align:middle; white-space:normal; padding-top:1px; padding-right:1px; padding-left:1px" width="275"><span style="font-size:11pt"><span style="color:black"><span style="font-weight:400"><span style="font-style:normal"><span style="text-decoration:none"><span style="font-family:Calibri,sans-serif">&nbsp;</span></span></span></span></span></span></td>
+				<td class="xl64" style="border:0.5pt solid windowtext; border-top:none; border-left:none; width:218pt; vertical-align:middle; white-space:normal; padding-top:1px; padding-right:1px; padding-left:1px" width="290"><span style="font-size:11pt"><span style="color:black"><span style="font-weight:400"><span style="font-style:normal"><span style="text-decoration:none"><span style="font-family:Calibri,sans-serif">&nbsp;</span></span></span></span></span></span></td>
+			</tr>
+			<tr height="19" style="height:14.4pt">
+				<td class="xl64" height="19" style="border:0.5pt solid windowtext; height:14.4pt; border-top:none; width:48pt; padding-bottom:.5em; padding-top:.5em; vertical-align:middle; white-space:normal; padding-right:1px; padding-left:1px" width="64"><span style="font-size:11pt"><span style="color:black"><span style="font-weight:400"><span style="font-style:normal"><span style="text-decoration:none"><span style="font-family:Calibri,sans-serif">&nbsp;4</span></span></span></span></span></span></td>
+				<td class="xl64" style="border:0.5pt solid windowtext; border-top:none; border-left:none; width:123pt; padding-bottom:.5em; padding-top:.5em; vertical-align:middle; white-space:normal; padding-right:1px; padding-left:1px" width="164"><span style="font-size:11pt"><span style="color:black"><span style="font-weight:400"><span style="font-style:normal"><span style="text-decoration:none"><span style="font-family:Calibri,sans-serif">League Name</span></span></span></span></span></span></td>
+				<td class="xl64" style="border:0.5pt solid windowtext; border-top:none; border-left:none; width:206pt; vertical-align:middle; white-space:normal; padding-top:1px; padding-right:1px; padding-left:1px" width="275"><span style="font-size:11pt"><span style="color:black"><span style="font-weight:400"><span style="font-style:normal"><span style="text-decoration:none"><span style="font-family:Calibri,sans-serif">&nbsp;</span></span></span></span></span></span></td>
+				<td class="xl64" style="border:0.5pt solid windowtext; border-top:none; border-left:none; width:218pt; padding-bottom:.5em; padding-top:.5em; vertical-align:middle; white-space:normal; padding-right:1px; padding-left:1px" width="290"><span style="font-size:11pt"><span style="color:black"><span style="font-weight:400"><span style="font-style:normal"><span style="text-decoration:none"><span style="font-family:Calibri,sans-serif">&nbsp;</span></span></span></span></span></span></td>
+			</tr>
+			<tr height="19" style="height:14.4pt">
+				<td class="xl64" height="19" style="border:0.5pt solid windowtext; height:14.4pt; border-top:none; width:48pt; vertical-align:middle; white-space:normal; padding-top:1px; padding-right:1px; padding-left:1px" width="64"><span style="font-size:11pt"><span style="color:black"><span style="font-weight:400"><span style="font-style:normal"><span style="text-decoration:none"><span style="font-family:Calibri,sans-serif">&nbsp;5</span></span></span></span></span></span></td>
+				<td class="xl64" style="border:0.5pt solid windowtext; border-top:none; border-left:none; width:123pt; vertical-align:middle; white-space:normal; padding-top:1px; padding-right:1px; padding-left:1px" width="164"><span style="font-size:11pt"><span style="color:black"><span style="font-weight:400"><span style="font-style:normal"><span style="text-decoration:none"><span style="font-family:Calibri,sans-serif">Event Status</span></span></span></span></span></span></td>
+				<td class="xl64" style="border:0.5pt solid windowtext; border-top:none; border-left:none; width:206pt; vertical-align:middle; white-space:normal; padding-top:1px; padding-right:1px; padding-left:1px" width="275"><span style="font-size:11pt"><span style="color:black"><span style="font-weight:400"><span style="font-style:normal"><span style="text-decoration:none"><span style="font-family:Calibri,sans-serif">&nbsp;</span></span></span></span></span></span></td>
+				<td class="xl64" style="border:0.5pt solid windowtext; border-top:none; border-left:none; width:218pt; vertical-align:middle; white-space:normal; padding-top:1px; padding-right:1px; padding-left:1px" width="290"><span style="font-size:11pt"><span style="color:black"><span style="font-weight:400"><span style="font-style:normal"><span style="text-decoration:none"><span style="font-family:Calibri,sans-serif">&nbsp;</span></span></span></span></span></span></td>
+			</tr>
+			<tr height="19" style="height:14.4pt">
+				<td class="xl64" height="19" style="border:0.5pt solid windowtext; height:14.4pt; border-top:none; width:48pt; vertical-align:middle; white-space:normal; padding-top:1px; padding-right:1px; padding-left:1px" width="64"><span style="font-size:11pt"><span style="color:black"><span style="font-weight:400"><span style="font-style:normal"><span style="text-decoration:none"><span style="font-family:Calibri,sans-serif">&nbsp;6</span></span></span></span></span></span></td>
+				<td class="xl64" style="border:0.5pt solid windowtext; border-top:none; border-left:none; width:123pt; vertical-align:middle; white-space:normal; padding-top:1px; padding-right:1px; padding-left:1px" width="164"><font face="Calibri, sans-serif"><span style="font-size: 14.6667px;">Hold Status</span></font></td>
+				<td class="xl64" style="border:0.5pt solid windowtext; border-top:none; border-left:none; width:206pt; vertical-align:middle; white-space:normal; padding-top:1px; padding-right:1px; padding-left:1px" width="275"><span style="font-size:11pt"><span style="color:black"><span style="font-weight:400"><span style="font-style:normal"><span style="text-decoration:none"><span style="font-family:Calibri,sans-serif">&nbsp;</span></span></span></span></span></span></td>
+				<td class="xl64" style="border:0.5pt solid windowtext; border-top:none; border-left:none; width:218pt; vertical-align:middle; white-space:normal; padding-top:1px; padding-right:1px; padding-left:1px" width="290"><span style="font-size:11pt"><span style="color:black"><span style="font-weight:400"><span style="font-style:normal"><span style="text-decoration:none"><span style="font-family:Calibri,sans-serif">&nbsp;</span></span></span></span></span></span></td>
+			</tr>
+		</tbody>
+	</table>
+	</li>
+</ul>
+
+<p style="margin-left: 200px;">For Target Match: If Having no data =&gt; show Blank</p>
+
+<p style="margin-left: 120px;"><span class="ravh3"><a name="b111"></a>Case 2:</span>&nbsp;<span style="color: rgb(0, 0, 0); font-family: Arial; font-size: 13px; font-style: normal; font-variant-ligatures: normal; font-variant-caps: normal; font-weight: 400; letter-spacing: normal; orphans: 2; text-align: left; text-indent: 0px; text-transform: none; white-space: pre-wrap; widows: 2; word-spacing: 0px; -webkit-text-stroke-width: 0px; background-color: rgb(255, 255, 255); text-decoration-thickness: initial; text-decoration-style: initial; text-decoration-color: initial; display: inline !important; float: none;">If NO pass ALL 8 above conditions: Show Error message, Notify the user which conditions are not satisfied</span></p>
+
+<p style="margin-left: 160px;"><img alt="ERROR! Please check links." src="../files/2021/11/211103064343_4.png" style="width: 1216px; height: 167px;"></p>
+
+<p style="margin-left: 160px;">List error messages and Order:</p>
+
+<ul>
+	<li style="margin-left: 160px;">1.&nbsp;MatchIDs should be different</li>
+	<li style="margin-left: 160px;">2. Match does not exist!</li>
+	<li style="margin-left: 160px;">3.&nbsp;Status of source match should be closed, postponed or internal</li>
+	<li style="margin-left: 160px;">4.&nbsp;Matches should be in same league</li>
+	<li style="margin-left: 160px;">5.&nbsp;Team names of matches should be the same</li>
+	<li style="margin-left: 160px;"><span style="color: rgb(0, 0, 0); font-family: Arial; font-size: 13px; font-style: normal; font-variant-ligatures: normal; font-variant-caps: normal; font-weight: 400; letter-spacing: normal; orphans: 2; text-align: left; text-indent: 0px; text-transform: none; white-space: pre-wrap; widows: 2; word-spacing: 0px; -webkit-text-stroke-width: 0px; background-color: rgb(255, 255, 255); text-decoration-thickness: initial; text-decoration-style: initial; text-decoration-color: initial; display: inline !important; float: none;">6. Eventdate of matches </span>should be the same</li>
+	<li style="margin-left: 160px;">7. Source Match is having child matches</li>
+	<li style="margin-left: 160px;">8. Target&nbsp;Match is having running or settled&nbsp;tickets</li>
+	<li style="margin-left: 160px;">9.&nbsp;Current has no valid ticket to move</li>
+	<li style="margin-left: 160px;">10.&nbsp;Source Match is having waiting tickets</li>
+	<li style="margin-left: 160px;">11.&nbsp;New match MUST have the corresponding Oddsid</li>
+</ul>
+
+<p style="margin-left: 80px;"><span class="ravh3">2.4 &raquo; User press button &#39;Move&#39;</span></p>
+
+<p style="margin-left: 120px;"><img alt="ERROR! Please check links." src="../files/2021/11/211103065537_6.png" style="width: 1212px; height: 410px;"></p>
+
+<p style="margin-left: 120px;">Description: When user press button Move:</p>
+
+<ul>
+	<li style="margin-left: 120px;">s1 &raquo; Display confirmation message:</li>
+</ul>
+
+<ul style="list-style: none; margin-left: 200px;">
+	<li>&quot;You choose to move all running tickets from&nbsp;source match to target match. Are you sure you want to proceed?&quot;</li>
+</ul>
+
+<ul style="list-style: none; margin-left: 160px;">
+	<li>user disagrees, close the message box and do nothing else.</li>
+	<li>user agrees, go to next step.</li>
+</ul>
+
+<ul>
+	<li style="margin-left: 120px;">s2 &raquo; Call SP to execute move ALL &#39;Running Single-tickets&#39;<span style="background-color:#ffffff;">&nbsp;</span>from Source Match&nbsp;to Target Match:</li>
+</ul>
+
+<p style="margin-left: 200px;">Note: tickets to move:</p>
+
+<ul>
+	<li style="margin-left: 240px;">Ticket types: Single.</li>
+	<li style="margin-left: 240px;">Ticket statuses: Running&nbsp;(excluding&nbsp;Settle,&nbsp;Refund, Voided, Rejected, Marked).</li>
+</ul>
+
+<p style="margin-left: 200px;">s2.0&nbsp;&raquo; Verify ALL 11 conditions below:</p>
+
+<ul style="margin-left: 40px;">
+	<li style="margin-left: 200px;"><span style="color: rgb(0, 0, 0); font-family: Arial; font-size: 13px; font-style: normal; font-variant-ligatures: normal; font-variant-caps: normal; font-weight: 400; letter-spacing: normal; orphans: 2; text-align: left; text-indent: 0px; text-transform: none; white-space: pre-wrap; widows: 2; word-spacing: 0px; -webkit-text-stroke-width: 0px; background-color: rgb(255, 255, 255); text-decoration-thickness: initial; text-decoration-style: initial; text-decoration-color: initial; display: inline !important; float: none;">Matchid of 2 matches: be different</span></li>
+	<li style="margin-left: 200px;">Check is both matches exists</li>
+	<li style="margin-left: 200px;"><span style="color: rgb(0, 0, 0); font-family: Arial; font-size: 13px; font-style: normal; font-variant-ligatures: normal; font-variant-caps: normal; font-weight: 400; letter-spacing: normal; orphans: 2; text-align: left; text-indent: 0px; text-transform: none; white-space: pre-wrap; widows: 2; word-spacing: 0px; -webkit-text-stroke-width: 0px; background-color: rgb(255, 255, 255); text-decoration-thickness: initial; text-decoration-style: initial; text-decoration-color: initial; display: inline !important; float: none;">Status of Source Match: must be close or postponed or internal</span></li>
+	<li style="margin-left: 200px;"><span style="color: rgb(0, 0, 0); font-family: Arial; font-size: 13px; font-style: normal; font-variant-ligatures: normal; font-variant-caps: normal; font-weight: 400; letter-spacing: normal; orphans: 2; text-align: left; text-indent: 0px; text-transform: none; white-space: pre-wrap; widows: 2; word-spacing: 0px; -webkit-text-stroke-width: 0px; background-color: rgb(255, 255, 255); text-decoration-thickness: initial; text-decoration-style: initial; text-decoration-color: initial; display: inline !important; float: none;">Leagueid of 2 matches: be the same</span></li>
+	<li style="margin-left: 200px;"><span style="color: rgb(0, 0, 0); font-family: Arial; font-size: 13px; font-style: normal; font-variant-ligatures: normal; font-variant-caps: normal; font-weight: 400; letter-spacing: normal; orphans: 2; text-align: left; text-indent: 0px; text-transform: none; white-space: pre-wrap; widows: 2; word-spacing: 0px; -webkit-text-stroke-width: 0px; background-color: rgb(255, 255, 255); text-decoration-thickness: initial; text-decoration-style: initial; text-decoration-color: initial; display: inline !important; float: none;">Teamid of 2 matches: be the same</span></li>
+	<li style="margin-left: 200px;"><span style="color: rgb(0, 0, 0); font-family: Arial; font-size: 13px; font-style: normal; font-variant-ligatures: normal; font-variant-caps: normal; font-weight: 400; letter-spacing: normal; orphans: 2; text-align: left; text-indent: 0px; text-transform: none; white-space: pre-wrap; widows: 2; word-spacing: 0px; -webkit-text-stroke-width: 0px; background-color: rgb(255, 255, 255); text-decoration-thickness: initial; text-decoration-style: initial; text-decoration-color: initial; display: inline !important; float: none;">Eventdate of 2 matches: be the same</span></li>
+	<li style="margin-left: 200px;"><span style="color: rgb(0, 0, 0); font-family: Arial; font-size: 13px; font-style: normal; font-variant-ligatures: normal; font-variant-caps: normal; font-weight: 400; letter-spacing: normal; orphans: 2; text-align: left; text-indent: 0px; text-transform: none; white-space: pre-wrap; widows: 2; word-spacing: 0px; -webkit-text-stroke-width: 0px; background-color: rgb(255, 255, 255); text-decoration-thickness: initial; text-decoration-style: initial; text-decoration-color: initial; display: inline !important; float: none;">Source Match does NOT have child matches</span></li>
+	<li style="margin-left: 200px;"><span style="color: rgb(0, 0, 0); font-family: Arial; font-size: 13px; font-style: normal; font-variant-ligatures: normal; font-variant-caps: normal; font-weight: 400; letter-spacing: normal; orphans: 2; text-align: left; text-indent: 0px; text-transform: none; white-space: pre-wrap; widows: 2; word-spacing: 0px; -webkit-text-stroke-width: 0px; background-color: rgb(255, 255, 255); text-decoration-thickness: initial; text-decoration-style: initial; text-decoration-color: initial; display: inline !important; float: none;">Target Match does NOT have running or settled tickets</span></li>
+	<li style="margin-left: 200px;">Source Match MUST have at least 1 running&nbsp;Single-ticket&nbsp;to move</li>
+	<li style="margin-left: 200px;">
+	<p>Source Match <span style="color: rgb(0, 0, 0); font-family: Arial; font-size: 13px; font-style: normal; font-variant-ligatures: normal; font-variant-caps: normal; font-weight: 400; letter-spacing: normal; orphans: 2; text-align: left; text-indent: 0px; text-transform: none; white-space: pre-wrap; widows: 2; word-spacing: 0px; -webkit-text-stroke-width: 0px; background-color: rgb(255, 255, 255); text-decoration-thickness: initial; text-decoration-style: initial; text-decoration-color: initial; display: inline !important; float: none;">does NOT have</span> waiting tickets</p>
+	</li>
+	<li style="margin-left: 200px;">Check Oddsid:</li>
+	<li style="margin-left: 280px;">If&nbsp;&#39;running single ticket&#39; in old match bets on Bettype &#39;X&#39;, new match MUST have the Corresponding Oddsid for that Bettype (Live ball or dead ball)</li>
+	<li style="margin-left: 280px;">If No having&nbsp;Corresponding Oddsid =&gt; Not allow to move</li>
+</ul>
+
+<p style="margin-left: 240px;">if not, display error message like <a href="#b111">above description</a>:&nbsp;&quot;WARNING! Cannot continue due to: ...&quot;</p>
+
+<p style="margin-left: 280px;">End the process.</p>
+
+<p style="margin-left: 240px;">if so, move ticket and:</p>
+
+<p style="margin-left: 280px;">1.&nbsp;backup tickets and their&nbsp;old oddsid&nbsp;on 1 new&nbsp;table (store Transid, OddsId)</p>
+
+<p style="margin-left: 280px;">2. update matchid of&nbsp;ticket from&nbsp;old event to&nbsp;new event, update oddsid, update max payout</p>
+
+<p style="margin-left: 280px;">3. copy result (No copy results of ProviderExternalResultDetailES)</p>
+
+<p style="margin-left: 280px;">Refer <a href="#b22">below description</a> for more detail&nbsp;</p>
+
+<p style="margin-left: 280px;">When complete process, system shall show popup successful message: &quot;Moved running&nbsp;tickets successfully&quot;</p>
+
+<p style="margin-left: 280px;"><img alt="ERROR! Please check links." src="../files/2021/10/211014061330_succ.png" style="width: 504px; height: 144px;"></p>
+
+<p style="margin-left: 200px;">s2.1 &raquo; Write success log when finish move action</p>
+
+<ul style="margin-left: 200px;">
+	<li>if success,
+	<ul>
+		<li>write success log following <a href="#b222">Changes on Settlement Log Page/Pop-up.</a></li>
+	</ul>
+	</li>
+</ul>
+
+<p>&nbsp;</p>
+
+<ul style="margin-left: 120px;">
+	<li>System shall update database on move tickets as follow:
+	<table style="border-collapse:collapse; width:683pt; border:none" width="909">
+		<colgroup>
+			<col style="width:133pt" width="177">
+			<col style="width:149pt" width="198">
+			<col style="width:203pt" width="270">
+			<col style="width:198pt" width="264">
+		</colgroup>
+		<tbody>
+			<tr height="35" style="height:26.0pt">
+				<td class="xl70" height="54" rowspan="2" style="border:none; border-bottom:.5pt solid black; background:#0095cc; height:40.5pt; width:133pt; text-align:center; vertical-align:middle; border-top:0.5pt solid windowtext; border-right:0.5pt solid windowtext; border-left:0.5pt solid windowtext; white-space:normal; padding-top:1px; padding-right:1px; padding-left:1px" width="177"><span style="font-size:11pt"><span style="color:white"><span style="font-weight:700"><span style="font-family:Verdana,sans-serif"><span style="font-style:normal"><span style="text-decoration:none">Ticket type to move</span></span></span></span></span></span></td>
+				<td class="xl72" colspan="2" style="border:none; border-bottom:0.5pt solid windowtext; background:#0095cc; border-right:.5pt solid black; border-left:none; width:352pt; text-align:center; vertical-align:middle; border-top:0.5pt solid windowtext; white-space:normal; padding-top:1px; padding-right:1px; padding-left:1px" width="468"><span style="font-size:11pt"><span style="color:white"><span style="font-weight:700"><span style="font-family:Verdana,sans-serif"><span style="font-style:normal"><span style="text-decoration:none">System Response</span></span></span></span></span></span></td>
+				<td class="xl70" rowspan="2" style="border:none; border-bottom:.5pt solid black; background:#0095cc; width:198pt; text-align:center; vertical-align:middle; border-top:0.5pt solid windowtext; border-right:0.5pt solid windowtext; border-left:0.5pt solid windowtext; white-space:normal; padding-top:1px; padding-right:1px; padding-left:1px" width="264"><span style="font-size:11pt"><span style="color:white"><span style="font-weight:700"><span style="font-family:Verdana,sans-serif"><span style="font-style:normal"><span style="text-decoration:none">Remark</span></span></span></span></span></span></td>
+			</tr>
+			<tr height="19" style="height:14.5pt">
+				<td class="xl67" height="19" style="border:none; border-bottom:0.5pt solid windowtext; background:#0095cc; height:14.5pt; width:149pt; text-align:center; vertical-align:middle; border-top:none; border-right:0.5pt solid windowtext; border-left:none; white-space:normal; padding-top:1px; padding-right:1px; padding-left:1px" width="198"><span style="font-size:11pt"><span style="color:white"><span style="font-weight:700"><span style="font-family:Verdana,sans-serif"><span style="font-style:normal"><span style="text-decoration:none">what to update</span></span></span></span></span></span></td>
+				<td class="xl67" style="border:none; border-bottom:0.5pt solid windowtext; background:#0095cc; width:203pt; text-align:center; vertical-align:middle; border-top:none; border-right:0.5pt solid windowtext; border-left:none; white-space:normal; padding-top:1px; padding-right:1px; padding-left:1px" width="270"><span style="font-size:11pt"><span style="color:white"><span style="font-weight:700"><span style="font-family:Verdana,sans-serif"><span style="font-style:normal"><span style="text-decoration:none">expected value</span></span></span></span></span></span></td>
+			</tr>
+			<tr height="36" style="height:27.0pt">
+				<td class="xl65" height="72" rowspan="2" style="border:none; border-bottom:.5pt solid black; background:white; height:54.0pt; border-top:none; width:133pt; text-align:center; vertical-align:middle; border-right:0.5pt solid windowtext; border-left:0.5pt solid windowtext; white-space:normal; padding-top:1px; padding-right:1px; padding-left:1px" width="177"><span style="font-size:11pt"><span style="color:black"><span style="font-family:Verdana,sans-serif"><span style="font-weight:400"><span style="font-style:normal"><span style="text-decoration:none">Single ticket (accepted)</span></span></span></span></span></span></td>
+				<td class="xl69" style="border:none; border-bottom:0.5pt solid windowtext; background:white; width:149pt; text-align:center; vertical-align:middle; border-top:none; border-right:0.5pt solid windowtext; border-left:none; white-space:normal; padding-top:1px; padding-right:1px; padding-left:1px" width="198"><span style="font-size:11pt"><span style="color:black"><span style="font-family:Verdana,sans-serif"><span style="font-weight:400"><span style="font-style:normal"><span style="text-decoration:none">corresponding [BetTrans].[MatchID]</span></span></span></span></span></span></td>
+				<td class="xl69" style="border:none; border-bottom:0.5pt solid windowtext; background:white; width:203pt; text-align:center; vertical-align:middle; border-top:none; border-right:0.5pt solid windowtext; border-left:none; white-space:normal; padding-top:1px; padding-right:1px; padding-left:1px" width="270"><span style="font-size:11pt"><span style="color:black"><span style="font-family:Verdana,sans-serif"><span style="font-weight:400"><span style="font-style:normal"><span style="text-decoration:none">Target Match.[Match].[MatchID]</span></span></span></span></span></span></td>
+				<td class="xl69" style="border:none; border-bottom:0.5pt solid windowtext; background:white; width:198pt; text-align:center; vertical-align:middle; border-top:none; border-right:0.5pt solid windowtext; border-left:none; white-space:normal; padding-top:1px; padding-right:1px; padding-left:1px" width="264"><span style="font-size:11pt"><span style="color:black"><span style="font-family:Verdana,sans-serif"><span style="font-weight:400"><span style="font-style:normal"><span style="text-decoration:none">&nbsp;</span></span></span></span></span></span></td>
+			</tr>
+			<tr height="36" style="height:27.0pt">
+				<td class="xl69" height="36" style="border:none; border-bottom:0.5pt solid windowtext; background:white; height:27.0pt; width:149pt; text-align:center; vertical-align:middle; border-top:none; border-right:0.5pt solid windowtext; border-left:none; white-space:normal; padding-top:1px; padding-right:1px; padding-left:1px" width="198"><span style="font-size:11pt"><span style="color:black"><span style="font-family:Verdana,sans-serif"><span style="font-weight:400"><span style="font-style:normal"><span style="text-decoration:none">corresponding [BetTrans].[OddsID]</span></span></span></span></span></span></td>
+				<td class="xl69" style="border:none; border-bottom:0.5pt solid windowtext; background:white; width:203pt; text-align:center; vertical-align:middle; border-top:none; border-right:0.5pt solid windowtext; border-left:none; white-space:normal; padding-top:1px; padding-right:1px; padding-left:1px" width="270"><span style="font-size:11pt"><span style="color:black"><span style="font-family:Verdana,sans-serif"><span style="font-weight:400"><span style="font-style:normal"><span style="text-decoration:none">Target Match.[OddsES].[OddsID]</span></span></span></span></span></span></td>
+				<td class="xl68" style="border:none; border-bottom:0.5pt solid windowtext; background:white; width:198pt; text-align:center; vertical-align:middle; border-top:none; border-right:0.5pt solid windowtext; border-left:none; white-space:normal; padding-top:1px; padding-right:1px; padding-left:1px" width="264"><span style="font-size:11pt"><span style="color:black"><span style="font-weight:400"><span style="font-style:normal"><span style="text-decoration:none"><span style="font-family:Calibri,sans-serif">&nbsp;</span></span></span></span></span></span></td>
+			</tr>
+		</tbody>
+	</table>
+
+	<table style="border-collapse:collapse; width:761pt; border:none" width="1013">
+		<tbody>
+			<tr height="36" style="height:27.0pt">
+				<td class="xl64" height="55" rowspan="2" style="border:0.5pt solid windowtext; background:#0095cc; height:41.5pt; width:149pt; text-align:center; vertical-align:middle; white-space:normal; padding-top:1px; padding-right:1px; padding-left:1px" width="198"><strong><span style="color:#ffffff;">Mapping 2 matches</span></strong></td>
+				<td class="xl64" colspan="2" style="border:0.5pt solid windowtext; background:#0095cc; border-left:none; width:401pt; text-align:center; vertical-align:middle; white-space:normal; padding-top:1px; padding-right:1px; padding-left:1px" width="534"><span style="font-size:11pt"><span style="color:white"><span style="font-weight:700"><span style="font-family:Verdana,sans-serif"><span style="font-style:normal"><span style="text-decoration:none">System Response</span></span></span></span></span></span></td>
+				<td class="xl64" rowspan="2" style="border:0.5pt solid windowtext; background:#0095cc; width:211pt; text-align:center; vertical-align:middle; white-space:normal; padding-top:1px; padding-right:1px; padding-left:1px" width="281"><span style="font-size:11pt"><span style="color:white"><span style="font-weight:700"><span style="font-family:Verdana,sans-serif"><span style="font-style:normal"><span style="text-decoration:none">Remark</span></span></span></span></span></span></td>
+			</tr>
+			<tr height="19" style="height:14.5pt">
+				<td class="xl64" height="19" style="border:0.5pt solid windowtext; background:#0095cc; height:14.5pt; border-top:none; border-left:none; width:203pt; text-align:center; vertical-align:middle; white-space:normal; padding-top:1px; padding-right:1px; padding-left:1px" width="270"><span style="font-size:11pt"><span style="color:white"><span style="font-weight:700"><span style="font-family:Verdana,sans-serif"><span style="font-style:normal"><span style="text-decoration:none">what to update</span></span></span></span></span></span></td>
+				<td class="xl64" style="border:0.5pt solid windowtext; background:#0095cc; border-top:none; border-left:none; width:198pt; text-align:center; vertical-align:middle; white-space:normal; padding-top:1px; padding-right:1px; padding-left:1px" width="264"><span style="font-size:11pt"><span style="color:white"><span style="font-weight:700"><span style="font-family:Verdana,sans-serif"><span style="font-style:normal"><span style="text-decoration:none">expected value</span></span></span></span></span></span></td>
+			</tr>
+			<tr height="36" style="height:27.0pt">
+				<td class="xl65" height="36" style="border:0.5pt solid windowtext; background:white; height:27.0pt; border-top:none; width:149pt; text-align:center; vertical-align:middle; white-space:normal; padding-top:1px; padding-right:1px; padding-left:1px" width="198"><span style="font-size: 14.6667px;">Update Old match when move</span></td>
+				<td class="xl65" style="border:0.5pt solid windowtext; background:white; border-top:none; border-left:none; width:203pt; text-align:center; vertical-align:middle; white-space:normal; padding-top:1px; padding-right:1px; padding-left:1px" width="270"><span style="font-size:11pt"><span style="color:black"><span style="font-family:Verdana,sans-serif"><span style="font-weight:400"><span style="font-style:normal"><span style="text-decoration:none">corresponding [Match].[Matchcode]</span></span></span></span></span></span></td>
+				<td class="xl65" style="border:0.5pt solid windowtext; background:white; border-top:none; border-left:none; width:198pt; text-align:center; vertical-align:middle; white-space:normal; padding-top:1px; padding-right:1px; padding-left:1px" width="264">
+				<p style="text-align: left;"><span style="font-size:11pt"><span style="color:black"><span style="font-family:Verdana,sans-serif"><span style="font-weight:400"><span style="font-style:normal"><span style="text-decoration:none">1. betdaq+same matchcode as new match</span></span></span></span></span></span></p>
+
+				<p style="text-align: left;">2. No&nbsp;having parent, child</p>
+				</td>
+				<td class="xl65" style="border:0.5pt solid windowtext; background:white; border-top:none; border-left:none; width:211pt; text-align:center; vertical-align:middle; white-space:normal; padding-top:1px; padding-right:1px; padding-left:1px" width="281">
+				<p style="text-align: left;"><span style="font-size: 14.6667px;">e.g.</span></p>
+
+				<p style="text-align: left;"><span style="font-size:11pt"><span style="color:black"><span style="font-family:Verdana,sans-serif"><span style="font-weight:400"><span style="font-style:normal"><span style="text-decoration:none">New match: <span style="background-color:#ffff00;">E2203B02</span> </span></span></span></span></span></span></p>
+
+				<p style="text-align: left;"><span style="font-size:11pt"><span style="color:black"><span style="font-family:Verdana,sans-serif"><span style="font-weight:400"><span style="font-style:normal"><span style="text-decoration:none">Old match: betdaq<span style="background-color:#ffff00;">E2203B02</span></span></span></span></span></span></span></p>
+				</td>
+			</tr>
+		</tbody>
+	</table>
+	</li>
+	<li class="HL__FFFFCC"><span style="font-size:18px;"><strong><a name="b22"></a>Some impact:</strong></span></li>
+	<li class="HL__FFFFCC"><span style="background-color:#00ff00;">For RESULT when move: </span>
+	<ul>
+		<li class="HL__FFFFCC"><span style="background-color:#ffffff;">For New match:</span>
+		<ul>
+			<li class="HL__FFFFCC"><span style="background-color:#ffffff;">If that resourceid is&nbsp;existing in New match of ResultDetailsES:</span>
+			<ul>
+				<li class="HL__FFFFCC"><span style="background-color:#ffffff;">That&nbsp;resourceid is running:</span>
+				<ul>
+					<li class="HL__FFFFCC"><span style="background-color:#ffffff;">If Home &amp; Away values is different from old match:</span>
+					<ul>
+						<li class="HL__FFFFCC">If checkbox &#39;Override Results&#39; is checked: override &#39;Home value&#39;, &#39;Away value&#39;&nbsp;of resourceid</li>
+						<li class="HL__FFFFCC">If checkbox &#39;Override Results&#39; is NOT checked: NOT override</li>
+					</ul>
+					</li>
+					<li class="HL__FFFFCC"><span style="background-color:#ffffff;">Same with old match =&gt; not touch</span></li>
+				</ul>
+				</li>
+				<li class="HL__FFFFCC"><span style="background-color:#ffffff;">That&nbsp;resourceid has been already settled =&gt; Not touch</span></li>
+			</ul>
+			</li>
+			<li class="HL__FFFFCC"><span style="background-color:#ffffff;">If No: Copy from Old to&nbsp;New match (still keep result of&nbsp;old match)</span></li>
+		</ul>
+		</li>
+		<li class="HL__FFFFCC">Result main Page of Alpha site: Not show old match (rule show match: matchcode not like &#39;%betdaq%&#39;)</li>
+		<li class="HL__FFFFCC"><span style="background-color:#ffffff;">Refer this <a href="https://nexdev.net/attachments/download/65726/Book1.xlsx">data sample</a> for more detail</span></li>
+	</ul>
+	</li>
+	<li class="HL__FFFFCC">Popup Cal: When settle new match =&gt; check Does&nbsp;have any match whose&nbsp;matchcode =&nbsp;<span style="font-size:11pt"><span style="color:black"><span style="font-family:Verdana,sans-serif"><span style="font-weight:400"><span style="font-style:normal"><span style="text-decoration:none">betdaq+ matchcode of&nbsp;this match?&nbsp;</span></span></span></span></span></span>
+	<ul>
+		<li class="HL__FFFFCC">If have =&gt; Show check box Apply for moved match &#39;&laquo;matchcode&raquo;&#39; also. =&gt;&nbsp;Checked: settle both matches
+		<ul>
+			<li class="HL__FFFFCC"><img alt="ERROR! Please check links." src="../files/2021/10/211008032055_popupcheck1.png"><img alt="ERROR! Please check links." src="../files/2021/10/211008032904_popupcheck2.png"></li>
+			<li class="HL__FFFFCC">Position checkbox: Under checkboxs of hedge match</li>
+			<li class="HL__FFFFCC">Default: checked</li>
+		</ul>
+		</li>
+		<li class="HL__FFFFCC">If No =&gt; Not cal for old match</li>
+		<li class="HL__FFFFCC">Add also checked betdaq on popup refund same as&nbsp;checked hegde match, apply&nbsp;Confirm refund for&nbsp;Betdaq</li>
+	</ul>
+	</li>
+	<li class="HL__FFFFCC"><span style="background-color:#00ff00;">Update Odds info of tickets:</span>
+	<ul>
+		<li class="HL__FFFFCC"><span style="background-color:null;">Data sample:</span>
+		<ul>
+			<li class="HL__FFFFCC"><img alt="ERROR! Please check links." src="../files/2021/10/211015023210_datasampleodds.png"></li>
+		</ul>
+		</li>
+	</ul>
+	</li>
+	<li class="HL__FFFFCC"><span style="background-color:#00ff00;">Max Per Match:</span>
+	<ul>
+		<li class="HL__FFFFCC"><span style="background-color:null;">Data sample:</span>
+		<ul>
+			<li class="HL__FFFFCC"><span style="background-color:null;">Bettrans</span>
+			<table style="border-collapse:collapse; width:500pt; border:none" width="666">
+				<colgroup>
+					<col style="width:98pt" width="130">
+					<col style="width:71pt" width="95">
+					<col style="width:85pt" width="113">
+					<col style="width:87pt" width="116">
+					<col style="width:77pt" width="103">
+					<col style="width:82pt" width="109">
+				</colgroup>
+				<tbody>
+					<tr height="20" style="height:15.0pt">
+						<td class="xl66" height="20" style="border:0.5pt solid windowtext; background:#0070c0; height:15.0pt; width:98pt; padding-top:1px; padding-right:1px; padding-left:1px; vertical-align:bottom; white-space:nowrap" width="130"><span style="font-size:11pt"><span style="color:white"><span style="font-weight:700"><span style="font-style:normal"><span style="text-decoration:none"><span style="font-family:Calibri,sans-serif">Transid</span></span></span></span></span></span></td>
+						<td class="xl66" style="border:0.5pt solid windowtext; background:#0070c0; border-left:none; width:71pt; padding-top:1px; padding-right:1px; padding-left:1px; vertical-align:bottom; white-space:nowrap" width="95"><span style="font-size:11pt"><span style="color:white"><span style="font-weight:700"><span style="font-style:normal"><span style="text-decoration:none"><span style="font-family:Calibri,sans-serif">Match ID</span></span></span></span></span></span></td>
+						<td class="xl66" style="border:0.5pt solid windowtext; background:#0070c0; border-left:none; width:85pt; padding-top:1px; padding-right:1px; padding-left:1px; vertical-align:bottom; white-space:nowrap" width="113"><span style="font-size:11pt"><span style="color:white"><span style="font-weight:700"><span style="font-style:normal"><span style="text-decoration:none"><span style="font-family:Calibri,sans-serif">Bet type</span></span></span></span></span></span></td>
+						<td class="xl66" style="border:0.5pt solid windowtext; background:#0070c0; border-left:none; width:87pt; padding-top:1px; padding-right:1px; padding-left:1px; vertical-align:bottom; white-space:nowrap" width="116"><span style="font-size:11pt"><span style="color:white"><span style="font-weight:700"><span style="font-style:normal"><span style="text-decoration:none"><span style="font-family:Calibri,sans-serif">stake</span></span></span></span></span></span></td>
+						<td class="xl67" style="border:none; border-bottom:none; background:#0070c0; border-left:none; width:77pt; border-top:none; border-right:0.5pt solid windowtext; padding-top:1px; padding-right:1px; padding-left:1px; vertical-align:bottom; white-space:nowrap" width="103"><span style="font-size:11pt"><span style="color:white"><span style="font-weight:700"><span style="font-style:normal"><span style="text-decoration:none"><span style="font-family:Calibri,sans-serif">actual_stake</span></span></span></span></span></span></td>
+						<td class="xl69" style="border:none; border-bottom:none; background:#0070c0; border-left:none; width:82pt; text-align:right; border-top:none; border-right:0.5pt solid windowtext; padding-top:1px; padding-right:1px; padding-left:1px; vertical-align:bottom; white-space:nowrap" width="109"><span style="font-size:11pt"><span style="color:white"><span style="font-weight:700"><span style="font-style:normal"><span style="text-decoration:none"><span style="font-family:Calibri,sans-serif">status</span></span></span></span></span></span></td>
+					</tr>
+					<tr height="20" style="height:15.0pt">
+						<td class="xl68" height="20" style="border:none; background:white; height:15.0pt; width:98pt; text-align:center; border-width:1pt; border-style:solid; border-color:#cccccc #b7b7b7 #b7b7b7 #cccccc; white-space:normal; padding-top:1px; padding-right:1px; padding-left:1px; vertical-align:bottom" width="130"><span style="font-size:10pt"><span style="font-family:Arial,sans-serif"><span style="color:black"><span style="font-weight:400"><span style="font-style:normal"><span style="text-decoration:none">2222222221</span></span></span></span></span></span></td>
+						<td align="right" class="xl65" style="border:0.5pt solid windowtext; border-top:none; padding-top:1px; padding-right:1px; padding-left:1px; vertical-align:bottom; white-space:nowrap"><span style="font-size:11pt"><span style="color:black"><span style="font-weight:400"><span style="font-style:normal"><span style="text-decoration:none"><span style="font-family:Calibri,sans-serif">1234</span></span></span></span></span></span></td>
+						<td align="right" class="xl65" style="border:0.5pt solid windowtext; border-top:none; border-left:none; padding-top:1px; padding-right:1px; padding-left:1px; vertical-align:bottom; white-space:nowrap"><span style="font-size:11pt"><span style="color:black"><span style="font-weight:400"><span style="font-style:normal"><span style="text-decoration:none"><span style="font-family:Calibri,sans-serif">9063</span></span></span></span></span></span></td>
+						<td align="right" class="xl65" style="border:0.5pt solid windowtext; border-top:none; border-left:none; padding-top:1px; padding-right:1px; padding-left:1px; vertical-align:bottom; white-space:nowrap"><span style="font-size:11pt"><span style="color:black"><span style="font-weight:400"><span style="font-style:normal"><span style="text-decoration:none"><span style="font-family:Calibri,sans-serif">100</span></span></span></span></span></span></td>
+						<td align="right" class="xl65" style="border:0.5pt solid windowtext; border-left:none; padding-top:1px; padding-right:1px; padding-left:1px; vertical-align:bottom; white-space:nowrap"><span style="font-size:11pt"><span style="color:black"><span style="font-weight:400"><span style="font-style:normal"><span style="text-decoration:none"><span style="font-family:Calibri,sans-serif">100</span></span></span></span></span></span></td>
+						<td class="xl70" style="border:0.5pt solid windowtext; border-left:none; text-align:right; padding-top:1px; padding-right:1px; padding-left:1px; vertical-align:bottom; white-space:nowrap"><span style="font-size:11pt"><span style="color:black"><span style="font-weight:400"><span style="font-style:normal"><span style="text-decoration:none"><span style="font-family:Calibri,sans-serif">running</span></span></span></span></span></span></td>
+					</tr>
+					<tr height="20" style="height:15.0pt">
+						<td class="xl68" height="20" style="border:none; background:white; height:15.0pt; width:98pt; text-align:center; border-width:1pt; border-style:solid; border-color:#cccccc #b7b7b7 #b7b7b7 #cccccc; white-space:normal; padding-top:1px; padding-right:1px; padding-left:1px; vertical-align:bottom" width="130"><span style="font-size:10pt"><span style="font-family:Arial,sans-serif"><span style="color:black"><span style="font-weight:400"><span style="font-style:normal"><span style="text-decoration:none">2222222222</span></span></span></span></span></span></td>
+						<td align="right" class="xl65" style="border:0.5pt solid windowtext; border-top:none; padding-top:1px; padding-right:1px; padding-left:1px; vertical-align:bottom; white-space:nowrap"><span style="font-size:11pt"><span style="color:black"><span style="font-weight:400"><span style="font-style:normal"><span style="text-decoration:none"><span style="font-family:Calibri,sans-serif">1234</span></span></span></span></span></span></td>
+						<td align="right" class="xl65" style="border:0.5pt solid windowtext; border-top:none; border-left:none; padding-top:1px; padding-right:1px; padding-left:1px; vertical-align:bottom; white-space:nowrap"><span style="font-size:11pt"><span style="color:black"><span style="font-weight:400"><span style="font-style:normal"><span style="text-decoration:none"><span style="font-family:Calibri,sans-serif">9070</span></span></span></span></span></span></td>
+						<td align="right" class="xl65" style="border:0.5pt solid windowtext; border-top:none; border-left:none; padding-top:1px; padding-right:1px; padding-left:1px; vertical-align:bottom; white-space:nowrap"><span style="font-size:11pt"><span style="color:black"><span style="font-weight:400"><span style="font-style:normal"><span style="text-decoration:none"><span style="font-family:Calibri,sans-serif">200</span></span></span></span></span></span></td>
+						<td align="right" class="xl65" style="border:0.5pt solid windowtext; border-top:none; border-left:none; padding-top:1px; padding-right:1px; padding-left:1px; vertical-align:bottom; white-space:nowrap"><span style="font-size:11pt"><span style="color:black"><span style="font-weight:400"><span style="font-style:normal"><span style="text-decoration:none"><span style="font-family:Calibri,sans-serif">200</span></span></span></span></span></span></td>
+						<td class="xl70" style="border:0.5pt solid windowtext; border-top:none; border-left:none; text-align:right; padding-top:1px; padding-right:1px; padding-left:1px; vertical-align:bottom; white-space:nowrap"><span style="font-size:11pt"><span style="color:black"><span style="font-weight:400"><span style="font-style:normal"><span style="text-decoration:none"><span style="font-family:Calibri,sans-serif">LOSE</span></span></span></span></span></span></td>
+					</tr>
+					<tr height="20" style="height:15.0pt">
+						<td class="xl68" height="20" style="border:none; background:white; height:15.0pt; width:98pt; text-align:center; border-width:1pt; border-style:solid; border-color:#cccccc #b7b7b7 #b7b7b7 #cccccc; white-space:normal; padding-top:1px; padding-right:1px; padding-left:1px; vertical-align:bottom" width="130"><span style="font-size:10pt"><span style="font-family:Arial,sans-serif"><span style="color:black"><span style="font-weight:400"><span style="font-style:normal"><span style="text-decoration:none">2222222223</span></span></span></span></span></span></td>
+						<td align="right" class="xl65" style="border:0.5pt solid windowtext; border-top:none; padding-top:1px; padding-right:1px; padding-left:1px; vertical-align:bottom; white-space:nowrap"><span style="font-size:11pt"><span style="color:black"><span style="font-weight:400"><span style="font-style:normal"><span style="text-decoration:none"><span style="font-family:Calibri,sans-serif">1234</span></span></span></span></span></span></td>
+						<td align="right" class="xl65" style="border:0.5pt solid windowtext; border-top:none; border-left:none; padding-top:1px; padding-right:1px; padding-left:1px; vertical-align:bottom; white-space:nowrap"><span style="font-size:11pt"><span style="color:black"><span style="font-weight:400"><span style="font-style:normal"><span style="text-decoration:none"><span style="font-family:Calibri,sans-serif">9063</span></span></span></span></span></span></td>
+						<td align="right" class="xl65" style="border:0.5pt solid windowtext; border-top:none; border-left:none; padding-top:1px; padding-right:1px; padding-left:1px; vertical-align:bottom; white-space:nowrap"><span style="font-size:11pt"><span style="color:black"><span style="font-weight:400"><span style="font-style:normal"><span style="text-decoration:none"><span style="font-family:Calibri,sans-serif">500</span></span></span></span></span></span></td>
+						<td align="right" class="xl65" style="border:0.5pt solid windowtext; border-top:none; border-left:none; padding-top:1px; padding-right:1px; padding-left:1px; vertical-align:bottom; white-space:nowrap"><span style="font-size:11pt"><span style="color:black"><span style="font-weight:400"><span style="font-style:normal"><span style="text-decoration:none"><span style="font-family:Calibri,sans-serif">500</span></span></span></span></span></span></td>
+						<td class="xl70" style="border:0.5pt solid windowtext; border-top:none; border-left:none; text-align:right; padding-top:1px; padding-right:1px; padding-left:1px; vertical-align:bottom; white-space:nowrap"><span style="font-size:11pt"><span style="color:black"><span style="font-weight:400"><span style="font-style:normal"><span style="text-decoration:none"><span style="font-family:Calibri,sans-serif">running</span></span></span></span></span></span></td>
+					</tr>
+				</tbody>
+			</table>
+			</li>
+			<li class="HL__FFFFCC">CustLimitBet_XXX
+			<table style="border-collapse:collapse; width:684pt; border:none" width="911">
+				<colgroup>
+					<col style="width:98pt" width="130">
+					<col style="width:71pt" width="95">
+					<col style="width:85pt" width="113">
+					<col style="width:87pt" width="116">
+					<col style="width:77pt" width="103">
+					<col style="width:82pt" width="109">
+					<col style="width:184pt" width="245">
+				</colgroup>
+				<tbody>
+					<tr height="51" style="height:38.0pt">
+						<td class="xl65" height="51" style="border:none; background:#3c78d8; height:38.0pt; width:98pt; text-align:center; border-width:1pt; border-style:solid; border-color:black #b7b7b7 #b7b7b7 #cccccc; white-space:normal; padding-top:1px; padding-right:1px; padding-left:1px; vertical-align:bottom" width="130"><span style="font-size:10pt"><span style="color:white"><span style="font-family:Arial,sans-serif"><span style="font-weight:400"><span style="font-style:normal"><span style="text-decoration:none">Custid</span></span></span></span></span></span></td>
+						<td class="xl65" style="border:none; background:#3c78d8; width:71pt; text-align:center; border-width:1pt; border-style:solid; border-color:black #b7b7b7 #b7b7b7 #cccccc; white-space:normal; padding-top:1px; padding-right:1px; padding-left:1px; vertical-align:bottom" width="95"><span style="font-size:10pt"><span style="color:white"><span style="font-family:Arial,sans-serif"><span style="font-weight:400"><span style="font-style:normal"><span style="text-decoration:none">Matchid</span></span></span></span></span></span></td>
+						<td class="xl65" style="border:none; background:#3c78d8; width:85pt; text-align:center; border-width:1pt; border-style:solid; border-color:black #b7b7b7 #b7b7b7 #cccccc; white-space:normal; padding-top:1px; padding-right:1px; padding-left:1px; vertical-align:bottom" width="113"><span style="font-size:10pt"><span style="color:white"><span style="font-family:Arial,sans-serif"><span style="font-weight:400"><span style="font-style:normal"><span style="text-decoration:none">AccumTurnover</span></span></span></span></span></span></td>
+						<td class="xl65" style="border:none; background:#3c78d8; width:87pt; text-align:center; border-width:1pt; border-style:solid; border-color:black #b7b7b7 #b7b7b7 #cccccc; white-space:normal; padding-top:1px; padding-right:1px; padding-left:1px; vertical-align:bottom" width="116"><span style="font-size:10pt"><span style="color:white"><span style="font-family:Arial,sans-serif"><span style="font-weight:400"><span style="font-style:normal"><span style="text-decoration:none">AccumPayout</span></span></span></span></span></span></td>
+						<td class="xl65" style="border:none; background:#3c78d8; width:77pt; text-align:center; border-width:1pt; border-style:solid; border-color:black #b7b7b7 #b7b7b7 #cccccc; white-space:normal; padding-top:1px; padding-right:1px; padding-left:1px; vertical-align:bottom" width="103"><span style="font-size:10pt"><span style="color:white"><span style="font-family:Arial,sans-serif"><span style="font-weight:400"><span style="font-style:normal"><span style="text-decoration:none">EventTypeID</span></span></span></span></span></span></td>
+						<td class="xl65" style="border:none; background:#3c78d8; width:82pt; text-align:center; border-width:1pt; border-style:solid; border-color:black #b7b7b7 #b7b7b7 #cccccc; white-space:normal; padding-top:1px; padding-right:1px; padding-left:1px; vertical-align:bottom" width="109"><span style="font-size:10pt"><span style="color:white"><span style="font-family:Arial,sans-serif"><span style="font-weight:400"><span style="font-style:normal"><span style="text-decoration:none">LastQueueID</span></span></span></span></span></span></td>
+						<td class="xl66" style="border:none; background:#3c78d8; width:184pt; text-align:center; border-width:1pt; border-style:solid; border-color:black black #b7b7b7 #cccccc; white-space:normal; padding-top:1px; padding-right:1px; padding-left:1px; vertical-align:bottom" width="245"><span style="font-size:10pt"><span style="color:white"><span style="font-family:Arial,sans-serif"><span style="font-weight:400"><span style="font-style:normal"><span style="text-decoration:none">ModifiedDate</span></span></span></span></span></span></td>
+					</tr>
+					<tr height="20" style="height:15.0pt">
+						<td class="xl68" height="20" style="border:none; height:15.0pt; width:98pt; text-align:center; border-width:1pt; border-style:solid; border-color:#cccccc #b7b7b7 black #cccccc; white-space:normal; padding-top:1px; padding-right:1px; padding-left:1px; vertical-align:bottom" width="130"><span style="font-size:10pt"><span style="font-family:Arial,sans-serif"><span style="color:black"><span style="font-weight:400"><span style="font-style:normal"><span style="text-decoration:none">111</span></span></span></span></span></span></td>
+						<td class="xl68" style="border:none; width:71pt; text-align:center; border-width:1pt; border-style:solid; border-color:#cccccc #b7b7b7 black #cccccc; white-space:normal; padding-top:1px; padding-right:1px; padding-left:1px; vertical-align:bottom" width="95"><span style="font-size:10pt"><span style="font-family:Arial,sans-serif"><span style="color:black"><span style="font-weight:400"><span style="font-style:normal"><span style="text-decoration:none">1234</span></span></span></span></span></span></td>
+						<td class="xl68" style="border:none; width:85pt; text-align:center; border-width:1pt; border-style:solid; border-color:#cccccc #b7b7b7 black #cccccc; white-space:normal; padding-top:1px; padding-right:1px; padding-left:1px; vertical-align:bottom" width="113"><span style="font-size:10pt"><span style="font-family:Arial,sans-serif"><span style="color:black"><span style="font-weight:400"><span style="font-style:normal"><span style="text-decoration:none">800</span></span></span></span></span></span></td>
+						<td class="xl68" style="border:none; width:87pt; text-align:center; border-width:1pt; border-style:solid; border-color:#cccccc #b7b7b7 black #cccccc; white-space:normal; padding-top:1px; padding-right:1px; padding-left:1px; vertical-align:bottom" width="116"><span style="font-size:10pt"><span style="font-family:Arial,sans-serif"><span style="color:black"><span style="font-weight:400"><span style="font-style:normal"><span style="text-decoration:none">0</span></span></span></span></span></span></td>
+						<td class="xl68" style="border:none; width:77pt; text-align:center; border-width:1pt; border-style:solid; border-color:#cccccc #b7b7b7 black #cccccc; white-space:normal; padding-top:1px; padding-right:1px; padding-left:1px; vertical-align:bottom" width="103"><span style="font-size:10pt"><span style="font-family:Arial,sans-serif"><span style="color:black"><span style="font-weight:400"><span style="font-style:normal"><span style="text-decoration:none">1</span></span></span></span></span></span></td>
+						<td class="xl68" style="border:none; width:82pt; text-align:center; border-width:1pt; border-style:solid; border-color:#cccccc #b7b7b7 black #cccccc; white-space:normal; padding-top:1px; padding-right:1px; padding-left:1px; vertical-align:bottom" width="109"><span style="font-size:10pt"><span style="font-family:Arial,sans-serif"><span style="color:black"><span style="font-weight:400"><span style="font-style:normal"><span style="text-decoration:none">0</span></span></span></span></span></span></td>
+						<td class="xl67" style="border:none; width:184pt; text-align:center; border-width:1pt; border-style:solid; border-color:#cccccc black black #cccccc; white-space:normal; padding-top:1px; padding-right:1px; padding-left:1px; vertical-align:bottom" width="245"><span style="font-size:10pt"><span style="font-family:Arial,sans-serif"><span style="color:black"><span style="font-weight:400"><span style="font-style:normal"><span style="text-decoration:none">07/13/2021 22:58</span></span></span></span></span></span></td>
+					</tr>
+				</tbody>
+			</table>
+			</li>
+			<li class="HL__FFFFCC">CustLimitBetHistory_XXX
+			<table style="border-collapse:collapse; width:684pt; border:none" width="911">
+				<colgroup>
+					<col style="width:98pt" width="130">
+					<col style="width:71pt" width="95">
+					<col style="width:85pt" width="113">
+					<col style="width:87pt" width="116">
+					<col style="width:77pt" width="103">
+					<col style="width:82pt" width="109">
+					<col style="width:184pt" width="245">
+				</colgroup>
+				<tbody>
+					<tr height="34" style="height:25.5pt">
+						<td class="xl65" height="34" style="border:none; background:#3c78d8; height:25.5pt; width:98pt; text-align:center; border-width:1pt; border-style:solid; border-color:#cccccc #b7b7b7 #b7b7b7 #cccccc; white-space:normal; padding-top:1px; padding-right:1px; padding-left:1px; vertical-align:bottom" width="130"><span style="font-size:10pt"><span style="color:white"><span style="font-family:Arial,sans-serif"><span style="font-weight:400"><span style="font-style:normal"><span style="text-decoration:none">Custid</span></span></span></span></span></span></td>
+						<td class="xl65" style="border:none; background:#3c78d8; width:71pt; text-align:center; border-width:1pt; border-style:solid; border-color:#cccccc #b7b7b7 #b7b7b7 #cccccc; white-space:normal; padding-top:1px; padding-right:1px; padding-left:1px; vertical-align:bottom" width="95"><span style="font-size:10pt"><span style="color:white"><span style="font-family:Arial,sans-serif"><span style="font-weight:400"><span style="font-style:normal"><span style="text-decoration:none">Matchid</span></span></span></span></span></span></td>
+						<td class="xl65" style="border:none; background:#3c78d8; width:85pt; text-align:center; border-width:1pt; border-style:solid; border-color:#cccccc #b7b7b7 #b7b7b7 #cccccc; white-space:normal; padding-top:1px; padding-right:1px; padding-left:1px; vertical-align:bottom" width="113"><span style="font-size:10pt"><span style="color:white"><span style="font-family:Arial,sans-serif"><span style="font-weight:400"><span style="font-style:normal"><span style="text-decoration:none">Transid</span></span></span></span></span></span></td>
+						<td class="xl65" style="border:none; background:#3c78d8; width:87pt; text-align:center; border-width:1pt; border-style:solid; border-color:#cccccc #b7b7b7 #b7b7b7 #cccccc; white-space:normal; padding-top:1px; padding-right:1px; padding-left:1px; vertical-align:bottom" width="116"><span style="font-size:10pt"><span style="color:white"><span style="font-family:Arial,sans-serif"><span style="font-weight:400"><span style="font-style:normal"><span style="text-decoration:none">TurnoverAdjust</span></span></span></span></span></span></td>
+						<td class="xl65" style="border:none; background:#3c78d8; width:77pt; text-align:center; border-width:1pt; border-style:solid; border-color:#cccccc #b7b7b7 #b7b7b7 #cccccc; white-space:normal; padding-top:1px; padding-right:1px; padding-left:1px; vertical-align:bottom" width="103"><span style="font-size:10pt"><span style="color:white"><span style="font-family:Arial,sans-serif"><span style="font-weight:400"><span style="font-style:normal"><span style="text-decoration:none">PayoutAdjust</span></span></span></span></span></span></td>
+						<td class="xl65" style="border:none; background:#3c78d8; width:82pt; text-align:center; border-width:1pt; border-style:solid; border-color:#cccccc #b7b7b7 #b7b7b7 #cccccc; white-space:normal; padding-top:1px; padding-right:1px; padding-left:1px; vertical-align:bottom" width="109"><span style="font-size:10pt"><span style="color:white"><span style="font-family:Arial,sans-serif"><span style="font-weight:400"><span style="font-style:normal"><span style="text-decoration:none">EventTypeID</span></span></span></span></span></span></td>
+						<td class="xl66" style="border:none; background:#3c78d8; width:184pt; text-align:center; border-width:1pt; border-style:solid; border-color:#cccccc black #b7b7b7 #cccccc; white-space:normal; padding-top:1px; padding-right:1px; padding-left:1px; vertical-align:bottom" width="245"><span style="font-size:10pt"><span style="color:white"><span style="font-family:Arial,sans-serif"><span style="font-weight:400"><span style="font-style:normal"><span style="text-decoration:none">CreatedDate</span></span></span></span></span></span></td>
+					</tr>
+					<tr height="20" style="height:15.0pt">
+						<td class="xl68" height="20" style="border:none; height:15.0pt; width:98pt; text-align:center; border-width:1pt; border-style:solid; border-color:#cccccc #b7b7b7 black #cccccc; white-space:normal; padding-top:1px; padding-right:1px; padding-left:1px; vertical-align:bottom" width="130"><span style="font-size:10pt"><span style="font-family:Arial,sans-serif"><span style="color:black"><span style="font-weight:400"><span style="font-style:normal"><span style="text-decoration:none">111</span></span></span></span></span></span></td>
+						<td class="xl68" style="border:none; width:71pt; text-align:center; border-width:1pt; border-style:solid; border-color:#cccccc #b7b7b7 black #cccccc; white-space:normal; padding-top:1px; padding-right:1px; padding-left:1px; vertical-align:bottom" width="95"><span style="font-size:10pt"><span style="font-family:Arial,sans-serif"><span style="color:black"><span style="font-weight:400"><span style="font-style:normal"><span style="text-decoration:none">1234</span></span></span></span></span></span></td>
+						<td class="xl68" style="border:none; width:85pt; text-align:center; border-width:1pt; border-style:solid; border-color:#cccccc #b7b7b7 black #cccccc; white-space:normal; padding-top:1px; padding-right:1px; padding-left:1px; vertical-align:bottom" width="113"><span style="font-size:10pt"><span style="font-family:Arial,sans-serif"><span style="color:black"><span style="font-weight:400"><span style="font-style:normal"><span style="text-decoration:none">2222222221</span></span></span></span></span></span></td>
+						<td class="xl68" style="border:none; width:87pt; text-align:center; border-width:1pt; border-style:solid; border-color:#cccccc #b7b7b7 black #cccccc; white-space:normal; padding-top:1px; padding-right:1px; padding-left:1px; vertical-align:bottom" width="116"><span style="font-size:10pt"><span style="font-family:Arial,sans-serif"><span style="color:black"><span style="font-weight:400"><span style="font-style:normal"><span style="text-decoration:none">100</span></span></span></span></span></span></td>
+						<td class="xl68" style="border:none; width:77pt; text-align:center; border-width:1pt; border-style:solid; border-color:#cccccc #b7b7b7 black #cccccc; white-space:normal; padding-top:1px; padding-right:1px; padding-left:1px; vertical-align:bottom" width="103"><span style="font-size:10pt"><span style="font-family:Arial,sans-serif"><span style="color:black"><span style="font-weight:400"><span style="font-style:normal"><span style="text-decoration:none">0</span></span></span></span></span></span></td>
+						<td class="xl68" style="border:none; width:82pt; text-align:center; border-width:1pt; border-style:solid; border-color:#cccccc #b7b7b7 black #cccccc; white-space:normal; padding-top:1px; padding-right:1px; padding-left:1px; vertical-align:bottom" width="109"><span style="font-size:10pt"><span style="font-family:Arial,sans-serif"><span style="color:black"><span style="font-weight:400"><span style="font-style:normal"><span style="text-decoration:none">1</span></span></span></span></span></span></td>
+						<td class="xl67" style="border:none; width:184pt; text-align:center; border-width:1pt; border-style:solid; border-color:#cccccc black black #cccccc; white-space:normal; padding-top:1px; padding-right:1px; padding-left:1px; vertical-align:bottom" width="245"><span style="font-size:10pt"><span style="font-family:Arial,sans-serif"><span style="color:black"><span style="font-weight:400"><span style="font-style:normal"><span style="text-decoration:none">07/13/2021 22:56</span></span></span></span></span></span></td>
+					</tr>
+					<tr height="20" style="height:15.0pt">
+						<td class="xl68" height="20" style="border:none; height:15.0pt; width:98pt; text-align:center; border-width:1pt; border-style:solid; border-color:#cccccc #b7b7b7 black #cccccc; white-space:normal; padding-top:1px; padding-right:1px; padding-left:1px; vertical-align:bottom" width="130"><span style="font-size:10pt"><span style="font-family:Arial,sans-serif"><span style="color:black"><span style="font-weight:400"><span style="font-style:normal"><span style="text-decoration:none">111</span></span></span></span></span></span></td>
+						<td class="xl68" style="border:none; width:71pt; text-align:center; border-width:1pt; border-style:solid; border-color:#cccccc #b7b7b7 black #cccccc; white-space:normal; padding-top:1px; padding-right:1px; padding-left:1px; vertical-align:bottom" width="95"><span style="font-size:10pt"><span style="font-family:Arial,sans-serif"><span style="color:black"><span style="font-weight:400"><span style="font-style:normal"><span style="text-decoration:none">1234</span></span></span></span></span></span></td>
+						<td class="xl68" style="border:none; width:85pt; text-align:center; border-width:1pt; border-style:solid; border-color:#cccccc #b7b7b7 black #cccccc; white-space:normal; padding-top:1px; padding-right:1px; padding-left:1px; vertical-align:bottom" width="113"><span style="font-size:10pt"><span style="font-family:Arial,sans-serif"><span style="color:black"><span style="font-weight:400"><span style="font-style:normal"><span style="text-decoration:none">2222222222</span></span></span></span></span></span></td>
+						<td class="xl68" style="border:none; width:87pt; text-align:center; border-width:1pt; border-style:solid; border-color:#cccccc #b7b7b7 black #cccccc; white-space:normal; padding-top:1px; padding-right:1px; padding-left:1px; vertical-align:bottom" width="116"><span style="font-size:10pt"><span style="font-family:Arial,sans-serif"><span style="color:black"><span style="font-weight:400"><span style="font-style:normal"><span style="text-decoration:none">200</span></span></span></span></span></span></td>
+						<td class="xl68" style="border:none; width:77pt; text-align:center; border-width:1pt; border-style:solid; border-color:#cccccc #b7b7b7 black #cccccc; white-space:normal; padding-top:1px; padding-right:1px; padding-left:1px; vertical-align:bottom" width="103"><span style="font-size:10pt"><span style="font-family:Arial,sans-serif"><span style="color:black"><span style="font-weight:400"><span style="font-style:normal"><span style="text-decoration:none">0</span></span></span></span></span></span></td>
+						<td class="xl68" style="border:none; width:82pt; text-align:center; border-width:1pt; border-style:solid; border-color:#cccccc #b7b7b7 black #cccccc; white-space:normal; padding-top:1px; padding-right:1px; padding-left:1px; vertical-align:bottom" width="109"><span style="font-size:10pt"><span style="font-family:Arial,sans-serif"><span style="color:black"><span style="font-weight:400"><span style="font-style:normal"><span style="text-decoration:none">1</span></span></span></span></span></span></td>
+						<td class="xl69" style="border:none; width:184pt; text-align:center; border-width:1pt; border-style:solid; border-color:#cccccc #b7b7b7 black #cccccc; white-space:normal; padding-top:1px; padding-right:1px; padding-left:1px; vertical-align:bottom" width="245"><span style="font-size:10pt"><span style="font-family:Arial,sans-serif"><span style="color:black"><span style="font-weight:400"><span style="font-style:normal"><span style="text-decoration:none">07/13/2021 22:58</span></span></span></span></span></span></td>
+					</tr>
+					<tr height="20" style="height:15.0pt">
+						<td class="xl68" height="20" style="border:none; height:15.0pt; width:98pt; text-align:center; border-width:1pt; border-style:solid; border-color:#cccccc #b7b7b7 black #cccccc; white-space:normal; padding-top:1px; padding-right:1px; padding-left:1px; vertical-align:bottom" width="130"><span style="font-size:10pt"><span style="font-family:Arial,sans-serif"><span style="color:black"><span style="font-weight:400"><span style="font-style:normal"><span style="text-decoration:none">111</span></span></span></span></span></span></td>
+						<td class="xl68" style="border:none; width:71pt; text-align:center; border-width:1pt; border-style:solid; border-color:#cccccc #b7b7b7 black #cccccc; white-space:normal; padding-top:1px; padding-right:1px; padding-left:1px; vertical-align:bottom" width="95"><span style="font-size:10pt"><span style="font-family:Arial,sans-serif"><span style="color:black"><span style="font-weight:400"><span style="font-style:normal"><span style="text-decoration:none">1234</span></span></span></span></span></span></td>
+						<td class="xl68" style="border:none; width:85pt; text-align:center; border-width:1pt; border-style:solid; border-color:#cccccc #b7b7b7 black #cccccc; white-space:normal; padding-top:1px; padding-right:1px; padding-left:1px; vertical-align:bottom" width="113"><span style="font-size:10pt"><span style="font-family:Arial,sans-serif"><span style="color:black"><span style="font-weight:400"><span style="font-style:normal"><span style="text-decoration:none">2222222223</span></span></span></span></span></span></td>
+						<td class="xl68" style="border:none; width:87pt; text-align:center; border-width:1pt; border-style:solid; border-color:#cccccc #b7b7b7 black #cccccc; white-space:normal; padding-top:1px; padding-right:1px; padding-left:1px; vertical-align:bottom" width="116"><span style="font-size:10pt"><span style="font-family:Arial,sans-serif"><span style="color:black"><span style="font-weight:400"><span style="font-style:normal"><span style="text-decoration:none">500</span></span></span></span></span></span></td>
+						<td class="xl68" style="border:none; width:77pt; text-align:center; border-width:1pt; border-style:solid; border-color:#cccccc #b7b7b7 black #cccccc; white-space:normal; padding-top:1px; padding-right:1px; padding-left:1px; vertical-align:bottom" width="103"><span style="font-size:10pt"><span style="font-family:Arial,sans-serif"><span style="color:black"><span style="font-weight:400"><span style="font-style:normal"><span style="text-decoration:none">0</span></span></span></span></span></span></td>
+						<td class="xl68" style="border:none; width:82pt; text-align:center; border-width:1pt; border-style:solid; border-color:#cccccc #b7b7b7 black #cccccc; white-space:normal; padding-top:1px; padding-right:1px; padding-left:1px; vertical-align:bottom" width="109"><span style="font-size:10pt"><span style="font-family:Arial,sans-serif"><span style="color:black"><span style="font-weight:400"><span style="font-style:normal"><span style="text-decoration:none">1</span></span></span></span></span></span></td>
+						<td class="xl69" style="border:none; width:184pt; text-align:center; border-width:1pt; border-style:solid; border-color:#cccccc #b7b7b7 black #cccccc; white-space:normal; padding-top:1px; padding-right:1px; padding-left:1px; vertical-align:bottom" width="245"><span style="font-size:10pt"><span style="font-family:Arial,sans-serif"><span style="color:black"><span style="font-weight:400"><span style="font-style:normal"><span style="text-decoration:none">07/13/2021 23:08</span></span></span></span></span></span></td>
+					</tr>
+				</tbody>
+			</table>
+			</li>
+			<li class="HL__FFFFCC"><span style="background-color:#ffff00;">Move running tickets &nbsp;from Match 1234 (ID: 2222222221&amp; 2222222223) to Match 6789</span></li>
+			<li class="HL__FFFFCC">
+			<table style="border-collapse:collapse; width:791pt; border:none" width="1054">
+				<colgroup>
+					<col style="width:107pt" width="143">
+					<col style="width:98pt" width="130">
+					<col style="width:71pt" width="95">
+					<col style="width:85pt" width="113">
+					<col style="width:87pt" width="116">
+					<col style="width:77pt" width="103">
+					<col style="width:82pt" width="109">
+					<col style="width:184pt" width="245">
+				</colgroup>
+				<tbody>
+					<tr height="20" style="height:15.0pt">
+						<td class="xl65" height="20" style="border:none; height:15.0pt; width:107pt; border-width:1pt; border-style:solid; border-color:#cccccc black #cccccc #cccccc; white-space:normal; padding-top:1px; padding-right:1px; padding-left:1px; vertical-align:bottom" width="143"><span style="font-size:10pt"><span style="font-weight:700"><span style="font-family:Arial,sans-serif"><span style="color:black"><span style="font-style:normal"><span style="text-decoration:none">CustLimitBet_XXX</span></span></span></span></span></span></td>
+						<td class="xl66" style="border:none; background:#3c78d8; width:98pt; text-align:center; border-width:1pt; border-style:solid; border-color:black #b7b7b7 #b7b7b7 #cccccc; white-space:normal; padding-top:1px; padding-right:1px; padding-left:1px; vertical-align:bottom" width="130"><span style="font-size:10pt"><span style="color:white"><span style="font-family:Arial,sans-serif"><span style="font-weight:400"><span style="font-style:normal"><span style="text-decoration:none">Custid</span></span></span></span></span></span></td>
+						<td class="xl66" style="border:none; background:#3c78d8; width:71pt; text-align:center; border-width:1pt; border-style:solid; border-color:black #b7b7b7 #b7b7b7 #cccccc; white-space:normal; padding-top:1px; padding-right:1px; padding-left:1px; vertical-align:bottom" width="95"><span style="font-size:10pt"><span style="color:white"><span style="font-family:Arial,sans-serif"><span style="font-weight:400"><span style="font-style:normal"><span style="text-decoration:none">Matchid</span></span></span></span></span></span></td>
+						<td class="xl66" style="border:none; background:#3c78d8; width:85pt; text-align:center; border-width:1pt; border-style:solid; border-color:black #b7b7b7 #b7b7b7 #cccccc; white-space:normal; padding-top:1px; padding-right:1px; padding-left:1px; vertical-align:bottom" width="113"><span style="font-size:10pt"><span style="color:white"><span style="font-family:Arial,sans-serif"><span style="font-weight:400"><span style="font-style:normal"><span style="text-decoration:none">AccumTurnover</span></span></span></span></span></span></td>
+						<td class="xl66" style="border:none; background:#3c78d8; width:87pt; text-align:center; border-width:1pt; border-style:solid; border-color:black #b7b7b7 #b7b7b7 #cccccc; white-space:normal; padding-top:1px; padding-right:1px; padding-left:1px; vertical-align:bottom" width="116"><span style="font-size:10pt"><span style="color:white"><span style="font-family:Arial,sans-serif"><span style="font-weight:400"><span style="font-style:normal"><span style="text-decoration:none">AccumPayout</span></span></span></span></span></span></td>
+						<td class="xl66" style="border:none; background:#3c78d8; width:77pt; text-align:center; border-width:1pt; border-style:solid; border-color:black #b7b7b7 #b7b7b7 #cccccc; white-space:normal; padding-top:1px; padding-right:1px; padding-left:1px; vertical-align:bottom" width="103"><span style="font-size:10pt"><span style="color:white"><span style="font-family:Arial,sans-serif"><span style="font-weight:400"><span style="font-style:normal"><span style="text-decoration:none">EventTypeID</span></span></span></span></span></span></td>
+						<td class="xl66" style="border:none; background:#3c78d8; width:82pt; text-align:center; border-width:1pt; border-style:solid; border-color:black #b7b7b7 #b7b7b7 #cccccc; white-space:normal; padding-top:1px; padding-right:1px; padding-left:1px; vertical-align:bottom" width="109"><span style="font-size:10pt"><span style="color:white"><span style="font-family:Arial,sans-serif"><span style="font-weight:400"><span style="font-style:normal"><span style="text-decoration:none">LastQueueID</span></span></span></span></span></span></td>
+						<td class="xl67" style="border:none; background:#3c78d8; width:184pt; text-align:center; border-width:1pt; border-style:solid; border-color:black black #b7b7b7 #cccccc; white-space:normal; padding-top:1px; padding-right:1px; padding-left:1px; vertical-align:bottom" width="245"><span style="font-size:10pt"><span style="color:white"><span style="font-family:Arial,sans-serif"><span style="font-weight:400"><span style="font-style:normal"><span style="text-decoration:none">ModifiedDate</span></span></span></span></span></span></td>
+					</tr>
+					<tr height="20" style="height:15.0pt">
+						<td class="xl70" height="20" style="border:none; height:15.0pt; border-top:none; width:107pt; text-align:right; border-width:1pt; border-style:solid; border-color:#cccccc black #cccccc #cccccc; white-space:normal; padding-top:1px; padding-right:1px; padding-left:1px; vertical-align:bottom" width="143"><span style="font-size:10pt"><span style="color:#0070c0"><span style="font-style:italic"><span style="font-family:Arial,sans-serif"><span style="font-weight:400"><span style="text-decoration:none">update for old match</span></span></span></span></span></span></td>
+						<td class="xl72" style="border:none; width:98pt; text-align:center; border-width:1pt; border-style:solid; border-color:#cccccc #b7b7b7 black #cccccc; white-space:normal; padding-top:1px; padding-right:1px; padding-left:1px; vertical-align:bottom" width="130"><span style="font-size:10pt"><span style="font-family:Arial,sans-serif"><span style="color:black"><span style="font-weight:400"><span style="font-style:normal"><span style="text-decoration:none">111</span></span></span></span></span></span></td>
+						<td class="xl72" style="border:none; width:71pt; text-align:center; border-width:1pt; border-style:solid; border-color:#cccccc #b7b7b7 black #cccccc; white-space:normal; padding-top:1px; padding-right:1px; padding-left:1px; vertical-align:bottom" width="95"><span style="font-size:10pt"><span style="font-family:Arial,sans-serif"><span style="color:black"><span style="font-weight:400"><span style="font-style:normal"><span style="text-decoration:none">1234</span></span></span></span></span></span></td>
+						<td class="xl69" style="border:none; background:yellow; width:85pt; text-align:center; border-width:1pt; border-style:solid; border-color:#cccccc #b7b7b7 black #cccccc; white-space:normal; padding-top:1px; padding-right:1px; padding-left:1px; vertical-align:bottom" width="113"><span style="font-size:10pt"><span style="font-family:Arial,sans-serif"><span style="color:black"><span style="font-weight:400"><span style="font-style:normal"><span style="text-decoration:none">200</span></span></span></span></span></span></td>
+						<td class="xl72" style="border:none; width:87pt; text-align:center; border-width:1pt; border-style:solid; border-color:#cccccc #b7b7b7 black #cccccc; white-space:normal; padding-top:1px; padding-right:1px; padding-left:1px; vertical-align:bottom" width="116"><span style="font-size:10pt"><span style="font-family:Arial,sans-serif"><span style="color:black"><span style="font-weight:400"><span style="font-style:normal"><span style="text-decoration:none">0</span></span></span></span></span></span></td>
+						<td class="xl72" style="border:none; width:77pt; text-align:center; border-width:1pt; border-style:solid; border-color:#cccccc #b7b7b7 black #cccccc; white-space:normal; padding-top:1px; padding-right:1px; padding-left:1px; vertical-align:bottom" width="103"><span style="font-size:10pt"><span style="font-family:Arial,sans-serif"><span style="color:black"><span style="font-weight:400"><span style="font-style:normal"><span style="text-decoration:none">1</span></span></span></span></span></span></td>
+						<td class="xl72" style="border:none; width:82pt; text-align:center; border-width:1pt; border-style:solid; border-color:#cccccc #b7b7b7 black #cccccc; white-space:normal; padding-top:1px; padding-right:1px; padding-left:1px; vertical-align:bottom" width="109"><span style="font-size:10pt"><span style="font-family:Arial,sans-serif"><span style="color:black"><span style="font-weight:400"><span style="font-style:normal"><span style="text-decoration:none">0</span></span></span></span></span></span></td>
+						<td class="xl68" style="border:none; width:184pt; text-align:center; border-width:1pt; border-style:solid; border-color:#cccccc black black #cccccc; white-space:normal; padding-top:1px; padding-right:1px; padding-left:1px; vertical-align:bottom" width="245"><span style="font-size:10pt"><span style="font-family:Arial,sans-serif"><span style="color:black"><span style="font-weight:400"><span style="font-style:normal"><span style="text-decoration:none">07/13/2021 23:58</span></span></span></span></span></span></td>
+					</tr>
+					<tr height="20" style="height:15.0pt">
+						<td class="xl71" height="20" style="border:none; border-bottom:1pt solid #cccccc; height:15.0pt; border-top:none; width:107pt; text-align:right; border-right:none; border-left:1pt solid #cccccc; white-space:normal; padding-top:1px; padding-right:1px; padding-left:1px; vertical-align:bottom" width="143"><span style="font-size:10pt"><span style="color:#0070c0"><span style="font-style:italic"><span style="font-family:Arial,sans-serif"><span style="font-weight:400"><span style="text-decoration:none">insert for new</span></span></span></span></span></span></td>
+						<td class="xl72" style="border:none; width:98pt; text-align:center; border-width:1pt; border-style:solid; border-color:#cccccc #b7b7b7 black #cccccc; white-space:normal; padding-top:1px; padding-right:1px; padding-left:1px; vertical-align:bottom" width="130"><span style="font-size:10pt"><span style="font-family:Arial,sans-serif"><span style="color:black"><span style="font-weight:400"><span style="font-style:normal"><span style="text-decoration:none">111</span></span></span></span></span></span></td>
+						<td class="xl72" style="border:none; width:71pt; text-align:center; border-width:1pt; border-style:solid; border-color:#cccccc #b7b7b7 black #cccccc; white-space:normal; padding-top:1px; padding-right:1px; padding-left:1px; vertical-align:bottom" width="95"><span style="font-size:10pt"><span style="font-family:Arial,sans-serif"><span style="color:black"><span style="font-weight:400"><span style="font-style:normal"><span style="text-decoration:none">6789</span></span></span></span></span></span></td>
+						<td class="xl69" style="border:none; background:yellow; width:85pt; text-align:center; border-width:1pt; border-style:solid; border-color:#cccccc #b7b7b7 black #cccccc; white-space:normal; padding-top:1px; padding-right:1px; padding-left:1px; vertical-align:bottom" width="113"><span style="font-size:10pt"><span style="font-family:Arial,sans-serif"><span style="color:black"><span style="font-weight:400"><span style="font-style:normal"><span style="text-decoration:none">600</span></span></span></span></span></span></td>
+						<td class="xl72" style="border:none; width:87pt; text-align:center; border-width:1pt; border-style:solid; border-color:#cccccc #b7b7b7 black #cccccc; white-space:normal; padding-top:1px; padding-right:1px; padding-left:1px; vertical-align:bottom" width="116"><span style="font-size:10pt"><span style="font-family:Arial,sans-serif"><span style="color:black"><span style="font-weight:400"><span style="font-style:normal"><span style="text-decoration:none">0</span></span></span></span></span></span></td>
+						<td class="xl72" style="border:none; width:77pt; text-align:center; border-width:1pt; border-style:solid; border-color:#cccccc #b7b7b7 black #cccccc; white-space:normal; padding-top:1px; padding-right:1px; padding-left:1px; vertical-align:bottom" width="103"><span style="font-size:10pt"><span style="font-family:Arial,sans-serif"><span style="color:black"><span style="font-weight:400"><span style="font-style:normal"><span style="text-decoration:none">1</span></span></span></span></span></span></td>
+						<td class="xl72" style="border:none; width:82pt; text-align:center; border-width:1pt; border-style:solid; border-color:#cccccc #b7b7b7 black #cccccc; white-space:normal; padding-top:1px; padding-right:1px; padding-left:1px; vertical-align:bottom" width="109"><span style="font-size:10pt"><span style="font-family:Arial,sans-serif"><span style="color:black"><span style="font-weight:400"><span style="font-style:normal"><span style="text-decoration:none">0</span></span></span></span></span></span></td>
+						<td class="xl68" style="border:none; width:184pt; text-align:center; border-width:1pt; border-style:solid; border-color:#cccccc black black #cccccc; white-space:normal; padding-top:1px; padding-right:1px; padding-left:1px; vertical-align:bottom" width="245"><span style="font-size:10pt"><span style="font-family:Arial,sans-serif"><span style="color:black"><span style="font-weight:400"><span style="font-style:normal"><span style="text-decoration:none">07/13/2021 23:58</span></span></span></span></span></span></td>
+					</tr>
+				</tbody>
+			</table>
+
+			<ul>
+				<li class="HL__FFFFCC">Update&nbsp;value&nbsp;AccumPayout, AccumTurnover:
+				<ul>
+					<li class="HL__FFFFCC">Get from table history by&nbsp;transid,&nbsp;exclude deposit tickets</li>
+				</ul>
+				</li>
+				<li class="HL__FFFFCC">For destination match:
+				<ul>
+					<li class="HL__FFFFCC">If&nbsp;new match is existing,&nbsp;Not&nbsp;touch&nbsp;LastQueueID</li>
+					<li class="HL__FFFFCC">If Not yet, when insert, then&nbsp;LastQueueID: always = 0</li>
+				</ul>
+				</li>
+			</ul>
+			</li>
+			<li class="HL__FFFFCC">
+			<table style="border-collapse:collapse; width:791pt; border:none" width="1054">
+				<colgroup>
+					<col style="width:107pt" width="143">
+					<col style="width:98pt" width="130">
+					<col style="width:71pt" width="95">
+					<col style="width:85pt" width="113">
+					<col style="width:87pt" width="116">
+					<col style="width:77pt" width="103">
+					<col style="width:82pt" width="109">
+					<col style="width:184pt" width="245">
+				</colgroup>
+				<tbody>
+					<tr height="36" style="height:27.0pt">
+						<td class="xl65" height="36" style="border:none; height:27.0pt; width:107pt; border-width:1pt; border-style:solid; border-color:#cccccc black #cccccc #cccccc; white-space:normal; padding-top:1px; padding-right:1px; padding-left:1px; vertical-align:bottom" width="143"><span style="font-size:10pt"><span style="font-weight:700"><span style="font-family:Arial,sans-serif"><span style="color:black"><span style="font-style:normal"><span style="text-decoration:none">CustLimitBetHistory_XXX</span></span></span></span></span></span></td>
+						<td class="xl67" style="border:none; background:#3c78d8; width:98pt; text-align:center; border-width:1pt; border-style:solid; border-color:#cccccc #b7b7b7 #b7b7b7 #cccccc; white-space:normal; padding-top:1px; padding-right:1px; padding-left:1px; vertical-align:bottom" width="130"><span style="font-size:10pt"><span style="color:white"><span style="font-family:Arial,sans-serif"><span style="font-weight:400"><span style="font-style:normal"><span style="text-decoration:none">Custid</span></span></span></span></span></span></td>
+						<td class="xl67" style="border:none; background:#3c78d8; width:71pt; text-align:center; border-width:1pt; border-style:solid; border-color:#cccccc #b7b7b7 #b7b7b7 #cccccc; white-space:normal; padding-top:1px; padding-right:1px; padding-left:1px; vertical-align:bottom" width="95"><span style="font-size:10pt"><span style="color:white"><span style="font-family:Arial,sans-serif"><span style="font-weight:400"><span style="font-style:normal"><span style="text-decoration:none">Matchid</span></span></span></span></span></span></td>
+						<td class="xl67" style="border:none; background:#3c78d8; width:85pt; text-align:center; border-width:1pt; border-style:solid; border-color:#cccccc #b7b7b7 #b7b7b7 #cccccc; white-space:normal; padding-top:1px; padding-right:1px; padding-left:1px; vertical-align:bottom" width="113"><span style="font-size:10pt"><span style="color:white"><span style="font-family:Arial,sans-serif"><span style="font-weight:400"><span style="font-style:normal"><span style="text-decoration:none">Transid</span></span></span></span></span></span></td>
+						<td class="xl67" style="border:none; background:#3c78d8; width:87pt; text-align:center; border-width:1pt; border-style:solid; border-color:#cccccc #b7b7b7 #b7b7b7 #cccccc; white-space:normal; padding-top:1px; padding-right:1px; padding-left:1px; vertical-align:bottom" width="116"><span style="font-size:10pt"><span style="color:white"><span style="font-family:Arial,sans-serif"><span style="font-weight:400"><span style="font-style:normal"><span style="text-decoration:none">TurnoverAdjust</span></span></span></span></span></span></td>
+						<td class="xl67" style="border:none; background:#3c78d8; width:77pt; text-align:center; border-width:1pt; border-style:solid; border-color:#cccccc #b7b7b7 #b7b7b7 #cccccc; white-space:normal; padding-top:1px; padding-right:1px; padding-left:1px; vertical-align:bottom" width="103"><span style="font-size:10pt"><span style="color:white"><span style="font-family:Arial,sans-serif"><span style="font-weight:400"><span style="font-style:normal"><span style="text-decoration:none">PayoutAdjust</span></span></span></span></span></span></td>
+						<td class="xl67" style="border:none; background:#3c78d8; width:82pt; text-align:center; border-width:1pt; border-style:solid; border-color:#cccccc #b7b7b7 #b7b7b7 #cccccc; white-space:normal; padding-top:1px; padding-right:1px; padding-left:1px; vertical-align:bottom" width="109"><span style="font-size:10pt"><span style="color:white"><span style="font-family:Arial,sans-serif"><span style="font-weight:400"><span style="font-style:normal"><span style="text-decoration:none">EventTypeID</span></span></span></span></span></span></td>
+						<td class="xl68" style="border:none; background:#3c78d8; width:184pt; text-align:center; border-width:1pt; border-style:solid; border-color:#cccccc black #b7b7b7 #cccccc; white-space:normal; padding-top:1px; padding-right:1px; padding-left:1px; vertical-align:bottom" width="245"><span style="font-size:10pt"><span style="color:white"><span style="font-family:Arial,sans-serif"><span style="font-weight:400"><span style="font-style:normal"><span style="text-decoration:none">CreatedDate</span></span></span></span></span></span></td>
+					</tr>
+					<tr height="20" style="height:15.0pt">
+						<td class="xl72" height="20" style="border:none; height:15.0pt; border-top:none; width:107pt; text-align:right; border-width:1pt; border-style:solid; border-color:#cccccc black #cccccc #cccccc; white-space:normal; padding-top:1px; padding-right:1px; padding-left:1px; vertical-align:bottom" width="143"><span style="font-size:10pt"><span style="color:#0070c0"><span style="font-style:italic"><span style="font-family:Arial,sans-serif"><span style="font-weight:400"><span style="text-decoration:none">update new matchid</span></span></span></span></span></span></td>
+						<td class="xl69" style="border:none; background:white; width:98pt; text-align:center; border-width:1pt; border-style:solid; border-color:#cccccc #b7b7b7 #b7b7b7 #cccccc; white-space:normal; padding-top:1px; padding-right:1px; padding-left:1px; vertical-align:bottom" width="130"><span style="font-size:10pt"><span style="font-family:Arial,sans-serif"><span style="color:black"><span style="font-weight:400"><span style="font-style:normal"><span style="text-decoration:none">111</span></span></span></span></span></span></td>
+						<td class="xl71" style="border:none; background:yellow; width:71pt; text-align:center; border-width:1pt; border-style:solid; border-color:#cccccc #b7b7b7 #b7b7b7 #cccccc; white-space:normal; padding-top:1px; padding-right:1px; padding-left:1px; vertical-align:bottom" width="95"><span style="font-size:10pt"><span style="font-family:Arial,sans-serif"><span style="color:black"><span style="font-weight:400"><span style="font-style:normal"><span style="text-decoration:none">6789</span></span></span></span></span></span></td>
+						<td class="xl69" style="border:none; background:white; width:85pt; text-align:center; border-width:1pt; border-style:solid; border-color:#cccccc #b7b7b7 #b7b7b7 #cccccc; white-space:normal; padding-top:1px; padding-right:1px; padding-left:1px; vertical-align:bottom" width="113"><span style="font-size:10pt"><span style="font-family:Arial,sans-serif"><span style="color:black"><span style="font-weight:400"><span style="font-style:normal"><span style="text-decoration:none">2222222221</span></span></span></span></span></span></td>
+						<td class="xl69" style="border:none; background:white; width:87pt; text-align:center; border-width:1pt; border-style:solid; border-color:#cccccc #b7b7b7 #b7b7b7 #cccccc; white-space:normal; padding-top:1px; padding-right:1px; padding-left:1px; vertical-align:bottom" width="116"><span style="font-size:10pt"><span style="font-family:Arial,sans-serif"><span style="color:black"><span style="font-weight:400"><span style="font-style:normal"><span style="text-decoration:none">100</span></span></span></span></span></span></td>
+						<td class="xl69" style="border:none; background:white; width:77pt; text-align:center; border-width:1pt; border-style:solid; border-color:#cccccc #b7b7b7 #b7b7b7 #cccccc; white-space:normal; padding-top:1px; padding-right:1px; padding-left:1px; vertical-align:bottom" width="103"><span style="font-size:10pt"><span style="font-family:Arial,sans-serif"><span style="color:black"><span style="font-weight:400"><span style="font-style:normal"><span style="text-decoration:none">0</span></span></span></span></span></span></td>
+						<td class="xl69" style="border:none; background:white; width:82pt; text-align:center; border-width:1pt; border-style:solid; border-color:#cccccc #b7b7b7 #b7b7b7 #cccccc; white-space:normal; padding-top:1px; padding-right:1px; padding-left:1px; vertical-align:bottom" width="109"><span style="font-size:10pt"><span style="font-family:Arial,sans-serif"><span style="color:black"><span style="font-weight:400"><span style="font-style:normal"><span style="text-decoration:none">1</span></span></span></span></span></span></td>
+						<td class="xl70" style="border:none; width:184pt; text-align:center; border-width:1pt; border-style:solid; border-color:#cccccc black black #cccccc; white-space:normal; padding-top:1px; padding-right:1px; padding-left:1px; vertical-align:bottom" width="245"><span style="font-size:10pt"><span style="font-family:Arial,sans-serif"><span style="color:black"><span style="font-weight:400"><span style="font-style:normal"><span style="text-decoration:none">07/13/2021 22:56</span></span></span></span></span></span></td>
+					</tr>
+					<tr height="20" style="height:15.0pt">
+						<td class="xl66" height="20" style="border:none; height:15.0pt; border-top:none; width:107pt; text-align:right; border-width:1pt; border-style:solid; border-color:#cccccc black #cccccc #cccccc; white-space:normal; padding-top:1px; padding-right:1px; padding-left:1px; vertical-align:bottom" width="143"><span style="font-size:10pt"><span style="font-style:italic"><span style="font-family:Arial,sans-serif"><span style="color:black"><span style="font-weight:400"><span style="text-decoration:none">&nbsp;</span></span></span></span></span></span></td>
+						<td class="xl73" style="border:none; width:98pt; text-align:center; border-width:1pt; border-style:solid; border-color:#cccccc #b7b7b7 black #cccccc; white-space:normal; padding-top:1px; padding-right:1px; padding-left:1px; vertical-align:bottom" width="130"><span style="font-size:10pt"><span style="font-family:Arial,sans-serif"><span style="color:black"><span style="font-weight:400"><span style="font-style:normal"><span style="text-decoration:none">111</span></span></span></span></span></span></td>
+						<td class="xl73" style="border:none; width:71pt; text-align:center; border-width:1pt; border-style:solid; border-color:#cccccc #b7b7b7 black #cccccc; white-space:normal; padding-top:1px; padding-right:1px; padding-left:1px; vertical-align:bottom" width="95"><span style="font-size:10pt"><span style="font-family:Arial,sans-serif"><span style="color:black"><span style="font-weight:400"><span style="font-style:normal"><span style="text-decoration:none">1234</span></span></span></span></span></span></td>
+						<td class="xl73" style="border:none; width:85pt; text-align:center; border-width:1pt; border-style:solid; border-color:#cccccc #b7b7b7 black #cccccc; white-space:normal; padding-top:1px; padding-right:1px; padding-left:1px; vertical-align:bottom" width="113"><span style="font-size:10pt"><span style="font-family:Arial,sans-serif"><span style="color:black"><span style="font-weight:400"><span style="font-style:normal"><span style="text-decoration:none">2222222222</span></span></span></span></span></span></td>
+						<td class="xl73" style="border:none; width:87pt; text-align:center; border-width:1pt; border-style:solid; border-color:#cccccc #b7b7b7 black #cccccc; white-space:normal; padding-top:1px; padding-right:1px; padding-left:1px; vertical-align:bottom" width="116"><span style="font-size:10pt"><span style="font-family:Arial,sans-serif"><span style="color:black"><span style="font-weight:400"><span style="font-style:normal"><span style="text-decoration:none">200</span></span></span></span></span></span></td>
+						<td class="xl73" style="border:none; width:77pt; text-align:center; border-width:1pt; border-style:solid; border-color:#cccccc #b7b7b7 black #cccccc; white-space:normal; padding-top:1px; padding-right:1px; padding-left:1px; vertical-align:bottom" width="103"><span style="font-size:10pt"><span style="font-family:Arial,sans-serif"><span style="color:black"><span style="font-weight:400"><span style="font-style:normal"><span style="text-decoration:none">0</span></span></span></span></span></span></td>
+						<td class="xl73" style="border:none; width:82pt; text-align:center; border-width:1pt; border-style:solid; border-color:#cccccc #b7b7b7 black #cccccc; white-space:normal; padding-top:1px; padding-right:1px; padding-left:1px; vertical-align:bottom" width="109"><span style="font-size:10pt"><span style="font-family:Arial,sans-serif"><span style="color:black"><span style="font-weight:400"><span style="font-style:normal"><span style="text-decoration:none">1</span></span></span></span></span></span></td>
+						<td class="xl70" style="border:none; width:184pt; text-align:center; border-width:1pt; border-style:solid; border-color:#cccccc black black #cccccc; white-space:normal; padding-top:1px; padding-right:1px; padding-left:1px; vertical-align:bottom" width="245"><span style="font-size:10pt"><span style="font-family:Arial,sans-serif"><span style="color:black"><span style="font-weight:400"><span style="font-style:normal"><span style="text-decoration:none">07/13/2021 22:58</span></span></span></span></span></span></td>
+					</tr>
+					<tr height="20" style="height:15.0pt">
+						<td class="xl66" height="20" style="border:none; height:15.0pt; border-top:none; width:107pt; text-align:right; border-width:1pt; border-style:solid; border-color:#cccccc black #cccccc #cccccc; white-space:normal; padding-top:1px; padding-right:1px; padding-left:1px; vertical-align:bottom" width="143"><span style="font-size:10pt"><span style="font-style:italic"><span style="font-family:Arial,sans-serif"><span style="color:black"><span style="font-weight:400"><span style="text-decoration:none">&nbsp;</span></span></span></span></span></span></td>
+						<td class="xl73" style="border:none; width:98pt; text-align:center; border-width:1pt; border-style:solid; border-color:#cccccc #b7b7b7 black #cccccc; white-space:normal; padding-top:1px; padding-right:1px; padding-left:1px; vertical-align:bottom" width="130"><span style="font-size:10pt"><span style="font-family:Arial,sans-serif"><span style="color:black"><span style="font-weight:400"><span style="font-style:normal"><span style="text-decoration:none">111</span></span></span></span></span></span></td>
+						<td class="xl71" style="border:none; background:yellow; width:71pt; text-align:center; border-width:1pt; border-style:solid; border-color:#cccccc #b7b7b7 #b7b7b7 #cccccc; white-space:normal; padding-top:1px; padding-right:1px; padding-left:1px; vertical-align:bottom" width="95"><span style="font-size:10pt"><span style="font-family:Arial,sans-serif"><span style="color:black"><span style="font-weight:400"><span style="font-style:normal"><span style="text-decoration:none">6789</span></span></span></span></span></span></td>
+						<td class="xl73" style="border:none; width:85pt; text-align:center; border-width:1pt; border-style:solid; border-color:#cccccc #b7b7b7 black #cccccc; white-space:normal; padding-top:1px; padding-right:1px; padding-left:1px; vertical-align:bottom" width="113"><span style="font-size:10pt"><span style="font-family:Arial,sans-serif"><span style="color:black"><span style="font-weight:400"><span style="font-style:normal"><span style="text-decoration:none">2222222223</span></span></span></span></span></span></td>
+						<td class="xl73" style="border:none; width:87pt; text-align:center; border-width:1pt; border-style:solid; border-color:#cccccc #b7b7b7 black #cccccc; white-space:normal; padding-top:1px; padding-right:1px; padding-left:1px; vertical-align:bottom" width="116"><span style="font-size:10pt"><span style="font-family:Arial,sans-serif"><span style="color:black"><span style="font-weight:400"><span style="font-style:normal"><span style="text-decoration:none">500</span></span></span></span></span></span></td>
+						<td class="xl73" style="border:none; width:77pt; text-align:center; border-width:1pt; border-style:solid; border-color:#cccccc #b7b7b7 black #cccccc; white-space:normal; padding-top:1px; padding-right:1px; padding-left:1px; vertical-align:bottom" width="103"><span style="font-size:10pt"><span style="font-family:Arial,sans-serif"><span style="color:black"><span style="font-weight:400"><span style="font-style:normal"><span style="text-decoration:none">0</span></span></span></span></span></span></td>
+						<td class="xl73" style="border:none; width:82pt; text-align:center; border-width:1pt; border-style:solid; border-color:#cccccc #b7b7b7 black #cccccc; white-space:normal; padding-top:1px; padding-right:1px; padding-left:1px; vertical-align:bottom" width="109"><span style="font-size:10pt"><span style="font-family:Arial,sans-serif"><span style="color:black"><span style="font-weight:400"><span style="font-style:normal"><span style="text-decoration:none">1</span></span></span></span></span></span></td>
+						<td class="xl74" style="border:none; width:184pt; text-align:center; border-width:1pt; border-style:solid; border-color:#cccccc #b7b7b7 black #cccccc; white-space:normal; padding-top:1px; padding-right:1px; padding-left:1px; vertical-align:bottom" width="245"><span style="font-size:10pt"><span style="font-family:Arial,sans-serif"><span style="color:black"><span style="font-weight:400"><span style="font-style:normal"><span style="text-decoration:none">07/13/2021 23:08</span></span></span></span></span></span></td>
+					</tr>
+				</tbody>
+			</table>
+			</li>
+		</ul>
+		</li>
+	</ul>
+	</li>
+	<li class="HL__FFFFCC"><span class="ravh3">2.5&nbsp;&raquo; Access Permission</span>
+	<ul style="list-style:disc">
+		<li>Same as Permission for Cricket</li>
+	</ul>
+	</li>
+</ul>
+
+<p style="margin-left: 40px;" id="ID_II_3"><a name="b222"></a><span style="color: rgb(54, 95, 145); font-size: 1.1em; font-weight: bold;">3 &raquo; Change on Settlement Log Page/Pop-up</span></p>
+
+<ul style="list-style: none; margin-left: 40px;">
+	<li><span class="ravh3">&raquo; Expected State</span>
+
+	<ul style="list-style:disc">
+		<li>When successfully Move running Tickets, system shall write settlement log as follow:
+		<ul style="list-style:circle">
+			<li>Action column:
+			<ul>
+				<li>ID: <span class="HL__FF0000">??????????</span>.</li>
+				<li>Name: &quot;Move Running Tickets&quot;.</li>
+			</ul>
+			</li>
+			<li>Remark column:
+			<ul>
+				<li>if success
+				<ul>
+					<li>log pattern: &quot;&laquo;Source&nbsp;match ID&raquo; TC:&laquo;total single-tickets moved&raquo;&quot;.</li>
+					<li>sample:
+					<ul style="list-style:none">
+						<li>123 TC:64.</li>
+					</ul>
+					</li>
+				</ul>
+				</li>
+			</ul>
+			</li>
+		</ul>
+		</li>
+	</ul>
+	</li>
+</ul>
+<p style="margin-left: 40px;" id="ID_II_4"><a name="b222"></a><span style="color: rgb(54, 95, 145); font-size: 1.1em; font-weight: bold;">4 &raquo; Changes on Move Tickets Permissions Structure</span></p>
+
+<ul style="list-style: none; margin-left: 40px;">
+	<li><span class="ravh3">&raquo; Current State</span>
+		<ul style="list-style:disc">
+			<li>User with [PrepareSportsbookSettlement » MoveTickets] permission can access "Move Tickets of Settled Results" page.</li>
+		</ul>
+	</li>
+	<li><span class="ravh3">&raquo; Expected State</span>
+		<ul style="list-style:disc">
+			<li>System shall no longer have [PrepareSportsbookSettlement » MoveTickets] permission.</li>
+			<li>Add new permission set:
+				<ul style="list-style:circle">
+					<li>Visual sample:
+						<ul style="list-style:none">
+							<li><img src="../files/2021/12/211208091008_picture106-1.png" alt="ERROR! Please check links." style="margin:0.5em 0;border:solid thin"></li>
+						</ul>
+					</li>
+					<li>Set Name: ViewLogSettlement</li>
+					<li>Set Item:
+						<ul style="list-style:square">
+							<li>MoveTickets
+								<ul>
+									<li>CricketMoveTickets: user with this permission can acces "Move Tickets of Settled Results" page. (similar to [PrepareSportsbookSettlement » MoveTickets] permission)</li>
+									<li>MoveTicketsRunning: user with this permission can acces "Move Running Tickets" page. (see above)</li>
+								</ul>
+							</li>
+						</ul>
+					</li>
+				</ul>
+			</li>
+		</ul>
+	</li>
+</ul>
+<script>
+		/* Script to: Hover spanned rows */
+		$("td").hover(
+			function()
+			{
+				$el = $(this);
+				$el.parent().addClass("hover");
+				if ($el.parent().has('td[rowspan]').length == 0)
+				$el
+				.parent()
+				.prevAll('tr:has(td[rowspan]):first')
+				.find('td[rowspan]')
+				.addClass("hover");
+			},
+			function()
+			{ 
+				$el
+				.parent()
+				.removeClass("hover")
+				.prevAll('tr:has(td[rowspan]):first')
+				.find('td[rowspan]')
+				.removeClass("hover");
+			}
+		);
+		/*END*/
+		</script></div>
+            <div class="attachments">
+                            <p>
+    <a class="icon icon-attachment" href="../files/2021/08/210802151718_menu.png">menu.png</a>
+    <span class="author">Jeremy Nguyen, 2021-08-02</span>
+</p>
+<p>
+    <a class="icon icon-attachment" href="../files/2021/08/210802151838_menu.png">menu.png</a>
+    <span class="author">Jeremy Nguyen, 2021-08-02</span>
+</p>
+<p>
+    <a class="icon icon-attachment" href="../files/2021/08/210802152403_mainpage.png">mainpage.png</a>
+    <span class="author">Jeremy Nguyen, 2021-08-02</span>
+</p>
+<p>
+    <a class="icon icon-attachment" href="../files/2021/08/210802155646_error.png">error.png</a>
+    <span class="author">Jeremy Nguyen, 2021-08-02</span>
+</p>
+<p>
+    <a class="icon icon-attachment" href="../files/2021/08/210802160253_3e8c7191168b09f630475d38da2c4743.png">error - Copy.png</a>
+    <span class="author">Jeremy Nguyen, 2021-08-02</span>
+</p>
+<p>
+    <a class="icon icon-attachment" href="../files/2021/08/210802160618_mockup2.png">mockup2.png</a>
+    <span class="author">Jeremy Nguyen, 2021-08-02</span>
+</p>
+<p>
+    <a class="icon icon-attachment" href="../files/2021/08/210802161739_mockup3.png">mockup3.png</a>
+    <span class="author">Jeremy Nguyen, 2021-08-02</span>
+</p>
+<p>
+    <a class="icon icon-attachment" href="../files/2021/08/210802162206_mockup2.png">mockup2.png</a>
+    <span class="author">Jeremy Nguyen, 2021-08-02</span>
+</p>
+<p>
+    <a class="icon icon-attachment" href="../files/2021/08/210802170530_mess.png">mess.png</a>
+    <span class="author">Jeremy Nguyen, 2021-08-02</span>
+</p>
+<p>
+    <a class="icon icon-attachment" href="../files/2021/08/210802172412_mes2.png">mes2.png</a>
+    <span class="author">Jeremy Nguyen, 2021-08-02</span>
+</p>
+<p>
+    <a class="icon icon-attachment" href="../files/2021/08/210802173044_move.png">move.png</a>
+    <span class="author">Jeremy Nguyen, 2021-08-02</span>
+</p>
+<p>
+    <a class="icon icon-attachment" href="../files/2021/08/210803034941_mockup1.png">mockup1.png</a>
+    <span class="author">Jeremy Nguyen, 2021-08-03</span>
+</p>
+<p>
+    <a class="icon icon-attachment" href="../files/2021/08/210803035121_mockup2.png">mockup2.png</a>
+    <span class="author">Jeremy Nguyen, 2021-08-03</span>
+</p>
+<p>
+    <a class="icon icon-attachment" href="../files/2021/08/210803035236_mockup3.png">mockup3.png</a>
+    <span class="author">Jeremy Nguyen, 2021-08-03</span>
+</p>
+<p>
+    <a class="icon icon-attachment" href="../files/2021/08/210803040417_mockup4.png">mockup4.png</a>
+    <span class="author">Jeremy Nguyen, 2021-08-03</span>
+</p>
+<p>
+    <a class="icon icon-attachment" href="../files/2021/08/210803040545_mockup5.png">mockup5.png</a>
+    <span class="author">Jeremy Nguyen, 2021-08-03</span>
+</p>
+<p>
+    <a class="icon icon-attachment" href="../files/2021/08/210803040759_mockup6.png">mockup6.png</a>
+    <span class="author">Jeremy Nguyen, 2021-08-03</span>
+</p>
+<p>
+    <a class="icon icon-attachment" href="../files/2021/08/210803080853_mockup7.png">mockup7.png</a>
+    <span class="author">Jeremy Nguyen, 2021-08-03</span>
+</p>
+<p>
+    <a class="icon icon-attachment" href="../files/2021/08/210803081141_mockup8.png">mockup8.png</a>
+    <span class="author">Jeremy Nguyen, 2021-08-03</span>
+</p>
+<p>
+    <a class="icon icon-attachment" href="../files/2021/10/211007041548_mockup-newest.png">mockup-newest.png</a>
+    <span class="author">Jeremy Nguyen, 2021-10-07</span>
+</p>
+<p>
+    <a class="icon icon-attachment" href="../files/2021/10/211007064913_apply.png">apply.png</a>
+    <span class="author">Jeremy Nguyen, 2021-10-07</span>
+</p>
+<p>
+    <a class="icon icon-attachment" href="../files/2021/10/211007100228_Book1.xlsx">Book1.xlsx</a>
+    <span class="author">Jeremy Nguyen, 2021-10-07</span>
+</p>
+<p>
+    <a class="icon icon-attachment" href="../files/2021/10/211007105627_Book1.xlsx">Book1.xlsx</a>
+    <span class="author">Jeremy Nguyen, 2021-10-07</span>
+</p>
+<p>
+    <a class="icon icon-attachment" href="../files/2021/10/211008032055_popupcheck1.png">popupcheck1.png</a>
+    <span class="author">Jeremy Nguyen, 2021-10-08</span>
+</p>
+<p>
+    <a class="icon icon-attachment" href="../files/2021/10/211008032904_popupcheck2.png">popupcheck2.png</a>
+    <span class="author">Jeremy Nguyen, 2021-10-08</span>
+</p>
+<p>
+    <a class="icon icon-attachment" href="../files/2021/10/211014050423_override.png">override.png</a>
+    <span class="author">Jeremy Nguyen, 2021-10-14</span>
+</p>
+<p>
+    <a class="icon icon-attachment" href="../files/2021/10/211014061330_succ.png">succ.png</a>
+    <span class="author">Jeremy Nguyen, 2021-10-14</span>
+</p>
+<p>
+    <a class="icon icon-attachment" href="../files/2021/10/211015023210_datasampleodds.png">datasampleodds.png</a>
+    <span class="author">Jeremy Nguyen, 2021-10-15</span>
+</p>
+<p>
+    <a class="icon icon-attachment" href="../files/2021/10/211018031621_111.png">111.png</a>
+    <span class="author">Jeremy Nguyen, 2021-10-18</span>
+</p>
+<p>
+    <a class="icon icon-attachment" href="../files/2021/10/211018032711_222.png">222.png</a>
+    <span class="author">Jeremy Nguyen, 2021-10-18</span>
+</p>
+<p>
+    <a class="icon icon-attachment" href="../files/2021/11/211103061934_1.png">1.png</a>
+    <span class="author">Jeremy Nguyen, 2021-11-03</span>
+</p>
+<p>
+    <a class="icon icon-attachment" href="../files/2021/11/211103062600_2.png">2.png</a>
+    <span class="author">Jeremy Nguyen, 2021-11-03</span>
+</p>
+<p>
+    <a class="icon icon-attachment" href="../files/2021/11/211103062812_3.png">3.png</a>
+    <span class="author">Jeremy Nguyen, 2021-11-03</span>
+</p>
+<p>
+    <a class="icon icon-attachment" href="../files/2021/11/211103064343_4.png">4.png</a>
+    <span class="author">Jeremy Nguyen, 2021-11-03</span>
+</p>
+<p>
+    <a class="icon icon-attachment" href="../files/2021/11/211103064830_5.png">5.png</a>
+    <span class="author">Jeremy Nguyen, 2021-11-03</span>
+</p>
+<p>
+    <a class="icon icon-attachment" href="../files/2021/11/211103065537_6.png">6.png</a>
+    <span class="author">Jeremy Nguyen, 2021-11-03</span>
+</p>
+<p>
+    <a class="icon icon-attachment" href="../files/2021/12/211208091008_picture106-1.png">picture106-1.png</a>
+    <span class="author">Raven TonThat, 2021-12-08</span>
+</p>
+
+                        </div>
+
+
+
+            <div id="wiki_add_attachment">
+              <p><a onclick="$(&#39;#add_attachment_form&#39;).show(); return false;" id="attach_files_link"
+                  href="https://nexdev.net/projects/nap-accounting-report/wiki/House_Win_Loss_by_Products">New file</a>
+              </p>
+              <form id="add_attachment_form" style="display:none;" enctype="multipart/form-data"
+                action="https://nexdev.net/projects/nap-accounting-report/wiki/House_Win_Loss_by_Products/add_attachment"
+                accept-charset="UTF-8" method="post"><input name="utf8" type="hidden" value="✓"><input type="hidden"
+                  name="authenticity_token"
+                  value="6VGqJ1DwTdNlPFfWjbVHp3cM8z2L3QlWaqr+CAtMGHlPI9swJCBiWra6pk19aSlTqL+fGuMHLTiFFubgsCN0ZQ==">
+                <div class="box">
+                  <p><span id="attachments_fields">
+                    </span>
+                    <span class="add_attachment">
+                      <input type="file" name="attachments[dummy][file]" class="file_selector" multiple="multiple"
+                        onchange="addInputFiles(this);" data-max-file-size="15728640"
+                        data-max-file-size-message="This file cannot be uploaded because it exceeds the maximum allowed file size (15 MB)"
+                        data-max-concurrent-uploads="2" data-upload-path="/uploads.js"
+                        data-description-placeholder="Optional description">
+                      (Maximum size: 15 MB)
+                    </span><span id="cbp_images_form">
+                      <span id="cbp_image_fields"></span>
+                      <span class="add_attachment"><a
+                          href="https://nexdev.net/projects/nap-accounting-report/wiki/House_Win_Loss_by_Products#"
+                          onclick="cbImagePaste.showPasteDialog(); return false;; return false;"
+                          class="add_attachment">Add picture from clipboard</a>
+                        (Maximum size: 15 MB)</span>
+                    </span>
+
+                  </p>
+                </div>
+                <input type="submit" name="commit" value="Add">
+                <a onclick="$(&#39;#add_attachment_form&#39;).hide(); return false;"
+                  href="https://nexdev.net/projects/nap-accounting-report/wiki/House_Win_Loss_by_Products">Cancel</a>
+              </form>
+            </div>
+
+            <p class="other-formats">Also available in: <span><a class="pdf" rel="nofollow"
+                  href="https://nexdev.net/projects/nap-accounting-report/wiki/House_Win_Loss_by_Products.pdf">PDF</a></span>
+              <span><a class="html" rel="nofollow"
+                  href="https://nexdev.net/projects/nap-accounting-report/wiki/House_Win_Loss_by_Products.html">HTML</a></span>
+              <span><a class="txt" rel="nofollow"
+                  href="https://nexdev.net/projects/nap-accounting-report/wiki/House_Win_Loss_by_Products.txt">TXT</a></span>
+            </p>
+
+
+            <div id="sidebarHandler">
+              <div id="hideSidebarButton" onclick="hideSideBar()"></div>
+            </div>
+
+            <div style="clear:both;"></div>
+          </div>
+        </div>
+      </div>
+
+      <div id="ajax-indicator" style="display:none;"><span>Loading...</span></div>
+      <div id="ajax-modal" style="display:none;"></div>
+
+      <div id="footer">
+        <div class="bgl">
+          <div class="bgr">
+            Powered by <a href="https://www.redmine.org/">Redmine</a> © 2006-2017 Jean-Philippe Lang
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div style="display: none" id="custom_queries">
+    <h3>My custom queries</h3>
+    <ul class="queries">
+      <li><a class="query" href="https://nexdev.net/issues?query_id=193">My Features</a></li>
+      <li><a class="query" href="https://nexdev.net/issues?query_id=1364">Wabi Sabi Query</a></li>
+    </ul>
+    <h3>Custom queries</h3>
+    <ul class="queries">
+      <li><a class="query" href="https://nexdev.net/issues?query_id=742">All hotfixes_LastMonth</a></li>
+      <li><a class="query" href="https://nexdev.net/issues?query_id=138">All Projects - Deployment Tickets</a></li>
+      <li><a class="query" href="https://nexdev.net/issues?query_id=777">Alpha, NAP, ExtNAP: Closed Features &amp;
+          Hotfixes last week</a></li>
+      <li><a class="query" href="https://nexdev.net/issues?query_id=774">Alpha, NAP, ExtNAP: Open Features &amp; Hotfix
+          - Other PMs</a></li>
+      <li><a class="query" href="https://nexdev.net/issues?query_id=1501">Alpha, NAP, ExtNAP: Release in the next 30
+          days</a></li>
+      <li><a class="query" href="https://nexdev.net/issues?query_id=776">Alpha, NAP, ExtNAP: Release Plan in a month</a>
+      </li>
+      <li><a class="query" href="https://nexdev.net/issues?query_id=1833">Audit: Orphaned Trackers</a></li>
+      <li><a class="query" href="https://nexdev.net/issues?query_id=1613">Ben Deploying Schedule</a></li>
+      <li><a class="query" href="https://nexdev.net/issues?query_id=1854">BU Assignment</a></li>
+      <li><a class="query" href="https://nexdev.net/issues?query_id=809">Bug, Hotfix are Wont Fix or Fixed Later</a>
+      </li>
+      <li><a class="query" href="https://nexdev.net/issues?query_id=822">Business Request - Last 30 Days</a></li>
+      <li><a class="query" href="https://nexdev.net/issues?query_id=824">Business Request: Open Features</a></li>
+      <li><a class="query" href="https://nexdev.net/issues?query_id=1614">Candy - Deploying Schedule</a></li>
+      <li><a class="query" href="https://nexdev.net/issues?query_id=1498">Candy's Reports</a></li>
+      <li><a class="query" href="https://nexdev.net/issues?query_id=817">CSD Request - Last 30 days Report</a></li>
+      <li><a class="query" href="https://nexdev.net/issues?query_id=803">CSD Request - Open Issues</a></li>
+      <li><a class="query" href="https://nexdev.net/issues?query_id=858">Design Team - Open Tasks</a></li>
+      <li><a class="query" href="https://nexdev.net/issues?query_id=44">Group By Projects</a></li>
+      <li><a class="query" href="https://nexdev.net/issues?query_id=631">Hotfix - Updated Last Week</a></li>
+      <li><a class="query" href="https://nexdev.net/issues?query_id=812">Hotfix for Alpha, NAP, ExtNAP</a></li>
+      <li><a class="query" href="https://nexdev.net/issues?query_id=732">Incidents_LastMonth</a></li>
+      <li><a class="query" href="https://nexdev.net/issues?query_id=863">Iris Team - Open Tasks</a></li>
+      <li><a class="query" href="https://nexdev.net/issues?query_id=1679">Julien - Upcoming Release</a></li>
+      <li><a class="query" href="https://nexdev.net/issues?query_id=1391">Monthly - Feature/Hotfix/Support - Data
+          Epic</a></li>
+      <li><a class="query" href="https://nexdev.net/issues?query_id=902">NSD - Open Features</a></li>
+      <li><a class="query" href="https://nexdev.net/issues?query_id=859">Olympus Team - Open Tasks</a></li>
+      <li><a class="query" href="https://nexdev.net/issues?query_id=804">OPS Request - Open Issues</a></li>
+      <li><a class="query" href="https://nexdev.net/issues?query_id=1853">Orphaned Trackers</a></li>
+      <li><a class="query" href="https://nexdev.net/issues?query_id=1738">Pioneers - Task Management by Assignee</a>
+      </li>
+      <li><a class="query" href="https://nexdev.net/issues?query_id=1739">Pioneers Task Management by Project</a></li>
+      <li><a class="query" href="https://nexdev.net/issues?query_id=1845">Pioneers – BU Assignment Review</a></li>
+      <li><a class="query" href="https://nexdev.net/issues?query_id=1021">PMO - Open Features without Release Date</a>
+      </li>
+      <li><a class="query" href="https://nexdev.net/issues?query_id=802">Request list - Group by Department (CSD, OPS,
+          Finance, etc.)</a></li>
+      <li><a class="query" href="https://nexdev.net/issues?query_id=1865">Sprint Meeting</a></li>
+      <li><a class="query" href="https://nexdev.net/issues?query_id=1360">Task Management</a></li>
+      <li><a class="query" href="https://nexdev.net/issues?query_id=1798">Weekly Report</a></li>
+    </ul>
+
+  </div>
+
+  <link rel="stylesheet" media="all" href="../assets/dropit.css">
+  <script src="../assets/dropit.js"></script>
+  <script src="../assets/jquery.cookie.js"></script>
+  <script src="../assets/top_menu.js"></script>
+  <script>
+    var relative_url_root = '';
+  </script>
+
+  <div style="display: none" id="spent_time_queries">
+
+
+    <a
+      href="https://nexdev.net/time_entries?utf8=%E2%9C%93&amp;f[]=spent_on&amp;op[spent_on]=%3Et-&amp;v[spent_on][]=14&amp;f[]=&amp;c[]=project&amp;c[]=spent_on&amp;c[]=user&amp;c[]=activity&amp;c[]=issue&amp;c[]=comments&amp;c[]=hours&amp;query[group_by]=project&amp;v[query]=last%202%20weeks%20spent%20time%20group%20by%20project">
+      Last 2 weeks spent time group by project
+    </a>
+    <a
+      href="https://nexdev.net/time_entries?utf8=%E2%9C%93&amp;f[]=spent_on&amp;op[spent_on]=w&amp;f[]=user_id&amp;op[user_id]==&amp;v[user_id][]=me&amp;f[]=&amp;c[]=project&amp;c[]=spent_on&amp;c[]=user&amp;c[]=activity&amp;c[]=issue&amp;c[]=comments&amp;c[]=hours&amp;query[group_by]=user&amp;v[query]=Candy%20Spenttime">
+      Your spent time this week
+    </a>
+    <a
+      href="https://nexdev.net/time_entries?f[]=spent_on&amp;op[spent_on]=m&amp;f[]=user_id&amp;op[user_id]==&amp;v[user_id][]=me&amp;f[]=&amp;c[]=project&amp;c[]=spent_on&amp;c[]=user&amp;c[]=activity&amp;c[]=issue&amp;c[]=comments&amp;c[]=hours&amp;query[group_by]=spent_on&amp;v[query]=Your%20spent%20time%20this%20month">
+      Your spent time this month
+    </a>
+    <a
+      href="https://nexdev.net/time_entries?f[]=spent_on&amp;op[spent_on]=lm&amp;f[]=user_id&amp;op[user_id]==&amp;v[user_id][]=me&amp;f[]=&amp;c[]=project&amp;c[]=spent_on&amp;c[]=user&amp;c[]=activity&amp;c[]=issue&amp;c[]=comments&amp;c[]=hours&amp;query[group_by]=spent_on&amp;v[query]=Your%20spent%20time%20last%20month">
+      Your spent time last month
+    </a>
+    <a
+      href="https://nexdev.net/time_entries/report?criteria[]=user&amp;f[]=spent_on&amp;op[spent_on]=lm&amp;f[]=user_id&amp;op[user_id]=*&amp;f[]=&amp;c[]=project&amp;c[]=spent_on&amp;c[]=user&amp;c[]=activity&amp;c[]=issue&amp;c[]=comments&amp;c[]=hours&amp;query[group_by]=&amp;columns=day&amp;criteria[]=&amp;v[query]=Spent%20Time%20of%20All">
+      Spent Time of All
+    </a>
+
+
+  </div>
+
+  <link rel="stylesheet" media="all" href="../assets/dropit(1).css">
+  <script src="../assets/dropit(1).js"></script>
+  <script src="../assets/save_spent_time_queries.js"></script>
+  <script>
+    //<![CDATA[
+    setSelect2Filter('issue_tags', { "url": "https://nexdev.net/auto_completes/redmine_tags" });
+    //]]>
+  </script>
+
+
+
+  <!-- input field span inspired by redmine/app/views/attachments/_form.html.erb -->
+
+
+  <!-- clipboard paste dialog -->
+  <div id="cbp_paste_dlg" title="Add picture from clipboard" style="display:none">
+    <script type="text/javascript">
+      // translated labels go here (inside namespace)
+      (function (cbImagePaste, $, undefined) {
+        cbImagePaste.cbp_txt_crop_box = "crop box:  x={1}  y={2}  width={3}  height={4}";
+        cbImagePaste.cbp_txt_print = "Use PrintScreen key and then Ctrl+V.";
+        cbImagePaste.cbp_txt_select = "Use mouse to select specific part of the image.";
+        cbImagePaste.cbp_txt_deselect = "Click outside selection to deselect.";
+        cbImagePaste.cbp_txt_empty_cb = "The clipboard is empty. Try PrintScreen key again.";
+        cbImagePaste.cbp_txt_no_image_cb = "No image found in the clipboard. Try PrintScreen key again.";
+        cbImagePaste.cbp_txt_no_image_pst = "No image has been pasted yet. Insert some first.";
+        cbImagePaste.cbp_txt_too_many_files = "Cannot add another attachment. Number of file attachments allowed for one update is limited to 10.";
+        cbImagePaste.cbp_txt_wrong_browser = "Your current browser cannot paste pictures. Please use Mozilla Firefox ver. >= 5, Google Chrome ver. >= 13 or Internet Explorer ver. >= 11.";
+        cbImagePaste.cbp_txt_btn_ok = "Ok";
+        cbImagePaste.cbp_txt_btn_cancel = "Cancel";
+        cbImagePaste.cbp_txt_too_big_image = "This file cannot be uploaded because it exceeds the maximum allowed file size (15 MB)";
+        cbImagePaste.cbp_max_attach_size = 15728640;
+        cbImagePaste.cbp_max_attachments = 10;
+        cbImagePaste.cbp_min_chrome_ver = 535;
+        cbImagePaste.cbp_min_firefox_ver = 5;
+        cbImagePaste.cbp_min_ie_ver = 11;
+        cbImagePaste.cbp_act_update_id = 244;
+      }(window.cbImagePaste = window.cbImagePaste || {}, j$cbp));
+    </script>
+
+    <div id="cbp_header_box">
+      <!-- canvas id="cbp_thumbnail" width="60" height="60"></canvas -->
+      <div id="cbp_instructions">&nbsp;</div>
+    </div>
+    <div id="cbp_panel_box">
+      <!-- place for pasted image editor -->
+    </div>
+  </div>
+
+  <!-- dialog to copy image link for wiki -->
+  <div id="cbp_link_dlg" title="Copy image and thumbnail link" style="display:none">
+    <input type="text" id="cbp_image_link" readonly="">
+    <p></p>
+    <input type="text" id="cbp_thumbnail_link" readonly="">
+  </div>
+
+  <script type="text/javascript">
+    if (field_formats === undefined) {
+      var field_formats = ['people']
+      var contact_filter_urls = { 'people': "/people/new/autocomplete_for_manager" };
+    } else {
+      field_formats.push('people');
+      contact_filter_urls['people'] = "/people/new/autocomplete_for_manager";
+    }
+  </script>
+
+
+
+
+</body>
+
+</html>

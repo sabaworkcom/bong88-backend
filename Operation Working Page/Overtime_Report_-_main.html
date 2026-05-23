@@ -1,0 +1,1330 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <title>Overtime_Report_-_main</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+  <meta name="description" content="Redmine">
+  <meta name="keywords" content="issue,bug,tracker">
+  <meta name="csrf-param" content="authenticity_token">
+  <meta name="csrf-token"
+    content="6VGqJ1DwTdNlPFfWjbVHp3cM8z2L3QlWaqr+CAtMGHlPI9swJCBiWra6pk19aSlTqL+fGuMHLTiFFubgsCN0ZQ==">
+  <link rel="shortcut icon" href="https://nexdev.net/favicon.ico">
+  <link rel="stylesheet" media="all" href="../assets/jquery-ui-1.11.0.css">
+  <link rel="stylesheet" media="all" href="../assets/application.css">
+  <link rel="stylesheet" media="all" href="../assets/responsive.css">
+
+  <script src="../assets/jquery-1.11.1-ui-1.11.0-ujs-3.1.4.js"></script>
+  <script src="../assets/application.js"></script>
+  <script src="../assets/responsive.js"></script>
+  <script>
+    //<![CDATA[
+    $(window).load(function () { warnLeavingUnsaved('The current page contains unsaved text that will be lost if you leave this page.'); });
+    //]]>
+  </script>
+  <script src="../assets/theme.js"></script>
+
+  <link rel="stylesheet" media="screen" href="../assets/hint.css">
+  <link rel="stylesheet" media="screen" href="../assets/a_common_styles.css">
+  <link rel="stylesheet" media="screen" href="../assets/rmp_settings.css">
+  <script src="../assets/utils.js"></script>
+
+
+
+
+
+
+  <script src="../assets/select2.js"></script>
+  <link rel="stylesheet" media="screen" href="../assets/select2.css">
+  <script src="../assets/a_common_libs.js"></script>
+  <script src="../assets/select2_extentions.js"></script>
+
+
+
+
+
+
+  <script type="text/javascript">
+    RMPlus.Utils = (function (my) {
+      var my = my || {};
+
+      my.combobox_placeholder = 'Please, enter or select data';
+      my.combobox_404 = '404 error, URL not found';
+      my.combobox_error = 'Server error, please try again later';
+      my.relative_url_root = '';
+      my.redmine_version = '3.3.3.stable';
+      my.mobile = false
+
+      my.locale = {
+        clearButton: 'Clear',
+        closeButton: 'Close',
+        monthNames: ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"],
+        quarterNames: ["I qr.", "II qr.", "III qr.", "IV qr."]
+      };
+
+      return my;
+    })(RMPlus.Utils || {});
+  </script>
+
+
+
+
+  <script src="../assets/layout_enhance.js"></script>
+  <link rel="stylesheet" media="screen" href="../assets/layout_enhance.css">
+  <link rel="stylesheet" media="screen" href="../assets/redmine_agile.css">
+  <link rel="stylesheet" media="screen" href="../assets/redmine_dmsf.css">
+  <link rel="stylesheet" media="screen" href="../assets/select2.min.css">
+  <script src="../assets/select2.min.js"></script>
+  <script src="../assets/redmine_dmsf.js"></script>
+  <script src="../assets/attachments_dmsf.js"></script>
+  <link rel="stylesheet" media="screen" href="../assets/vs.css">
+  <link rel="stylesheet" media="screen" href="../assets/fixes.css">
+  <script src="../assets/highlight.pack.min.js"></script>
+  <script src="../assets/loader.js"></script>
+  <script src="../assets/issue-history-tabs.js"></script>
+  <link rel="stylesheet" media="screen" href="../assets/issue_templates.css">
+  <link rel="stylesheet" media="screen" href="../assets/questions.css">
+  <link rel="stylesheet" media="screen" href="../assets/spent_time_query.css">
+  <script src="../assets/slides.js"></script>
+  <link rel="stylesheet" media="screen" href="../assets/style.css">
+  <link rel="stylesheet" media="all" href="../assets/sidebar_hide.css">
+  <script src="../assets/sidebar_hide.js"></script>
+  <link rel="stylesheet" media="all" href="../assets/jquery.Jcrop-0.9.12.min.css">
+  <link rel="stylesheet" media="all" href="../assets/clipboard_image_paste.css">
+  <script src="../assets/jcrop-0.9.12-p1.min.js"></script>
+  <script src="../assets/clipboard_image_paste.js"></script>
+  <script type="text/javascript">
+    var j$cbp = $;
+  </script>
+  <script src="../assets/checklists.js"></script>
+  <link rel="stylesheet" media="screen" href="../assets/checklists.css">
+  <link rel="stylesheet" media="screen" href="../assets/redmine_people.css">
+  <script src="../assets/people_select2.js"></script>
+  <!-- page specific tags -->
+  <script src="../assets/attachments.js"></script>
+  <link rel="stylesheet" media="screen" href="../assets/redmine_tags.css">
+  <script src="../assets/redmine_tags.js"></script>
+  <script src="../assets/select2(1).js"></script>
+  <link rel="stylesheet" media="screen" href="../assets/select2(1).css">
+  <script src="../assets/select2_helpers.js"></script>
+</head>
+
+<body class="theme-A1 project-nap-accounting-report controller-wiki action-show">
+
+  <div id="wrapper">
+
+    <div class="flyout-menu js-flyout-menu">
+
+
+      <div class="flyout-menu__search">
+        <form action="https://nexdev.net/projects/nap-accounting-report/search" accept-charset="UTF-8" method="get">
+          <input name="utf8" type="hidden" value="✓">
+          <input type="hidden" name="wiki_pages" value="1">
+          <label class="search-magnifier search-magnifier--flyout" for="flyout-search">⚲</label>
+          <input type="text" name="q" id="flyout-search" class="small js-search-input" placeholder="Search">
+        </form>
+      </div>
+
+      <div class="flyout-menu__avatar ">
+        <a href="https://nexdev.net/users/17"><img default="default" rating="PG" alt="" title="" class="gravatar"
+            ssl="false" width="80" height="80" src="../assets/ronny.nguyen.jpg"></a>
+        <a href="https://nexdev.net/people/17">ronny.nguyen</a>
+      </div>
+
+      <h3>Project</h3>
+      <span class="js-project-menu"></span>
+
+      <h3>General</h3>
+      <span class="js-general-menu"></span>
+
+      <span class="js-sidebar flyout-menu__sidebar"></span>
+
+      <h3>Profile</h3>
+      <span class="js-profile-menu"></span>
+
+    </div>
+
+    <div id="wrapper2">
+      <div id="wrapper3">
+        <div id="top-menu" style="visibility: visible;">
+          <div id="account">
+            <ul class="dropit">
+              <li><a class="my-account" href="https://nexdev.net/my/account">My account</a></li>
+              <li><a class="logout" rel="nofollow" data-method="post" href="https://nexdev.net/logout">Sign out</a></li>
+            </ul>
+          </div>
+          <div id="loggedas"><img id="toggle_img" src="../assets/navigation-up.png"
+              style="     position: absolute;     z-index: 99999;     right: 310px;     top: -3px;     width: 30px;     cursor: pointer 	">Logged
+            in as <a href="https://nexdev.net/people/17">ronny.nguyen</a></div>
+          <ul class="dropit">
+            <li><a class="home" href="https://nexdev.net/welcome">Home</a></li>
+            <li><a class="my-page" href="https://nexdev.net/my/page">My page</a></li>
+            <li><a class="projects" href="https://nexdev.net/projects">Projects</a></li>
+            <li class="dropit-trigger"><a class="custom-queries-menu"
+                href="https://nexdev.net/projects/nap-accounting-report/wiki/House_Win_Loss_by_Products#">Custom queries
+                ▽</a>
+              <ul class="queries dropit-submenu dropit" style="display: none;">
+                <li><a class="query" href="https://nexdev.net/issues?query_id=742">All hotfixes_LastMonth</a></li>
+                <li><a class="query" href="https://nexdev.net/issues?query_id=138">All Projects - Deployment Tickets</a>
+                </li>
+                <li><a class="query" href="https://nexdev.net/issues?query_id=777">Alpha, NAP, ExtNAP: Closed Features
+                    &amp; Hotfixes last week</a></li>
+                <li><a class="query" href="https://nexdev.net/issues?query_id=774">Alpha, NAP, ExtNAP: Open Features
+                    &amp; Hotfix - Other PMs</a></li>
+                <li><a class="query" href="https://nexdev.net/issues?query_id=1501">Alpha, NAP, ExtNAP: Release in the
+                    next 30 days</a></li>
+                <li><a class="query" href="https://nexdev.net/issues?query_id=776">Alpha, NAP, ExtNAP: Release Plan in a
+                    month</a></li>
+                <li><a class="query" href="https://nexdev.net/issues?query_id=1833">Audit: Orphaned Trackers</a></li>
+                <li><a class="query" href="https://nexdev.net/issues?query_id=1613">Ben Deploying Schedule</a></li>
+                <li><a class="query" href="https://nexdev.net/issues?query_id=1854">BU Assignment</a></li>
+                <li><a class="query" href="https://nexdev.net/issues?query_id=809">Bug, Hotfix are Wont Fix or Fixed
+                    Later</a></li>
+                <li><a class="query" href="https://nexdev.net/issues?query_id=822">Business Request - Last 30 Days</a>
+                </li>
+                <li><a class="query" href="https://nexdev.net/issues?query_id=824">Business Request: Open Features</a>
+                </li>
+                <li><a class="query" href="https://nexdev.net/issues?query_id=1614">Candy - Deploying Schedule</a></li>
+                <li><a class="query" href="https://nexdev.net/issues?query_id=1498">Candy's Reports</a></li>
+                <li><a class="query" href="https://nexdev.net/issues?query_id=817">CSD Request - Last 30 days Report</a>
+                </li>
+                <li><a class="query" href="https://nexdev.net/issues?query_id=803">CSD Request - Open Issues</a></li>
+                <li><a class="query" href="https://nexdev.net/issues?query_id=858">Design Team - Open Tasks</a></li>
+                <li><a class="query" href="https://nexdev.net/issues?query_id=44">Group By Projects</a></li>
+                <li><a class="query" href="https://nexdev.net/issues?query_id=631">Hotfix - Updated Last Week</a></li>
+                <li><a class="query" href="https://nexdev.net/issues?query_id=812">Hotfix for Alpha, NAP, ExtNAP</a>
+                </li>
+                <li><a class="query" href="https://nexdev.net/issues?query_id=732">Incidents_LastMonth</a></li>
+                <li><a class="query" href="https://nexdev.net/issues?query_id=863">Iris Team - Open Tasks</a></li>
+                <li><a class="query" href="https://nexdev.net/issues?query_id=1679">Julien - Upcoming Release</a></li>
+                <li><a class="query" href="https://nexdev.net/issues?query_id=1391">Monthly - Feature/Hotfix/Support -
+                    Data Epic</a></li>
+                <li><a class="query" href="https://nexdev.net/issues?query_id=902">NSD - Open Features</a></li>
+                <li><a class="query" href="https://nexdev.net/issues?query_id=859">Olympus Team - Open Tasks</a></li>
+                <li><a class="query" href="https://nexdev.net/issues?query_id=804">OPS Request - Open Issues</a></li>
+                <li><a class="query" href="https://nexdev.net/issues?query_id=1853">Orphaned Trackers</a></li>
+                <li><a class="query" href="https://nexdev.net/issues?query_id=1738">Pioneers - Task Management by
+                    Assignee</a></li>
+                <li><a class="query" href="https://nexdev.net/issues?query_id=1739">Pioneers Task Management by
+                    Project</a></li>
+                <li><a class="query" href="https://nexdev.net/issues?query_id=1845">Pioneers – BU Assignment Review</a>
+                </li>
+                <li><a class="query" href="https://nexdev.net/issues?query_id=1021">PMO - Open Features without Release
+                    Date</a></li>
+                <li><a class="query" href="https://nexdev.net/issues?query_id=802">Request list - Group by Department
+                    (CSD, OPS, Finance, etc.)</a></li>
+                <li><a class="query" href="https://nexdev.net/issues?query_id=1865">Sprint Meeting</a></li>
+                <li><a class="query" href="https://nexdev.net/issues?query_id=1360">Task Management</a></li>
+                <li><a class="query" href="https://nexdev.net/issues?query_id=1798">Weekly Report</a></li>
+              </ul>
+            </li>
+            <li class="dropit-trigger"><a class="my-queries-menu"
+                href="https://nexdev.net/projects/nap-accounting-report/wiki/House_Win_Loss_by_Products#">My queries
+                ▽</a>
+              <ul class="queries dropit-submenu dropit" style="display: none;">
+                <li><a class="query" href="https://nexdev.net/issues?query_id=193">My Features</a></li>
+                <li><a class="query" href="https://nexdev.net/issues?query_id=1364">Wabi Sabi Query</a></li>
+              </ul>
+            </li>
+            <li><a class="people" href="https://nexdev.net/people">People</a></li>
+            <li class="dropit-trigger"><a class="spent-time-query"
+                href="https://nexdev.net/projects/House_Win_Loss_by_Products/spent_time_query">Spent time queries ▽</a>
+              <ul class="dropit-submenu dropit" style="display: none;">
+                <li><a
+                    href="https://nexdev.net/time_entries?utf8=%E2%9C%93&amp;f[]=spent_on&amp;op[spent_on]=%3Et-&amp;v[spent_on][]=14&amp;f[]=&amp;c[]=project&amp;c[]=spent_on&amp;c[]=user&amp;c[]=activity&amp;c[]=issue&amp;c[]=comments&amp;c[]=hours&amp;query[group_by]=project&amp;v[query]=last%202%20weeks%20spent%20time%20group%20by%20project">
+                    Last 2 weeks spent time group by project
+                  </a></li>
+                <li><a
+                    href="https://nexdev.net/time_entries?utf8=%E2%9C%93&amp;f[]=spent_on&amp;op[spent_on]=w&amp;f[]=user_id&amp;op[user_id]==&amp;v[user_id][]=me&amp;f[]=&amp;c[]=project&amp;c[]=spent_on&amp;c[]=user&amp;c[]=activity&amp;c[]=issue&amp;c[]=comments&amp;c[]=hours&amp;query[group_by]=user&amp;v[query]=Candy%20Spenttime">
+                    Your spent time this week
+                  </a></li>
+                <li><a
+                    href="https://nexdev.net/time_entries?f[]=spent_on&amp;op[spent_on]=m&amp;f[]=user_id&amp;op[user_id]==&amp;v[user_id][]=me&amp;f[]=&amp;c[]=project&amp;c[]=spent_on&amp;c[]=user&amp;c[]=activity&amp;c[]=issue&amp;c[]=comments&amp;c[]=hours&amp;query[group_by]=spent_on&amp;v[query]=Your%20spent%20time%20this%20month">
+                    Your spent time this month
+                  </a></li>
+                <li><a
+                    href="https://nexdev.net/time_entries?f[]=spent_on&amp;op[spent_on]=lm&amp;f[]=user_id&amp;op[user_id]==&amp;v[user_id][]=me&amp;f[]=&amp;c[]=project&amp;c[]=spent_on&amp;c[]=user&amp;c[]=activity&amp;c[]=issue&amp;c[]=comments&amp;c[]=hours&amp;query[group_by]=spent_on&amp;v[query]=Your%20spent%20time%20last%20month">
+                    Your spent time last month
+                  </a></li>
+                <li><a
+                    href="https://nexdev.net/time_entries/report?criteria[]=user&amp;f[]=spent_on&amp;op[spent_on]=lm&amp;f[]=user_id&amp;op[user_id]=*&amp;f[]=&amp;c[]=project&amp;c[]=spent_on&amp;c[]=user&amp;c[]=activity&amp;c[]=issue&amp;c[]=comments&amp;c[]=hours&amp;query[group_by]=&amp;columns=day&amp;criteria[]=&amp;v[query]=Spent%20Time%20of%20All">
+                    Spent Time of All
+                  </a></li>
+              </ul>
+            </li>
+            <li><a class="WorkLoad" href="https://nexdev.net/work_load/show">Workload</a></li>
+            <li><a class="questions" href="https://nexdev.net/questions">Help &amp; Support</a></li>
+          </ul>
+        </div>
+
+        <div id="header">
+
+          <a href="https://nexdev.net/projects/nap-accounting-report/wiki/House_Win_Loss_by_Products#"
+            class="mobile-toggle-button js-flyout-menu-toggle-button"></a>
+
+          <div id="main-menu" class="tabs">
+            <ul>
+              <li><a class="overview" href="https://nexdev.net/projects/nap-accounting-report">Overview</a></li>
+              <li><a class="activity" href="https://nexdev.net/projects/nap-accounting-report/activity">Activity</a>
+              </li>
+              <li><a class="s2b-lists"
+                  href="https://nexdev.net/lists/index?project_id=nap-accounting-report">Taskboard</a></li>
+              <li><a class="roadmap" href="https://nexdev.net/projects/nap-accounting-report/roadmap">Roadmap</a></li>
+              <li><a class="issues" href="https://nexdev.net/projects/nap-accounting-report/issues">Issues</a></li>
+              <li><a accesskey="7" class="new-issue"
+                  href="https://nexdev.net/projects/nap-accounting-report/issues/new">New issue</a></li>
+              <li><a class="gantt" href="https://nexdev.net/projects/nap-accounting-report/issues/gantt">Gantt</a></li>
+              <li><a class="agile" href="https://nexdev.net/projects/nap-accounting-report/agile/board">Agile</a></li>
+              <li><a class="agile-backlog"
+                  href="https://nexdev.net/projects/nap-accounting-report/agile_versions">Backlog</a></li>
+              <li><a class="calendar"
+                  href="https://nexdev.net/projects/nap-accounting-report/issues/calendar">Calendar</a></li>
+              <li><a class="news" href="https://nexdev.net/projects/nap-accounting-report/news">News</a></li>
+              <li><a class="dmsf" href="https://nexdev.net/projects/nap-accounting-report/dmsf">DMSF</a></li>
+              <li><a class="documents" href="https://nexdev.net/projects/nap-accounting-report/documents">Documents</a>
+              </li>
+              <li><a class="wiki selected" href="https://nexdev.net/projects/nap-accounting-report/wiki">Wiki</a></li>
+              <li><a class="settings" href="https://nexdev.net/projects/nap-accounting-report/settings">Settings</a>
+              </li>
+            </ul>
+            <div class="tabs-buttons" style="display:none;">
+              <button class="tab-left" onclick="moveTabLeft(this); return false;"></button>
+              <button class="tab-right" onclick="moveTabRight(this); return false;"></button>
+            </div>
+          </div>
+        </div>
+
+        <div id="main" class="" style="visibility: visible;">
+          <div id="sidebar">
+
+            <h3>Wiki</h3>
+            <ul>
+              <li><a href="https://nexdev.net/projects/nap-accounting-report/wiki">Start page</a></li>
+              <li><a href="https://nexdev.net/projects/nap-accounting-report/wiki/index">Index by title</a></li>
+              <li><a href="https://nexdev.net/projects/nap-accounting-report/wiki/date_index">Index by date</a></li>
+            </ul>
+
+
+
+          </div>
+
+          <div id="content">
+
+            <div class="contextual">
+              <a class="icon icon-add" data-remote="true"
+                href="https://nexdev.net/projects/nap-accounting-report/wiki/new">New wiki page</a>
+              <a class="icon icon-edit" accesskey="e"
+                href="https://nexdev.net/projects/nap-accounting-report/wiki/House_Win_Loss_by_Products/edit">Edit</a>
+              <a class="wiki_page-1840-watcher icon icon-fav-off" data-remote="true" rel="nofollow" data-method="post"
+                href="https://nexdev.net/watchers/watch?object_id=1840&amp;object_type=wiki_page">Watch</a>
+              <a class="icon icon-lock" rel="nofollow" data-method="post"
+                href="https://nexdev.net/projects/nap-accounting-report/wiki/House_Win_Loss_by_Products/protect?protected=1">Lock</a>
+
+              <a class="icon icon-move"
+                href="https://nexdev.net/projects/nap-accounting-report/wiki/House_Win_Loss_by_Products/rename">Rename</a>
+
+              <a class="icon icon-history"
+                href="https://nexdev.net/projects/nap-accounting-report/wiki/House_Win_Loss_by_Products/history">History</a>
+            </div>
+
+
+
+            <div class="wiki wiki-page"><h1>&nbsp;</h1>
+
+<h1 style="text-align: center;"><span style="font-family:Arial,Helvetica,sans-serif;"><span style="font-size:24px;">Overtime Report - main</span></span></h1>
+
+<hr>
+<p style="text-align:start; -webkit-text-stroke-width:0px"><span style="font-family:Arial,Helvetica,sans-serif;"><span style="font-size:12px;"><span style="color:#333333"><span style="font-style:normal"><span style="font-variant-ligatures:normal"><span style="font-variant-caps:normal"><span style="font-weight:400"><span style="letter-spacing:normal"><span style="orphans:2"><span style="text-transform:none"><span style="white-space:normal"><span style="widows:2"><span style="word-spacing:0px"><span style="background-color:#ffffff"><span style="text-decoration-thickness:initial"><span style="text-decoration-style:initial"><span style="text-decoration-color:initial"><strong>Revision History</strong></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></p>
+
+<table style="border-collapse:collapse; margin-bottom:1em; border:1px solid #bbbbbb; padding:4px; color:#333333; font-family:&quot;Lucida Grande&quot;, verdana, arial, helvetica, sans-serif; font-size:12px; font-style:normal; font-variant-ligatures:normal; font-variant-caps:normal; font-weight:400; letter-spacing:normal; orphans:2; text-align:start; text-transform:none; white-space:normal; widows:2; word-spacing:0px; -webkit-text-stroke-width:0px; background-color:#ffffff; text-decoration-thickness:initial; text-decoration-style:initial; text-decoration-color:initial">
+	<tbody>
+		<tr>
+			<td style="border:1px solid #bbbbbb; padding:4px; background-color:#0095cc; text-align:center; width:90px">
+			<p style="margin:0px"><span style="font-family:Arial,Helvetica,sans-serif;"><span style="font-size:12px;"><span style="color:#ffffff">Date</span></span></span></p>
+			</td>
+			<td style="border:1px solid #bbbbbb; padding:4px; background-color:#0095cc; text-align:center; width:90px">
+			<p style="margin:0px"><span style="font-family:Arial,Helvetica,sans-serif;"><span style="font-size:12px;"><span style="color:#ffffff">Version</span></span></span></p>
+			</td>
+			<td style="border:1px solid #bbbbbb; padding:4px; background-color:#0095cc; text-align:center; width:400px">
+			<p style="margin:0px"><span style="font-family:Arial,Helvetica,sans-serif;"><span style="font-size:12px;"><span style="color:#ffffff">Description</span></span></span></p>
+			</td>
+			<td style="border:1px solid #bbbbbb; padding:4px; background-color:#0095cc; text-align:center; width:90px">
+			<p style="margin:0px"><span style="font-family:Arial,Helvetica,sans-serif;"><span style="font-size:12px;"><span style="color:#ffffff">Feature #</span></span></span></p>
+			</td>
+			<td style="border:1px solid #bbbbbb; padding:4px; background-color:#0095cc; text-align:center; width:120px">
+			<p style="margin:0px"><span style="font-family:Arial,Helvetica,sans-serif;"><span style="font-size:12px;"><span style="color:#ffffff">BA</span></span></span></p>
+			</td>
+			<td style="border:1px solid #bbbbbb; padding:4px; background-color:#0095cc; text-align:center; width:120px">
+			<p style="margin:0px"><span style="font-family:Arial,Helvetica,sans-serif;"><span style="font-size:12px;"><span style="color:#ffffff">PM</span></span></span></p>
+			</td>
+		</tr>
+		<tr>
+			<td style="border:1px solid #bbbbbb; padding:4px; text-align:center; background-color:#ffffff">
+			<p style="margin:0px"><span style="font-family:Arial,Helvetica,sans-serif;"><span style="font-size:12px;">29 Sep 2021</span></span></p>
+			</td>
+			<td style="border:1px solid #bbbbbb; padding:4px; text-align:center; background-color:#ffffff"><span style="font-family:Arial,Helvetica,sans-serif;"><span style="font-size:12px;">0.1</span></span></td>
+			<td style="border:1px solid #bbbbbb; padding:4px; background-color:#ffffff"><span style="font-family:Arial,Helvetica,sans-serif;"><span style="font-size:12px;">Initialize</span></span></td>
+			<td style="border:1px solid #bbbbbb; padding:4px; text-align:center; background-color:#ffffff">
+			<p style="margin:0px"><span style="font-family:Arial,Helvetica,sans-serif;"><span style="font-size:12px;">#</span></span></p>
+			</td>
+			<td style="border:1px solid #bbbbbb; padding:4px; text-align:center; background-color:#ffffff"><span style="font-family:Arial,Helvetica,sans-serif;"><span style="font-size:12px;">Blair</span></span></td>
+			<td style="border:1px solid #bbbbbb; padding:4px; text-align:center; background-color:#ffffff"><span style="font-family:Arial,Helvetica,sans-serif;"><span style="font-size:12px;">Julien</span></span></td>
+		</tr>
+		<tr>
+			<td style="border:1px solid #bbbbbb; padding:4px; text-align:center; background-color:#ffffff"><span style="font-family:Arial,Helvetica,sans-serif;">11 Nov 2021</span></td>
+			<td style="border:1px solid #bbbbbb; padding:4px; text-align:center; background-color:#ffffff">&nbsp;</td>
+			<td style="border:1px solid #bbbbbb; padding:4px; background-color:#ffffff"><span style="font-family:Arial,Helvetica,sans-serif;">Update rule of ET/PK determination</span></td>
+			<td style="border:1px solid #bbbbbb; padding:4px; text-align:center; background-color:#ffffff">&nbsp;</td>
+			<td style="border:1px solid #bbbbbb; padding:4px; text-align:center; background-color:#ffffff"><span style="font-family:Arial,Helvetica,sans-serif;">Julien</span></td>
+			<td style="border:1px solid #bbbbbb; padding:4px; text-align:center; background-color:#ffffff"><span style="font-family:Arial,Helvetica,sans-serif;">Julien</span></td>
+		</tr>
+		<tr>
+			<td style="border:1px solid #bbbbbb; padding:4px; text-align:center; background-color:#ffffff"><span style="font-family:Arial,Helvetica,sans-serif;">22 Nov 2021</span></td>
+			<td style="border:1px solid #bbbbbb; padding:4px; text-align:center; background-color:#ffffff">&nbsp;</td>
+			<td style="border:1px solid #bbbbbb; padding:4px; background-color:#ffffff"><span style="font-family:Arial,Helvetica,sans-serif;">Update the rule of calculating SABA 5 mins&#39;s duration</span></td>
+			<td style="border:1px solid #bbbbbb; padding:4px; text-align:center; background-color:#ffffff">&nbsp;</td>
+			<td style="border:1px solid #bbbbbb; padding:4px; text-align:center; background-color:#ffffff"><span style="font-family:Arial,Helvetica,sans-serif;">Blair</span></td>
+			<td style="border:1px solid #bbbbbb; padding:4px; text-align:center; background-color:#ffffff"><span style="font-family:Arial,Helvetica,sans-serif;">Julien</span></td>
+		</tr>
+		<tr>
+			<td style="border:1px solid #bbbbbb; padding:4px; text-align:center; background-color:#ffffff">May 21, 2024</td>
+			<td style="border:1px solid #bbbbbb; padding:4px; text-align:center; background-color:#ffffff">&nbsp;</td>
+			<td style="border:1px solid #bbbbbb; padding:4px; background-color:#ffffff"><a href="https://nexdev.net/projects/operation-electronic-records/wiki/Overtime_report_-_Update_the_rule_for_saba_5_mins">Update the rule for saba 5 mins</a></td>
+			<td style="border:1px solid #bbbbbb; padding:4px; text-align:center; background-color:#ffffff">&nbsp;</td>
+			<td style="border:1px solid #bbbbbb; padding:4px; text-align:center; background-color:#ffffff">Dion</td>
+			<td style="border:1px solid #bbbbbb; padding:4px; text-align:center; background-color:#ffffff">Julien</td>
+		</tr>
+	</tbody>
+</table>
+
+<p style="text-align:start; -webkit-text-stroke-width:0px"><span style="font-family:Arial,Helvetica,sans-serif;"><span style="font-size:12px;"><span style="color:#333333"><span style="font-style:normal"><span style="font-variant-ligatures:normal"><span style="font-variant-caps:normal"><span style="font-weight:400"><span style="letter-spacing:normal"><span style="orphans:2"><span style="text-transform:none"><span style="white-space:normal"><span style="widows:2"><span style="word-spacing:0px"><span style="background-color:#ffffff"><span style="text-decoration-thickness:initial"><span style="text-decoration-style:initial"><span style="text-decoration-color:initial">&nbsp;</span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></p>
+
+<p style="text-align:start; -webkit-text-stroke-width:0px"><span style="font-family:Arial,Helvetica,sans-serif;"><span style="font-size:12px;"><span style="color:#333333"><span style="font-style:normal"><span style="font-variant-ligatures:normal"><span style="font-variant-caps:normal"><span style="font-weight:400"><span style="letter-spacing:normal"><span style="orphans:2"><span style="text-transform:none"><span style="white-space:normal"><span style="widows:2"><span style="word-spacing:0px"><span style="background-color:#ffffff"><span style="text-decoration-thickness:initial"><span style="text-decoration-style:initial"><span style="text-decoration-color:initial"><strong>Contents</strong></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></p>
+
+<p style="text-align:start; -webkit-text-stroke-width:0px"><span style="font-family:Arial,Helvetica,sans-serif;"><span style="font-size:12px;"><span style="color:#333333"><span style="font-style:normal"><span style="font-variant-ligatures:normal"><span style="font-variant-caps:normal"><span style="font-weight:400"><span style="letter-spacing:normal"><span style="orphans:2"><span style="text-transform:none"><span style="white-space:normal"><span style="widows:2"><span style="word-spacing:0px"><span style="background-color:#ffffff"><span style="text-decoration-thickness:initial"><span style="text-decoration-style:initial"><span style="text-decoration-color:initial"><a href="#Proposal" style="color:#005782; text-decoration:none; overflow-wrap:break-word">I.&nbsp;Introduction</a></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></p>
+
+<p style="text-align:start; -webkit-text-stroke-width:0px"><span style="font-family:Arial,Helvetica,sans-serif;"><span style="font-size:12px;"><span style="color:#333333"><span style="font-style:normal"><span style="font-variant-ligatures:normal"><span style="font-variant-caps:normal"><span style="font-weight:400"><span style="letter-spacing:normal"><span style="orphans:2"><span style="text-transform:none"><span style="white-space:normal"><span style="widows:2"><span style="word-spacing:0px"><span style="background-color:#ffffff"><span style="text-decoration-thickness:initial"><span style="text-decoration-style:initial"><span style="text-decoration-color:initial"><a href="#Solution" style="color:#005782; text-decoration:none; overflow-wrap:break-word">II. Specification Requirement</a></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></p>
+
+<p style="text-align:start; -webkit-text-stroke-width:0px"><span style="font-family:Arial,Helvetica,sans-serif;"><span style="font-size:12px;"><span style="color:#333333"><span style="font-style:normal"><span style="font-variant-ligatures:normal"><span style="font-variant-caps:normal"><span style="font-weight:400"><span style="letter-spacing:normal"><span style="orphans:2"><span style="text-transform:none"><span style="white-space:normal"><span style="widows:2"><span style="word-spacing:0px"><span style="background-color:#ffffff"><span style="text-decoration-thickness:initial"><span style="text-decoration-style:initial"><span style="text-decoration-color:initial"><a href="#Implementation" style="color:#005782; text-decoration:none; overflow-wrap:break-word">III. Implementation</a>&nbsp;</span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></p>
+
+<hr style="width:1531px; height:1px; background:#cccccc; border:0px; color:#333333; font-family:&quot;Lucida Grande&quot;, verdana, arial, helvetica, sans-serif; font-size:12px; font-style:normal; font-variant-ligatures:normal; font-variant-caps:normal; font-weight:400; letter-spacing:normal; orphans:2; text-align:start; text-transform:none; white-space:normal; widows:2; word-spacing:0px; -webkit-text-stroke-width:0px; text-decoration-thickness:initial; text-decoration-style:initial; text-decoration-color:initial">
+<p style="text-align:start; -webkit-text-stroke-width:0px"><span style="font-family:Arial,Helvetica,sans-serif;"><span style="font-size:12px;"><span style="color:#333333"><span style="font-style:normal"><span style="font-variant-ligatures:normal"><span style="font-variant-caps:normal"><span style="font-weight:400"><span style="letter-spacing:normal"><span style="orphans:2"><span style="text-transform:none"><span style="white-space:normal"><span style="widows:2"><span style="word-spacing:0px"><span style="background-color:#ffffff"><span style="text-decoration-thickness:initial"><span style="text-decoration-style:initial"><span style="text-decoration-color:initial">&nbsp;</span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></p>
+
+<h2 style="text-align: start; -webkit-text-stroke-width: 0px;"><span style="font-family:Arial,Helvetica,sans-serif;"><span style="font-size:12px;"><span style="color:#333333"><span style="font-style:normal"><span style="font-variant-ligatures:normal"><span style="font-variant-caps:normal"><span style="font-weight:400"><span style="letter-spacing:normal"><span style="orphans:2"><span style="text-transform:none"><span style="white-space:normal"><span style="widows:2"><span style="word-spacing:0px"><span style="background-color:#ffffff"><span style="text-decoration-thickness:initial"><span style="text-decoration-style:initial"><span style="text-decoration-color:initial"><span style="color:#b22222"><strong><a id="Proposal" name="Proposal" style="color:#005782; text-decoration:none; overflow-wrap:break-word"></a></strong></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span><span style="font-size:14px;"><span style="color:#333333"><span style="font-style:normal"><span style="font-variant-ligatures:normal"><span style="font-variant-caps:normal"><span style="font-weight:400"><span style="letter-spacing:normal"><span style="orphans:2"><span style="text-transform:none"><span style="white-space:normal"><span style="widows:2"><span style="word-spacing:0px"><span style="background-color:#ffffff"><span style="text-decoration-thickness:initial"><span style="text-decoration-style:initial"><span style="text-decoration-color:initial"><span style="color:#b22222"><strong>I. Introduction</strong></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></h2>
+
+<h3 style="margin-left: 40px;"><span style="font-family:Arial,Helvetica,sans-serif;"><span style="font-size:14px;"><span style="color:#b22222;"><b>1. Objective</b></span></span></span></h3>
+
+<p style="color: rgb(51, 51, 51); font-family: &quot;Lucida Grande&quot;, verdana, arial, helvetica, sans-serif; font-size: 12px; font-style: normal; font-variant-ligatures: normal; font-variant-caps: normal; font-weight: 400; letter-spacing: normal; orphans: 2; text-align: start; text-indent: 0px; text-transform: none; white-space: normal; widows: 2; word-spacing: 0px; -webkit-text-stroke-width: 0px; text-decoration-thickness: initial; text-decoration-style: initial; text-decoration-color: initial; background-color: rgb(255, 255, 255);"><span style="font-family:Arial,Helvetica,sans-serif;"><span style="font-size: 12px;">This specification describes</span>&nbsp;<span style="font-size: 12px;">the detail information of Overtime Report.</span></span></p>
+
+<p style="color: rgb(51, 51, 51); font-family: &quot;Lucida Grande&quot;, verdana, arial, helvetica, sans-serif; font-size: 12px; font-style: normal; font-variant-ligatures: normal; font-variant-caps: normal; font-weight: 400; letter-spacing: normal; orphans: 2; text-align: start; text-indent: 0px; text-transform: none; white-space: normal; widows: 2; word-spacing: 0px; -webkit-text-stroke-width: 0px; text-decoration-thickness: initial; text-decoration-style: initial; text-decoration-color: initial; background-color: rgb(255, 255, 255);"><span style="font-family:Arial,Helvetica,sans-serif;"><span style="font-size: 12px;">This function is&nbsp;used by LST and boss, mainly track the working overtime of trader in a month or a year</span>.</span></p>
+
+<h3 style="margin-left: 40px;"><span style="font-family:Arial,Helvetica,sans-serif;"><span style="font-size:14px;"><span style="color:#b22222;"><strong>2. Scope</strong></span></span></span></h3>
+
+<ul>
+	<li><span style="font-family:Arial,Helvetica,sans-serif;"><span style="background-color:null;">Live Game Assignment (Soccer)</span></span></li>
+	<li><span style="font-family:Arial,Helvetica,sans-serif;"><span style="background-color:null;">The list of Trader in Live Trading section (Active account)</span></span></li>
+</ul>
+
+<p style="margin-left: 40px;"><span style="font-family:Arial,Helvetica,sans-serif;"><span style="font-size:14px;"><span style="color:#b22222;"><strong>2. Design</strong></span></span></span></p>
+
+<p style="margin-left: 40px;"><span style="font-family:Arial,Helvetica,sans-serif;"><a href="https://www.figma.com/file/V4ddXEfHsbiup84HOdN7b3cr/OWP?node-id=2800%3A12336">https://www.figma.com/file/V4ddXEfHsbiup84HOdN7b3cr/OWP?node-id=2800%3A12336</a></span></p>
+
+<p style="margin-left: 40px;"><img alt="" data-rich-file-id="18206" src="../rich_files/000/018/206/original/OT%20report%20-%20By%20Month%20%281%29.png"></p>
+
+<p style="margin-left: 40px;"><img alt="" data-rich-file-id="18207" src="../rich_files/000/018/207/original/OT%20report%20-%20By%20Year%20%282%29.png"></p>
+
+<h2 style="text-align: start; -webkit-text-stroke-width: 0px;"><span style="font-family:Arial,Helvetica,sans-serif;"><span style="font-size:12px;"><span style="color:#333333"><span style="font-style:normal"><span style="font-variant-ligatures:normal"><span style="font-variant-caps:normal"><span style="font-weight:400"><span style="letter-spacing:normal"><span style="orphans:2"><span style="text-transform:none"><span style="white-space:normal"><span style="widows:2"><span style="word-spacing:0px"><span style="background-color:#ffffff"><span style="text-decoration-thickness:initial"><span style="text-decoration-style:initial"><span style="text-decoration-color:initial"><span style="color:#b22222"><strong><a id="Solution" name="Solution" style="color:#005782; text-decoration:none; overflow-wrap:break-word"></a></strong></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span><span style="font-size:14px;"><span style="color:#333333"><span style="font-style:normal"><span style="font-variant-ligatures:normal"><span style="font-variant-caps:normal"><span style="font-weight:400"><span style="letter-spacing:normal"><span style="orphans:2"><span style="text-transform:none"><span style="white-space:normal"><span style="widows:2"><span style="word-spacing:0px"><span style="background-color:#ffffff"><span style="text-decoration-thickness:initial"><span style="text-decoration-style:initial"><span style="text-decoration-color:initial"><span style="color:#b22222"><strong>II. Specification Requirement</strong></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></h2>
+
+<h3 style="margin-left: 40px;"><span style="font-family:Arial,Helvetica,sans-serif;">There are 2 kinds of Overtime Report: Monthly Report and Annual Report</span></h3>
+
+<h3 style="margin-left: 40px;"><span style="font-family:Arial,Helvetica,sans-serif;"><span style="font-size:14px;"><span style="color:#b22222;"><strong>1. Overtime Report - By Month</strong></span></span></span></h3>
+
+<p style="margin-left: 80px;"><span style="font-family:Arial,Helvetica,sans-serif;"><span style="font-size:12px;"><strong>1.1 Filter Area</strong></span></span></p>
+
+<table border="1" cellpadding="1" cellspacing="0" style="border-collapse: collapse; margin-bottom: 1em; border: 1px solid rgb(187, 187, 187); padding: 4px; color: rgb(51, 51, 51); font-size: 12px; font-style: normal; font-variant-ligatures: normal; font-variant-caps: normal; font-weight: 400; letter-spacing: normal; orphans: 2; text-transform: none; white-space: normal; widows: 2; word-spacing: 0px; -webkit-text-stroke-width: 0px; text-decoration-thickness: initial; text-decoration-style: initial; text-decoration-color: initial; text-align: left; background-color: rgb(255, 255, 255); font-family: &quot;lucida grande&quot;, verdana, arial, helvetica, sans-serif; width: 1600px;">
+	<tbody>
+		<tr>
+			<td style="padding: 4px; border: 1px solid rgb(187, 187, 187); background-color: rgb(0, 153, 204); text-align: center; width: 30px;"><span style="font-family:Arial,Helvetica,sans-serif;"><span style="font-size: 12px;"><span style="color: rgb(255, 240, 245);">#</span></span></span></td>
+			<td style="padding: 4px; border: 1px solid rgb(187, 187, 187); background-color: rgb(0, 153, 204); text-align: center; width: 130px;"><span style="font-family:Arial,Helvetica,sans-serif;"><span style="font-size: 12px;"><span style="color: rgb(255, 240, 245);">Label</span></span></span></td>
+			<td style="padding: 4px; border: 1px solid rgb(187, 187, 187); background-color: rgb(0, 153, 204); text-align: center; width: 100px;"><span style="font-family:Arial,Helvetica,sans-serif;"><span style="font-size: 12px;"><span style="color: rgb(255, 240, 245);">Control Type</span></span></span></td>
+			<td style="padding: 4px; border: 1px solid rgb(187, 187, 187); background-color: rgb(0, 153, 204); text-align: center; width: 150px;"><span style="font-family:Arial,Helvetica,sans-serif;"><span style="font-size: 12px;"><span style="color: rgb(255, 240, 245);">List of values</span></span></span></td>
+			<td style="padding: 4px; border: 1px solid rgb(187, 187, 187); background-color: rgb(0, 153, 204); text-align: center; width: 100px;"><span style="font-family:Arial,Helvetica,sans-serif;"><span style="font-size: 12px;"><span style="color: rgb(255, 240, 245);">Default value</span></span></span></td>
+			<td style="padding: 4px; border: 1px solid rgb(187, 187, 187); background-color: rgb(0, 153, 204); text-align: center;"><span style="font-family:Arial,Helvetica,sans-serif;"><span style="font-size: 12px;"><span style="color: rgb(255, 240, 245);">Description</span></span></span></td>
+		</tr>
+		<tr>
+			<td style="padding: 4px; border: 1px solid rgb(187, 187, 187); text-align: center;"><span style="font-family:Arial,Helvetica,sans-serif;"><span style="font-size: 12px;">1</span></span></td>
+			<td style="padding: 4px; border: 1px solid rgb(187, 187, 187);">
+			<p style="margin: 0px;"><span style="font-family:Arial,Helvetica,sans-serif;">Trader</span></p>
+			</td>
+			<td style="padding: 4px; border: 1px solid rgb(187, 187, 187);">
+			<p style="margin: 0px;"><span style="font-family:Arial,Helvetica,sans-serif;"><span style="font-size: 12px;">Textbox</span></span></p>
+			</td>
+			<td style="padding: 4px; border: 1px solid rgb(187, 187, 187);"><span style="font-family:Arial,Helvetica,sans-serif;"><span style="font-size: 12px;">N/A</span></span></td>
+			<td style="padding: 4px; border: 1px solid rgb(187, 187, 187);"><span style="font-family:Arial,Helvetica,sans-serif;">N/A</span></td>
+			<td style="padding: 4px; border: 1px solid rgb(187, 187, 187);">
+			<p style="margin: 0px;"><span style="font-family:Arial,Helvetica,sans-serif;">Placeholder: Username or Nickname</span></p>
+
+			<p style="margin: 0px;"><span style="font-family:Arial,Helvetica,sans-serif;">Search by Username or Nickname</span></p>
+			</td>
+		</tr>
+		<tr>
+			<td style="padding: 4px; border: 1px solid rgb(187, 187, 187); text-align: center;"><span style="font-family:Arial,Helvetica,sans-serif;"><span style="font-size: 12px;">2</span></span></td>
+			<td style="padding: 4px; border: 1px solid rgb(187, 187, 187);"><span style="font-family:Arial,Helvetica,sans-serif;"><span style="font-size: 12px;">Location</span></span></td>
+			<td style="padding: 4px; border: 1px solid rgb(187, 187, 187);"><span style="font-family:Arial,Helvetica,sans-serif;"><span style="font-size: 12px;">Dropdown list</span></span></td>
+			<td style="padding: 4px; border: 1px solid rgb(187, 187, 187);">
+			<p style="margin: 0px;"><span style="font-family:Arial,Helvetica,sans-serif;">List of Location includes:</span></p>
+
+			<ul style="margin-bottom: 1em;">
+				<li style="margin: 0px;"><span style="font-family:Arial,Helvetica,sans-serif;">All</span></li>
+				<li style="margin: 0px;"><span style="font-family:Arial,Helvetica,sans-serif;">SMS</span></li>
+				<li style="margin: 0px;"><span style="font-family:Arial,Helvetica,sans-serif;">WAH HCMC</span></li>
+				<li style="margin: 0px;"><span style="font-family:Arial,Helvetica,sans-serif;">WAH MAL</span></li>
+				<li style="margin: 0px;"><span style="font-family:Arial,Helvetica,sans-serif;">WAH MNL</span></li>
+				<li style="margin: 0px;"><span style="font-family:Arial,Helvetica,sans-serif;">None</span></li>
+			</ul>
+			</td>
+			<td style="padding: 4px; border: 1px solid rgb(187, 187, 187);"><span style="font-family:Arial,Helvetica,sans-serif;"><span style="font-size: 12px;">All</span></span></td>
+			<td style="padding: 4px; border: 1px solid rgb(187, 187, 187);">
+			<p style="margin: 0px;">&nbsp;</p>
+
+			<ul style="margin-bottom: 1em;">
+			</ul>
+			</td>
+		</tr>
+		<tr>
+			<td style="padding: 4px; border: 1px solid rgb(187, 187, 187); text-align: center;"><span style="font-family:Arial,Helvetica,sans-serif;"><span style="font-size: 12px;">3</span></span></td>
+			<td style="padding: 4px; border: 1px solid rgb(187, 187, 187);"><span style="font-family:Arial,Helvetica,sans-serif;"><span style="font-size: 12px;">Month</span></span></td>
+			<td style="padding: 4px; border: 1px solid rgb(187, 187, 187);"><span style="font-family:Arial,Helvetica,sans-serif;"><span style="font-size: 12px;">Dropdown list</span></span></td>
+			<td style="padding: 4px; border: 1px solid rgb(187, 187, 187);">
+			<p style="margin: 0px;"><span style="font-family:Arial,Helvetica,sans-serif;">List of Month includes:</span></p>
+
+			<ul style="margin-bottom: 1em;">
+				<li style="margin: 0px;"><span style="font-family:Arial,Helvetica,sans-serif;">January</span></li>
+				<li style="margin: 0px;"><span style="font-family:Arial,Helvetica,sans-serif;">February</span></li>
+				<li style="margin: 0px;"><span style="font-family:Arial,Helvetica,sans-serif;">March</span></li>
+				<li style="margin: 0px;"><span style="font-family:Arial,Helvetica,sans-serif;">April</span></li>
+				<li style="margin: 0px;"><span style="font-family:Arial,Helvetica,sans-serif;">May</span></li>
+				<li style="margin: 0px;"><span style="font-family:Arial,Helvetica,sans-serif;">June</span></li>
+				<li style="margin: 0px;"><span style="font-family:Arial,Helvetica,sans-serif;">July</span></li>
+				<li style="margin: 0px;"><span style="font-family:Arial,Helvetica,sans-serif;">August</span></li>
+				<li style="margin: 0px;"><span style="font-family:Arial,Helvetica,sans-serif;">September</span></li>
+				<li style="margin: 0px;"><span style="font-family:Arial,Helvetica,sans-serif;">October</span></li>
+				<li style="margin: 0px;"><span style="font-family:Arial,Helvetica,sans-serif;">November</span></li>
+				<li style="margin: 0px;"><span style="font-family:Arial,Helvetica,sans-serif;">December</span></li>
+			</ul>
+			</td>
+			<td style="padding: 4px; border: 1px solid rgb(187, 187, 187);"><span style="font-family:Arial,Helvetica,sans-serif;">Current Month</span></td>
+			<td style="padding: 4px; border: 1px solid rgb(187, 187, 187);">
+			<p style="margin: 0px;">&nbsp;</p>
+
+			<ul style="margin-bottom: 1em;">
+			</ul>
+			</td>
+		</tr>
+		<tr>
+			<td style="padding: 4px; border: 1px solid rgb(187, 187, 187); text-align: center;"><span style="font-family:Arial,Helvetica,sans-serif;">4</span></td>
+			<td style="padding: 4px; border: 1px solid rgb(187, 187, 187);"><span style="font-family:Arial,Helvetica,sans-serif;">Year</span></td>
+			<td style="padding: 4px; border: 1px solid rgb(187, 187, 187);"><span style="font-family:Arial,Helvetica,sans-serif;">Dropdown list</span></td>
+			<td style="padding: 4px; border: 1px solid rgb(187, 187, 187);">
+			<p style="margin: 0px;"><span style="font-family:Arial,Helvetica,sans-serif;">List of Year includes:</span></p>
+
+			<ul style="margin-bottom: 1em;">
+				<li style="margin: 0px;"><span style="font-family:Arial,Helvetica,sans-serif;">2021</span></li>
+			</ul>
+			</td>
+			<td style="padding: 4px; border: 1px solid rgb(187, 187, 187);"><span style="font-family:Arial,Helvetica,sans-serif;">Current Year</span></td>
+			<td style="padding: 4px; border: 1px solid rgb(187, 187, 187);">&nbsp;</td>
+		</tr>
+	</tbody>
+</table>
+
+<p style="margin-left: 80px;"><span style="font-family:Arial,Helvetica,sans-serif;"><span style="font-size:12px;"><strong>1.2 Data Content</strong></span></span></p>
+
+<p style="margin-left: 80px;"><span style="font-family:Arial,Helvetica,sans-serif;"><span style="font-size:12px;">By default, data content is grouped by location ASC, within each&nbsp;location&nbsp;sorted&nbsp;by trader&#39;s username ASC&nbsp;</span></span></p>
+
+<p style="margin-left: 80px;"><span style="font-family:Arial,Helvetica,sans-serif;">Only calculate OT data for the past&nbsp;days (yesterday and days before)</span></p>
+
+<table style="-webkit-text-stroke-width: 0px; background-color: rgb(255, 255, 255); border-collapse: collapse; border: 1px solid rgb(187, 187, 187); color: rgb(51, 51, 51); font-family: &quot;lucida grande&quot;, verdana, arial, helvetica, sans-serif; font-size: 12px; font-style: normal; font-variant-caps: normal; font-variant-ligatures: normal; font-weight: 400; letter-spacing: normal; margin-bottom: 1em; orphans: 2; padding: 4px; text-align: left; text-decoration-color: initial; text-decoration-style: initial; text-decoration-thickness: initial; text-transform: none; white-space: normal; widows: 2; width: 1400px; word-spacing: 0px;">
+	<tbody>
+		<tr>
+			<td style="padding: 4px; border: 1px solid rgb(187, 187, 187); background-color: rgb(0, 153, 204); text-align: center; width: 30px;"><span style="font-family:Arial,Helvetica,sans-serif;"><span style="font-size: 12px;"><span style="color: rgb(255, 240, 245);">#</span></span></span></td>
+			<td style="padding: 4px; border: 1px solid rgb(187, 187, 187); background-color: rgb(0, 153, 204); text-align: center; width: 130px;"><span style="font-family:Arial,Helvetica,sans-serif;"><span style="font-size: 12px;"><span style="color: rgb(255, 240, 245);">Items</span></span></span></td>
+			<td style="padding: 4px; border: 1px solid rgb(187, 187, 187); background-color: rgb(0, 153, 204); text-align: center;"><span style="font-family:Arial,Helvetica,sans-serif;"><span style="font-size: 12px;"><span style="color: rgb(255, 240, 245);">Description</span></span></span></td>
+			<td style="padding: 4px; border: 1px solid rgb(187, 187, 187); background-color: rgb(0, 153, 204); text-align: center;"><span style="font-family:Arial,Helvetica,sans-serif;"><span style="color: rgb(255, 255, 255);">Remark</span></span></td>
+		</tr>
+		<tr>
+			<td style="padding: 4px; border: 1px solid rgb(187, 187, 187); text-align: center; background-color: rgb(255, 255, 255);"><span style="font-family:Arial,Helvetica,sans-serif;"><span style="font-size: 12px;">1</span></span></td>
+			<td style="padding: 4px; border: 1px solid rgb(187, 187, 187); background-color: rgb(255, 255, 255);">
+			<p style="margin: 0px;"><span style="font-family:Arial,Helvetica,sans-serif;">#</span></p>
+			</td>
+			<td style="padding: 4px; border: 1px solid rgb(187, 187, 187); background-color: rgb(255, 255, 255);"><span style="font-family:Arial,Helvetica,sans-serif;">Start from 1</span></td>
+			<td style="padding: 4px; border: 1px solid rgb(187, 187, 187); background-color: rgb(255, 255, 255);">&nbsp;</td>
+		</tr>
+		<tr>
+			<td style="padding: 4px; border: 1px solid rgb(187, 187, 187); text-align: center; background-color: rgb(255, 255, 255);"><span style="font-family:Arial,Helvetica,sans-serif;"><span style="font-size: 12px;">2</span></span></td>
+			<td style="padding: 4px; border: 1px solid rgb(187, 187, 187); background-color: rgb(255, 255, 255);"><span style="font-family:Arial,Helvetica,sans-serif;"><span style="font-size: 12px;">Location</span></span></td>
+			<td style="padding: 4px; border: 1px solid rgb(187, 187, 187); background-color: rgb(255, 255, 255);"><span style="font-family:Arial,Helvetica,sans-serif;">Show the name of Location</span></td>
+			<td style="padding: 4px; border: 1px solid rgb(187, 187, 187); background-color: rgb(255, 255, 255);">&nbsp;</td>
+		</tr>
+		<tr>
+			<td style="padding: 4px; border: 1px solid rgb(187, 187, 187); text-align: center; background-color: rgb(255, 255, 255);"><span style="font-family:Arial,Helvetica,sans-serif;">3</span></td>
+			<td style="padding: 4px; border: 1px solid rgb(187, 187, 187); background-color: rgb(255, 255, 255);"><span style="font-family:Arial,Helvetica,sans-serif;">Trader</span></td>
+			<td style="padding: 4px; border: 1px solid rgb(187, 187, 187); background-color: rgb(255, 255, 255);"><span style="font-family:Arial,Helvetica,sans-serif;">Show the Username of Trader</span></td>
+			<td style="padding: 4px; border: 1px solid rgb(187, 187, 187); background-color: rgb(255, 255, 255);">&nbsp;</td>
+		</tr>
+		<tr>
+			<td style="padding: 4px; border: 1px solid rgb(187, 187, 187); text-align: center; background-color: rgb(255, 255, 255);"><span style="font-family:Arial,Helvetica,sans-serif;"><span style="font-size: 12px;">4</span></span></td>
+			<td style="padding: 4px; border: 1px solid rgb(187, 187, 187); background-color: rgb(255, 255, 255);"><span style="font-family:Arial,Helvetica,sans-serif;"><span style="font-size: 12px;">Date</span></span></td>
+			<td style="padding: 4px; border: 1px solid rgb(187, 187, 187); background-color: rgb(255, 255, 255);">
+			<p><span style="font-family:Arial,Helvetica,sans-serif;">Show the overtime (OT) of a trader in that day (<span style="color:#ff0000;">Note: </span>Other Trader&#39;s OT is the same as Main Trader&#39;s OT)</span></p>
+
+			<p>&nbsp;</p>
+
+			<p><span style="font-family:Arial,Helvetica,sans-serif;"><span style="background-color:null;">To avoid the performance issue, we will create a background service. This service will run </span><strong><span style="background-color:null;">once/day</span></strong><span style="background-color:null;">, at </span><strong><span style="background-color:null;">14:00 GMT+8</span></strong><span style="background-color:null;">, to:</span></span></p>
+
+			<p><span style="font-family:Arial,Helvetica,sans-serif;"><span style="background-color:null;">1. Calculate the OT values for yesterday and the day before (in case users make some updates on the working shift/assignment)</span><br>
+			&nbsp; &nbsp; For example, today is Oct&nbsp;8th;&nbsp;we need to run the service to re-calculate OT of Oct 7th&nbsp;and Oct&nbsp;6th<br>
+			2. Save the result into our DB in advance</span></p>
+
+			<p><br>
+			<span style="font-family:Arial,Helvetica,sans-serif;">How to calculate the overtime:&nbsp;<span style="color:#0000ff;">OT = OT1 + OT2 (Unit: h)</span></span></p>
+
+			<ul>
+				<li><span style="font-family:Arial,Helvetica,sans-serif;">Need to sastify&nbsp;both 2 following conditions:</span>
+
+				<ul>
+					<li>
+					<div style="background:#eeeeee;border:1px solid #cccccc;padding:5px 10px;"><span style="font-family:Arial,Helvetica,sans-serif;">1st: Check whether the working shift of:</span><br>
+					<img src="data:image/png;base64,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" style="height: 64px; width: 400px;"></div>
+
+					<ul>
+						<li><span style="font-family:Arial,Helvetica,sans-serif;">If the working shift is greater than 9 hours, <span style="color:#0000ff;">OT1 = (Shift End Time - Shift Start Time) - X&nbsp; (X=8, 9 ,11)</span></span></li>
+						<li><span style="font-family:Arial,Helvetica,sans-serif;">If the working shift is equal or less than X hours, <span style="color:#0000ff;">OT1 = 0</span></span></li>
+						<li><span style="font-family:Arial,Helvetica,sans-serif;">For several&nbsp;special Working Shift below:<br>
+						(Trader must go to bus earlier 15 mins because of the traffic jam, so system do NOT need to count 15 mins)</span>
+						<ul>
+							<li><span style="font-family:Arial,Helvetica,sans-serif;">7:45 &gt; 12 =&gt; means 12 - 7:45 = 4hrs 15mins =&gt; but count 4 hrs only</span></li>
+							<li><span style="font-family:Arial,Helvetica,sans-serif;">7:45 &gt; 16&nbsp;=&gt; means 16 - 7:45 = 8hrs 15mins =&gt; but count 8 hrs only</span></li>
+							<li><span style="font-family:Arial,Helvetica,sans-serif;">7:45 &gt; 17</span></li>
+							<li><span style="font-family:Arial,Helvetica,sans-serif;">7:45 &gt; 18</span></li>
+							<li><span style="font-family:Arial,Helvetica,sans-serif;">7:45 &gt; 19:30</span></li>
+							<li><span style="font-family:Arial,Helvetica,sans-serif;">8:45 &gt; 17</span></li>
+							<li><span style="font-family:Arial,Helvetica,sans-serif;">8:45 &gt; 18</span></li>
+							<li><span style="font-family:Arial,Helvetica,sans-serif;">8:45 &gt; 19</span></li>
+							<li><span style="font-family:Arial,Helvetica,sans-serif;">8:45 &gt; 20:30</span></li>
+							<li><span style="font-family:Arial,Helvetica,sans-serif;">11:45 &gt; 16</span></li>
+							<li><span style="font-family:Arial,Helvetica,sans-serif;">11:45 &gt; 20</span></li>
+							<li><span style="font-family:Arial,Helvetica,sans-serif;">11:45 &gt; 21</span></li>
+							<li><span style="font-family:Arial,Helvetica,sans-serif;">11:45 &gt; 22</span></li>
+							<li><span style="font-family:Arial,Helvetica,sans-serif;">11:45 &gt; 23</span></li>
+						</ul>
+						</li>
+					</ul>
+					</li>
+					<li>
+					<div style="background:#eeeeee;border:1px solid #cccccc;padding:5px 10px;"><span style="font-family:Arial,Helvetica,sans-serif;">2nd: Check whether the final match&#39;s duration, to which employees are assigned, exceeds their work shift in a day (<strong>Condition:</strong> Match End Time &gt; Shit End Time)<br>
+					&nbsp;<span style="color:#0000ff;">OT2 = Match End Time - Shift End Time = (KO Time/Other Time&nbsp;+ Duration) - Shift End Time</span><br>
+					<span style="color:#ff0000;">Note:</span><span style="color:#0000ff;"> </span>If Match End Time &lt; or = Shit End Time,<span style="color:#0000ff;"> OT2 = 0</span><br>
+					where:<br>
+					<strong>Duration</strong> is determined based on the below rule<br>
+					<span style="background-color:null;">If both </span><strong><span style="background-color:null;">KO Time</span></strong><span style="background-color:null;"> and </span><strong><span style="background-color:null;">Other Time</span></strong><span style="background-color:null;"> have a value, use&nbsp;the value of Other Time to calculate instead of KO Time</span></span></div>
+
+					<ul>
+						<li>
+						<p><span style="font-family:Arial,Helvetica,sans-serif;"><span style="background-color:null;">For normal match: including </span><strong><span style="background-color:null;">main match &amp; child match</span></strong><span style="background-color:null;"> (C</span><strong><span style="background-color:null;">orner &amp; Booking</span></strong><span style="background-color:null;">)</span><br>
+						<span style="background-color:null;">The list of Corner products&nbsp;includes: no of corners,&nbsp;next corners,&nbsp;last corner,&nbsp;Home SINGLE TEAM O/U OF CORNERS,&nbsp;Away SINGLE TEAM O/U OF CORNERS</span><br>
+						<span style="background-color:null;">The list of Booking products incl</span>udes: total bookings, next booking, last booking</span><br>
+						<span style="font-family:Arial,Helvetica,sans-serif;"><span style="color: rgb(51, 51, 51); font-size: 12px; font-style: normal; font-variant-ligatures: normal; font-variant-caps: normal; font-weight: 400; letter-spacing: normal; orphans: 2; text-align: start; text-indent: 0px; text-transform: none; white-space: normal; widows: 2; word-spacing: 0px; -webkit-text-stroke-width: 0px; background-color: rgb(255, 255, 255); text-decoration-thickness: initial; text-decoration-style: initial; text-decoration-color: initial;">(Refer to this&nbsp;</span><a href="https://docs.google.com/spreadsheets/d/1e6k-MQp0rOjVIdB2Bboy_N18D56-PPK2zATFVCcSZB0/edit#gid=833067144" style="color: rgb(0, 87, 130); text-decoration: none; overflow-wrap: break-word; font-family: &quot;Lucida Grande&quot;, verdana, arial, helvetica, sans-serif; font-size: 12px; font-style: normal; font-variant-ligatures: normal; font-variant-caps: normal; font-weight: 400; letter-spacing: normal; orphans: 2; text-align: start; text-indent: 0px; text-transform: none; white-space: normal; widows: 2; word-spacing: 0px; -webkit-text-stroke-width: 0px; background-color: rgb(255, 255, 255);">Special Product Identification - Google Sheet link</a><span style="color: rgb(51, 51, 51); font-size: 12px; font-style: normal; font-variant-ligatures: normal; font-variant-caps: normal; font-weight: 400; letter-spacing: normal; orphans: 2; text-align: start; text-indent: 0px; text-transform: none; white-space: normal; widows: 2; word-spacing: 0px; -webkit-text-stroke-width: 0px; background-color: rgb(255, 255, 255); text-decoration-thickness: initial; text-decoration-style: initial; text-decoration-color: initial;">&nbsp;for further details)</span> </span></p>
+
+						<ul>
+							<li>
+							<p><span style="font-family:Arial,Helvetica,sans-serif;">For FT match (In a match, the trader is assigned into <strong>FT bettypes</strong> only&nbsp;<strong>OR</strong>&nbsp;<strong>both FT bettypes and 1H bettypes</strong>)<br>
+							FT bettype includes <span style="color:#ff8c00;">HDP, O/U, 1X2, FM, AIO</span></span></p>
+
+							<ul>
+								<li>
+								<p><span style="font-family:Arial,Helvetica,sans-serif;"><span style="color:#0000ff;">120 mins&nbsp;(do NOT&nbsp;have ET/PK, PK or&nbsp;ET)</span></span></p>
+								</li>
+								<li>
+								<p><span style="font-family:Arial,Helvetica,sans-serif;"><span style="color:#0000ff;">120 mins&nbsp;+ 30 mins = 150 mins (having ET/PK)</span></span></p>
+								</li>
+								<li>
+								<p><span style="font-family:Arial,Helvetica,sans-serif;"><span style="color:#0000ff;">120 mins + 15&nbsp;mins = 135&nbsp;mins&nbsp;(having PK only)</span></span></p>
+								</li>
+								<li>
+								<p><span style="font-family:Arial,Helvetica,sans-serif;"><span style="color:#0000ff;">120&nbsp;mins + 30&nbsp;mins = 150 mins&nbsp;(having ET only)</span></span></p>
+								</li>
+							</ul>
+							</li>
+							<li>
+							<p><span style="font-family:Arial,Helvetica,sans-serif;">For 1H match (the trader<span style="background-color:null;"> is assigned into </span><strong><span style="background-color:null;">1H bettypes</span></strong><span style="background-color:null;"> only)</span><br>
+							<span style="background-color:null;">1H bettype includes </span><span style="color:#ff8c00;"><span style="background-color:null;">1H HDP, 1H O/U, 1H 1X2</span></span></span></p>
+
+							<ul>
+								<li>
+								<p><span style="font-family:Arial,Helvetica,sans-serif;"><span style="color:#0000ff;"><span style="background-color:null;">60 mins&nbsp;(do NOT&nbsp;have ET/PK, PK or&nbsp;ET)</span></span></span></p>
+								</li>
+							</ul>
+							</li>
+						</ul>
+						</li>
+						<li><span style="font-family:Arial,Helvetica,sans-serif;"><span style="background-color:null;">For SABA match: (In a match,</span><span dir="rtl"><span style="background-color:null;">the trader is assigned into </span><strong><span style="background-color:null;">FT bettypes</span><span style="color:#ffffff;"><span style="background-color:null;">c</span></span></strong><span style="background-color:null;">&nbsp;</span></span><span style="color:#ff8c00;"><span style="background-color:null;">HDP, O/U, 1X2, FM, AIO&nbsp;</span></span><span dir="rtl"><span style="background-color:null;">only</span></span><span style="background-color:null;">)</span></span><br>
+						&nbsp;
+						<table border="1" cellpadding="1" cellspacing="1" style="width:100%;">
+							<tbody>
+								<tr>
+									<td data-sheets-value="{&quot;1&quot;:2,&quot;2&quot;:&quot;SABA CLUB FRIENDLY Virtual PES 21 - 15 Mins Play&quot;}" style="border-top:1px solid #000000;border-left:1px solid #000000;overflow:hidden;padding:2px 3px 2px 3px;vertical-align:bottom;background-color:#ffffff;font-family:Arial;font-size:9pt;font-weight:normal;color:#333333;">SABA CLUB FRIENDLY Virtual PES 21 - 15 Mins Play</td>
+									<td data-sheets-value="{&quot;1&quot;:2,&quot;2&quot;:&quot;like %SABA % and like %PES % and like %15 Mins %&quot;}" style="border-top:1px solid #000000;border-right:1px solid #000000;overflow:hidden;padding:2px 3px 2px 3px;vertical-align:bottom;">like %SABA % and like %PES % and like %15 Mins %</td>
+								</tr>
+								<tr>
+									<td data-sheets-value="{&quot;1&quot;:2,&quot;2&quot;:&quot;SABA INTERNATIONAL FRIENDLY Virtual PES 21 - 20 Mins Play&quot;}" style="border-left:1px solid #000000;overflow:hidden;padding:2px 3px 2px 3px;vertical-align:bottom;background-color:#ffffff;font-family:Arial;font-size:9pt;font-weight:normal;color:#333333;">SABA INTERNATIONAL FRIENDLY Virtual PES 21 - 20 Mins Play</td>
+									<td data-sheets-value="{&quot;1&quot;:2,&quot;2&quot;:&quot;like %SABA % and like %PES % and like %20 Mins %&quot;}" style="border-right:1px solid #000000;overflow:hidden;padding:2px 3px 2px 3px;vertical-align:bottom;">like %SABA % and like %PES % and like %20 Mins %</td>
+								</tr>
+								<tr>
+									<td data-sheets-value="{&quot;1&quot;:2,&quot;2&quot;:&quot;30 mins (do NOT have ET/PK, PK)&quot;}" style="border-left:1px solid #000000;overflow:hidden;padding:2px 3px 2px 3px;vertical-align:bottom;background-color:#ffffff;font-family:Arial;font-size:9pt;font-weight:normal;color:#0000ff;">30 mins (do NOT have ET/PK, PK)</td>
+									<td colspan="1" rowspan="3" style="border-right:1px solid #000000;overflow:hidden;padding:2px 3px 2px 3px;vertical-align:bottom;">&nbsp;</td>
+								</tr>
+								<tr>
+									<td data-sheets-value="{&quot;1&quot;:2,&quot;2&quot;:&quot;30 + 15 mins = 45 mins (having ET/PK)&quot;}" style="border-left:1px solid #000000;overflow:hidden;padding:2px 3px 2px 3px;vertical-align:bottom;background-color:#ffffff;font-family:Arial;font-size:9pt;font-weight:normal;color:#0000ff;">30 + 15 mins = 45 mins (having ET/PK)</td>
+								</tr>
+								<tr>
+									<td data-sheets-value="{&quot;1&quot;:2,&quot;2&quot;:&quot;30 + 15 mins = 45 mins (having PK only)&quot;}" style="border-bottom:1px solid #000000;border-left:1px solid #000000;overflow:hidden;padding:2px 3px 2px 3px;vertical-align:bottom;background-color:#ffffff;font-family:Arial;font-size:9pt;font-weight:normal;color:#0000ff;">30 + 15 mins = 45 mins (having PK only)</td>
+								</tr>
+								<tr>
+									<td data-sheets-value="{&quot;1&quot;:2,&quot;2&quot;:&quot;SABA CLUB FRIENDLY Virtual FIFA 21 - 16 Mins Play&quot;}" style="border-left:1px solid #000000;overflow:hidden;padding:2px 3px 2px 3px;vertical-align:bottom;background-color:#ffffff;font-family:Arial;font-size:9pt;font-weight:normal;">SABA CLUB FRIENDLY Virtual FIFA 21 - 16 Mins Play</td>
+									<td data-sheets-value="{&quot;1&quot;:2,&quot;2&quot;:&quot;like %SABA % and like %FIFA % and like %16 Mins %&quot;}" style="border-right:1px solid #000000;overflow:hidden;padding:2px 3px 2px 3px;vertical-align:bottom;">like %SABA % and like %FIFA % and like %16 Mins %</td>
+								</tr>
+								<tr>
+									<td data-sheets-value="{&quot;1&quot;:2,&quot;2&quot;:&quot;SABA CLUB FRIENDLY Virtual FIFA 20 FUTSAL - 6 Mins Play&quot;}" style="border-left:1px solid #000000;overflow:hidden;padding:2px 3px 2px 3px;vertical-align:bottom;background-color:#ffffff;font-family:Arial;font-size:9pt;font-weight:normal;">SABA CLUB FRIENDLY Virtual FIFA 20 FUTSAL - 6 Mins Play</td>
+									<td data-sheets-value="{&quot;1&quot;:2,&quot;2&quot;:&quot;like %SABA % and like %FUTSAL% and like %6 Mins %&quot;}" style="border-right:1px solid #000000;overflow:hidden;padding:2px 3px 2px 3px;vertical-align:bottom;">like %SABA % and like %FIFA % and like %6 Mins %</td>
+								</tr>
+								<tr>
+									<td data-sheets-value="{&quot;1&quot;:2,&quot;2&quot;:&quot;M88 SABA SPANISH LEAGUE Virtual FIFA 21 Season n - 16 Mins Play\n(n: numeric)&quot;}" style="border-left:1px solid #000000;overflow:hidden;padding:2px 3px 2px 3px;vertical-align:bottom;background-color:#ffffff;font-family:Arial;font-size:9pt;font-weight:normal;">M88 SABA SPANISH LEAGUE Virtual FIFA 21 Season n - 16 Mins Play<br>
+									(n: numeric)</td>
+									<td data-sheets-value="{&quot;1&quot;:2,&quot;2&quot;:&quot;like %M88 SABA % and like %FIFA % and like %6 Mins %&quot;}" style="border-right:1px solid #000000;overflow:hidden;padding:2px 3px 2px 3px;vertical-align:bottom;">like %M88 SABA % and like %FIFA % and like %16 Mins %</td>
+								</tr>
+								<tr>
+									<td data-sheets-value="{&quot;1&quot;:2,&quot;2&quot;:&quot;45 mins (do NOT have ET/PK, PK)&quot;}" style="border-left:1px solid #000000;overflow:hidden;padding:2px 3px 2px 3px;vertical-align:bottom;background-color:#ffffff;font-family:Arial;font-size:9pt;font-weight:normal;color:#0000ff;">45 mins (do NOT have ET/PK, PK)</td>
+									<td colspan="1" rowspan="3" style="border-right:1px solid #000000;overflow:hidden;padding:2px 3px 2px 3px;vertical-align:bottom;">&nbsp;</td>
+								</tr>
+								<tr>
+									<td data-sheets-value="{&quot;1&quot;:2,&quot;2&quot;:&quot;45 + 15 mins = 60 mins (having ET/PK)&quot;}" style="border-left:1px solid #000000;overflow:hidden;padding:2px 3px 2px 3px;vertical-align:bottom;background-color:#ffffff;font-family:Arial;font-size:9pt;font-weight:normal;color:#0000ff;">45 + 15 mins = 60 mins (having ET/PK)</td>
+								</tr>
+								<tr>
+									<td data-sheets-value="{&quot;1&quot;:2,&quot;2&quot;:&quot;45 + 15 mins = 60 mins (having PK only)&quot;}" style="border-bottom:1px solid #000000;border-left:1px solid #000000;overflow:hidden;padding:2px 3px 2px 3px;vertical-align:bottom;background-color:#ffffff;font-family:Arial;font-size:9pt;font-weight:normal;color:#0000ff;">45 + 15 mins = 60 mins (having PK only)</td>
+								</tr>
+								<tr>
+									<td data-sheets-value="{&quot;1&quot;:2,&quot;2&quot;:&quot;SABA ELITE FRIENDLY Virtual PES 21 - 5 Mins Play&quot;}" style="border-left:1px solid #000000;overflow:hidden;padding:2px 3px 2px 3px;vertical-align:bottom;background-color:#ffffff;font-family:Arial;font-size:9pt;font-weight:normal;"><span style="background-color:#ffff00;">SABA ELITE FRIENDLY Virtual PES 21 - 5 Mins Play</span></td>
+									<td data-sheets-value="{&quot;1&quot;:2,&quot;2&quot;:&quot;like %SABA % and like %PES 21 %&quot;}" style="border-right:1px solid #000000;overflow:hidden;padding:2px 3px 2px 3px;vertical-align:bottom;">like %SABA % and like %PES % and like %5 Mins %</td>
+								</tr>
+								<tr>
+									<td data-sheets-value="{&quot;1&quot;:2,&quot;2&quot;:&quot;60 mins (do NOT have PK)&quot;}" style="border-left:1px solid #000000;overflow:hidden;padding:2px 3px 2px 3px;vertical-align:bottom;background-color:#ffffff;font-family:Arial;font-size:9pt;font-weight:normal;color:#0000ff;"><span style="color:null;">Do not need to check ET/PK for this kind of SABA</span></td>
+									<td colspan="1" rowspan="2" style="border-right:1px solid #000000;overflow:hidden;padding:2px 3px 2px 3px;vertical-align:bottom;">&nbsp;</td>
+								</tr>
+								<tr>
+									<td data-sheets-value="{&quot;1&quot;:2,&quot;2&quot;:&quot;60 + 15 mins = 75 mins (having PK only)&quot;}" style="border-bottom:1px solid #000000;border-left:1px solid #000000;overflow:hidden;padding:2px 3px 2px 3px;vertical-align:bottom;background-color:#ffffff;font-family:Arial;font-size:9pt;font-weight:normal;color:#0000ff;">
+									<p><span style="color:null;">Each SABA 5 mins match devided into 4 minor matches corresponding to&nbsp;4 different KO time:</span></p>
+
+									<p><span style="color:null;">Each match lasts 15 mins</span></p>
+
+									<ul>
+										<li>KO time: hh:00 (hh:mm)</li>
+										<li>KO time: <span style="color:null;">hh:15</span></li>
+										<li>KO time: <span style="color:null;">hh:30</span></li>
+										<li>KO time: <span style="color:null;">hh:45</span></li>
+									</ul>
+
+									<p>&nbsp;</p>
+
+									<p>Nicole work from 03:00 PM to 12:30 AM =&gt; More than 9 hours =&gt;&nbsp;OT</p>
+
+									<p>And assign her to a set of saba 5 min 12:00 12:15 12:30 12:45</p>
+
+									<p>Only are about the ending time of the shift =&gt; 60 - 30 = 30 mins ~ 0.5h</p>
+
+									<p>=&gt; if a trader has OT and the end of the shift is saba 5 mins =&gt; 60 - mm of ending shift</p>
+									</td>
+								</tr>
+							</tbody>
+						</table>
+
+						<p>&nbsp;</p>
+						</li>
+						<li>
+						<p><span style="font-family:Arial,Helvetica,sans-serif;"><a id="Get KO Time" name="Get KO Time"></a><span style="background-color:null;">How to get KO time of the final match for the duration of a trader&#39;s working shift:</span></span></p>
+
+						<ul>
+							<li>
+							<p><span style="font-family:Arial,Helvetica,sans-serif;"><span style="background-color:null;">Steps:&nbsp;</span></span></p>
+
+							<ul>
+								<li>
+								<p><span style="font-family:Arial,Helvetica,sans-serif;">1.Get Shift Start Time and Shift End Time of Shift Date</span></p>
+								</li>
+								<li>
+								<p><span style="font-family:Arial,Helvetica,sans-serif;">2. Get Assignments in 3 days (Shift Date - 1, Shift Date, Shift Date + 1)</span></p>
+								</li>
+								<li>
+								<p><span style="font-family:Arial,Helvetica,sans-serif;">3. From the assignments got in step 2, find all matches in those assignments</span></p>
+								</li>
+								<li>
+								<p><span style="font-family:Arial,Helvetica,sans-serif;">4. Get all KO time of all matches got from step 3</span></p>
+								</li>
+								<li>
+								<p><span style="font-family:Arial,Helvetica,sans-serif;">5. Filter to keep only KO times that are BEFORE the Shift End time</span></p>
+								</li>
+								<li>
+								<p><span style="font-family:Arial,Helvetica,sans-serif;">6. Get the latest KO time from the list got in step 5</span></p>
+								</li>
+								<li>
+								<p><span style="font-family:Arial,Helvetica,sans-serif;">7. Calculate OT2 based on the Match End Time of the match whose KO time has been found from step 6</span></p>
+								</li>
+							</ul>
+							</li>
+							<li>
+							<p><span style="font-family:Arial,Helvetica,sans-serif;">Remark DB: by GMT+8</span></p>
+
+							<ul>
+								<li>
+								<p><span style="font-family:Arial,Helvetica,sans-serif;">Shift Date, Shift Start Time, Shift End Time in EmployeeWorkingShift table</span></p>
+								</li>
+								<li>
+								<p><span style="font-family:Arial,Helvetica,sans-serif;">OWPMatchID, Event Date, KO Time in OWP table</span></p>
+								</li>
+								<li>
+								<p><span style="font-family:Arial,Helvetica,sans-serif;">MatchNo, Event Date, User in Assignment Uploading table</span></p>
+								</li>
+							</ul>
+							</li>
+							<li>
+							<p><span style="font-family:Arial,Helvetica,sans-serif;">Sample case:</span>&nbsp;<a href="https://docs.google.com/spreadsheets/d/1BTwagRbxMVi2U4Ux-2PhQenUMK9KeNqAHVJnMuIhWYs/edit#gid=1210826399"><span style="font-family:Arial,Helvetica,sans-serif;">https://docs.google.com/spreadsheets/d/1BTwagRbxMVi2U4Ux-2PhQenUMK9KeNqAHVJnMuIhWYs/edit#gid=1210826399</span></a></p>
+							</li>
+						</ul>
+						</li>
+						<li>
+						<p><span style="font-family:Arial,Helvetica,sans-serif;">To determine whether the match has ET/PK&nbsp;based on<span style="background-color:null;"> </span><strong><span style="background-color:null;">Remark&nbsp;</span></strong><span style="background-color:null;">field from </span><strong><span style="background-color:null;">Match Info&nbsp;table</span></strong> and counted for <span style="color:#ff0000;">Fulltime match&#39;s trader</span> only</span></p>
+
+						<ul>
+							<li>
+							<p><span style="font-family:Arial,Helvetica,sans-serif;">ET/PK match:<br>
+							Remark&nbsp;<var>LIKE <span style="background-color:#ffff00;">&#39;% ET%&#39; </span>and Remark LIKE &#39;%PK%&#39;</var></span></p>
+
+							<ul>
+								<li>
+								<p><span style="font-family:Arial,Helvetica,sans-serif;"><span style="color:#ff0000;">Note:</span> Special case of Remark info is &quot;Pls cfm this game have ET, PK or not&quot; considered as having ET/PK match</span></p>
+								</li>
+							</ul>
+							</li>
+							<li>
+							<p><span style="font-family:Arial,Helvetica,sans-serif;">ET match - applied for <strong>Corner &amp; Booking</strong> only:&nbsp;<br>
+							Remark <var>LIKE <span style="background-color:#ffff00;">&#39;% ET%&#39;&nbsp;</span>and Remark NOT LIKE&nbsp;&#39;%PK%&#39;</var></span></p>
+
+							<ul>
+								<li>
+								<p><span style="font-family:Arial,Helvetica,sans-serif;"><span style="color:#ff0000;"><span style="background-color:null;">Note:</span></span><span style="background-color:null;"> If the main match has ET/PK, the child match &quot;Corner/Booking&quot; will also be considered as&nbsp;having&nbsp;ET no matter users input Remark &quot;ET&quot; or not</span></span></p>
+								</li>
+							</ul>
+							</li>
+							<li>
+							<p><span style="font-family:Arial,Helvetica,sans-serif;">PK match:<br>
+							Remark&nbsp;<var>LIKE &#39;%PK%&#39; and Remark NOT LIKE<span style="background-color:#ffff00;"> &#39;% ET%&#39;</span></var></span></p>
+
+							<p>&nbsp;</p>
+							</li>
+						</ul>
+						</li>
+					</ul>
+					</li>
+				</ul>
+				</li>
+				<li><span style="font-family:Arial,Helvetica,sans-serif;"><span style="color:#ff0000;">Note:</span></span>
+				<ul>
+					<li><span style="font-family:Arial,Helvetica,sans-serif;">After we have OT1 and OT2, the final result of OT will be rounded based on the following rule:</span>
+					<ul>
+						<li><span style="font-family:Arial,Helvetica,sans-serif;"><span style="color:#0000ff;">01 - 14 mins</span> will be rounded up to <span style="color:#0000ff;">0&nbsp;h </span>(E.g. 3h11min =&gt; OT = 3hrs)</span></li>
+						<li><span style="font-family:Arial,Helvetica,sans-serif;"><span style="color:#0000ff;"><span style="background-color:null;">15 - 39&nbsp;mins</span></span><span style="background-color:null;"> will be rounded up to </span><span style="color:#0000ff;"><span style="background-color:null;">0.5 h </span></span><span style="background-color:null;">(E.g. 3h38min =&gt; OT = 3.5hrs)</span></span></li>
+						<li><span style="font-family:Arial,Helvetica,sans-serif;"><span style="color:#0000ff;"><span style="background-color:null;">40 - 59&nbsp;mins</span></span><span style="background-color:null;"> will be rounded up to </span><span style="color:#0000ff;"><span style="background-color:null;">1 h </span></span><span style="background-color:null;">(E.g. 3h52min =&gt; OT = 4hrs)</span></span></li>
+					</ul>
+					</li>
+					<li><span style="font-family:Arial,Helvetica,sans-serif;"><span style="background-color:null;">If </span><span style="color:#0000ff;"><span style="background-color:null;">OT = 0 </span></span><span style="background-color:null;">=&gt; show &quot;-&quot;</span></span></li>
+					<li><span style="font-family:Arial,Helvetica,sans-serif;"><span style="background-color:null;">Offday OT (</span><span style="color:#009900;"><span style="background-color:null;">green number</span></span><span style="background-color:null;">) means that the trader still works on his/her offday and that worktime is counted as OT</span></span>
+					<ul>
+						<li>
+						<p><span style="font-family:Arial,Helvetica,sans-serif;"><span style="background-color:null;">Check whether that day is off day of traders; and they&nbsp;still have to&nbsp;work overtime on that off day (based on </span><span style="color:#0000ff;"><span style="background-color:null;">EmplyeeWorkingShiftColor.IsTimeShift = 1</span></span><span style="background-color:null;"> and </span><span style="color:#0000ff;"><span style="background-color:null;">EmployeeWorkingShift.RefShiftId != NULL</span></span><span style="background-color:null;">)</span></span></p>
+						</li>
+						<li>
+						<p><span style="font-family: Arial, Helvetica, sans-serif;"><span style="background-color:null;">Only apply for 2 following kind of shifts: OFF, PH&nbsp;</span></span><span style="font-family: Arial, Helvetica, sans-serif;"><span style="background-color:null;">&nbsp;</span></span></p>
+						</li>
+						<li><span style="font-family:Arial,Helvetica,sans-serif;"><span style="background-color:null;">Steps:</span></span>
+						<ul>
+							<li><span style="font-family:Arial,Helvetica,sans-serif;"><span style="background-color:null;">1. Get new Shift Start Time and new Shift End Time of the updated overtime shift</span></span></li>
+							<li><span style="font-family:Arial,Helvetica,sans-serif;"><span style="background-color:null;">2. Do similar from step 2 to step 6 in&nbsp;</span><a href="#Get KO Time"><span style="background-color:null;">How to get KO time of the final match for the duration of a trader&#39;s working shift</span></a><span style="background-color:null;">&nbsp;section</span></span></li>
+							<li><span style="font-family:Arial,Helvetica,sans-serif;"><span style="background-color:null;">3.&nbsp;Calculate OT2</span></span>
+							<ul>
+								<li><span style="font-family:Arial,Helvetica,sans-serif;"><span style="background-color:null;">If Match end time &lt; or = Shift end time =&gt; Offday OT = Shift end time - Shift start time</span></span></li>
+								<li><span style="font-family:Arial,Helvetica,sans-serif;">If Match end time &gt; Shift end time =&gt; OffdayOT = Match end time -&nbsp; Shift start time</span><br>
+								&nbsp;</li>
+							</ul>
+							</li>
+						</ul>
+						</li>
+						<li><span style="color:#ff0000;"><font face="Arial, Helvetica, sans-serif"><span style="background-color:null;">Note:</span></font></span><font color="#0000ff" face="Arial, Helvetica, sans-serif"><span style="background-color:null;"> </span></font><span style="color:null;"><font face="Arial, Helvetica, sans-serif"><span style="background-color:null;">For AL 1/2 and WAH</span><strong><span style="background-color:null;">,&nbsp;</span></strong></font></span><span style="font-family:Arial,Helvetica,sans-serif;"><span style="background-color:null;">ABSENSE, AL, B.TRIP, BIZ, BL, BT, BTL, C.L, C.TRIP, CE, CO, CO-SPV, CT, EL, HL, KIV, KIVPH, KIVRD, MARRIAGE L., MATERNITY.L, , PARENTAL LEAVE,&nbsp;&nbsp;PATERNITY.L,&nbsp;SUSPN, UPL, UPLI, WEDDING, WL</span></span><span style="color:null;"><font face="Arial, Helvetica, sans-serif"><span style="background-color:null;">, do NOT need count Offday OT (OT = 0)</span></font></span></li>
+					</ul>
+					</li>
+				</ul>
+				</li>
+				<li><span style="font-family:Arial,Helvetica,sans-serif;"><var>Sample case:</var><br>
+				<img alt="" data-rich-file-id="17946" src="../rich_files/000/017/946/original/example.PNG" style="width: 1540px; height: 47px;"></span>
+				<ul>
+					<li><span style="font-family:Arial,Helvetica,sans-serif;"><span style="color:#ee82ee;">Working Shift of CLGJON from 20:00 to 6:00 on today<br>
+					The final match today has KO time at 4:15 AM</span></span>
+					<ul>
+						<li><span style="font-family:Arial,Helvetica,sans-serif;"><strong>OT1</strong> = (Shift End Time - Shift Start Time) - 9 = (6:00 - 20:00) - 9hrs =&nbsp;10 hrs - 9 hrs = 1 h</span></li>
+						<li><span style="font-family:Arial,Helvetica,sans-serif;">CLGJON trades both FT bettype and 1H bettype (HDP &amp; 1H HDP)<br>
+						Remark &quot;Pls cfm this game have ET, PK or not&quot; &rArr; having ET/PK&nbsp;&rArr; Duration = 150 mins&nbsp;&rArr;&nbsp;The match ends at 6:45AM<br>
+						&rArr; <strong>OT2</strong> = Match End Time - Shift End Time = KO Time + Duration - Shift End Time = (4:15AM + 150mins) - 6:00AM = 6:45AM - 6:00AM = 45 mins</span></li>
+						<li><span style="font-family:Arial,Helvetica,sans-serif;">Thus <strong>OT</strong> = 1 h&nbsp;+ 45 mins ~ 1h + 1h ~ 2 hrs</span></li>
+					</ul>
+					</li>
+					<li><span style="font-family:Arial,Helvetica,sans-serif;"><span style="color:#ee82ee;">Working Shift of SLGTHEENG from 20:00 to 6:00 on today<br>
+					The final match today has KO time at 4:15 AM</span></span>
+					<ul>
+						<li><span style="font-family:Arial,Helvetica,sans-serif;"><strong>OT1</strong> = (Shift End Time - Shift Start Time) - 9 = (6:00 - 20:00) - 9hrs =&nbsp;10 hrs - 9 hrs = 1 h</span></li>
+						<li><span style="font-family:Arial,Helvetica,sans-serif;">CLGJON trades 1H bettype only (1H OU)<br>
+						Duration = 60 mins&nbsp;&rArr; Match end time =&nbsp;KO + Duration = 4:15AM + 60 mins = 5:15AM<br>
+						Since Match End Time &lt; Shit End Time&nbsp;&rArr; <strong>OT2</strong> = 0</span></li>
+						<li><span style="font-family:Arial,Helvetica,sans-serif;">Thus <strong>OT</strong> = 1 h&nbsp;+ 0h = 1h&nbsp;</span></li>
+					</ul>
+					</li>
+					<li><span style="font-family:Arial,Helvetica,sans-serif;">For <span style="color:#ee82ee;">CLGCandy</span>,&nbsp;do NOT count OT for special product 15 mins</span></li>
+				</ul>
+				</li>
+			</ul>
+			</td>
+			<td style="padding: 4px; border: 1px solid rgb(187, 187, 187); background-color: rgb(255, 255, 255);">&nbsp;</td>
+		</tr>
+		<tr>
+			<td style="padding: 4px; border: 1px solid rgb(187, 187, 187); text-align: center; background-color: rgb(255, 255, 255);"><span style="font-family:Arial,Helvetica,sans-serif;">5</span></td>
+			<td style="padding: 4px; border: 1px solid rgb(187, 187, 187); background-color: rgb(255, 255, 255);"><span style="font-family:Arial,Helvetica,sans-serif;">Total</span></td>
+			<td style="padding: 4px; border: 1px solid rgb(187, 187, 187); background-color: rgb(255, 255, 255);"><span style="font-family:Arial,Helvetica,sans-serif;">Sum of each trader&#39;s OT in the selected month</span></td>
+			<td style="padding: 4px; border: 1px solid rgb(187, 187, 187); background-color: rgb(255, 255, 255);">&nbsp;</td>
+		</tr>
+	</tbody>
+</table>
+
+<p style="margin-left: 80px;"><span style="font-family:Arial,Helvetica,sans-serif;"><span style="font-size:12px;"><strong>1.3 Export Monthly Report</strong></span></span></p>
+
+<p style="margin-left: 80px;"><span style="font-family:Arial,Helvetica,sans-serif;"><span style="font-size:12px;">File name&#39;s format: Monthly Overtime&nbsp;Report - Feb 2021</span></span></p>
+
+<p style="margin-left: 80px;"><span style="font-family:Arial,Helvetica,sans-serif;"><a class="icon icon-attachment" href="https://nexdev.net/attachments/download/65709/@@%20Soccer%20Unit%20expat%20OT%20(2021).xlsx">@@ Soccer Unit expat OT (2021).xlsx</a></span></p>
+
+<h3 style="text-align: start; -webkit-text-stroke-width: 0px; margin-left: 40px;"><span style="font-family:Arial,Helvetica,sans-serif;"><span style="font-size:14px;"><span style="color:#b22222;"><span style="font-style:normal"><span style="font-variant-ligatures:normal"><span style="font-variant-caps:normal"><span style="font-weight:400"><span style="letter-spacing:normal"><span style="orphans:2"><span style="text-transform:none"><span style="white-space:normal"><span style="widows:2"><span style="word-spacing:0px"><span style="background-color:#ffffff"><span style="text-decoration-thickness:initial"><span style="text-decoration-style:initial"><span style="text-decoration-color:initial"><strong>2. Overtime Report - By year</strong></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></h3>
+
+<p style="margin-left: 80px;"><span style="font-family:Arial,Helvetica,sans-serif;"><strong style="color: rgb(51, 51, 51); font-family: Arial, Helvetica, sans-serif; font-size: 12px; font-style: normal; font-variant-ligatures: normal; font-variant-caps: normal; letter-spacing: normal; orphans: 2; text-align: start; text-indent: 0px; text-transform: none; white-space: normal; widows: 2; word-spacing: 0px; -webkit-text-stroke-width: 0px; background-color: rgb(255, 255, 255); text-decoration-thickness: initial; text-decoration-style: initial; text-decoration-color: initial;">2.1 Filter Area</strong></span></p>
+
+<table border="1" cellpadding="1" cellspacing="0" style="border-collapse: collapse; margin-bottom: 1em; border: 1px solid rgb(187, 187, 187); padding: 4px; color: rgb(51, 51, 51); font-size: 12px; font-style: normal; font-variant-ligatures: normal; font-variant-caps: normal; font-weight: 400; letter-spacing: normal; orphans: 2; text-transform: none; white-space: normal; widows: 2; word-spacing: 0px; -webkit-text-stroke-width: 0px; text-decoration-thickness: initial; text-decoration-style: initial; text-decoration-color: initial; text-align: left; background-color: rgb(255, 255, 255); font-family: &quot;lucida grande&quot;, verdana, arial, helvetica, sans-serif; width: 1600px;">
+	<tbody>
+		<tr>
+			<td style="padding: 4px; border: 1px solid rgb(187, 187, 187); background-color: rgb(0, 153, 204); text-align: center; width: 30px;"><span style="font-family:Arial,Helvetica,sans-serif;"><span style="font-size: 12px;"><span style="color: rgb(255, 240, 245);">#</span></span></span></td>
+			<td style="padding: 4px; border: 1px solid rgb(187, 187, 187); background-color: rgb(0, 153, 204); text-align: center; width: 130px;"><span style="font-family:Arial,Helvetica,sans-serif;"><span style="font-size: 12px;"><span style="color: rgb(255, 240, 245);">Label</span></span></span></td>
+			<td style="padding: 4px; border: 1px solid rgb(187, 187, 187); background-color: rgb(0, 153, 204); text-align: center; width: 100px;"><span style="font-family:Arial,Helvetica,sans-serif;"><span style="font-size: 12px;"><span style="color: rgb(255, 240, 245);">Control Type</span></span></span></td>
+			<td style="padding: 4px; border: 1px solid rgb(187, 187, 187); background-color: rgb(0, 153, 204); text-align: center; width: 150px;"><span style="font-family:Arial,Helvetica,sans-serif;"><span style="font-size: 12px;"><span style="color: rgb(255, 240, 245);">List of values</span></span></span></td>
+			<td style="padding: 4px; border: 1px solid rgb(187, 187, 187); background-color: rgb(0, 153, 204); text-align: center; width: 100px;"><span style="font-family:Arial,Helvetica,sans-serif;"><span style="font-size: 12px;"><span style="color: rgb(255, 240, 245);">Default value</span></span></span></td>
+			<td style="padding: 4px; border: 1px solid rgb(187, 187, 187); background-color: rgb(0, 153, 204); text-align: center;"><span style="font-family:Arial,Helvetica,sans-serif;"><span style="font-size: 12px;"><span style="color: rgb(255, 240, 245);">Description</span></span></span></td>
+		</tr>
+		<tr>
+			<td style="padding: 4px; border: 1px solid rgb(187, 187, 187); text-align: center;"><span style="font-family:Arial,Helvetica,sans-serif;"><span style="font-size: 12px;">1</span></span></td>
+			<td style="padding: 4px; border: 1px solid rgb(187, 187, 187);">
+			<p style="margin: 0px;"><span style="font-family:Arial,Helvetica,sans-serif;">Trader</span></p>
+			</td>
+			<td style="padding: 4px; border: 1px solid rgb(187, 187, 187);">
+			<p style="margin: 0px;"><span style="font-family:Arial,Helvetica,sans-serif;"><span style="font-size: 12px;">Textbox</span></span></p>
+			</td>
+			<td style="padding: 4px; border: 1px solid rgb(187, 187, 187);"><span style="font-family:Arial,Helvetica,sans-serif;"><span style="font-size: 12px;">N/A</span></span></td>
+			<td style="padding: 4px; border: 1px solid rgb(187, 187, 187);"><span style="font-family:Arial,Helvetica,sans-serif;">N/A</span></td>
+			<td style="padding: 4px; border: 1px solid rgb(187, 187, 187);">
+			<p style="margin: 0px;"><span style="font-family:Arial,Helvetica,sans-serif;">Placeholder: Username or Nickname</span></p>
+
+			<p style="margin: 0px;"><span style="font-family:Arial,Helvetica,sans-serif;">Search by Username or Nickname</span></p>
+			</td>
+		</tr>
+		<tr>
+			<td style="padding: 4px; border: 1px solid rgb(187, 187, 187); text-align: center;"><span style="font-family:Arial,Helvetica,sans-serif;"><span style="font-size: 12px;">2</span></span></td>
+			<td style="padding: 4px; border: 1px solid rgb(187, 187, 187);"><span style="font-family:Arial,Helvetica,sans-serif;"><span style="font-size: 12px;">Location</span></span></td>
+			<td style="padding: 4px; border: 1px solid rgb(187, 187, 187);"><span style="font-family:Arial,Helvetica,sans-serif;"><span style="font-size: 12px;">Dropdown list</span></span></td>
+			<td style="padding: 4px; border: 1px solid rgb(187, 187, 187);">
+			<p style="margin: 0px;"><span style="font-family:Arial,Helvetica,sans-serif;">List of Location includes:</span></p>
+
+			<ul style="margin-bottom: 1em;">
+				<li style="margin: 0px;"><span style="font-family:Arial,Helvetica,sans-serif;">All</span></li>
+				<li style="margin: 0px;"><span style="font-family:Arial,Helvetica,sans-serif;">SMS</span></li>
+				<li style="margin: 0px;"><span style="font-family:Arial,Helvetica,sans-serif;">WAH HCMC</span></li>
+				<li style="margin: 0px;"><span style="font-family:Arial,Helvetica,sans-serif;">WAH MAL</span></li>
+				<li style="margin: 0px;"><span style="font-family:Arial,Helvetica,sans-serif;">WAH MNL</span></li>
+				<li style="margin: 0px;"><span style="font-family:Arial,Helvetica,sans-serif;">None</span></li>
+			</ul>
+			</td>
+			<td style="padding: 4px; border: 1px solid rgb(187, 187, 187);"><span style="font-family:Arial,Helvetica,sans-serif;"><span style="font-size: 12px;">All</span></span></td>
+			<td style="padding: 4px; border: 1px solid rgb(187, 187, 187);">
+			<p style="margin: 0px;">&nbsp;</p>
+
+			<ul style="margin-bottom: 1em;">
+			</ul>
+			</td>
+		</tr>
+		<tr>
+			<td style="padding: 4px; border: 1px solid rgb(187, 187, 187); text-align: center;"><span style="font-family:Arial,Helvetica,sans-serif;">3</span></td>
+			<td style="padding: 4px; border: 1px solid rgb(187, 187, 187);"><span style="font-family:Arial,Helvetica,sans-serif;">Year</span></td>
+			<td style="padding: 4px; border: 1px solid rgb(187, 187, 187);"><span style="font-family:Arial,Helvetica,sans-serif;">Dropdown list</span></td>
+			<td style="padding: 4px; border: 1px solid rgb(187, 187, 187);">
+			<p style="margin: 0px;"><span style="font-family:Arial,Helvetica,sans-serif;">List of Year includes:</span></p>
+
+			<ul style="margin-bottom: 1em;">
+				<li style="margin: 0px;"><span style="font-family:Arial,Helvetica,sans-serif;">2021</span></li>
+			</ul>
+			</td>
+			<td style="padding: 4px; border: 1px solid rgb(187, 187, 187);"><span style="font-family:Arial,Helvetica,sans-serif;">Current Year</span></td>
+			<td style="padding: 4px; border: 1px solid rgb(187, 187, 187);">&nbsp;</td>
+		</tr>
+	</tbody>
+</table>
+
+<p style="margin-left:80px"><span style="font-family:Arial,Helvetica,sans-serif;"><span style="font-size:12px"><strong>2.2 Data Content</strong></span></span></p>
+
+<p style="margin-left:80px"><span style="font-family:Arial,Helvetica,sans-serif;"><span style="font-size:12px">By default, data content is grouped by location ASC, within each&nbsp;location&nbsp;sorted&nbsp;by trader&#39;s username ASC&nbsp;</span></span></p>
+
+<p style="margin-left:80px"><span style="font-family:Arial,Helvetica,sans-serif;">Only calculate OT data for the past&nbsp;months and the current month&nbsp;(the value of the current month is calculated up to yesterday)</span></p>
+
+<table style="border-collapse:collapse; margin-bottom:1em; border:1px solid #bbbbbb; padding:4px; color:#333333; font-size:12px; font-style:normal; font-variant-ligatures:normal; font-variant-caps:normal; font-weight:400; letter-spacing:normal; orphans:2; text-transform:none; white-space:normal; widows:2; word-spacing:0px; -webkit-text-stroke-width:0px; text-decoration-thickness:initial; text-decoration-style:initial; text-decoration-color:initial; background-color:#ffffff; font-family:&quot;lucida grande&quot;, verdana, arial, helvetica, sans-serif; text-align:left; width:1000px">
+	<tbody>
+		<tr>
+			<td style="border:1px solid #bbbbbb; padding:4px; background-color:#0099cc; text-align:center; width:30px"><span style="font-family:Arial,Helvetica,sans-serif;"><span style="font-size:12px"><span style="color:#fff0f5">#</span></span></span></td>
+			<td style="border:1px solid #bbbbbb; padding:4px; background-color:#0099cc; text-align:center; width:130px"><span style="font-family:Arial,Helvetica,sans-serif;"><span style="font-size:12px"><span style="color:#fff0f5">Items</span></span></span></td>
+			<td style="border:1px solid #bbbbbb; padding:4px; background-color:#0099cc; text-align:center"><span style="font-family:Arial,Helvetica,sans-serif;"><span style="font-size:12px"><span style="color:#fff0f5">Description</span></span></span></td>
+			<td style="border:1px solid #bbbbbb; padding:4px; background-color:#0099cc; text-align:center"><span style="font-family:Arial,Helvetica,sans-serif;"><span style="color:#ffffff">Remark</span></span></td>
+		</tr>
+		<tr>
+			<td style="border:1px solid #bbbbbb; padding:4px; text-align:center; background-color:#ffffff"><span style="font-family:Arial,Helvetica,sans-serif;"><span style="font-size:12px">1</span></span></td>
+			<td style="border:1px solid #bbbbbb; padding:4px; background-color:#ffffff">
+			<p style="margin:0px"><span style="font-family:Arial,Helvetica,sans-serif;">#</span></p>
+			</td>
+			<td style="border:1px solid #bbbbbb; padding:4px; background-color:#ffffff"><span style="font-family:Arial,Helvetica,sans-serif;">Start from 1</span></td>
+			<td style="border:1px solid #bbbbbb; padding:4px; background-color:#ffffff">&nbsp;</td>
+		</tr>
+		<tr>
+			<td style="border:1px solid #bbbbbb; padding:4px; text-align:center; background-color:#ffffff"><span style="font-family:Arial,Helvetica,sans-serif;"><span style="font-size:12px">2</span></span></td>
+			<td style="border:1px solid #bbbbbb; padding:4px; background-color:#ffffff"><span style="font-family:Arial,Helvetica,sans-serif;"><span style="font-size:12px">Location</span></span></td>
+			<td style="border:1px solid #bbbbbb; padding:4px; background-color:#ffffff"><span style="font-family:Arial,Helvetica,sans-serif;">Show the name of Location</span></td>
+			<td style="border:1px solid #bbbbbb; padding:4px; background-color:#ffffff">&nbsp;</td>
+		</tr>
+		<tr>
+			<td style="border:1px solid #bbbbbb; padding:4px; text-align:center; background-color:#ffffff"><span style="font-family:Arial,Helvetica,sans-serif;">3</span></td>
+			<td style="border:1px solid #bbbbbb; padding:4px; background-color:#ffffff"><span style="font-family:Arial,Helvetica,sans-serif;">Trader</span></td>
+			<td style="border:1px solid #bbbbbb; padding:4px; background-color:#ffffff"><span style="font-family:Arial,Helvetica,sans-serif;">Show the Username of Trader</span></td>
+			<td style="border:1px solid #bbbbbb; padding:4px; background-color:#ffffff">&nbsp;</td>
+		</tr>
+		<tr>
+			<td style="border:1px solid #bbbbbb; padding:4px; text-align:center; background-color:#ffffff"><span style="font-family:Arial,Helvetica,sans-serif;"><span style="font-size:12px">4</span></span></td>
+			<td style="border:1px solid #bbbbbb; padding:4px; background-color:#ffffff"><span style="font-family:Arial,Helvetica,sans-serif;"><span style="font-size:12px">Month</span></span></td>
+			<td style="border:1px solid #bbbbbb; padding:4px; background-color:#ffffff">
+			<p><span style="font-family:Arial,Helvetica,sans-serif;">Sum of each trader&#39;s OT in each month of the selected year</span></p>
+
+			<p><span style="font-family:Arial,Helvetica,sans-serif;">Note: If OT = 0 =&gt; show &quot;-&quot;</span></p>
+			</td>
+			<td style="border:1px solid #bbbbbb; padding:4px; background-color:#ffffff">&nbsp;</td>
+		</tr>
+		<tr>
+			<td style="border:1px solid #bbbbbb; padding:4px; text-align:center; background-color:#ffffff"><span style="font-family:Arial,Helvetica,sans-serif;">5</span></td>
+			<td style="border:1px solid #bbbbbb; padding:4px; background-color:#ffffff"><span style="font-family:Arial,Helvetica,sans-serif;">Total</span></td>
+			<td style="border:1px solid #bbbbbb; padding:4px; background-color:#ffffff">
+			<p><span style="font-family:Arial,Helvetica,sans-serif;">1. Sum of each trader&#39;s OT in the selected year&nbsp;</span></p>
+
+			<p><span style="font-family:Arial,Helvetica,sans-serif;">2. Sum of all traders&#39;s OT&nbsp;in the each year&nbsp;</span></p>
+
+			<p><span style="font-family:Arial,Helvetica,sans-serif;">3. Sum of all traders&#39;s OT in the selected year</span></p>
+			</td>
+			<td style="border:1px solid #bbbbbb; padding:4px; background-color:#ffffff">&nbsp;</td>
+		</tr>
+	</tbody>
+</table>
+
+<p style="margin-left: 80px;"><span style="font-family:Arial,Helvetica,sans-serif;"><span style="font-size:12px;"><strong>2.3 Export Monthly Report</strong></span></span></p>
+
+<p style="margin-left: 80px;"><span style="font-family:Arial,Helvetica,sans-serif;"><span style="font-size:12px;"><strong>File name&#39;s format: Annual Overtime&nbsp;Report - 2021</strong></span></span></p>
+
+<p style="text-align:start; -webkit-text-stroke-width:0px"><span style="font-family:Arial,Helvetica,sans-serif;"><span style="font-size:12px;"><span style="color:#333333"><span style="font-style:normal"><span style="font-variant-ligatures:normal"><span style="font-variant-caps:normal"><span style="font-weight:400"><span style="letter-spacing:normal"><span style="orphans:2"><span style="text-transform:none"><span style="white-space:normal"><span style="widows:2"><span style="word-spacing:0px"><span style="background-color:#ffffff"><span style="text-decoration-thickness:initial"><span style="text-decoration-style:initial"><span style="text-decoration-color:initial"><span style="color:#b22222"><strong><a id="Implementation" name="Implementation" style="color:#005782; text-decoration:none; overflow-wrap:break-word"></a>III. Enhancement</strong></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></p>
+
+<table style="border-collapse:collapse; margin-bottom:1em; border:1px solid #bbbbbb; padding:4px; color:#333333; font-size:12px; font-style:normal; font-variant-ligatures:normal; font-variant-caps:normal; font-weight:400; letter-spacing:normal; orphans:2; text-transform:none; white-space:normal; widows:2; word-spacing:0px; -webkit-text-stroke-width:0px; text-decoration-thickness:initial; text-decoration-style:initial; text-decoration-color:initial; background-color:#ffffff; font-family:&quot;lucida grande&quot;, verdana, arial, helvetica, sans-serif; text-align:left; width:1000px">
+	<tbody>
+		<tr>
+			<td style="border:1px solid #bbbbbb; padding:4px; background-color:#0099cc; text-align:center; width:130px"><span style="font-family:Arial,Helvetica,sans-serif;"><span style="font-size:12px"><span style="color:#fff0f5">No.</span></span></span></td>
+			<td style="border:1px solid #bbbbbb; padding:4px; background-color:#0099cc; text-align:center"><span style="font-family:Arial,Helvetica,sans-serif;"><span style="font-size:12px"><span style="color:#fff0f5">Description</span></span></span></td>
+		</tr>
+		<tr>
+			<td style="border:1px solid #bbbbbb; padding:4px; background-color:#ffffff">
+			<p style="margin:0px"><font face="Arial, Helvetica, sans-serif">1</font></p>
+			</td>
+			<td style="border:1px solid #bbbbbb; padding:4px; background-color:#ffffff"><span style="font-family:Arial,Helvetica,sans-serif;">When a main match has ET, both Corner and Total Booking also has ET</span></td>
+		</tr>
+		<tr>
+			<td style="border:1px solid #bbbbbb; padding:4px; background-color:#ffffff"><span style="font-family:Arial,Helvetica,sans-serif;"><span style="font-size:12px">2</span></span></td>
+			<td style="border:1px solid #bbbbbb; padding:4px; background-color:#ffffff"><span style="font-family:Arial,Helvetica,sans-serif;">Define the rule to group all sub-matches of a SABA 5 Mins</span></td>
+		</tr>
+		<tr>
+			<td style="border:1px solid #bbbbbb; padding:4px; background-color:#ffffff">3</td>
+			<td style="border:1px solid #bbbbbb; padding:4px; background-color:#ffffff"><span style="color:null;">Count Report based on KO Time from Infosite</span></td>
+		</tr>
+	</tbody>
+</table>
+
+<p style="text-align:start; -webkit-text-stroke-width:0px"><span style="font-family:Arial,Helvetica,sans-serif;"><span style="font-size:12px;"><span style="color:#333333"><span style="font-style:normal"><span style="font-variant-ligatures:normal"><span style="font-variant-caps:normal"><span style="font-weight:400"><span style="letter-spacing:normal"><span style="orphans:2"><span style="text-transform:none"><span style="white-space:normal"><span style="widows:2"><span style="word-spacing:0px"><span style="background-color:#ffffff"><span style="text-decoration-thickness:initial"><span style="text-decoration-style:initial"><span style="text-decoration-color:initial">&nbsp;</span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></p>
+
+<p style="text-align:start; -webkit-text-stroke-width:0px"><span style="font-family:Arial,Helvetica,sans-serif;"><span style="font-size:12px;"><span style="color:#333333"><span style="font-style:normal"><span style="font-variant-ligatures:normal"><span style="font-variant-caps:normal"><span style="font-weight:400"><span style="letter-spacing:normal"><span style="orphans:2"><span style="text-transform:none"><span style="white-space:normal"><span style="widows:2"><span style="word-spacing:0px"><span style="background-color:#ffffff"><span style="text-decoration-thickness:initial"><span style="text-decoration-style:initial"><span style="text-decoration-color:initial">&nbsp;</span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></p>
+</div>
+            <div class="attachments">
+                            <p>
+    <a class="icon icon-attachment" href="../files/2013/11/131107084726_Viewlog_MissingDownlineDetail.jpg">Viewlog_MissingDownlineDetail.jpg</a>
+    <span class="author">Anna Le, 2013-11-07</span>
+</p>
+<p>
+    <a class="icon icon-attachment" href="../files/2021/10/211006035154_b9d063060e84e922a23f8393ddcadd3d.xlsx">@@ Soccer Unit expat OT (2021).xlsx</a>
+    <span class="author">Blair Ton, 2021-10-06</span>
+</p>
+
+                        </div>
+
+
+
+            <div id="wiki_add_attachment">
+              <p><a onclick="$(&#39;#add_attachment_form&#39;).show(); return false;" id="attach_files_link"
+                  href="https://nexdev.net/projects/nap-accounting-report/wiki/House_Win_Loss_by_Products">New file</a>
+              </p>
+              <form id="add_attachment_form" style="display:none;" enctype="multipart/form-data"
+                action="https://nexdev.net/projects/nap-accounting-report/wiki/House_Win_Loss_by_Products/add_attachment"
+                accept-charset="UTF-8" method="post"><input name="utf8" type="hidden" value="✓"><input type="hidden"
+                  name="authenticity_token"
+                  value="6VGqJ1DwTdNlPFfWjbVHp3cM8z2L3QlWaqr+CAtMGHlPI9swJCBiWra6pk19aSlTqL+fGuMHLTiFFubgsCN0ZQ==">
+                <div class="box">
+                  <p><span id="attachments_fields">
+                    </span>
+                    <span class="add_attachment">
+                      <input type="file" name="attachments[dummy][file]" class="file_selector" multiple="multiple"
+                        onchange="addInputFiles(this);" data-max-file-size="15728640"
+                        data-max-file-size-message="This file cannot be uploaded because it exceeds the maximum allowed file size (15 MB)"
+                        data-max-concurrent-uploads="2" data-upload-path="/uploads.js"
+                        data-description-placeholder="Optional description">
+                      (Maximum size: 15 MB)
+                    </span><span id="cbp_images_form">
+                      <span id="cbp_image_fields"></span>
+                      <span class="add_attachment"><a
+                          href="https://nexdev.net/projects/nap-accounting-report/wiki/House_Win_Loss_by_Products#"
+                          onclick="cbImagePaste.showPasteDialog(); return false;; return false;"
+                          class="add_attachment">Add picture from clipboard</a>
+                        (Maximum size: 15 MB)</span>
+                    </span>
+
+                  </p>
+                </div>
+                <input type="submit" name="commit" value="Add">
+                <a onclick="$(&#39;#add_attachment_form&#39;).hide(); return false;"
+                  href="https://nexdev.net/projects/nap-accounting-report/wiki/House_Win_Loss_by_Products">Cancel</a>
+              </form>
+            </div>
+
+            <p class="other-formats">Also available in: <span><a class="pdf" rel="nofollow"
+                  href="https://nexdev.net/projects/nap-accounting-report/wiki/House_Win_Loss_by_Products.pdf">PDF</a></span>
+              <span><a class="html" rel="nofollow"
+                  href="https://nexdev.net/projects/nap-accounting-report/wiki/House_Win_Loss_by_Products.html">HTML</a></span>
+              <span><a class="txt" rel="nofollow"
+                  href="https://nexdev.net/projects/nap-accounting-report/wiki/House_Win_Loss_by_Products.txt">TXT</a></span>
+            </p>
+
+
+            <div id="sidebarHandler">
+              <div id="hideSidebarButton" onclick="hideSideBar()"></div>
+            </div>
+
+            <div style="clear:both;"></div>
+          </div>
+        </div>
+      </div>
+
+      <div id="ajax-indicator" style="display:none;"><span>Loading...</span></div>
+      <div id="ajax-modal" style="display:none;"></div>
+
+      <div id="footer">
+        <div class="bgl">
+          <div class="bgr">
+            Powered by <a href="https://www.redmine.org/">Redmine</a> © 2006-2017 Jean-Philippe Lang
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div style="display: none" id="custom_queries">
+    <h3>My custom queries</h3>
+    <ul class="queries">
+      <li><a class="query" href="https://nexdev.net/issues?query_id=193">My Features</a></li>
+      <li><a class="query" href="https://nexdev.net/issues?query_id=1364">Wabi Sabi Query</a></li>
+    </ul>
+    <h3>Custom queries</h3>
+    <ul class="queries">
+      <li><a class="query" href="https://nexdev.net/issues?query_id=742">All hotfixes_LastMonth</a></li>
+      <li><a class="query" href="https://nexdev.net/issues?query_id=138">All Projects - Deployment Tickets</a></li>
+      <li><a class="query" href="https://nexdev.net/issues?query_id=777">Alpha, NAP, ExtNAP: Closed Features &amp;
+          Hotfixes last week</a></li>
+      <li><a class="query" href="https://nexdev.net/issues?query_id=774">Alpha, NAP, ExtNAP: Open Features &amp; Hotfix
+          - Other PMs</a></li>
+      <li><a class="query" href="https://nexdev.net/issues?query_id=1501">Alpha, NAP, ExtNAP: Release in the next 30
+          days</a></li>
+      <li><a class="query" href="https://nexdev.net/issues?query_id=776">Alpha, NAP, ExtNAP: Release Plan in a month</a>
+      </li>
+      <li><a class="query" href="https://nexdev.net/issues?query_id=1833">Audit: Orphaned Trackers</a></li>
+      <li><a class="query" href="https://nexdev.net/issues?query_id=1613">Ben Deploying Schedule</a></li>
+      <li><a class="query" href="https://nexdev.net/issues?query_id=1854">BU Assignment</a></li>
+      <li><a class="query" href="https://nexdev.net/issues?query_id=809">Bug, Hotfix are Wont Fix or Fixed Later</a>
+      </li>
+      <li><a class="query" href="https://nexdev.net/issues?query_id=822">Business Request - Last 30 Days</a></li>
+      <li><a class="query" href="https://nexdev.net/issues?query_id=824">Business Request: Open Features</a></li>
+      <li><a class="query" href="https://nexdev.net/issues?query_id=1614">Candy - Deploying Schedule</a></li>
+      <li><a class="query" href="https://nexdev.net/issues?query_id=1498">Candy's Reports</a></li>
+      <li><a class="query" href="https://nexdev.net/issues?query_id=817">CSD Request - Last 30 days Report</a></li>
+      <li><a class="query" href="https://nexdev.net/issues?query_id=803">CSD Request - Open Issues</a></li>
+      <li><a class="query" href="https://nexdev.net/issues?query_id=858">Design Team - Open Tasks</a></li>
+      <li><a class="query" href="https://nexdev.net/issues?query_id=44">Group By Projects</a></li>
+      <li><a class="query" href="https://nexdev.net/issues?query_id=631">Hotfix - Updated Last Week</a></li>
+      <li><a class="query" href="https://nexdev.net/issues?query_id=812">Hotfix for Alpha, NAP, ExtNAP</a></li>
+      <li><a class="query" href="https://nexdev.net/issues?query_id=732">Incidents_LastMonth</a></li>
+      <li><a class="query" href="https://nexdev.net/issues?query_id=863">Iris Team - Open Tasks</a></li>
+      <li><a class="query" href="https://nexdev.net/issues?query_id=1679">Julien - Upcoming Release</a></li>
+      <li><a class="query" href="https://nexdev.net/issues?query_id=1391">Monthly - Feature/Hotfix/Support - Data
+          Epic</a></li>
+      <li><a class="query" href="https://nexdev.net/issues?query_id=902">NSD - Open Features</a></li>
+      <li><a class="query" href="https://nexdev.net/issues?query_id=859">Olympus Team - Open Tasks</a></li>
+      <li><a class="query" href="https://nexdev.net/issues?query_id=804">OPS Request - Open Issues</a></li>
+      <li><a class="query" href="https://nexdev.net/issues?query_id=1853">Orphaned Trackers</a></li>
+      <li><a class="query" href="https://nexdev.net/issues?query_id=1738">Pioneers - Task Management by Assignee</a>
+      </li>
+      <li><a class="query" href="https://nexdev.net/issues?query_id=1739">Pioneers Task Management by Project</a></li>
+      <li><a class="query" href="https://nexdev.net/issues?query_id=1845">Pioneers – BU Assignment Review</a></li>
+      <li><a class="query" href="https://nexdev.net/issues?query_id=1021">PMO - Open Features without Release Date</a>
+      </li>
+      <li><a class="query" href="https://nexdev.net/issues?query_id=802">Request list - Group by Department (CSD, OPS,
+          Finance, etc.)</a></li>
+      <li><a class="query" href="https://nexdev.net/issues?query_id=1865">Sprint Meeting</a></li>
+      <li><a class="query" href="https://nexdev.net/issues?query_id=1360">Task Management</a></li>
+      <li><a class="query" href="https://nexdev.net/issues?query_id=1798">Weekly Report</a></li>
+    </ul>
+
+  </div>
+
+  <link rel="stylesheet" media="all" href="../assets/dropit.css">
+  <script src="../assets/dropit.js"></script>
+  <script src="../assets/jquery.cookie.js"></script>
+  <script src="../assets/top_menu.js"></script>
+  <script>
+    var relative_url_root = '';
+  </script>
+
+  <div style="display: none" id="spent_time_queries">
+
+
+    <a
+      href="https://nexdev.net/time_entries?utf8=%E2%9C%93&amp;f[]=spent_on&amp;op[spent_on]=%3Et-&amp;v[spent_on][]=14&amp;f[]=&amp;c[]=project&amp;c[]=spent_on&amp;c[]=user&amp;c[]=activity&amp;c[]=issue&amp;c[]=comments&amp;c[]=hours&amp;query[group_by]=project&amp;v[query]=last%202%20weeks%20spent%20time%20group%20by%20project">
+      Last 2 weeks spent time group by project
+    </a>
+    <a
+      href="https://nexdev.net/time_entries?utf8=%E2%9C%93&amp;f[]=spent_on&amp;op[spent_on]=w&amp;f[]=user_id&amp;op[user_id]==&amp;v[user_id][]=me&amp;f[]=&amp;c[]=project&amp;c[]=spent_on&amp;c[]=user&amp;c[]=activity&amp;c[]=issue&amp;c[]=comments&amp;c[]=hours&amp;query[group_by]=user&amp;v[query]=Candy%20Spenttime">
+      Your spent time this week
+    </a>
+    <a
+      href="https://nexdev.net/time_entries?f[]=spent_on&amp;op[spent_on]=m&amp;f[]=user_id&amp;op[user_id]==&amp;v[user_id][]=me&amp;f[]=&amp;c[]=project&amp;c[]=spent_on&amp;c[]=user&amp;c[]=activity&amp;c[]=issue&amp;c[]=comments&amp;c[]=hours&amp;query[group_by]=spent_on&amp;v[query]=Your%20spent%20time%20this%20month">
+      Your spent time this month
+    </a>
+    <a
+      href="https://nexdev.net/time_entries?f[]=spent_on&amp;op[spent_on]=lm&amp;f[]=user_id&amp;op[user_id]==&amp;v[user_id][]=me&amp;f[]=&amp;c[]=project&amp;c[]=spent_on&amp;c[]=user&amp;c[]=activity&amp;c[]=issue&amp;c[]=comments&amp;c[]=hours&amp;query[group_by]=spent_on&amp;v[query]=Your%20spent%20time%20last%20month">
+      Your spent time last month
+    </a>
+    <a
+      href="https://nexdev.net/time_entries/report?criteria[]=user&amp;f[]=spent_on&amp;op[spent_on]=lm&amp;f[]=user_id&amp;op[user_id]=*&amp;f[]=&amp;c[]=project&amp;c[]=spent_on&amp;c[]=user&amp;c[]=activity&amp;c[]=issue&amp;c[]=comments&amp;c[]=hours&amp;query[group_by]=&amp;columns=day&amp;criteria[]=&amp;v[query]=Spent%20Time%20of%20All">
+      Spent Time of All
+    </a>
+
+
+  </div>
+
+  <link rel="stylesheet" media="all" href="../assets/dropit(1).css">
+  <script src="../assets/dropit(1).js"></script>
+  <script src="../assets/save_spent_time_queries.js"></script>
+  <script>
+    //<![CDATA[
+    setSelect2Filter('issue_tags', { "url": "https://nexdev.net/auto_completes/redmine_tags" });
+    //]]>
+  </script>
+
+
+
+  <!-- input field span inspired by redmine/app/views/attachments/_form.html.erb -->
+
+
+  <!-- clipboard paste dialog -->
+  <div id="cbp_paste_dlg" title="Add picture from clipboard" style="display:none">
+    <script type="text/javascript">
+      // translated labels go here (inside namespace)
+      (function (cbImagePaste, $, undefined) {
+        cbImagePaste.cbp_txt_crop_box = "crop box:  x={1}  y={2}  width={3}  height={4}";
+        cbImagePaste.cbp_txt_print = "Use PrintScreen key and then Ctrl+V.";
+        cbImagePaste.cbp_txt_select = "Use mouse to select specific part of the image.";
+        cbImagePaste.cbp_txt_deselect = "Click outside selection to deselect.";
+        cbImagePaste.cbp_txt_empty_cb = "The clipboard is empty. Try PrintScreen key again.";
+        cbImagePaste.cbp_txt_no_image_cb = "No image found in the clipboard. Try PrintScreen key again.";
+        cbImagePaste.cbp_txt_no_image_pst = "No image has been pasted yet. Insert some first.";
+        cbImagePaste.cbp_txt_too_many_files = "Cannot add another attachment. Number of file attachments allowed for one update is limited to 10.";
+        cbImagePaste.cbp_txt_wrong_browser = "Your current browser cannot paste pictures. Please use Mozilla Firefox ver. >= 5, Google Chrome ver. >= 13 or Internet Explorer ver. >= 11.";
+        cbImagePaste.cbp_txt_btn_ok = "Ok";
+        cbImagePaste.cbp_txt_btn_cancel = "Cancel";
+        cbImagePaste.cbp_txt_too_big_image = "This file cannot be uploaded because it exceeds the maximum allowed file size (15 MB)";
+        cbImagePaste.cbp_max_attach_size = 15728640;
+        cbImagePaste.cbp_max_attachments = 10;
+        cbImagePaste.cbp_min_chrome_ver = 535;
+        cbImagePaste.cbp_min_firefox_ver = 5;
+        cbImagePaste.cbp_min_ie_ver = 11;
+        cbImagePaste.cbp_act_update_id = 244;
+      }(window.cbImagePaste = window.cbImagePaste || {}, j$cbp));
+    </script>
+
+    <div id="cbp_header_box">
+      <!-- canvas id="cbp_thumbnail" width="60" height="60"></canvas -->
+      <div id="cbp_instructions">&nbsp;</div>
+    </div>
+    <div id="cbp_panel_box">
+      <!-- place for pasted image editor -->
+    </div>
+  </div>
+
+  <!-- dialog to copy image link for wiki -->
+  <div id="cbp_link_dlg" title="Copy image and thumbnail link" style="display:none">
+    <input type="text" id="cbp_image_link" readonly="">
+    <p></p>
+    <input type="text" id="cbp_thumbnail_link" readonly="">
+  </div>
+
+  <script type="text/javascript">
+    if (field_formats === undefined) {
+      var field_formats = ['people']
+      var contact_filter_urls = { 'people': "/people/new/autocomplete_for_manager" };
+    } else {
+      field_formats.push('people');
+      contact_filter_urls['people'] = "/people/new/autocomplete_for_manager";
+    }
+  </script>
+
+
+
+
+</body>
+
+</html>

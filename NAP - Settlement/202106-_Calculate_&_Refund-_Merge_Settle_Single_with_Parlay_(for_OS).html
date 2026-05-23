@@ -1,0 +1,4301 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <title>202106-_Calculate_&_Refund-_Merge_Settle_Single_with_Parlay_(for_OS)</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+  <meta name="description" content="Redmine">
+  <meta name="keywords" content="issue,bug,tracker">
+  <meta name="csrf-param" content="authenticity_token">
+  <meta name="csrf-token"
+    content="6VGqJ1DwTdNlPFfWjbVHp3cM8z2L3QlWaqr+CAtMGHlPI9swJCBiWra6pk19aSlTqL+fGuMHLTiFFubgsCN0ZQ==">
+  <link rel="shortcut icon" href="https://nexdev.net/favicon.ico">
+  <link rel="stylesheet" media="all" href="../assets/jquery-ui-1.11.0.css">
+  <link rel="stylesheet" media="all" href="../assets/application.css">
+  <link rel="stylesheet" media="all" href="../assets/responsive.css">
+
+  <script src="../assets/jquery-1.11.1-ui-1.11.0-ujs-3.1.4.js"></script>
+  <script src="../assets/application.js"></script>
+  <script src="../assets/responsive.js"></script>
+  <script>
+    //<![CDATA[
+    $(window).load(function () { warnLeavingUnsaved('The current page contains unsaved text that will be lost if you leave this page.'); });
+    //]]>
+  </script>
+  <script src="../assets/theme.js"></script>
+
+  <link rel="stylesheet" media="screen" href="../assets/hint.css">
+  <link rel="stylesheet" media="screen" href="../assets/a_common_styles.css">
+  <link rel="stylesheet" media="screen" href="../assets/rmp_settings.css">
+  <script src="../assets/utils.js"></script>
+
+
+
+
+
+
+  <script src="../assets/select2.js"></script>
+  <link rel="stylesheet" media="screen" href="../assets/select2.css">
+  <script src="../assets/a_common_libs.js"></script>
+  <script src="../assets/select2_extentions.js"></script>
+
+
+
+
+
+
+  <script type="text/javascript">
+    RMPlus.Utils = (function (my) {
+      var my = my || {};
+
+      my.combobox_placeholder = 'Please, enter or select data';
+      my.combobox_404 = '404 error, URL not found';
+      my.combobox_error = 'Server error, please try again later';
+      my.relative_url_root = '';
+      my.redmine_version = '3.3.3.stable';
+      my.mobile = false
+
+      my.locale = {
+        clearButton: 'Clear',
+        closeButton: 'Close',
+        monthNames: ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"],
+        quarterNames: ["I qr.", "II qr.", "III qr.", "IV qr."]
+      };
+
+      return my;
+    })(RMPlus.Utils || {});
+  </script>
+
+
+
+
+  <script src="../assets/layout_enhance.js"></script>
+  <link rel="stylesheet" media="screen" href="../assets/layout_enhance.css">
+  <link rel="stylesheet" media="screen" href="../assets/redmine_agile.css">
+  <link rel="stylesheet" media="screen" href="../assets/redmine_dmsf.css">
+  <link rel="stylesheet" media="screen" href="../assets/select2.min.css">
+  <script src="../assets/select2.min.js"></script>
+  <script src="../assets/redmine_dmsf.js"></script>
+  <script src="../assets/attachments_dmsf.js"></script>
+  <link rel="stylesheet" media="screen" href="../assets/vs.css">
+  <link rel="stylesheet" media="screen" href="../assets/fixes.css">
+  <script src="../assets/highlight.pack.min.js"></script>
+  <script src="../assets/loader.js"></script>
+  <script src="../assets/issue-history-tabs.js"></script>
+  <link rel="stylesheet" media="screen" href="../assets/issue_templates.css">
+  <link rel="stylesheet" media="screen" href="../assets/questions.css">
+  <link rel="stylesheet" media="screen" href="../assets/spent_time_query.css">
+  <script src="../assets/slides.js"></script>
+  <link rel="stylesheet" media="screen" href="../assets/style.css">
+  <link rel="stylesheet" media="all" href="../assets/sidebar_hide.css">
+  <script src="../assets/sidebar_hide.js"></script>
+  <link rel="stylesheet" media="all" href="../assets/jquery.Jcrop-0.9.12.min.css">
+  <link rel="stylesheet" media="all" href="../assets/clipboard_image_paste.css">
+  <script src="../assets/jcrop-0.9.12-p1.min.js"></script>
+  <script src="../assets/clipboard_image_paste.js"></script>
+  <script type="text/javascript">
+    var j$cbp = $;
+  </script>
+  <script src="../assets/checklists.js"></script>
+  <link rel="stylesheet" media="screen" href="../assets/checklists.css">
+  <link rel="stylesheet" media="screen" href="../assets/redmine_people.css">
+  <script src="../assets/people_select2.js"></script>
+  <!-- page specific tags -->
+  <script src="../assets/attachments.js"></script>
+  <link rel="stylesheet" media="screen" href="../assets/redmine_tags.css">
+  <script src="../assets/redmine_tags.js"></script>
+  <script src="../assets/select2(1).js"></script>
+  <link rel="stylesheet" media="screen" href="../assets/select2(1).css">
+  <script src="../assets/select2_helpers.js"></script>
+</head>
+
+<body class="theme-A1 project-nap-accounting-report controller-wiki action-show">
+
+  <div id="wrapper">
+
+    <div class="flyout-menu js-flyout-menu">
+
+
+      <div class="flyout-menu__search">
+        <form action="https://nexdev.net/projects/nap-accounting-report/search" accept-charset="UTF-8" method="get">
+          <input name="utf8" type="hidden" value="✓">
+          <input type="hidden" name="wiki_pages" value="1">
+          <label class="search-magnifier search-magnifier--flyout" for="flyout-search">⚲</label>
+          <input type="text" name="q" id="flyout-search" class="small js-search-input" placeholder="Search">
+        </form>
+      </div>
+
+      <div class="flyout-menu__avatar ">
+        <a href="https://nexdev.net/users/17"><img default="default" rating="PG" alt="" title="" class="gravatar"
+            ssl="false" width="80" height="80" src="../assets/ronny.nguyen.jpg"></a>
+        <a href="https://nexdev.net/people/17">ronny.nguyen</a>
+      </div>
+
+      <h3>Project</h3>
+      <span class="js-project-menu"></span>
+
+      <h3>General</h3>
+      <span class="js-general-menu"></span>
+
+      <span class="js-sidebar flyout-menu__sidebar"></span>
+
+      <h3>Profile</h3>
+      <span class="js-profile-menu"></span>
+
+    </div>
+
+    <div id="wrapper2">
+      <div id="wrapper3">
+        <div id="top-menu" style="visibility: visible;">
+          <div id="account">
+            <ul class="dropit">
+              <li><a class="my-account" href="https://nexdev.net/my/account">My account</a></li>
+              <li><a class="logout" rel="nofollow" data-method="post" href="https://nexdev.net/logout">Sign out</a></li>
+            </ul>
+          </div>
+          <div id="loggedas"><img id="toggle_img" src="../assets/navigation-up.png"
+              style="     position: absolute;     z-index: 99999;     right: 310px;     top: -3px;     width: 30px;     cursor: pointer 	">Logged
+            in as <a href="https://nexdev.net/people/17">ronny.nguyen</a></div>
+          <ul class="dropit">
+            <li><a class="home" href="https://nexdev.net/welcome">Home</a></li>
+            <li><a class="my-page" href="https://nexdev.net/my/page">My page</a></li>
+            <li><a class="projects" href="https://nexdev.net/projects">Projects</a></li>
+            <li class="dropit-trigger"><a class="custom-queries-menu"
+                href="https://nexdev.net/projects/nap-accounting-report/wiki/House_Win_Loss_by_Products#">Custom queries
+                ▽</a>
+              <ul class="queries dropit-submenu dropit" style="display: none;">
+                <li><a class="query" href="https://nexdev.net/issues?query_id=742">All hotfixes_LastMonth</a></li>
+                <li><a class="query" href="https://nexdev.net/issues?query_id=138">All Projects - Deployment Tickets</a>
+                </li>
+                <li><a class="query" href="https://nexdev.net/issues?query_id=777">Alpha, NAP, ExtNAP: Closed Features
+                    &amp; Hotfixes last week</a></li>
+                <li><a class="query" href="https://nexdev.net/issues?query_id=774">Alpha, NAP, ExtNAP: Open Features
+                    &amp; Hotfix - Other PMs</a></li>
+                <li><a class="query" href="https://nexdev.net/issues?query_id=1501">Alpha, NAP, ExtNAP: Release in the
+                    next 30 days</a></li>
+                <li><a class="query" href="https://nexdev.net/issues?query_id=776">Alpha, NAP, ExtNAP: Release Plan in a
+                    month</a></li>
+                <li><a class="query" href="https://nexdev.net/issues?query_id=1833">Audit: Orphaned Trackers</a></li>
+                <li><a class="query" href="https://nexdev.net/issues?query_id=1613">Ben Deploying Schedule</a></li>
+                <li><a class="query" href="https://nexdev.net/issues?query_id=1854">BU Assignment</a></li>
+                <li><a class="query" href="https://nexdev.net/issues?query_id=809">Bug, Hotfix are Wont Fix or Fixed
+                    Later</a></li>
+                <li><a class="query" href="https://nexdev.net/issues?query_id=822">Business Request - Last 30 Days</a>
+                </li>
+                <li><a class="query" href="https://nexdev.net/issues?query_id=824">Business Request: Open Features</a>
+                </li>
+                <li><a class="query" href="https://nexdev.net/issues?query_id=1614">Candy - Deploying Schedule</a></li>
+                <li><a class="query" href="https://nexdev.net/issues?query_id=1498">Candy's Reports</a></li>
+                <li><a class="query" href="https://nexdev.net/issues?query_id=817">CSD Request - Last 30 days Report</a>
+                </li>
+                <li><a class="query" href="https://nexdev.net/issues?query_id=803">CSD Request - Open Issues</a></li>
+                <li><a class="query" href="https://nexdev.net/issues?query_id=858">Design Team - Open Tasks</a></li>
+                <li><a class="query" href="https://nexdev.net/issues?query_id=44">Group By Projects</a></li>
+                <li><a class="query" href="https://nexdev.net/issues?query_id=631">Hotfix - Updated Last Week</a></li>
+                <li><a class="query" href="https://nexdev.net/issues?query_id=812">Hotfix for Alpha, NAP, ExtNAP</a>
+                </li>
+                <li><a class="query" href="https://nexdev.net/issues?query_id=732">Incidents_LastMonth</a></li>
+                <li><a class="query" href="https://nexdev.net/issues?query_id=863">Iris Team - Open Tasks</a></li>
+                <li><a class="query" href="https://nexdev.net/issues?query_id=1679">Julien - Upcoming Release</a></li>
+                <li><a class="query" href="https://nexdev.net/issues?query_id=1391">Monthly - Feature/Hotfix/Support -
+                    Data Epic</a></li>
+                <li><a class="query" href="https://nexdev.net/issues?query_id=902">NSD - Open Features</a></li>
+                <li><a class="query" href="https://nexdev.net/issues?query_id=859">Olympus Team - Open Tasks</a></li>
+                <li><a class="query" href="https://nexdev.net/issues?query_id=804">OPS Request - Open Issues</a></li>
+                <li><a class="query" href="https://nexdev.net/issues?query_id=1853">Orphaned Trackers</a></li>
+                <li><a class="query" href="https://nexdev.net/issues?query_id=1738">Pioneers - Task Management by
+                    Assignee</a></li>
+                <li><a class="query" href="https://nexdev.net/issues?query_id=1739">Pioneers Task Management by
+                    Project</a></li>
+                <li><a class="query" href="https://nexdev.net/issues?query_id=1845">Pioneers – BU Assignment Review</a>
+                </li>
+                <li><a class="query" href="https://nexdev.net/issues?query_id=1021">PMO - Open Features without Release
+                    Date</a></li>
+                <li><a class="query" href="https://nexdev.net/issues?query_id=802">Request list - Group by Department
+                    (CSD, OPS, Finance, etc.)</a></li>
+                <li><a class="query" href="https://nexdev.net/issues?query_id=1865">Sprint Meeting</a></li>
+                <li><a class="query" href="https://nexdev.net/issues?query_id=1360">Task Management</a></li>
+                <li><a class="query" href="https://nexdev.net/issues?query_id=1798">Weekly Report</a></li>
+              </ul>
+            </li>
+            <li class="dropit-trigger"><a class="my-queries-menu"
+                href="https://nexdev.net/projects/nap-accounting-report/wiki/House_Win_Loss_by_Products#">My queries
+                ▽</a>
+              <ul class="queries dropit-submenu dropit" style="display: none;">
+                <li><a class="query" href="https://nexdev.net/issues?query_id=193">My Features</a></li>
+                <li><a class="query" href="https://nexdev.net/issues?query_id=1364">Wabi Sabi Query</a></li>
+              </ul>
+            </li>
+            <li><a class="people" href="https://nexdev.net/people">People</a></li>
+            <li class="dropit-trigger"><a class="spent-time-query"
+                href="https://nexdev.net/projects/House_Win_Loss_by_Products/spent_time_query">Spent time queries ▽</a>
+              <ul class="dropit-submenu dropit" style="display: none;">
+                <li><a
+                    href="https://nexdev.net/time_entries?utf8=%E2%9C%93&amp;f[]=spent_on&amp;op[spent_on]=%3Et-&amp;v[spent_on][]=14&amp;f[]=&amp;c[]=project&amp;c[]=spent_on&amp;c[]=user&amp;c[]=activity&amp;c[]=issue&amp;c[]=comments&amp;c[]=hours&amp;query[group_by]=project&amp;v[query]=last%202%20weeks%20spent%20time%20group%20by%20project">
+                    Last 2 weeks spent time group by project
+                  </a></li>
+                <li><a
+                    href="https://nexdev.net/time_entries?utf8=%E2%9C%93&amp;f[]=spent_on&amp;op[spent_on]=w&amp;f[]=user_id&amp;op[user_id]==&amp;v[user_id][]=me&amp;f[]=&amp;c[]=project&amp;c[]=spent_on&amp;c[]=user&amp;c[]=activity&amp;c[]=issue&amp;c[]=comments&amp;c[]=hours&amp;query[group_by]=user&amp;v[query]=Candy%20Spenttime">
+                    Your spent time this week
+                  </a></li>
+                <li><a
+                    href="https://nexdev.net/time_entries?f[]=spent_on&amp;op[spent_on]=m&amp;f[]=user_id&amp;op[user_id]==&amp;v[user_id][]=me&amp;f[]=&amp;c[]=project&amp;c[]=spent_on&amp;c[]=user&amp;c[]=activity&amp;c[]=issue&amp;c[]=comments&amp;c[]=hours&amp;query[group_by]=spent_on&amp;v[query]=Your%20spent%20time%20this%20month">
+                    Your spent time this month
+                  </a></li>
+                <li><a
+                    href="https://nexdev.net/time_entries?f[]=spent_on&amp;op[spent_on]=lm&amp;f[]=user_id&amp;op[user_id]==&amp;v[user_id][]=me&amp;f[]=&amp;c[]=project&amp;c[]=spent_on&amp;c[]=user&amp;c[]=activity&amp;c[]=issue&amp;c[]=comments&amp;c[]=hours&amp;query[group_by]=spent_on&amp;v[query]=Your%20spent%20time%20last%20month">
+                    Your spent time last month
+                  </a></li>
+                <li><a
+                    href="https://nexdev.net/time_entries/report?criteria[]=user&amp;f[]=spent_on&amp;op[spent_on]=lm&amp;f[]=user_id&amp;op[user_id]=*&amp;f[]=&amp;c[]=project&amp;c[]=spent_on&amp;c[]=user&amp;c[]=activity&amp;c[]=issue&amp;c[]=comments&amp;c[]=hours&amp;query[group_by]=&amp;columns=day&amp;criteria[]=&amp;v[query]=Spent%20Time%20of%20All">
+                    Spent Time of All
+                  </a></li>
+              </ul>
+            </li>
+            <li><a class="WorkLoad" href="https://nexdev.net/work_load/show">Workload</a></li>
+            <li><a class="questions" href="https://nexdev.net/questions">Help &amp; Support</a></li>
+          </ul>
+        </div>
+
+        <div id="header">
+
+          <a href="https://nexdev.net/projects/nap-accounting-report/wiki/House_Win_Loss_by_Products#"
+            class="mobile-toggle-button js-flyout-menu-toggle-button"></a>
+
+          <div id="main-menu" class="tabs">
+            <ul>
+              <li><a class="overview" href="https://nexdev.net/projects/nap-accounting-report">Overview</a></li>
+              <li><a class="activity" href="https://nexdev.net/projects/nap-accounting-report/activity">Activity</a>
+              </li>
+              <li><a class="s2b-lists"
+                  href="https://nexdev.net/lists/index?project_id=nap-accounting-report">Taskboard</a></li>
+              <li><a class="roadmap" href="https://nexdev.net/projects/nap-accounting-report/roadmap">Roadmap</a></li>
+              <li><a class="issues" href="https://nexdev.net/projects/nap-accounting-report/issues">Issues</a></li>
+              <li><a accesskey="7" class="new-issue"
+                  href="https://nexdev.net/projects/nap-accounting-report/issues/new">New issue</a></li>
+              <li><a class="gantt" href="https://nexdev.net/projects/nap-accounting-report/issues/gantt">Gantt</a></li>
+              <li><a class="agile" href="https://nexdev.net/projects/nap-accounting-report/agile/board">Agile</a></li>
+              <li><a class="agile-backlog"
+                  href="https://nexdev.net/projects/nap-accounting-report/agile_versions">Backlog</a></li>
+              <li><a class="calendar"
+                  href="https://nexdev.net/projects/nap-accounting-report/issues/calendar">Calendar</a></li>
+              <li><a class="news" href="https://nexdev.net/projects/nap-accounting-report/news">News</a></li>
+              <li><a class="dmsf" href="https://nexdev.net/projects/nap-accounting-report/dmsf">DMSF</a></li>
+              <li><a class="documents" href="https://nexdev.net/projects/nap-accounting-report/documents">Documents</a>
+              </li>
+              <li><a class="wiki selected" href="https://nexdev.net/projects/nap-accounting-report/wiki">Wiki</a></li>
+              <li><a class="settings" href="https://nexdev.net/projects/nap-accounting-report/settings">Settings</a>
+              </li>
+            </ul>
+            <div class="tabs-buttons" style="display:none;">
+              <button class="tab-left" onclick="moveTabLeft(this); return false;"></button>
+              <button class="tab-right" onclick="moveTabRight(this); return false;"></button>
+            </div>
+          </div>
+        </div>
+
+        <div id="main" class="" style="visibility: visible;">
+          <div id="sidebar">
+
+            <h3>Wiki</h3>
+            <ul>
+              <li><a href="https://nexdev.net/projects/nap-accounting-report/wiki">Start page</a></li>
+              <li><a href="https://nexdev.net/projects/nap-accounting-report/wiki/index">Index by title</a></li>
+              <li><a href="https://nexdev.net/projects/nap-accounting-report/wiki/date_index">Index by date</a></li>
+            </ul>
+
+
+
+          </div>
+
+          <div id="content">
+
+            <div class="contextual">
+              <a class="icon icon-add" data-remote="true"
+                href="https://nexdev.net/projects/nap-accounting-report/wiki/new">New wiki page</a>
+              <a class="icon icon-edit" accesskey="e"
+                href="https://nexdev.net/projects/nap-accounting-report/wiki/House_Win_Loss_by_Products/edit">Edit</a>
+              <a class="wiki_page-1840-watcher icon icon-fav-off" data-remote="true" rel="nofollow" data-method="post"
+                href="https://nexdev.net/watchers/watch?object_id=1840&amp;object_type=wiki_page">Watch</a>
+              <a class="icon icon-lock" rel="nofollow" data-method="post"
+                href="https://nexdev.net/projects/nap-accounting-report/wiki/House_Win_Loss_by_Products/protect?protected=1">Lock</a>
+
+              <a class="icon icon-move"
+                href="https://nexdev.net/projects/nap-accounting-report/wiki/House_Win_Loss_by_Products/rename">Rename</a>
+
+              <a class="icon icon-history"
+                href="https://nexdev.net/projects/nap-accounting-report/wiki/House_Win_Loss_by_Products/history">History</a>
+            </div>
+
+
+
+            <div class="wiki wiki-page"><meta charset="utf-8">
+<title></title>
+<!-- CSS File -->
+<link href="../../../Document/Template/Template-CSS/nc.css" rel="stylesheet" type="text/css"><!-- Script --><script src="https://nexdev.net/attachments/download/57453/ncjs.jss"></script><!-- Style／CSS -->
+<style type="text/css">.sub{
+				color:#FFFFFF;
+				background-color:#0095CC;
+				text-align:center;
+				text-emphasis:none;
+			}
+			/* HIGHLIGHT */
+			.History_0_FEF2E8{
+				color:#000000;
+				background-color:#FEF2E8;
+			}
+			.History_1_FDE9D9{
+				color:#000000;
+				background-color:#FDE9D9;
+			}
+			.History_2_FFFFCC{
+				color:#000000;
+				background-color:#FFFFCC;
+			}
+			.History_3_E5EBF2{
+				color:#000000;
+				background-color:#E5EBF2;
+			}
+			.History_4_EEEEEE{
+				color:#333333;
+				background:#EEEEEE;
+			}
+			.HL_1_FBBDFB{
+				color:#000000;
+				background-color:#FBBDFB;
+			}
+			.HL_2_FFFF00{
+				color:#000000;
+				background-color:#FFFF00;
+			}
+			.HL_3_FF0000{
+				color:#FFFFFF;
+				background-color:#FF0000;
+			}
+			.HL_4_FFCCCC{
+				color:#000000;
+				background-color:#FFCCCC;
+			}
+			.HL__FCD5B4{
+				color:#000000;
+				background-color:#FCD5B4;
+			}
+			.HL__D8E4BC{
+				color:#000000;
+				background-color:#D8E4BC;
+			}
+			.HL__EBF1DE{
+				color:#000000;
+				background-color:#EBF1DE;
+			}
+			.HL__FFCC99{
+				color:#333333;
+				background:#FFCC99;
+			}
+			.HL__E2EFDA{
+				color:#333333;
+				background:#E2EFDA;
+			}
+			.HL__CCCCCC{
+				color:#333333;
+				background:#CCCCCC;
+			}
+			.HL__2296BD{
+				color:#FFFFFF;
+				background:#2296BD;
+			}
+			.HL__RAVEN_RED_{
+				color:#333333;
+				background:#FF0000;
+				font-weight:bold;
+				font-size:2em;
+			}
+			.HL__RAVEN_To_Remove_{
+				text-decoration:line-through;
+				opacity:0.75;
+				background:#AEEFF9;
+			}
+			.HL__RAVEN_Scratch_{
+				text-decoration:line-through;
+				opacity:0.5;
+			}
+			/* Ref Action */
+			.HL_RefAct_Success_2296BD{
+				color:#FFFFFF;
+				background-color:#2296BD;
+			}
+			.HL_RefAct_Failed_FF0000{
+				color:#FFFFFF;
+				background-color:#FF0000;
+			}
+			/* MATCH */
+			.HL_Match_Completed_DAC093{
+				color:#333333;
+				background:#DAC093;
+			}
+			.HL_Match_Completed_w_Running_Ticket_FBBDFB{
+				color:#000000;
+				background-color:#FBBDFB;
+			}
+			.HL_Match_Marked_Ticket_FF8261{
+				color:#000000;
+				background-color:#FF8261;
+			}
+			.HL_Match_MTD_Hold_F8D7D7{
+				color:#000000;
+				background-color:#F8D7D7;
+			}
+			.HL_Match_Posponed_FDFD87{
+				color:#333333;
+				background:#FDFD87;
+			}
+			.HL_Match_Refunded_AEEFF9{
+				color:#000000;
+				background-color:#AEEFF9;
+			}
+			.HL_Match_Result_Pending_FFFF00{
+				color:#333333;
+				background:#FFFF00;
+			}
+			.HL_Match_Running_FFFFFF{
+				color:#000000;
+				background-color:#FFFFFF;
+			}
+			/* RESULT */
+			.HL_Result_Calculated_DAC093{
+				color:#333333;
+				background:#DAC093;
+			}
+			.HL_Result_Error_FF0000{
+				color:#000000;
+				background-color:#FF0000;
+			}
+			.HL_Result_Marked_Ticket_FF0000{
+				color:#000000;
+				background-color:#FF0000;
+			}
+			.HL_Result_No_Result_FFFFFF{
+				color:#000000;
+				background-color:#FFFFFF;
+			}
+			.HL_Result_Running_FFFFFF{
+				color:#000000;
+				background-color:#FFFFFF;
+			}
+			.HL_Result_SDT_FFFF00{
+				color:#000000;
+				background-color:#FFFF00;
+			}
+			/* TICKET */
+			.HL_Ticket_DRAW_E2EFDA{
+				color:#333333;
+				background:#E2EFDA;
+			}
+			.HL_Ticket_LOSE_FFFFFF{
+				color:#000000;
+				background-color:#F5F5F5;
+			}
+			.HL_Ticket_LOSE_HALF_F5F5F5{
+				color:#000000;
+				background-color:#F5F5F5;
+			}
+			.HL_Ticket_REFUND_E2EFDA{
+				color:#333333;
+				background:#E2EFDA;
+			}
+			.HL_Ticket_WON_FFCC99{
+				color:#000000;
+				background-color:#FFCC99;
+			}
+			.HL_Ticket_WON_HALF_FFE6CC{ /*FCD5B4*/
+				color:#000000;
+				background-color:#FFE6CC;
+			}
+			/* ELEMENT */
+			body{
+				font-size:12px;
+				color:#000000;
+				padding-top:0;
+				padding-bottom:0;
+			}
+			.body{
+				font-size:12px;
+				padding-top:0;
+				padding-bottom:0;
+			}
+			thead tr.first th, thead tr.first td {
+				position: sticky;
+				position: -webkit-sticky; /* Safari */
+				top: 0;
+			}
+			thead tr.second th, thead tr.second td {
+				position: sticky;
+				position: -webkit-sticky; /* Safari */
+			}
+			table{
+				font-size:1em;
+				border:2px solid #E0E0E0;
+				border-collapse:collapse;
+				margin-top:0.5em;
+				margin-right:0;
+				margin-left:0;
+				margin-bottom:0.5em;
+			}
+			th{
+				font-size:1em;
+				border:1px solid #E0E0E0;
+				border-collapse:collapse;
+				color:#FFFFFF;
+				background-color:#0095cc;
+				text-align:center;
+				padding:0.5em;
+			}
+			.ravth{
+				font-size:1em;
+				border:1px solid #E0E0E0;
+				border-collapse:collapse;
+				color:#FFFFFF;
+				background-color:#0095cc;
+				text-align:center;
+				padding-top:0.5em;
+				padding-bottom:0.5em;
+				padding-left:1em;
+				padding-right:1em;
+			}
+			td{
+				font-size:1em;
+				border:1px solid #E0E0E0;
+				border-collapse:collapse;
+				padding-top:0.5em;
+				padding-bottom:0.5em;
+				padding-left:1em;
+				padding-right:1em;
+			}
+			.ravtd{
+				padding-top:0.5em;
+				padding-bottom:0.5em;
+				padding-left:1em;
+				padding-right:1em;
+			}
+			.cell-clean{ background-color:transparent; }
+			.pre{
+				font-family:"Consolas", "Andale Mono", "Lucida Console", "Lucida Sans Typewriter", "Monaco", "Courier New", "monospace";
+				font-size:1em;
+				white-space:pre;
+				background:#DDDDDD;
+				color:#000000;
+			}
+			.ravtitle{
+				font-size:1.7em;
+				font-weight:bold;
+				color:#2D9CDB;
+				display:block;
+				padding-top:0;
+				padding-bottom:0.5em;
+				margin:0;
+			}
+			.ravtitlesub{
+				font-size:1.5em;
+				font-weight:bold;
+				font-style:italic;
+				color:#2D9CDB;
+				display:block;
+				padding-top:0;
+				padding-bottom:0.5em;
+				margin:0;
+			}
+			ravh1{
+				font-size:1.2em;
+				font-weight:bold;
+				color:#b22222;
+				line-height:1.2em;
+				display:block;
+				padding-top:0.5em;
+				padding-bottom:0.5em;
+				margin:0;
+			}
+			.ravh1{
+				font-size:1.2em;
+				font-weight:bold;
+				color:#b22222;
+				display:block;
+				padding-top:0.5em;
+				padding-bottom:0.5em;
+				margin:0;
+			}
+			ravh2{
+				font-size:1.1em;
+				font-weight:bold;
+				color:#365f91;
+				line-height:1.1em;
+				display:block;
+				padding-top:0.5em;
+				padding-bottom:0.5em; 
+				margin:0;
+			}
+			.ravh2{
+				font-size:1.1em;
+				font-weight:bold;
+				color:#365f91;
+				line-height:1.1em;
+				display:block;
+				padding-top:0.5em;
+				padding-bottom:0.5em; 
+				margin:0;
+			}
+			ravh3{
+				font-size:1em;
+				font-weight:bold;
+				color:#b22222;
+				line-height:1em;
+				display:block;
+				padding-top:0.5em;
+				padding-bottom:0.5em;
+				margin:0;
+			}
+			.ravh3{
+				font-size:1em;
+				font-weight:bold;
+				color:#b22222;
+				line-height:1em;
+				display:inline-block;
+				padding-top:0.5em;
+				padding-bottom:0.5em;
+				margin:0;
+			}
+			.ravh4{
+				font-size:1em;
+				font-weight:bold;
+				color:#000000;
+				line-height:1em;
+				display:block;
+				padding-top:0.5em;
+				padding-bottom:0.5em;
+				margin:0;
+			}
+			.ravh5{
+				font-size:1em;
+				font-weight:bold;
+				color:#000000;
+				line-height:1em;
+				display:inline-block;
+				padding-top:0.5em;
+				padding-bottom:0.5em;
+				margin:0;
+			}
+			.ravh6{
+				font-size:1em;
+				font-weight:bold;
+				color:#000000;
+				line-height:1em;
+				display:block;
+				padding-top:0.5em;
+				padding-bottom:0.5em;
+				margin:0;
+			}
+			ol{
+				/* list-style:none; */
+				padding-top:0;
+				padding-bottom:0;
+				margin:0;
+			}
+			ul{
+				/* list-style:none; */
+				padding-top:0;
+				padding-bottom:0;
+				margin:0;
+			}
+			li{
+				padding-top:0.5em;
+				padding-bottom:0em;
+				margin:0;
+			}	
+			a:link{ color:#0000FF; }
+			a:visited{ color:#6600A6; }
+			a:hover{ color:#00FF00; }
+			a:active{ color:#FF0000; }
+			pre{
+				font-family:"Consolas", "Andale Mono", "Lucida Console", "Lucida Sans Typewriter", "Monaco", "Courier New", "monospace";
+				font-size:1em;
+				white-space:pre;
+				background:#DDDDDD;
+				color:#000000;
+				padding:1.5em;
+				margin-top:0.5em;
+				margin-right:0;
+				margin-bottom:0.5em;
+				margin-left:0;
+			}
+			/* Style for Table-Row-On-Hover */
+			.hover_Table_Row tr:hover{ background:#FFFFCC; }
+			.hover{ background:#E4DFEC; }
+			/* END */
+
+			/* 2-Column Layout: Create X equal columns that floats next to each other */
+			.column{
+				float: left;
+				padding-right:3em;
+				margin:0;
+			}
+			/* Clear floats after the columns */
+			.row:after{
+				content: "";
+				display: table;
+				clear: both;
+			}
+			/* Sample
+				<div class="row">
+					<div class="column">
+					</div>
+					<div class="column">
+					</div>
+				</div>
+			*/
+			/* END */
+
+			/* Table: Add Row number to the first column */
+			.rowCount { counter-reset: rowNumber; }
+			.rowCount tr > td:first-child { counter-increment: rowNumber; }
+			.rowCount tr td:first-child::before { content: counter(rowNumber); }
+			/* END */
+			table thead tr th {
+			  /* you could also change td instead th depending your html code */
+			  position: sticky;
+			  z-index: 100;
+			  top: 0;
+			}
+
+			/* Tooltip class */
+			/* Tooltip container */
+			.tooltip {
+				position: relative;
+				display: inline-block;
+				border-bottom: 1px dotted black; /* If you want dots under the hoverable text */
+			}
+
+			/* Tooltip text */
+			.tooltip .tooltiptext {
+				visibility: hidden;
+				width: 120px;
+				bottom: 100%;  /* set to TOP */ 
+				background-color: black;
+				color: #fff;
+				text-align: left;
+				padding: 5px;
+				border-radius: 6px;
+
+				/* Position the tooltip text - see examples below! */
+				position: absolute;
+				z-index: 1;
+			}
+
+			/* Show the tooltip text when you mouse over the tooltip container */
+			.tooltip:hover .tooltiptext {
+				visibility: visible;
+			}
+			/* END */
+</style>
+<ul style="list-style:none;padding-left:0">
+	<li><!-- TITLE --><span class="ravtitle">Sportsbook &raquo; Settlement &raquo; Calculate Function &raquo; Merge Single and Parlay Calculation<br>
+	(Badminton, Basketball, Beach Volleyball, Cricket, eSports, and Tennis)</span>
+	<hr></li>
+	<li><!-- REVISION HISTORY --><strong><span id="rev_history">Revision History</span></strong>
+	<ul style="list-style:none">
+		<li>
+		<table class="rowCount" style="border-collapse:collapse;border:1px solid #888888;padding:0;margin:0">
+			<thead>
+				<tr>
+					<th style="padding:0.5em 1em">#</th>
+					<th style="padding:0.5em 1em">Date</th>
+					<th style="padding:0.5em 1em">Description</th>
+					<th style="padding:0.5em 1em">Feature #</th>
+					<th style="padding:0.5em 1em">BA</th>
+					<th style="padding:0.5em 1em">PM</th>
+				</tr>
+			</thead>
+			<tbody>
+				<tr>
+					<td style="padding:0.5em 1em">&nbsp;</td>
+					<td style="padding:0.5em 1em">May 31, 2021</td>
+					<td style="padding:0.5em 1em">- Create the specification.</td>
+					<td style="padding:0.5em 1em">#154737</td>
+					<td style="padding:0.5em 1em">Raven Ton</td>
+					<td style="padding:0.5em 1em">Michael Nguyen</td>
+				</tr>
+				<tr>
+					<td style="padding:0.5em 1em">&nbsp;</td>
+					<td style="padding:0.5em 1em">June 18, 2021</td>
+					<td style="padding:0.5em 1em">- KO Meeting</td>
+					<td style="padding:0.5em 1em">#154737</td>
+					<td style="padding:0.5em 1em">Raven Ton</td>
+					<td style="padding:0.5em 1em">Michael Nguyen</td>
+				</tr>
+				<tr>
+					<td style="padding:0.5em 1em">&nbsp;</td>
+					<td style="padding:0.5em 1em">July 07, 2021</td>
+					<td style="padding:0.5em 1em">- Add <a href="#ID_II_7">Changes to Settlement Action Name</a></td>
+					<td style="padding:0.5em 1em">#154737</td>
+					<td style="padding:0.5em 1em">Raven Ton</td>
+					<td style="padding:0.5em 1em">Michael Nguyen</td>
+				</tr>
+			</tbody>
+		</table>
+		</li>
+	</ul>
+	</li>
+	<br>
+	<li><!-- TABLE OF CONTENT --><strong>Table of Contents</strong>
+	<ul style="list-style:none">
+		<li><a href="#ID_I">I &raquo; Introduction</a></li>
+		<li><a href="#ID_II">II &raquo; Specific Requirements</a>
+		<ul style="list-style:none">
+			<li><a href="#ID_II_0">0 &raquo; Affected Sports.</a></li>
+			<li><a href="#ID_II_1">1 &raquo; Changes on &quot;Calculation&quot;, &quot;HT Over Only&quot;, and &quot;Over Only&quot; Pages.</a></li>
+			<li><a href="#ID_II_2">2 &raquo; Changes on &quot;Multi-Sports&quot; Page.</a></li>
+			<li><a href="#ID_II_3">3 &raquo; Changes on &quot;Calculation&quot; and &quot;Refund&quot; Pop-ups.</a></li>
+			<li><a href="#ID_II_4">4 &raquo; Changes on &quot;Early-Settlement&quot; Pop-ups.</a></li>
+			<li><a href="#ID_II_5">5 &raquo; Changes on Calculate and Refund Function Flows.</a></li>
+			<li><a href="#ID_II_6">6 &raquo; Changes to Move Tickets Page.</a></li>
+			<li><a href="#ID_II_7">7 &raquo; Changes to Settlement Action Names.</a></li>
+			<li><a href="#ID_II_8">8 &raquo; Note on Parlay-ticket in Relation to Parlay-selecitons.</a></li>
+		</ul>
+		</li>
+	</ul>
+
+	<hr></li>
+	<li><!-- INTRODUCTION --><span class="ravh1" id="ID_I">I. Introduction</span>
+	<ul style="list-style:none">
+		<li id="ID_I_1"><span class="ravh2">1 &raquo; Purpose</span>
+		<ul style="list-style:disc">
+			<li>This document describe what to be done to combine Single and Parlay tickets to settle with the same functions.</li>
+		</ul>
+		</li>
+		<li id="ID_I_2"><span class="ravh2">2 &raquo; Scope of Work</span>
+		<ul style="list-style:disc">
+			<li>Product: Sportsbook.</li>
+			<li>Sport type: Badminton, Basketball, Beach Volleyball, Cricket, eSports, and Tennis.</li>
+			<li>Settlement Flow: Main flows and Early flows.</li>
+		</ul>
+		</li>
+		<li id="ID_I_3"><span class="ravh2">3 &raquo; Reference</span>
+		<ul style="list-style:disc">
+			<li>n/a</li>
+		</ul>
+		</li>
+	</ul>
+	</li>
+	<li><!-- SPECIFICATION --><span class="ravh1" id="ID_II">II. Specific Requirements</span>
+	<ul style="list-style:none">
+		<li><span class="ravh2" id="ID_II_0">0 &raquo; Affected Sports.</span>
+		<ul style="list-style:none">
+			<li>
+			<table class="rowCount" style="border-collapse:collapse;border:1px solid #888888;padding:0;margin:0">
+				<thead>
+					<tr>
+						<th>&nbsp;</th>
+						<th colspan="2">Sport Type Template</th>
+						<th colspan="4">Supporting Page/Template</th>
+					</tr>
+					<tr>
+						<th>#</th>
+						<th>Sport Type Template</th>
+						<th>Sport Type ID</th>
+						<th>&quot;Calculate&quot; Page</th>
+						<th>&quot;HT Over Only&quot; Page</th>
+						<th>&quot;Over Only&quot; Page</th>
+						<th>&quot;Multi-Sports&quot; Page</th>
+					</tr>
+				</thead>
+				<tbody>
+					<tr>
+						<td>&nbsp;</td>
+						<td>Basketball</td>
+						<td>2</td>
+						<td>support</td>
+						<td>support</td>
+						<td>support</td>
+						<td rowspan="6">support on single view</td>
+					</tr>
+					<tr>
+						<td>&nbsp;</td>
+						<td>Tennis</td>
+						<td>5</td>
+						<td>support</td>
+						<td>-</td>
+						<td>support</td>
+					</tr>
+					<tr>
+						<td>&nbsp;</td>
+						<td>Badminton</td>
+						<td>9</td>
+						<td>support</td>
+						<td>-</td>
+						<td>support</td>
+					</tr>
+					<tr>
+						<td>&nbsp;</td>
+						<td>eSports</td>
+						<td>43</td>
+						<td>support</td>
+						<td>-</td>
+						<td>support</td>
+					</tr>
+					<tr>
+						<td>&nbsp;</td>
+						<td>Cricket</td>
+						<td>50</td>
+						<td>support</td>
+						<td>-</td>
+						<td>support</td>
+					</tr>
+					<tr>
+						<td>&nbsp;</td>
+						<td>Beach Volleyball</td>
+						<td>45</td>
+						<td>support</td>
+						<td>-</td>
+						<td>support</td>
+					</tr>
+				</tbody>
+			</table>
+			</li>
+		</ul>
+		</li>
+		<li><span class="ravh2" id="ID_II_1">1 &raquo; Changes on &quot;Calculate&quot;, &quot;HT Over Only&quot;, and &quot;Over Only&quot; Pages.</span>
+		<ul style="list-style:none">
+			<li><span class="ravh3">1.1 &raquo; Current State.</span>
+			<ul style="list-style:disc">
+				<li>Mock-up:
+				<ul style="list-style:circle">
+					<li>Badminton:
+					<ul style="list-style:square">
+						<li>&quot;Calculate&quot; Page
+						<ul style="list-style:none">
+							<li><img alt="ERROR! Please check links." src="../files/2021/06/210621175454_CUR-PA-Calculate-BADMINTON.png" style="margin:0.5em 0;border:solid thin"> <img alt="" onerror="this.onerror=null; this.src=''" src="IMG/CUR-PA-Calculate-BADMINTON.png" style="margin:0.5em 0;border:none"></li>
+						</ul>
+						</li>
+						<li>&quot;Over Only&quot; Page
+						<ul style="list-style:none">
+							<li><img alt="ERROR! Please check links." src="../files/2021/06/210621175508_CUR-PA-OverOnly-BADMINTON.png" style="margin:0.5em 0;border:solid thin"> <img alt="" onerror="this.onerror=null; this.src=''" src="IMG/CUR-PA-OverOnly-BADMINTON.png" style="margin:0.5em 0;border:none"></li>
+						</ul>
+						</li>
+					</ul>
+					</li>
+					<li>Basketball:
+					<ul style="list-style:square">
+						<li>&quot;Calculate&quot; Page
+						<ul style="list-style:none">
+							<li><strong><img alt="ERROR! Please check links." src="../files/2021/06/210621175454_CUR-PA-Calculate-BASKETBALL.png" style="margin:0.5em 0;border:solid thin"></strong> <img alt="" onerror="this.onerror=null; this.src=''" src="IMG/CUR-PA-Calculate-BASKETBALL.png" style="margin:0.5em 0;border:none"></li>
+						</ul>
+						</li>
+						<li>&quot;HT Over Only&quot; Page
+						<ul style="list-style:none">
+							<li><strong><img alt="ERROR! Please check links." src="../files/2021/06/210621175455_CUR-PA-HTOverOnly-BASKETBALL.png" style="margin:0.5em 0;border:solid thin"></strong> <img alt="" onerror="this.onerror=null; this.src=''" src="IMG/CUR-PA-HTOverOnly-BASKETBALL.png" style="margin:0.5em 0;border:none"></li>
+						</ul>
+						</li>
+						<li>&quot;Over Only&quot; Page
+						<ul style="list-style:none">
+							<li><img alt="ERROR! Please check links." src="../files/2021/06/210621175508_CUR-PA-OverOnly-BASKETBALL.png" style="margin:0.5em 0;border:solid thin"> <img alt="" onerror="this.onerror=null; this.src=''" src="IMG/CUR-PA-OverOnly-BASKETBALL.png" style="margin:0.5em 0;border:none"></li>
+						</ul>
+						</li>
+					</ul>
+					</li>
+					<li>Cricket:
+					<ul style="list-style:square">
+						<li>&quot;Calculate&quot; Page
+						<ul style="list-style:none">
+							<li><img alt="ERROR! Please check links." src="../files/2021/06/210621175455_CUR-PA-Calculate-Cricket.png" style="margin:0.5em 0;border:solid thin"> <img alt="" onerror="this.onerror=null; this.src=''" src="IMG/CUR-PA-Calculate-Cricket.png" style="margin:0.5em 0;border:none"></li>
+						</ul>
+						</li>
+						<li>&quot;Over Only&quot; Page
+						<ul style="list-style:none">
+							<li><img alt="ERROR! Please check links." src="../files/2021/06/210621175508_CUR-PA-OverOnly-CRICKET.png" style="margin:0.5em 0;border:solid thin"> <img alt="" onerror="this.onerror=null; this.src=''" src="IMG/CUR-PA-OverOnly-CRICKET.png" style="margin:0.5em 0;border:none"></li>
+						</ul>
+						</li>
+					</ul>
+					</li>
+					<li>eSports:
+					<ul style="list-style:square">
+						<li>Calculate Page
+						<ul style="list-style:none">
+							<li><img alt="ERROR! Please check links." src="../files/2021/06/210621175455_CUR-PA-Calculate-eSPORTS.png" style="margin:0.5em 0;border:solid thin"> <img alt="" onerror="this.onerror=null; this.src=''" src="IMG/CUR-PA-Calculate-eSPORTS.png" style="margin:0.5em 0;border:none"></li>
+						</ul>
+						</li>
+						<li>Over Only Page
+						<ul style="list-style:none">
+							<li><img alt="ERROR! Please check links." src="../files/2021/06/210621175509_CUR-PA-OverOnly-eSports.png" style="margin:0.5em 0;border:solid thin"> <img alt="" onerror="this.onerror=null; this.src=''" src="IMG/CUR-PA-OverOnly-eSPORTS.png" style="margin:0.5em 0;border:none"></li>
+						</ul>
+						</li>
+					</ul>
+					</li>
+					<li>Tennis:
+					<ul style="list-style:square">
+						<li>Calculate Page
+						<ul style="list-style:none">
+							<li><img alt="ERROR! Please check links." src="../files/2021/06/210621175455_CUR-PA-Calculate-TENNIS.png" style="margin:0.5em 0;border:solid thin"> <img alt="" onerror="this.onerror=null; this.src=''" src="IMG/CUR-PA-Calculate-TENNIS.png" style="margin:0.5em 0;border:none"></li>
+						</ul>
+						</li>
+						<li>Over Only Page
+						<ul style="list-style:none">
+							<li><img alt="ERROR! Please check links." src="../files/2021/06/210621175509_CUR-PA-OverOnly-TENNIS.png" style="margin:0.5em 0;border:solid thin"> <img alt="" onerror="this.onerror=null; this.src=''" src="IMG/CUR-PA-OverOnly-TENNIS.png" style="margin:0.5em 0;border:none"></li>
+						</ul>
+						</li>
+					</ul>
+					</li>
+				</ul>
+				</li>
+				<li>Description
+				<ul style="list-style:circle">
+					<li>Filter &raquo; Uncalculated Parlay Only: system support filter for Matches that have been completed but not yet executed &quot;Calc MP&quot;.</li>
+					<li>&quot;Matches List&quot; table &raquo; &quot;Calc MP&quot; column: system support Calc MP function to calculate Parlay-selections/tickets of completed matches.</li>
+					<li>&quot;Early Settle Status&quot; column shows text and colour as follow:
+					<ul style="list-style:none">
+						<li>
+						<table class="rowCount" style="border-collapse:collapse;border:1px solid #888888;padding:0;margin:0">
+							<thead>
+								<tr>
+									<th rowspan="2">#</th>
+									<th colspan="2">Condition</th>
+									<th colspan="2">System Response</th>
+								</tr>
+								<tr>
+									<th>Ticket Quality of Early Settlement Bet Types</th>
+									<th>Event Status</th>
+									<th>Text</th>
+									<th>Colour</th>
+								</tr>
+							</thead>
+							<tbody>
+								<tr>
+									<td>&nbsp;</td>
+									<td>No ticket.</td>
+									<td align="center">&laquo;any&raquo;</td>
+									<td align="center">N/A</td>
+									<td>#FFFFFF</td>
+								</tr>
+								<tr>
+									<td>&nbsp;</td>
+									<td>Waiting Single-tickets only.</td>
+									<td align="center">&laquo;any&raquo;</td>
+									<td align="center">Waiting<br>
+									<a href="#">Detail</a></td>
+									<td>#FFFFFF</td>
+								</tr>
+								<tr>
+									<td>&nbsp;</td>
+									<td rowspan="2">At least 1 Running Single-ticket</td>
+									<td align="center">Running</td>
+									<td align="center">Running<br>
+									<a href="#">Detail</a></td>
+									<td>#FFFFFF</td>
+								</tr>
+								<tr>
+									<td>&nbsp;</td>
+									<td align="center">Completed</td>
+									<td align="center" class="HL_4_FFCCCC">Running<br>
+									<a href="#">Detail</a></td>
+									<td class="HL_4_FFCCCC">#FFCCCC</td>
+								</tr>
+								<tr>
+									<td>&nbsp;</td>
+									<td>- At least 1 Single-ticket; AND<br>
+									- All Single-tickets are settled.</td>
+									<td align="center">&laquo;any&raquo;</td>
+									<td align="center" class="HL_Result_Calculated_DAC093">Completed<br>
+									<a href="#">Detail</a></td>
+									<td class="HL_Result_Calculated_DAC093">#DAC093</td>
+								</tr>
+								<tr>
+									<td>&nbsp;</td>
+									<td>- No Single-ticket; AND<br>
+									- &quot;Waiting&quot; Parlay-selections only.</td>
+									<td align="center">&laquo;any&raquo;</td>
+									<td align="center">Parlay Waiting<br>
+									<a href="#">Detail</a></td>
+									<td>#FFFFFF</td>
+								</tr>
+								<tr>
+									<td>&nbsp;</td>
+									<td>- No Single-ticket; AND<br>
+									- At least 1 Running Parlay-selection.</td>
+									<td align="center">&laquo;any&raquo;</td>
+									<td align="center">Parlay Waiting<br>
+									<a href="#">Detail</a></td>
+									<td>#FFFFFF</td>
+								</tr>
+								<tr>
+									<td>&nbsp;</td>
+									<td>- No Single-ticket; AND<br>
+									- At least 1 Parlay-selection; AND<br>
+									- All Parlay-selections are settled.</td>
+									<td align="center">&laquo;any&raquo;</td>
+									<td align="center" class="HL_Result_Calculated_DAC093">Completed<br>
+									<a href="#">Detail</a></td>
+									<td class="HL_Result_Calculated_DAC093">#DAC093</td>
+								</tr>
+							</tbody>
+						</table>
+						</li>
+					</ul>
+					</li>
+					<li>&quot;Event Status&quot; column shows text and colour based on Single-tickets as follow:
+					<ul style="list-style:none">
+						<li>
+						<table class="rowCount" style="border-collapse:collapse;border:1px solid #888888;padding:0;margin:0">
+							<thead>
+								<tr>
+									<th rowspan="2">&nbsp;</th>
+									<th colspan="3">Condition (Number of Single-tickets)</th>
+									<th colspan="2">System Response</th>
+								</tr>
+								<tr>
+									<th>Running and Marked</th>
+									<th>Running and Not Marked</th>
+									<th>Event Status</th>
+									<th>Background</th>
+									<th>Blink</th>
+								</tr>
+							</thead>
+							<tbody>
+								<tr>
+									<td>&nbsp;</td>
+									<td rowspan="4">= 0</td>
+									<td align="center" rowspan="3">&laquo;any&raquo;</td>
+									<td align="center">&laquo;any&raquo;</td>
+									<td align="center">#FFFFFF</td>
+									<td align="center">&nbsp;</td>
+								</tr>
+								<tr>
+									<td>&nbsp;</td>
+									<td align="center">&quot;Postponed&quot;</td>
+									<td align="center" class="HL_Match_Posponed_FDFD87">#FDFD87</td>
+									<td align="center">&nbsp;</td>
+								</tr>
+								<tr>
+									<td>&nbsp;</td>
+									<td align="center">&quot;Result Pending&quot;</td>
+									<td align="center" class="HL_2_FFFF00">#FFFF00</td>
+									<td align="center">&nbsp;</td>
+								</tr>
+								<tr>
+									<td>&nbsp;</td>
+									<td align="center">At least 1</td>
+									<td align="center">&quot;Completed&quot;</td>
+									<td align="center" class="HL_Match_Completed_w_Running_Ticket_FBBDFB">#FBBDFB</td>
+									<td align="center">&nbsp;</td>
+								</tr>
+								<tr>
+									<td>&nbsp;</td>
+									<td rowspan="5">At least 1</td>
+									<td align="center" rowspan="3">&laquo;any&raquo;</td>
+									<td align="center">&laquo;any&raquo;</td>
+									<td align="center">#FFFFFF</td>
+									<td align="center" class="HL_Match_Marked_Ticket_FF8261">#FF8261</td>
+								</tr>
+								<tr>
+									<td>&nbsp;</td>
+									<td align="center">&quot;Postponed&quot;</td>
+									<td align="center" class="HL_Match_Posponed_FDFD87">#FDFD87</td>
+									<td align="center" class="HL_Match_Marked_Ticket_FF8261">#FF8261</td>
+								</tr>
+								<tr>
+									<td>&nbsp;</td>
+									<td align="center">&quot;Result Pending&quot;</td>
+									<td align="center" class="HL_2_FFFF00">#FFFF00</td>
+									<td align="center" class="HL_Match_Marked_Ticket_FF8261">#FF8261</td>
+								</tr>
+								<tr>
+									<td>&nbsp;</td>
+									<td align="center">= 0</td>
+									<td align="center">&quot;Completed&quot;</td>
+									<td align="center">#FFFFFF</td>
+									<td align="center" class="HL_Match_Marked_Ticket_FF8261">#FF8261</td>
+								</tr>
+								<tr>
+									<td>&nbsp;</td>
+									<td align="center">At least 1</td>
+									<td align="center">&quot;Completed&quot;</td>
+									<td align="center" class="HL_Match_Completed_w_Running_Ticket_FBBDFB">#FBBDFB</td>
+									<td align="center" class="HL_Match_Marked_Ticket_FF8261">#FF8261</td>
+								</tr>
+							</tbody>
+						</table>
+						</li>
+					</ul>
+					</li>
+					<li>&quot;Bet Count&quot; columns on &quot;HT Over Only&quot; and &quot;Over Only&quot; pages only include Single-tickets.</li>
+				</ul>
+				</li>
+			</ul>
+			</li>
+			<li><span class="ravh3">1.2 &raquo; Expected State.</span>
+			<ul style="list-style:disc">
+				<li>Changes to filter area: system shall remove option &quot;Un-Calculated Parlay Only&quot; for <a href="#ID_II_0">Affected Sports</a>.</li>
+				<li>Changes to &quot;Matches List&quot; table &raquo; &quot;Calc MP&quot; column: system shall remove the column for <a href="#ID_II_0">Affected Sports</a>.</li>
+				<li>Changes to &quot;Early Settlement Status&quot; column: text and colour display following below rules
+				<ul style="list-style:none">
+					<li>
+					<table class="rowCount" style="border-collapse:collapse;border:1px solid #888888;padding:0;margin:0">
+						<thead>
+							<tr>
+								<th rowspan="2">#</th>
+								<th colspan="2" rowspan="1">Condition</th>
+								<th colspan="2" rowspan="1">System Response</th>
+								<th rowspan="2">Remark</th>
+							</tr>
+							<tr>
+								<th>Ticket Quality of Early Settlement Bet Types</th>
+								<th>Event Status</th>
+								<th>Text</th>
+								<th>Colour</th>
+							</tr>
+						</thead>
+						<tbody>
+							<tr>
+								<td>&nbsp;</td>
+								<td>No ticket</td>
+								<td align="center">&laquo;any&raquo;</td>
+								<td align="center">N/A</td>
+								<td>#FFFFFF</td>
+								<td rowspan="5">Single-tickets and Parlay-selections<br>
+								shall be treated as &quot;Tickets&quot;.</td>
+							</tr>
+							<tr>
+								<td>&nbsp;</td>
+								<td>Waiting <u><strong>Single-tickets or Parlay-selections</strong></u> only.</td>
+								<td align="center">&laquo;any&raquo;</td>
+								<td align="center">Waiting<br>
+								<a href="#">Detail</a></td>
+								<td>#FFFFFF</td>
+							</tr>
+							<tr>
+								<td>&nbsp;</td>
+								<td rowspan="2">At least 1 &quot;Running&quot; <u><strong>Single-ticket or Parlay-selection</strong></u>.</td>
+								<td align="center">Running</td>
+								<td align="center">Running<br>
+								<a href="#">Detail</a></td>
+								<td>#FFFFFF</td>
+							</tr>
+							<tr>
+								<td>&nbsp;</td>
+								<td align="center">Completed</td>
+								<td align="center" class="HL_4_FFCCCC">Running<br>
+								<a href="#">Detail</a></td>
+								<td class="HL_4_FFCCCC">#FFCCCC</td>
+							</tr>
+							<tr>
+								<td>&nbsp;</td>
+								<td>- At least 1 <u><strong>Single-ticket or Parlay-selection</strong></u>; AND<br>
+								- All <u><strong>Single-ticket and Parlay-selection</strong></u> are settled.</td>
+								<td align="center">&laquo;any&raquo;</td>
+								<td align="center" class="HL_Result_Calculated_DAC093">Completed<br>
+								<a href="#">Detail</a></td>
+								<td class="HL_Result_Calculated_DAC093">#DAC093</td>
+							</tr>
+							<tr>
+								<td>&nbsp;</td>
+								<td class="HL__RAVEN_Scratch_">- No Single-ticket; AND<br>
+								- &quot;Waiting&quot; Parlay-selections only.</td>
+								<td align="center" class="HL__RAVEN_Scratch_">&laquo;any&raquo;</td>
+								<td align="center" class="HL__RAVEN_Scratch_">Parlay Waiting<br>
+								<a href="#">Detail</a></td>
+								<td class="HL__RAVEN_Scratch_">#FFFFFF</td>
+								<td rowspan="3">No longer in use.</td>
+							</tr>
+							<tr>
+								<td>&nbsp;</td>
+								<td class="HL__RAVEN_Scratch_">- No Single-ticket; AND<br>
+								- At least 1 Running Parlay-selection.</td>
+								<td align="center" class="HL__RAVEN_Scratch_">&laquo;any&raquo;</td>
+								<td align="center" class="HL__RAVEN_Scratch_">Parlay Waiting<br>
+								<a href="#">Detail</a></td>
+								<td class="HL__RAVEN_Scratch_">#FFFFFF</td>
+							</tr>
+							<tr>
+								<td>&nbsp;</td>
+								<td class="HL__RAVEN_Scratch_">- No Single-ticket; AND<br>
+								- At least 1 Parlay-selection; AND<br>
+								- All Parlay-selections are settled.</td>
+								<td align="center" class="HL__RAVEN_Scratch_">&laquo;any&raquo;</td>
+								<td align="center" class="HL__RAVEN_Scratch_">Completed<br>
+								<a href="#">Detail</a></td>
+								<td class="HL__RAVEN_Scratch_">#DAC093</td>
+							</tr>
+						</tbody>
+					</table>
+					</li>
+				</ul>
+				</li>
+				<li>Changes to &quot;Event Status&quot; column: system shall include Parlay-selections when to the rule to display this column.</li>
+				<li>Changes on &quot;Bet Count&quot; columns from &quot;HT Over Only&quot; and &quot;Over Only&quot; pages: shall also include Parlay-selections.</li>
+			</ul>
+			</li>
+		</ul>
+		</li>
+		<li><span class="ravh2" id="ID_II_2">2 &raquo; Changes on &quot;Multi-Sports&quot; Page.</span>
+		<ul style="list-style:none">
+			<li><span class="ravh3">2.1 &raquo; Current State.</span>
+			<ul style="list-style:disc">
+				<li>Mock-up:
+				<ul style="list-style:none">
+					<li><img alt="ERROR! Please check links." src="../files/2021/06/210621175455_CUR-PA-MultiSports.png" style="margin:0.5em 0;border:solid thin"> <img alt="" onerror="this.onerror=null; this.src=''" src="IMG/CUR-PA-MultiSports.png" style="margin:0.5em 0;border:none"></li>
+				</ul>
+				</li>
+				<li>Description
+				<ul style="list-style:circle">
+					<li>&quot;Matches List&quot; table &raquo; &quot;Calc MP&quot; column: system support Calc MP function to calculate Parlay-selections/tickets of completed matches.</li>
+					<li>&quot;Early Settle Status&quot; column only include Single-tickets in rules to display rule.</li>
+					<li>&quot;Event Status&quot; column only include Single-tickets in rules to display rule.</li>
+				</ul>
+				</li>
+			</ul>
+			</li>
+			<li><span class="ravh3">2.2 &raquo; Expected State.</span>
+			<ul style="list-style:disc">
+				<li>Changes on &quot;Early Settle Status&quot; column: shall include Parlay-selections to display rules (similar to <a href="#ID_II_1">1 &raquo; Changes to &quot;Calculate&quot;... Pages</a>).</li>
+				<li>Changes on &quot;Event Status&quot; column: shall include Parlay-selections to display rule.</li>
+				<li>Changes to &quot;Matches List&quot; table &raquo; &quot;Calc MP&quot; column:
+				<ul style="list-style:circle">
+					<li>system shall remove the checkbox for all matches from <a href="#ID_II_0">affected Sports</a>.</li>
+					<li>Add following rule when on-load match:
+					<ul>
+						<li>verify whether the match is in Single-ticket settlement process:
+						<ul>
+							<li>if not, go to next step.</li>
+							<li>if so, continue with current process.</li>
+						</ul>
+						</li>
+						<li>verify whether there is at least 1 parlay settle item in queue:
+						<ul>
+							<li>if not, continue with current process.</li>
+							<li>if so,
+							<ul>
+								<li>display &quot;Waiting&quot; text on &quot;Calc MP&quot; column similar to when press &quot;Calc MP&quot; button.</li>
+								<li>enable links to access: &quot;Early-Settlement&quot;, &quot;Calculation&quot;, &quot;Refund&quot;, and &quot;Hold Settings&quot; pop-ups.</li>
+								<li>continue with on-load process.</li>
+							</ul>
+							</li>
+						</ul>
+						</li>
+					</ul>
+					</li>
+				</ul>
+				</li>
+			</ul>
+			</li>
+		</ul>
+		</li>
+		<li><span class="ravh2" id="ID_II_3">3 &raquo; Changes on &quot;Calculate&quot; and &quot;Refund&quot; Pop-ups.</span>
+		<ul style="list-style:none">
+			<li><span class="ravh3">3.0 &raquo; UI and Bet Type Association</span>
+			<ul style="list-style:disc">
+				<li><strong>Badminton</strong>:
+				<ul style="list-style:circle">
+					<li>Mock-up:
+					<ul style="list-style:none">
+						<li><img alt="ERROR! Please check links." src="../files/2021/06/210621175509_CUR-PO-Calculation-BADMINTON.png" style="margin:0.5em 0;border:solid thin"> <img alt="" onerror="this.onerror=null; this.src=''" src="IMG/CUR-PO-Calculation-BADMINTON.png" style="margin:0.5em 0;border:none"></li>
+					</ul>
+					</li>
+					<li>Bet Types and Results Association:
+					<ul style="list-style:none">
+						<li>
+						<table class="rowCount" style="border-collapse:collapse;border:1px solid #888888;padding:0;margin:0">
+							<thead>
+								<tr>
+									<th rowspan="2">#</th>
+									<th>Condition</th>
+									<th>[ResultDetailOS]</th>
+									<th>[BetTransM]</th>
+									<th colspan="3">Bet Type</th>
+								</tr>
+								<tr>
+									<th>Score/Result Selected</th>
+									<th>[ResourceID]</th>
+									<th>[BetCheck]</th>
+									<th>ID</th>
+									<th>Name</th>
+									<th>Remark</th>
+								</tr>
+							</thead>
+							<tbody>
+								<tr>
+									<td>&nbsp;</td>
+									<td rowspan="6">Game X</td>
+									<td rowspan="6">01X</td>
+									<td rowspan="6">8X</td>
+									<td>707</td>
+									<td>Game X Winner</td>
+									<td rowspan="6">
+									<ul style="list-style:disc;padding-left:1.5em">
+										<li>X = {01-05}</li>
+										<li>Settlement system support Game 4 and 5.</li>
+										<li>OPS is currently not offer for Game 4 and 5.</li>
+									</ul>
+									</td>
+								</tr>
+								<tr>
+									<td>&nbsp;</td>
+									<td>708</td>
+									<td>Game X Point Handicap</td>
+								</tr>
+								<tr>
+									<td>&nbsp;</td>
+									<td>709</td>
+									<td>Game X Point Over/Under</td>
+								</tr>
+								<tr>
+									<td>&nbsp;</td>
+									<td>710</td>
+									<td>Game X Point Odds/Even</td>
+								</tr>
+								<tr>
+									<td>&nbsp;</td>
+									<td>11</td>
+									<td>Game X Winning Margin</td>
+								</tr>
+								<tr>
+									<td>&nbsp;</td>
+									<td>714</td>
+									<td>Game X Extra Points</td>
+								</tr>
+								<tr>
+									<td>&nbsp;</td>
+									<td rowspan="10">Match</td>
+									<td rowspan="7">00</td>
+									<td rowspan="7">-</td>
+									<td>1</td>
+									<td>Handicap</td>
+									<td>&nbsp;</td>
+								</tr>
+								<tr>
+									<td>&nbsp;</td>
+									<td>2</td>
+									<td>Odd/Even</td>
+									<td>&nbsp;</td>
+								</tr>
+								<tr>
+									<td>&nbsp;</td>
+									<td>3</td>
+									<td>Over/Under</td>
+									<td>&nbsp;</td>
+								</tr>
+								<tr>
+									<td>&nbsp;</td>
+									<td>20</td>
+									<td>Moneyline</td>
+									<td>&nbsp;</td>
+								</tr>
+								<tr>
+									<td>&nbsp;</td>
+									<td>701</td>
+									<td>Match Handicap</td>
+									<td>&nbsp;</td>
+								</tr>
+								<tr>
+									<td>&nbsp;</td>
+									<td>702</td>
+									<td>match Number of Games</td>
+									<td>&nbsp;</td>
+								</tr>
+								<tr>
+									<td>&nbsp;</td>
+									<td>703</td>
+									<td>Match Correct Score</td>
+									<td>&nbsp;</td>
+								</tr>
+								<tr>
+									<td>&nbsp;</td>
+									<td rowspan="3">0101, AND<br>
+									0102, AND<br>
+									0103, AND<br>
+									0104, AND<br>
+									0105.</td>
+									<td rowspan="3">&nbsp;</td>
+									<td>704</td>
+									<td>Match Points Handicap</td>
+									<td>&nbsp;</td>
+								</tr>
+								<tr>
+									<td>&nbsp;</td>
+									<td>705</td>
+									<td>Match Points Over/Under</td>
+									<td>&nbsp;</td>
+								</tr>
+								<tr>
+									<td>&nbsp;</td>
+									<td>706</td>
+									<td>Match Points Odd/Even</td>
+									<td>&nbsp;</td>
+								</tr>
+							</tbody>
+						</table>
+						</li>
+					</ul>
+					</li>
+				</ul>
+				</li>
+				<li><strong>Basketball</strong>
+				<ul style="list-style:circle">
+					<li><strong>Mock-up</strong>:
+					<ul style="list-style:none">
+						<li><img alt="ERROR! Please check links." src="../files/2021/06/210621175509_CUR-PO-Calculation-BASKETBALL.png" style="margin:0.5em 0;border:solid thin"> <img alt="" onerror="this.onerror=null; this.src=''" src="IMG/CUR-PO-Calculation-BASKETBALL.png" style="margin:0.5em 0;border:none"></li>
+					</ul>
+					</li>
+					<li>Bet Types and Results Association:
+					<ul style="list-style:none">
+						<li>
+						<table class="rowCount" style="border-collapse:collapse;border:1px solid #888888;padding:0;margin:0">
+							<thead>
+								<tr>
+									<th rowspan="2">#</th>
+									<th width="296">Condition</th>
+									<th width="119">[ResultDetailOS]</th>
+									<th colspan="2">Bet Type</th>
+								</tr>
+								<tr>
+									<th>Score/Result Selected</th>
+									<th>[ResourceID]</th>
+									<th>ID</th>
+									<th width="305">Name</th>
+								</tr>
+							</thead>
+							<tbody>
+								<tr>
+									<td>&nbsp;</td>
+									<td rowspan="12">Quarter X</td>
+									<td rowspan="12">QX</td>
+									<td>609</td>
+									<td>Quarter X Handicap</td>
+								</tr>
+								<tr>
+									<td>&nbsp;</td>
+									<td>610</td>
+									<td>Quarter X Over/Under</td>
+								</tr>
+								<tr>
+									<td>&nbsp;</td>
+									<td>611</td>
+									<td>Quarter X Odd/Even</td>
+								</tr>
+								<tr>
+									<td>&nbsp;</td>
+									<td>612</td>
+									<td>Quarter X Moneyline</td>
+								</tr>
+								<tr>
+									<td>&nbsp;</td>
+									<td>614</td>
+									<td>Quarter X Winning Margin 7 Way</td>
+								</tr>
+								<tr>
+									<td>&nbsp;</td>
+									<td>615</td>
+									<td>Quarter X Home Team Over/Under</td>
+								</tr>
+								<tr>
+									<td>&nbsp;</td>
+									<td>616</td>
+									<td>Quarter X Away Team Over/Under</td>
+								</tr>
+								<tr>
+									<td>&nbsp;</td>
+									<td>627</td>
+									<td>Quarter X Last Digit Score</td>
+								</tr>
+								<tr>
+									<td>&nbsp;</td>
+									<td>628</td>
+									<td>Quarter X Home Team Last Digit Score</td>
+								</tr>
+								<tr>
+									<td>&nbsp;</td>
+									<td>629</td>
+									<td>Quarter X Away Team Last Digit Score</td>
+								</tr>
+								<tr>
+									<td>&nbsp;</td>
+									<td>630</td>
+									<td>Quarter X 1X2</td>
+								</tr>
+								<tr>
+									<td>&nbsp;</td>
+									<td>631</td>
+									<td>Quarter X Double Chance</td>
+								</tr>
+								<tr>
+									<td>&nbsp;</td>
+									<td rowspan="11">First Half</td>
+									<td rowspan="10">01</td>
+									<td>7</td>
+									<td>1H Handicap</td>
+								</tr>
+								<tr>
+									<td>&nbsp;</td>
+									<td>8</td>
+									<td>1H Over/Under</td>
+								</tr>
+								<tr>
+									<td>&nbsp;</td>
+									<td>12</td>
+									<td>1H Odd/Even</td>
+								</tr>
+								<tr>
+									<td>&nbsp;</td>
+									<td>21</td>
+									<td>1H Moneyline</td>
+								</tr>
+								<tr>
+									<td>&nbsp;</td>
+									<td>403</td>
+									<td>1H Home Team Over/Under</td>
+								</tr>
+								<tr>
+									<td>&nbsp;</td>
+									<td>404</td>
+									<td>1H Away Team Over/Under</td>
+								</tr>
+								<tr>
+									<td>&nbsp;</td>
+									<td>608</td>
+									<td>1H Winning Margin 13 Way</td>
+								</tr>
+								<tr>
+									<td>&nbsp;</td>
+									<td>621</td>
+									<td>1H Last Digit Score</td>
+								</tr>
+								<tr>
+									<td>&nbsp;</td>
+									<td>622</td>
+									<td>1H Home Team Last Digit Score</td>
+								</tr>
+								<tr>
+									<td>&nbsp;</td>
+									<td>623</td>
+									<td>1H Away Team Last Digit Score</td>
+								</tr>
+								<tr>
+									<td>&nbsp;</td>
+									<td>Q1, Q2, and 01</td>
+									<td>633</td>
+									<td>Quarter 1/Quarter 2 Result</td>
+								</tr>
+								<tr>
+									<td>&nbsp;</td>
+									<td rowspan="29">Full Time</td>
+									<td rowspan="12">00</td>
+									<td>1</td>
+									<td>Handicap</td>
+								</tr>
+								<tr>
+									<td>&nbsp;</td>
+									<td>2</td>
+									<td>Odd/Even</td>
+								</tr>
+								<tr>
+									<td>&nbsp;</td>
+									<td>3</td>
+									<td>Over/Under</td>
+								</tr>
+								<tr>
+									<td>&nbsp;</td>
+									<td>20</td>
+									<td>Moneyline</td>
+								</tr>
+								<tr>
+									<td>&nbsp;</td>
+									<td>401</td>
+									<td>Home Team Over/Under</td>
+								</tr>
+								<tr>
+									<td>&nbsp;</td>
+									<td>402</td>
+									<td>Away Team Over/Under</td>
+								</tr>
+								<tr>
+									<td>&nbsp;</td>
+									<td>601</td>
+									<td>Winning Margin 14 Way</td>
+								</tr>
+								<tr>
+									<td>&nbsp;</td>
+									<td>602</td>
+									<td>Winning Margin 12 Way</td>
+								</tr>
+								<tr>
+									<td>&nbsp;</td>
+									<td>618</td>
+									<td>Last Digit Score</td>
+								</tr>
+								<tr>
+									<td>&nbsp;</td>
+									<td>619</td>
+									<td>Home Team Last Digit Score</td>
+								</tr>
+								<tr>
+									<td>&nbsp;</td>
+									<td>620</td>
+									<td>Away Team Last Digit Score</td>
+								</tr>
+								<tr>
+									<td>&nbsp;</td>
+									<td>646</td>
+									<td>Match Handicap &amp; Total</td>
+								</tr>
+								<tr>
+									<td>&nbsp;</td>
+									<td rowspan="4">01 and 00</td>
+									<td>624</td>
+									<td>2H Last Digit Score</td>
+								</tr>
+								<tr>
+									<td>&nbsp;</td>
+									<td>625</td>
+									<td>2H Home Team Last Digit Score</td>
+								</tr>
+								<tr>
+									<td>&nbsp;</td>
+									<td>626</td>
+									<td>2H Away Team Last Digit Score</td>
+								</tr>
+								<tr>
+									<td>&nbsp;</td>
+									<td>645</td>
+									<td>1st Half/2nd Half Result</td>
+								</tr>
+								<tr>
+									<td>&nbsp;</td>
+									<td rowspan="12">Q1, Q2, Q3,<br>
+									and Q4</td>
+									<td>603</td>
+									<td>Which Team To Score The Highest Quarter</td>
+								</tr>
+								<tr>
+									<td>&nbsp;</td>
+									<td>632</td>
+									<td>Correct Quarter Odd/Even</td>
+								</tr>
+								<tr>
+									<td>&nbsp;</td>
+									<td>635</td>
+									<td>Quarter To Win To Nil</td>
+								</tr>
+								<tr>
+									<td>&nbsp;</td>
+									<td>636</td>
+									<td>Quarter To Win From Behind</td>
+								</tr>
+								<tr>
+									<td>&nbsp;</td>
+									<td>637</td>
+									<td>Quarters Winners Handicap</td>
+								</tr>
+								<tr>
+									<td>&nbsp;</td>
+									<td>638</td>
+									<td>Home Team Quarters Win Over/Under</td>
+								</tr>
+								<tr>
+									<td>&nbsp;</td>
+									<td>639</td>
+									<td>Away Team Quarters Win Over/Under</td>
+								</tr>
+								<tr>
+									<td>&nbsp;</td>
+									<td>640</td>
+									<td>Exact Quarter Draw</td>
+								</tr>
+								<tr>
+									<td>&nbsp;</td>
+									<td>641</td>
+									<td>Quarter Draw Over/Under</td>
+								</tr>
+								<tr>
+									<td>&nbsp;</td>
+									<td>642</td>
+									<td>Double Quarter Winner</td>
+								</tr>
+								<tr>
+									<td>&nbsp;</td>
+									<td>643</td>
+									<td>Highest Scoring Quarter</td>
+								</tr>
+								<tr>
+									<td>&nbsp;</td>
+									<td>644</td>
+									<td>Quarter Correct Score</td>
+								</tr>
+								<tr>
+									<td>&nbsp;</td>
+									<td>Q3 and Q4</td>
+									<td>634</td>
+									<td>Quarter 3/Quarter 4 Result</td>
+								</tr>
+							</tbody>
+						</table>
+						</li>
+					</ul>
+					</li>
+				</ul>
+				</li>
+				<li><strong>Cricket:</strong>
+				<ul style="list-style:circle">
+					<li><strong>Mock-up</strong>:
+					<ul style="list-style:none">
+						<li><img alt="ERROR! Please check links." src="../files/2021/06/210621175509_CUR-PO-Calculation-CRICKET.png" style="margin:0.5em 0;border:solid thin"> <img alt="" onerror="this.onerror=null; this.src=''" src="IMG/CUR-PO-Calculation-CRICKET.png" style="margin:0.5em 0;border:none"></li>
+					</ul>
+					</li>
+					<li>Bet Types and Results Association:
+					<ul style="list-style:none">
+						<li>
+						<table class="rowCount" style="border-collapse:collapse;border:1px solid #888888;padding:0;margin:0">
+							<thead>
+								<tr>
+									<th rowspan="2">#</th>
+									<th>Condition</th>
+									<th>[ResultDetailOS]</th>
+									<th colspan="2">Bet Type</th>
+								</tr>
+								<tr>
+									<th>Score/Result Selected</th>
+									<th>[ResourceID]</th>
+									<th>ID</th>
+									<th>Name</th>
+								</tr>
+							</thead>
+							<tbody>
+								<tr>
+									<td>&nbsp;</td>
+									<td rowspan="4">Innings 1 - &laquo;home&raquo;</td>
+									<td rowspan="4">H1</td>
+									<td>9404</td>
+									<td>Home Inns Runs</td>
+								</tr>
+								<tr>
+									<td>&nbsp;</td>
+									<td>9406</td>
+									<td>Home 1st Inns Runs</td>
+								</tr>
+								<tr>
+									<td>&nbsp;</td>
+									<td>9496</td>
+									<td>Home Inns Runs OE</td>
+								</tr>
+								<tr>
+									<td>&nbsp;</td>
+									<td>9498</td>
+									<td>Home 1st Inns Runs OE</td>
+								</tr>
+								<tr>
+									<td>&nbsp;</td>
+									<td rowspan="4">Innings 1 - &laquo;away&raquo;</td>
+									<td rowspan="4">A1</td>
+									<td>9405</td>
+									<td>Away Inns Runs</td>
+								</tr>
+								<tr>
+									<td>&nbsp;</td>
+									<td>9407</td>
+									<td>Away 1st Inns Runs</td>
+								</tr>
+								<tr>
+									<td>&nbsp;</td>
+									<td>9497</td>
+									<td>Away Inns Runs OE</td>
+								</tr>
+								<tr>
+									<td>&nbsp;</td>
+									<td>9499</td>
+									<td>Away 1st Inns Runs OE</td>
+								</tr>
+								<tr>
+									<td>&nbsp;</td>
+									<td rowspan="2">Innings 2 - &laquo;home&raquo;</td>
+									<td rowspan="2">H2</td>
+									<td>9408</td>
+									<td>Home 2nd Inns Runs</td>
+								</tr>
+								<tr>
+									<td>&nbsp;</td>
+									<td>9500</td>
+									<td>Home 2nd Inns Runs OE</td>
+								</tr>
+								<tr>
+									<td>&nbsp;</td>
+									<td rowspan="2">Innings 2 - &laquo;away&raquo;</td>
+									<td rowspan="2">A2</td>
+									<td>9409</td>
+									<td>Away 2nd Inns Runs</td>
+								</tr>
+								<tr>
+									<td>&nbsp;</td>
+									<td>9501</td>
+									<td>Away 2nd Inns Runs OE</td>
+								</tr>
+								<tr>
+									<td>&nbsp;</td>
+									<td rowspan="7">Match Winner</td>
+									<td rowspan="7">00</td>
+									<td>1</td>
+									<td>Handicap</td>
+								</tr>
+								<tr>
+									<td>&nbsp;</td>
+									<td>2</td>
+									<td>Odd/Even</td>
+								</tr>
+								<tr>
+									<td>&nbsp;</td>
+									<td>3</td>
+									<td>Over/Under</td>
+								</tr>
+								<tr>
+									<td>&nbsp;</td>
+									<td>5</td>
+									<td>FT.1X2</td>
+								</tr>
+								<tr>
+									<td>&nbsp;</td>
+									<td>501</td>
+									<td>Match Winner</td>
+								</tr>
+								<tr>
+									<td>&nbsp;</td>
+									<td>9538</td>
+									<td>1X2 (Back &amp; Lay)</td>
+								</tr>
+								<tr>
+									<td>&nbsp;</td>
+									<td>9539</td>
+									<td>Match Winner (Back &amp; Lay)</td>
+								</tr>
+							</tbody>
+						</table>
+						</li>
+					</ul>
+					</li>
+				</ul>
+				</li>
+				<li><strong>eSports</strong>
+				<ul style="list-style:circle">
+					<li><strong>Mock-up</strong>:
+					<ul style="list-style:none">
+						<li><img alt="ERROR! Please check links." src="../files/2021/06/210621175509_CUR-PO-Calculation-ESPORTS.png" style="margin:0.5em 0;border:solid thin"> <img alt="" onerror="this.onerror=null; this.src=''" src="IMG/CUR-PO-Calculation-ESPORTS.png" style="margin:0.5em 0;border:none"></li>
+					</ul>
+					</li>
+					<li>Bet Types and Results Association:
+					<ul style="list-style:none">
+						<li>
+						<table class="rowCount" style="border-collapse:collapse;border:1px solid #888888;padding:0;margin:0">
+							<thead>
+								<tr>
+									<th rowspan="2">#</th>
+									<th>Condition</th>
+									<th>[ResultDetailOS]</th>
+									<th colspan="3">Bet Type</th>
+								</tr>
+								<tr>
+									<th>Score/Result Selected</th>
+									<th>[ResourceID]</th>
+									<th>ID</th>
+									<th>Name</th>
+									<th>Remark</th>
+								</tr>
+							</thead>
+							<tbody>
+								<tr>
+									<td>&nbsp;</td>
+									<td>Map X</td>
+									<td>MX</td>
+									<td>9001</td>
+									<td>Map X Moneyline</td>
+									<td>&nbsp;</td>
+								</tr>
+								<tr>
+									<td>&nbsp;</td>
+									<td rowspan="5">Full Time</td>
+									<td rowspan="5">00</td>
+									<td>1</td>
+									<td>Handicap</td>
+									<td>&nbsp;</td>
+								</tr>
+								<tr>
+									<td>&nbsp;</td>
+									<td>2</td>
+									<td>Odd/Even</td>
+									<td>&nbsp;</td>
+								</tr>
+								<tr>
+									<td>&nbsp;</td>
+									<td>3</td>
+									<td>Over/Under</td>
+									<td>&nbsp;</td>
+								</tr>
+								<tr>
+									<td>&nbsp;</td>
+									<td>20</td>
+									<td>Moneyline</td>
+									<td>&nbsp;</td>
+								</tr>
+								<tr>
+									<td>&nbsp;</td>
+									<td>9088</td>
+									<td>Correct Map Score</td>
+									<td>&nbsp;</td>
+								</tr>
+							</tbody>
+						</table>
+						</li>
+					</ul>
+					</li>
+				</ul>
+				</li>
+				<li><strong>Tennis</strong>
+				<ul style="list-style:disc">
+					<li><strong>Mock-up</strong>:
+					<ul style="list-style:none">
+						<li><img alt="ERROR! Please check links." src="../files/2021/06/210621175537_CUR-PO-Calculation-TENNIS.png" style="margin:0.5em 0;border:solid thin"> <img alt="" onerror="this.onerror=null; this.src=''" src="IMG/CUR-PO-Calculation-TENNIS.png" style="margin:0.5em 0;border:none"></li>
+					</ul>
+					</li>
+					<li>Bet Types and Results Association:
+					<ul style="list-style:none">
+						<li>
+						<table class="rowCount" style="border-collapse:collapse;border:1px solid #888888;padding:0;margin:0">
+							<thead>
+								<tr>
+									<th rowspan="2">#</th>
+									<th colspan="2">Condition</th>
+									<th>[ResultDetailOS]</th>
+									<th>[BetTransM]</th>
+									<th colspan="3">Bet Type</th>
+								</tr>
+								<tr>
+									<th>Screen</th>
+									<th>Score/Result Selected</th>
+									<th>[ResourceID]</th>
+									<th>[BetCheck]</th>
+									<th>ID</th>
+									<th>Name</th>
+									<th>Remark</th>
+								</tr>
+							</thead>
+							<tbody>
+								<tr>
+									<td>&nbsp;</td>
+									<td rowspan="8">Calculation<br>
+									and Refund<br>
+									pop-ups</td>
+									<td rowspan="3">Set X</td>
+									<td rowspan="3">01X</td>
+									<td rowspan="3">8X</td>
+									<td>154</td>
+									<td>Set X Winner</td>
+									<td>
+									<ul style="list-style:disc;padding-left:1.5em">
+										<li>X = {01-05}</li>
+									</ul>
+									</td>
+								</tr>
+								<tr>
+									<td>&nbsp;</td>
+									<td>155</td>
+									<td>Set X Game Handicap</td>
+									<td>&nbsp;</td>
+								</tr>
+								<tr>
+									<td>&nbsp;</td>
+									<td>156</td>
+									<td>Set X Total Game Over/Under</td>
+									<td>&nbsp;</td>
+								</tr>
+								<tr>
+									<td>&nbsp;</td>
+									<td rowspan="5">Match</td>
+									<td rowspan="5">00</td>
+									<td rowspan="5">-</td>
+									<td>1</td>
+									<td>Handicap</td>
+									<td>&nbsp;</td>
+								</tr>
+								<tr>
+									<td>&nbsp;</td>
+									<td>2</td>
+									<td>Odd/Even</td>
+									<td>&nbsp;</td>
+								</tr>
+								<tr>
+									<td>&nbsp;</td>
+									<td>3</td>
+									<td>Over/Under</td>
+									<td>&nbsp;</td>
+								</tr>
+								<tr>
+									<td>&nbsp;</td>
+									<td>20</td>
+									<td>Moneyline</td>
+									<td>&nbsp;</td>
+								</tr>
+								<tr>
+									<td>&nbsp;</td>
+									<td>153</td>
+									<td>Game Handicap</td>
+									<td>&nbsp;</td>
+								</tr>
+							</tbody>
+						</table>
+						</li>
+					</ul>
+					</li>
+				</ul>
+				</li>
+			</ul>
+			</li>
+			<li><span class="ravh3">3.1 &raquo; Current State</span>
+			<ul style="list-style:disc">
+				<li>Ticket Count table only include Single-tickets.</li>
+				<li>&quot;Ticket Status&quot; column is displayed as follow:
+				<ul style="list-style:none">
+					<li>
+					<table class="rowCount" style="border-collapse:collapse;border:1px solid #888888;padding:0;margin:0">
+						<thead>
+							<tr>
+								<th rowspan="2" style="padding:0.5em 1em">#</th>
+								<th rowspan="2" style="padding:0.5em 1em">Condition</th>
+								<th colspan="2" style="padding:0.5em 1em">System Response</th>
+							</tr>
+							<tr>
+								<th style="padding:0.5em 1em">Text</th>
+								<th style="padding:0.5em 1em">Background</th>
+							</tr>
+						</thead>
+						<tbody>
+							<tr>
+								<td style="padding:0.5em 1em">&nbsp;</td>
+								<td style="padding:0.5em 1em">No ticket.</td>
+								<td style="padding:0.5em 1em">No Ticket</td>
+								<td style="padding:0.5em 1em">#FFFFFF</td>
+							</tr>
+							<tr>
+								<td style="padding:0.5em 1em">&nbsp;</td>
+								<td style="padding:0.5em 1em">Have at least 1 &#39;Running &amp; NOT Marked&#39; Single ticket.</td>
+								<td style="padding:0.5em 1em">Running</td>
+								<td style="padding:0.5em 1em">#FFFFFF</td>
+							</tr>
+							<tr>
+								<td style="padding:0.5em 1em">&nbsp;</td>
+								<td style="padding:0.5em 1em">- No &quot;Running &amp; Not Marked&quot; Single ticket; AND<br>
+								- Have at least 1 &#39;Running &amp; Marked&#39; Single ticket.</td>
+								<td align="center" class="HL_Result_Marked_Ticket_FF0000">Marked</td>
+								<td class="HL_Result_Marked_Ticket_FF0000">#FF0000</td>
+							</tr>
+							<tr>
+								<td style="padding:0.5em 1em">&nbsp;</td>
+								<td style="padding:0.5em 1em">- Have at least 1 Single ticket; AND<br>
+								- All Singnle tickets are calculated.</td>
+								<td class="HL_Result_Calculated_DAC093" style="padding:0.5em 1em">Calculated</td>
+								<td class="HL_Match_Completed_DAC093" style="padding:0.5em 1em">#DAC093</td>
+							</tr>
+							<tr>
+								<td style="padding:0.5em 1em">&nbsp;</td>
+								<td style="padding:0.5em 1em">- Have at least 1 Single tickets; AND<br>
+								- Alll tickets are refunded.</td>
+								<td class="HL_Match_Refunded_AEEFF9" style="padding:0.5em 1em">Refunded</td>
+								<td class="HL_Match_Refunded_AEEFF9" style="padding:0.5em 1em">#AEEEF9</td>
+							</tr>
+							<tr>
+								<td style="padding:0.5em 1em">&nbsp;</td>
+								<td style="padding:0.5em 1em">- No Single ticket; AND<br>
+								- Have at least 1 Parlay ticket; AND<br>
+								- All Parlay tickets are calculated.</td>
+								<td class="HL_Result_Calculated_DAC093" style="padding:0.5em 1em">Calculated</td>
+								<td class="HL_Match_Completed_DAC093" style="padding:0.5em 1em">#DAC093</td>
+							</tr>
+							<tr>
+								<td style="padding:0.5em 1em">&nbsp;</td>
+								<td style="padding:0.5em 1em">- No Single ticket; AND<br>
+								- Have at least 1 Parlay ticket; AND<br>
+								- All Parlay tickets are refunded.</td>
+								<td class="HL_Match_Refunded_AEEFF9" style="padding:0.5em 1em">Refunded</td>
+								<td class="HL_Match_Refunded_AEEFF9" style="padding:0.5em 1em">#AEEEF9</td>
+							</tr>
+						</tbody>
+					</table>
+					</li>
+					<li>Note: All verification exclude &#39;Waiting&#39; tickets</li>
+				</ul>
+				</li>
+				<li>&quot;Calculate&quot; button only affect Single-tickets of selected results/scores.</li>
+				<li>&quot;Refund&quot; button only affect Single tickets of selected results/scores.</li>
+				<li>&quot;Input &laquo;X scores&raquo; directly&quot; checkbox: system only Single tickets of intervals result when verify to enable or disable this checkbox.</li>
+			</ul>
+			</li>
+			<li><span class="ravh3">3.2 &raquo; Expected State</span>
+			<ul style="list-style:disc">
+				<li>Tickets Count table shall include Parlay-selections.</li>
+				<li>Changes on &quot;Ticket Status&quot; filter:
+				<ul style="list-style:none">
+					<li>
+					<table class="rowCount" style="border-collapse:collapse;border:1px solid #888888;padding:0;margin:0">
+						<thead>
+							<tr>
+								<th rowspan="2">#</th>
+								<th rowspan="2">Option</th>
+								<th colspan="2">System Response</th>
+								<th rowspan="2">Remark</th>
+							</tr>
+							<tr>
+								<th>Current State</th>
+								<th>Expected State</th>
+							</tr>
+						</thead>
+						<tbody>
+							<tr>
+								<td>&nbsp;</td>
+								<td>Check All</td>
+								<td>Quick action to check/uncheck all below options.</td>
+								<td>&laquo;unchanged&raquo;</td>
+								<td>&nbsp;</td>
+							</tr>
+							<tr>
+								<td>&nbsp;</td>
+								<td>Running</td>
+								<td>At least 1 &#39;Running &amp; Not Marked&#39; Single-ticket</td>
+								<td>At least 1 &#39;Running &amp; Not Marked&#39; <strong>Single-ticket or Parlay-selection</strong>.</td>
+								<td rowspan="3">include Parlay-selection into the display condition.</td>
+							</tr>
+							<tr>
+								<td>&nbsp;</td>
+								<td>Marked</td>
+								<td>
+								<ul style="list-style:disc;padding-left:1.5em">
+									<li>At least 1 Single-ticket.</li>
+									<li>All &#39;Running&#39; Single-tickets have been Marked.</li>
+								</ul>
+								</td>
+								<td>
+								<ul style="list-style:disc;padding-left:1.5em">
+									<li>At least 1 <strong>Single-ticket or Parlay-selection</strong>.</li>
+									<li>All &#39;Running&#39; <strong>Single-ticket or Parlay-selection</strong> have been Marked.</li>
+								</ul>
+								</td>
+							</tr>
+							<tr>
+								<td>&nbsp;</td>
+								<td>Calculated</td>
+								<td>
+								<ul style="list-style:disc;padding-left:1.5em">
+									<li>At least 1 Single-ticket.</li>
+									<li>No &#39;Running &amp; Marked&#39; Single-tickets.</li>
+									<li>All other tickets have been settled.</li>
+								</ul>
+								</td>
+								<td>
+								<ul style="list-style:disc;padding-left:1.5em">
+									<li>At least 1 <strong>Single-ticket or Parlay-selection</strong>.</li>
+									<li>All <strong>Single-ticket or Parlay-selection</strong> have been settled.</li>
+								</ul>
+								</td>
+							</tr>
+							<tr>
+								<td>&nbsp;</td>
+								<td class="HL__RAVEN_Scratch_">Parlay Running</td>
+								<td>
+								<ul style="list-style:disc;padding-left:1.5em">
+									<li class="HL__RAVEN_Scratch_">No Single-ticket.</li>
+									<li class="HL__RAVEN_Scratch_">Have at least 1 &#39;Running&#39; Parlay-selection.</li>
+								</ul>
+								</td>
+								<td>remove this option.</td>
+								<td>&nbsp;</td>
+							</tr>
+							<tr>
+								<td>&nbsp;</td>
+								<td>No Ticket</td>
+								<td>No Single-ticket or Parlay-selection.</td>
+								<td>&laquo;unchanged&raquo;</td>
+								<td>&nbsp;</td>
+							</tr>
+						</tbody>
+					</table>
+					</li>
+				</ul>
+				</li>
+				<li>Changes on &quot;Ticket Status&quot; column: shall be displayed as follow:
+				<ul style="list-style:none">
+					<li>
+					<table class="rowCount" style="border-collapse:collapse;border:1px solid #888888;padding:0;margin:0">
+						<thead>
+							<tr>
+								<th rowspan="2">#</th>
+								<th>Condition</th>
+								<th colspan="3">System Response</th>
+							</tr>
+							<tr>
+								<th>each result/score row</th>
+								<th>Text</th>
+								<th>Background</th>
+								<th>&nbsp;</th>
+							</tr>
+						</thead>
+						<tbody>
+							<tr>
+								<td>&nbsp;</td>
+								<td>No <strong>Single-ticket or Parlay-selection</strong>.</td>
+								<td align="center">No Ticket</td>
+								<td>#FFFFFF</td>
+								<td>&nbsp;</td>
+							</tr>
+							<tr>
+								<td>&nbsp;</td>
+								<td>Have at least 1 &#39;Running &amp; Not Marked&#39; <strong>Single-ticket or Parlay-selection</strong>.</td>
+								<td align="center">Running</td>
+								<td>#FFFFFF</td>
+								<td>&nbsp;</td>
+							</tr>
+							<tr>
+								<td>&nbsp;</td>
+								<td>- No &#39;Running &amp; Not Marked&#39; <strong>Single-ticket or Parlay-selection</strong>; AND<br>
+								- Have at least 1 &#39;Running &amp; Marked&#39; <strong>Single-ticket or Parlay-selection</strong>.</td>
+								<td align="center" class="HL_Result_Marked_Ticket_FF0000">Marked</td>
+								<td class="HL_Result_Marked_Ticket_FF0000">#FF0000</td>
+								<td>&nbsp;</td>
+							</tr>
+							<tr>
+								<td>&nbsp;</td>
+								<td>- At least 1 <strong>Single-ticket or Parlay-selection</strong>; AND<br>
+								- All <strong>Single-ticket or Parlay-selection</strong> are settled.</td>
+								<td align="center" class="HL_Result_Calculated_DAC093">Calculated</td>
+								<td class="HL_Result_Calculated_DAC093">#DAC093</td>
+								<td>combined with [7]: combine Single-tickets and Parlay-selections</td>
+							</tr>
+							<tr>
+								<td>&nbsp;</td>
+								<td>- Have at least 1 <strong>Single-ticket or Parlay-selection</strong>; AND<br>
+								- Alll tickets are refunded.</td>
+								<td align="center" class="HL_Match_Refunded_AEEFF9">Refunded</td>
+								<td class="HL_Match_Refunded_AEEFF9">#AEEEF9</td>
+								<td>combined with [8]: combine Single-tickets and parlay-selections.</td>
+							</tr>
+							<tr>
+								<td>&nbsp;</td>
+								<td class="HL__RAVEN_Scratch_">- No Single ticket; AND<br>
+								- Have at least 1 Parlay ticket (exclude &#39;Waiting&#39;); AND<br>
+								- All Parlay tickets are calculated.</td>
+								<td align="center" class="HL__RAVEN_Scratch_">Calculated</td>
+								<td class="HL__RAVEN_Scratch_">#DAC093</td>
+								<td>no longer in use</td>
+							</tr>
+							<tr>
+								<td>&nbsp;</td>
+								<td class="HL__RAVEN_Scratch_">- No Single ticket; AND<br>
+								- Have at least 1 Parlay ticket (exclude &#39;Waiting&#39;); AND<br>
+								- All Parlay tickets are refunded.</td>
+								<td align="center" class="HL__RAVEN_Scratch_">Refunded</td>
+								<td class="HL__RAVEN_Scratch_">#AEEEF9</td>
+								<td>no longer in use</td>
+							</tr>
+						</tbody>
+					</table>
+					</li>
+					<li>Note: All verification exclude &#39;Waiting&#39; tickets</li>
+				</ul>
+				</li>
+				<li>Changes on &quot;Calculate&quot; button:
+				<ul>
+					<li>shall affect both Single-tickets and Parlay-selections of selected results/scores.</li>
+					<li>when execute calculate function, system shall exclude Single-tickets and Parlay-selections that are &#39;Marked&#39;.</li>
+				</ul>
+				</li>
+				<li>Changes on &quot;Uncalculate&quot; button:
+				<ul>
+					<li>Current state: when a settled result is selected, system shall enable the button.</li>
+					<li>Expected state: when a result of any status is selected, system shall enable Uncalculate button.</li>
+				</ul>
+				</li>
+				<li>Changes on &quot;Refund&quot; button:
+				<ul>
+					<li>shall affect both Single-tickets and Parlay-selections of selected results/scores.</li>
+					<li>when execute refund function, system shall verify whether there is at least 1 Single-tickets or Parlay-selection of selected result
+					<ul>
+						<li>if not, continue with refund flow.</li>
+						<li>if so, display error message &quot;Error! Cannot proceed due to marked tickets. Please unmark them and try again.&quot; then stop the process.</li>
+					</ul>
+					</li>
+				</ul>
+				</li>
+				<li>Changes on option &quot;Input &laquo;X score&raquo; directly&quot; checkbox: system shall include Parlay-selection of intervals results to the rule to enable/disable this checkbox.</li>
+				<li>Changes on option &quot;Recalculate settled tickets&quot; this option shall include related Parlay-selections when execute calculate function.</li>
+				<li>Remove &quot;Refund Parlay&quot; button.</li>
+				<li>See changes on settlement flow below for more detail.</li>
+			</ul>
+			</li>
+		</ul>
+		</li>
+		<li><span class="ravh2" id="ID_II_4">4 &raquo; Changes on &quot;Early-Settlement&quot; Pop-ups.</span>
+		<ul style="list-style:none">
+			<li><span class="ravh3">4.0 &raquo; UI and Bet Type Association</span>
+			<ul style="list-style:disc">
+				<li><strong>Badminton</strong>:
+				<ul style="list-style:circle">
+					<li>Mock-up:
+					<ul style="list-style:none">
+						<li><img alt="ERROR! Please check links." src="../files/2021/06/210621175537_CUR-PO-Early-BADMINTON.png" style="margin:0.5em 0;border:solid thin"> <img alt="" onerror="this.onerror=null; this.src=''" src="IMG/CUR-PO-Early-BADMINTON.png" style="margin:0.5em 0;border:none"></li>
+					</ul>
+					</li>
+					<li>Bet Types and Results Association:
+					<ul style="list-style:none">
+						<li>
+						<table class="rowCount" style="border-collapse:collapse;border:1px solid #888888;padding:0;margin:0">
+							<thead>
+								<tr>
+									<th rowspan="2">#</th>
+									<th>Condition</th>
+									<th>[ResultDetailOS]</th>
+									<th>[BetTransM]</th>
+									<th colspan="3">Bet Type</th>
+								</tr>
+								<tr>
+									<th>Score/Result Selected</th>
+									<th>[ResourceID]</th>
+									<th>[BetCheck]</th>
+									<th>ID</th>
+									<th>Name</th>
+									<th>Remark</th>
+								</tr>
+							</thead>
+							<tbody>
+								<tr>
+									<td>&nbsp;</td>
+									<td>Game X Race to Y Points</td>
+									<td>712XY</td>
+									<td>8X</td>
+									<td>712</td>
+									<td>Game X Race to Y Points</td>
+									<td>
+									<ul style="list-style:disc;padding-left:1.5em">
+										<li>X = {01-05}</li>
+										<li>Y = {03, 05, 07, 09, 11}</li>
+										<li>Settlement system support Game 4 and 5.</li>
+										<li>OPS is currently not offer for Game 4 and 5.</li>
+									</ul>
+									</td>
+								</tr>
+								<tr>
+									<td>&nbsp;</td>
+									<td>Game X Point&nbsp;Y Winner</td>
+									<td>713XY</td>
+									<td>8X</td>
+									<td>713</td>
+									<td>Game X Point&nbsp;Y Winner</td>
+									<td>
+									<ul style="list-style:disc;padding-left:1.5em">
+										<li>X = {01-05}</li>
+										<li>Y = {01-59}</li>
+										<li>Settlement system support Game 4 and 5.</li>
+										<li>OPS is currently not offer for Game 4 and 5.</li>
+									</ul>
+									</td>
+								</tr>
+							</tbody>
+						</table>
+						</li>
+					</ul>
+					</li>
+				</ul>
+				</li>
+				<li><strong>Basketball</strong>
+				<ul style="list-style:circle">
+					<li><strong>Mock-up</strong>:
+					<ul style="list-style:none">
+						<li><img alt="ERROR! Please check links." src="../files/2021/06/210621175538_CUR-PO-Early-BASKETBALL.png" style="margin:0.5em 0;border:solid thin"> <img alt="" onerror="this.onerror=null; this.src=''" src="IMG/CUR-PO-Early-BASKETBALL.png" style="margin:0.5em 0;border:none"></li>
+					</ul>
+					</li>
+					<li>Bet Types and Results Association:
+					<ul style="list-style:none">
+						<li>
+						<table class="rowCount" style="border-collapse:collapse;border:1px solid #888888;padding:0;margin:0">
+							<thead>
+								<tr>
+									<th rowspan="2">#</th>
+									<th>Condition</th>
+									<th>[ResultDetailOS]</th>
+									<th colspan="2">Bet Type</th>
+								</tr>
+								<tr>
+									<th>Score/Result Selected</th>
+									<th>[ResourceID]</th>
+									<th>ID</th>
+									<th>Name</th>
+								</tr>
+							</thead>
+							<tbody>
+								<tr>
+									<td>&nbsp;</td>
+									<td width="296">FT Which team to score the first basket</td>
+									<td width="119">604</td>
+									<td>604</td>
+									<td width="305">Which Team To Score The First Basket</td>
+								</tr>
+								<tr>
+									<td>&nbsp;</td>
+									<td>Which Team To Score The Last Basket</td>
+									<td>605</td>
+									<td>605</td>
+									<td>Which Team To Score The Last Basket</td>
+								</tr>
+								<tr>
+									<td>&nbsp;</td>
+									<td>1H Race to X Points</td>
+									<td>606</td>
+									<td>606</td>
+									<td>1H Race To X Points</td>
+								</tr>
+								<tr>
+									<td>&nbsp;</td>
+									<td>2H Race to X Points</td>
+									<td>607</td>
+									<td>607</td>
+									<td>2H Race To X Points</td>
+								</tr>
+								<tr>
+									<td>&nbsp;</td>
+									<td>Quarter X Race to Y Points</td>
+									<td>613XY</td>
+									<td>613</td>
+									<td>Quarter X Race To Y Points</td>
+								</tr>
+								<tr>
+									<td>&nbsp;</td>
+									<td>Quarter X Which team to score the last basket</td>
+									<td>617X</td>
+									<td>617</td>
+									<td>Quarter X Which Team To Score The Last Basket</td>
+								</tr>
+							</tbody>
+						</table>
+						</li>
+					</ul>
+					</li>
+				</ul>
+				</li>
+				<li><strong>Cricket:</strong>
+				<ul style="list-style:circle">
+					<li><strong>Mock-up</strong>:
+					<ul style="list-style:none">
+						<li><img alt="ERROR! Please check links." src="../files/2021/06/210621175538_CUR-PO-Early-CRICKET.png" style="margin:0.5em 0;border:solid thin"> <img alt="" onerror="this.onerror=null; this.src=''" src="IMG/CUR-PO-Early-CRICKET.png" style="margin:0.5em 0;border:none"></li>
+					</ul>
+					</li>
+					<li>Bet Types and Results Association:
+					<ul style="list-style:none">
+						<li>
+						<table class="rowCount" style="border-collapse:collapse;border:1px solid #888888;padding:0;margin:0">
+							<thead>
+								<tr>
+									<th rowspan="2">#</th>
+									<th>Condition</th>
+									<th>[ResultDetailOS]</th>
+									<th colspan="2">Bet Type</th>
+								</tr>
+								<tr>
+									<th>Score/Result Selected</th>
+									<th>[ResourceID]</th>
+									<th>ID</th>
+									<th>Name</th>
+								</tr>
+							</thead>
+							<tbody>
+								<tr>
+									<td>&nbsp;</td>
+									<td rowspan="2">Super Over Winner</td>
+									<td rowspan="2">9400</td>
+									<td>9400</td>
+									<td>Super Over Winner</td>
+								</tr>
+								<tr>
+									<td>&nbsp;</td>
+									<td>9540</td>
+									<td>Super Over Winner (Back &amp; Lay)</td>
+								</tr>
+								<tr>
+									<td>&nbsp;</td>
+									<td>Toss Winner</td>
+									<td>9401</td>
+									<td>9401</td>
+									<td>Toss Winner</td>
+								</tr>
+								<tr>
+									<td>&nbsp;</td>
+									<td rowspan="8">1st Inns Group 1-X - &laquo;home name&raquo;</td>
+									<td rowspan="8">94101X</td>
+									<td>9410</td>
+									<td>Home Group 1-X Runs</td>
+								</tr>
+								<tr>
+									<td>&nbsp;</td>
+									<td>9412</td>
+									<td>Home 1st Inns Group 1-X Runs</td>
+								</tr>
+								<tr>
+									<td>&nbsp;</td>
+									<td>9416</td>
+									<td>Home Score at End of Over X</td>
+								</tr>
+								<tr>
+									<td>&nbsp;</td>
+									<td>9418</td>
+									<td>Home 1st Inns Score at End of Over X</td>
+								</tr>
+								<tr>
+									<td>&nbsp;</td>
+									<td>9502</td>
+									<td>Home Group 1-X Runs OE</td>
+								</tr>
+								<tr>
+									<td>&nbsp;</td>
+									<td>9504</td>
+									<td>Home 1st Inns Group 1-X Runs OE</td>
+								</tr>
+								<tr>
+									<td>&nbsp;</td>
+									<td>9508</td>
+									<td>Home Score at End of Over X OE</td>
+								</tr>
+								<tr>
+									<td>&nbsp;</td>
+									<td>9510</td>
+									<td>Home 1st Inns Score at End of Over X OE</td>
+								</tr>
+								<tr>
+									<td>&nbsp;</td>
+									<td>1st Inns Over X Ball Y - &laquo;home name&raquo;</td>
+									<td>94221XY</td>
+									<td>9422</td>
+									<td>Home Score after Over X Ball Y</td>
+								</tr>
+								<tr>
+									<td>&nbsp;</td>
+									<td rowspan="4">1st Inns Fall of Wicket X - &laquo;home name&raquo;</td>
+									<td rowspan="4">94281X</td>
+									<td>9428</td>
+									<td>Home Fall of Wicket X</td>
+								</tr>
+								<tr>
+									<td>&nbsp;</td>
+									<td>9430</td>
+									<td>Home 1st Inns Fall of Wicket X</td>
+								</tr>
+								<tr>
+									<td>&nbsp;</td>
+									<td>9514</td>
+									<td>Home Fall of Wicket X OE</td>
+								</tr>
+								<tr>
+									<td>&nbsp;</td>
+									<td>9516</td>
+									<td>Home 1st Inns Fall of Wicket X OE</td>
+								</tr>
+								<tr>
+									<td>&nbsp;</td>
+									<td>1st Inns Over X Ball Y Exact Runs - &laquo;home name&raquo;</td>
+									<td>94901XY</td>
+									<td>9490</td>
+									<td>Home Over X Ball Y Exact Runs</td>
+								</tr>
+								<tr>
+									<td>&nbsp;</td>
+									<td rowspan="8">1st Inns Group 1-X - &laquo;away name&raquo;</td>
+									<td rowspan="8">94111X</td>
+									<td>9411</td>
+									<td>Away Group 1-X Runs</td>
+								</tr>
+								<tr>
+									<td>&nbsp;</td>
+									<td>9413</td>
+									<td>Away 1st Inns Group 1-X Runs</td>
+								</tr>
+								<tr>
+									<td>&nbsp;</td>
+									<td>9417</td>
+									<td>Away Score at End of Over X</td>
+								</tr>
+								<tr>
+									<td>&nbsp;</td>
+									<td>9419</td>
+									<td>Away 1st Inns Score at End of Over X</td>
+								</tr>
+								<tr>
+									<td>&nbsp;</td>
+									<td>9503</td>
+									<td>Away Group 1-X Runs OE</td>
+								</tr>
+								<tr>
+									<td>&nbsp;</td>
+									<td>9505</td>
+									<td>Away 1st Inns Group 1-X Runs OE</td>
+								</tr>
+								<tr>
+									<td>&nbsp;</td>
+									<td>9509</td>
+									<td>Away Score at End of Over X OE</td>
+								</tr>
+								<tr>
+									<td>&nbsp;</td>
+									<td>9511</td>
+									<td>Away 1st Inns Score at End of Over X OE</td>
+								</tr>
+								<tr>
+									<td>&nbsp;</td>
+									<td>1st Inns Over X Ball Y - &laquo;away name&raquo;</td>
+									<td>94231XY</td>
+									<td>9423</td>
+									<td>Away Score after Over X Ball Y</td>
+								</tr>
+								<tr>
+									<td>&nbsp;</td>
+									<td rowspan="4">1st Inns Fall of Wicket X - &laquo;away name&raquo;</td>
+									<td rowspan="4">94291X</td>
+									<td>9429</td>
+									<td>Away Fall of Wicket X</td>
+								</tr>
+								<tr>
+									<td>&nbsp;</td>
+									<td>9431</td>
+									<td>Away 1st Inns Fall of Wicket X</td>
+								</tr>
+								<tr>
+									<td>&nbsp;</td>
+									<td>9515</td>
+									<td>Away Fall of Wicket X OE</td>
+								</tr>
+								<tr>
+									<td>&nbsp;</td>
+									<td>9517</td>
+									<td>Away 1st Inns Fall of Wicket X OE</td>
+								</tr>
+								<tr>
+									<td>&nbsp;</td>
+									<td>1st Inns Over X Ball Y Exact Runs - &laquo;away name&raquo;</td>
+									<td>94911XY</td>
+									<td>9491</td>
+									<td>Away Over X Ball Y Exact Runs</td>
+								</tr>
+								<tr>
+									<td>&nbsp;</td>
+									<td rowspan="4">2nd Inns Group 1-X - &laquo;home name&raquo;</td>
+									<td rowspan="4">94102X</td>
+									<td>9414</td>
+									<td>Home 2nd Inns Group 1-X Runs</td>
+								</tr>
+								<tr>
+									<td>&nbsp;</td>
+									<td>9420</td>
+									<td>Home 2nd Inns Score at End of Over X</td>
+								</tr>
+								<tr>
+									<td>&nbsp;</td>
+									<td>9506</td>
+									<td>Home 2nd Inns Group 1-X Runs OE</td>
+								</tr>
+								<tr>
+									<td>&nbsp;</td>
+									<td>9512</td>
+									<td>Home 2nd Inns Score at End of Over X OE</td>
+								</tr>
+								<tr>
+									<td>&nbsp;</td>
+									<td rowspan="2">2nd Inns Fall of Wicket X - &laquo;home name&raquo;</td>
+									<td rowspan="2">94282X</td>
+									<td>9432</td>
+									<td>Home 2nd Inns Fall of Wicket X</td>
+								</tr>
+								<tr>
+									<td>&nbsp;</td>
+									<td>9518</td>
+									<td>Home 2nd Inns Fall of Wicket X OE</td>
+								</tr>
+								<tr>
+									<td>&nbsp;</td>
+									<td rowspan="4">2nd Inns Group 1-X - &laquo;away name&raquo;</td>
+									<td rowspan="4">94112X</td>
+									<td>9415</td>
+									<td>Away 2nd Inns Group 1-X Runs</td>
+								</tr>
+								<tr>
+									<td>&nbsp;</td>
+									<td>9421</td>
+									<td>Away 2nd Inns Score at End of Over X</td>
+								</tr>
+								<tr>
+									<td>&nbsp;</td>
+									<td>9507</td>
+									<td>Away 2nd Inns Group 1-X Runs OE</td>
+								</tr>
+								<tr>
+									<td>&nbsp;</td>
+									<td>9513</td>
+									<td>Away 2nd Inns Score at End of Over X OE</td>
+								</tr>
+								<tr>
+									<td>&nbsp;</td>
+									<td rowspan="2">2nd Inns Fall of Wicket X - &laquo;away name&raquo;</td>
+									<td rowspan="2">94292X</td>
+									<td>9433</td>
+									<td>Away 2nd Inns Fall of Wicket X</td>
+								</tr>
+								<tr>
+									<td>&nbsp;</td>
+									<td>9519</td>
+									<td>Away 2nd Inns Fall of Wicket X OE</td>
+								</tr>
+							</tbody>
+						</table>
+						</li>
+					</ul>
+					</li>
+				</ul>
+				</li>
+				<li><strong>eSports</strong>
+				<ul style="list-style:circle">
+					<li><strong>Mock-up</strong>:
+					<ul style="list-style:none">
+						<li><img alt="ERROR! Please check links." src="../files/2021/06/210621175538_CUR-PO-Early-ESPORTS.png" style="margin:0.5em 0;border:solid thin"> <img alt="" onerror="this.onerror=null; this.src=''" src="IMG/CUR-PO-Early-ESPORTS.png" style="margin:0.5em 0;border:none"></li>
+					</ul>
+					</li>
+					<li>Bet Types and Results Association:
+					<ul style="list-style:none">
+						<li>
+						<table class="rowCount" style="border-collapse:collapse;border:1px solid #888888;padding:0;margin:0">
+							<thead>
+								<tr>
+									<th rowspan="2">#</th>
+									<th>Condition</th>
+									<th>[ResultDetailOS]</th>
+									<th colspan="3">Bet Type</th>
+								</tr>
+								<tr>
+									<th>Score/Result Selected</th>
+									<th>[ResourceID]</th>
+									<th>ID</th>
+									<th>Name</th>
+									<th>Remark</th>
+								</tr>
+							</thead>
+							<tbody>
+								<tr>
+									<td>&nbsp;</td>
+									<td rowspan="4">Map X Kills Score</td>
+									<td rowspan="4">90020X</td>
+									<td>9002</td>
+									<td>Map X Total Kills Handicap</td>
+									<td>&nbsp;</td>
+								</tr>
+								<tr>
+									<td>&nbsp;</td>
+									<td>9003</td>
+									<td>Map X Total Kills Over/Under</td>
+									<td>&nbsp;</td>
+								</tr>
+								<tr>
+									<td>&nbsp;</td>
+									<td>9004</td>
+									<td>Map X Total Kills Moneyline</td>
+									<td>&nbsp;</td>
+								</tr>
+								<tr>
+									<td>&nbsp;</td>
+									<td>9005</td>
+									<td>Map X Total Kills Odd/Even</td>
+									<td>&nbsp;</td>
+								</tr>
+								<tr>
+									<td>&nbsp;</td>
+									<td>Map X First Blood</td>
+									<td>90060X</td>
+									<td>9006</td>
+									<td>Map X First Blood</td>
+									<td>&nbsp;</td>
+								</tr>
+								<tr>
+									<td>&nbsp;</td>
+									<td>Map X First to Y Kills</td>
+									<td>90070X0Y</td>
+									<td>9007</td>
+									<td>Map X First to Y Kills</td>
+									<td>&nbsp;</td>
+								</tr>
+								<tr>
+									<td>&nbsp;</td>
+									<td rowspan="4">Map X Towers Score</td>
+									<td rowspan="4">90080X</td>
+									<td>9008</td>
+									<td>Map X Total Towers Handicap</td>
+									<td>&nbsp;</td>
+								</tr>
+								<tr>
+									<td>&nbsp;</td>
+									<td>9009</td>
+									<td>Map X Total Towers Over/Under</td>
+									<td>&nbsp;</td>
+								</tr>
+								<tr>
+									<td>&nbsp;</td>
+									<td>9010</td>
+									<td>Map X Total Towers Moneyline</td>
+									<td>&nbsp;</td>
+								</tr>
+								<tr>
+									<td>&nbsp;</td>
+									<td>9078</td>
+									<td>Map X Total Towers Odd/Even</td>
+									<td>&nbsp;</td>
+								</tr>
+								<tr>
+									<td>&nbsp;</td>
+									<td>Map X First Tier Y Tower</td>
+									<td>90110X0Y</td>
+									<td>9011</td>
+									<td>Map X First Tier Y Tower</td>
+									<td>&nbsp;</td>
+								</tr>
+								<tr>
+									<td>&nbsp;</td>
+									<td rowspan="4">Map X Roshans Score</td>
+									<td rowspan="4">90120X</td>
+									<td>9012</td>
+									<td>Map X Total Roshans Handicap</td>
+									<td>&nbsp;</td>
+								</tr>
+								<tr>
+									<td>&nbsp;</td>
+									<td>9013</td>
+									<td>Map X Total Roshans Over/Under</td>
+									<td>&nbsp;</td>
+								</tr>
+								<tr>
+									<td>&nbsp;</td>
+									<td>9014</td>
+									<td>Map X Total Roshans Moneyline</td>
+									<td>&nbsp;</td>
+								</tr>
+								<tr>
+									<td>&nbsp;</td>
+									<td>9079</td>
+									<td>Map X Total Roshans Odd/Even</td>
+									<td>&nbsp;</td>
+								</tr>
+								<tr>
+									<td>&nbsp;</td>
+									<td>Map X 1st Roshan</td>
+									<td>90150X</td>
+									<td>9015</td>
+									<td>Map X 1st Roshan</td>
+									<td>&nbsp;</td>
+								</tr>
+								<tr>
+									<td>&nbsp;</td>
+									<td>Map X 2nd Roshan</td>
+									<td>90160X</td>
+									<td>9016</td>
+									<td>Map X 2nd Roshan</td>
+									<td>&nbsp;</td>
+								</tr>
+								<tr>
+									<td>&nbsp;</td>
+									<td>Map X 3rd Roshan</td>
+									<td>90170X</td>
+									<td>9017</td>
+									<td>Map X 3rd Roshan</td>
+									<td>&nbsp;</td>
+								</tr>
+								<tr>
+									<td>&nbsp;</td>
+									<td rowspan="4">Map X Barracks Score</td>
+									<td rowspan="4">90180X</td>
+									<td>9018</td>
+									<td>Map X Total Barracks Handicap</td>
+									<td>&nbsp;</td>
+								</tr>
+								<tr>
+									<td>&nbsp;</td>
+									<td>9019</td>
+									<td>Map X Total Barracks Over/Under</td>
+									<td>&nbsp;</td>
+								</tr>
+								<tr>
+									<td>&nbsp;</td>
+									<td>9020</td>
+									<td>Map X Total Barracks Moneyline</td>
+									<td>&nbsp;</td>
+								</tr>
+								<tr>
+									<td>&nbsp;</td>
+									<td>9080</td>
+									<td>Map X Total Barracks Odd/Even</td>
+									<td>&nbsp;</td>
+								</tr>
+								<tr>
+									<td>&nbsp;</td>
+									<td>Map X Barracks 1st Lane</td>
+									<td>90210X</td>
+									<td>9021</td>
+									<td>Map X Barracks 1st Lane</td>
+									<td>&nbsp;</td>
+								</tr>
+								<tr>
+									<td>&nbsp;</td>
+									<td>Map X Barracks 2nd Lane</td>
+									<td>90220X</td>
+									<td>9022</td>
+									<td>Map X Barracks 2nd Lane</td>
+									<td>&nbsp;</td>
+								</tr>
+								<tr>
+									<td>&nbsp;</td>
+									<td>Map X Barracks 3rd Lane</td>
+									<td>90230X</td>
+									<td>9023</td>
+									<td>Map X Barracks 3rd Lane</td>
+									<td>&nbsp;</td>
+								</tr>
+								<tr>
+									<td>&nbsp;</td>
+									<td rowspan="4">Map X Turrets Score</td>
+									<td rowspan="4">90240X</td>
+									<td>9024</td>
+									<td>Map X Total Turrets Handicap</td>
+									<td>&nbsp;</td>
+								</tr>
+								<tr>
+									<td>&nbsp;</td>
+									<td>9025</td>
+									<td>Map X Total Turrets Over/Under</td>
+									<td>&nbsp;</td>
+								</tr>
+								<tr>
+									<td>&nbsp;</td>
+									<td>9026</td>
+									<td>Map X Total Turrets Moneyline</td>
+									<td>&nbsp;</td>
+								</tr>
+								<tr>
+									<td>&nbsp;</td>
+									<td>9081</td>
+									<td>Map X Total Turrets Odd/Even</td>
+									<td>&nbsp;</td>
+								</tr>
+								<tr>
+									<td>&nbsp;</td>
+									<td>Map X First Tier Y Turret</td>
+									<td>90270X0Y</td>
+									<td>9027</td>
+									<td>Map X First Tier Y Turret</td>
+									<td>&nbsp;</td>
+								</tr>
+								<tr>
+									<td>&nbsp;</td>
+									<td rowspan="4">Map X Dragons Score</td>
+									<td rowspan="4">90280X</td>
+									<td>9028</td>
+									<td>Map X Total Dragons Handicap</td>
+									<td>&nbsp;</td>
+								</tr>
+								<tr>
+									<td>&nbsp;</td>
+									<td>9029</td>
+									<td>Map X Total Dragons Over/Under</td>
+									<td>&nbsp;</td>
+								</tr>
+								<tr>
+									<td>&nbsp;</td>
+									<td>9030</td>
+									<td>Map X Total Dragons Moneyline</td>
+									<td>&nbsp;</td>
+								</tr>
+								<tr>
+									<td>&nbsp;</td>
+									<td>9082</td>
+									<td>Map X Total Dragons Odd/Even</td>
+									<td>&nbsp;</td>
+								</tr>
+								<tr>
+									<td>&nbsp;</td>
+									<td>Map X 1st Dragon</td>
+									<td>90310X</td>
+									<td>9031</td>
+									<td>Map X 1st Dragon</td>
+									<td>&nbsp;</td>
+								</tr>
+								<tr>
+									<td>&nbsp;</td>
+									<td>Map X 2nd Dragon</td>
+									<td>90320X</td>
+									<td>9032</td>
+									<td>Map X 2nd Dragon</td>
+									<td>&nbsp;</td>
+								</tr>
+								<tr>
+									<td>&nbsp;</td>
+									<td>Map X 3rd Dragon</td>
+									<td>90330X</td>
+									<td>9033</td>
+									<td>Map X 3rd Dragon</td>
+									<td>&nbsp;</td>
+								</tr>
+								<tr>
+									<td>&nbsp;</td>
+									<td rowspan="4">Map X Barrons Score</td>
+									<td rowspan="4">90340X</td>
+									<td>9034</td>
+									<td>Map X Total Barons Handicap</td>
+									<td>&nbsp;</td>
+								</tr>
+								<tr>
+									<td>&nbsp;</td>
+									<td>9035</td>
+									<td>Map X Total Barons Over/Under</td>
+									<td>&nbsp;</td>
+								</tr>
+								<tr>
+									<td>&nbsp;</td>
+									<td>9036</td>
+									<td>Map X Total Barons Moneyline</td>
+									<td>&nbsp;</td>
+								</tr>
+								<tr>
+									<td>&nbsp;</td>
+									<td>9083</td>
+									<td>Map X Total Barons Odd/Even</td>
+									<td>&nbsp;</td>
+								</tr>
+								<tr>
+									<td>&nbsp;</td>
+									<td>Map X 1st Barron</td>
+									<td>90370X</td>
+									<td>9037</td>
+									<td>Map X 1st Barron</td>
+									<td>&nbsp;</td>
+								</tr>
+								<tr>
+									<td>&nbsp;</td>
+									<td>Map X 2nd Barron</td>
+									<td>90380X</td>
+									<td>9038</td>
+									<td>Map X 2nd Barron</td>
+									<td>&nbsp;</td>
+								</tr>
+								<tr>
+									<td>&nbsp;</td>
+									<td>Map X 3rd Barron</td>
+									<td>90390X</td>
+									<td>9039</td>
+									<td>Map X 3rd Barron</td>
+									<td>&nbsp;</td>
+								</tr>
+								<tr>
+									<td>&nbsp;</td>
+									<td rowspan="4">Map X Inhibitors Score</td>
+									<td rowspan="4">90400X</td>
+									<td>9040</td>
+									<td>Map X Total Inhibitors Handicap</td>
+									<td>&nbsp;</td>
+								</tr>
+								<tr>
+									<td>&nbsp;</td>
+									<td>9041</td>
+									<td>Map X Total Inhibitors Over/Under</td>
+									<td>&nbsp;</td>
+								</tr>
+								<tr>
+									<td>&nbsp;</td>
+									<td>9042</td>
+									<td>Map X Total Inhibitors Moneyline</td>
+									<td>&nbsp;</td>
+								</tr>
+								<tr>
+									<td>&nbsp;</td>
+									<td>9084</td>
+									<td>Map X Total Inhibitors Odd/Even</td>
+									<td>&nbsp;</td>
+								</tr>
+								<tr>
+									<td>&nbsp;</td>
+									<td>Map X 1st Inhibitors</td>
+									<td>90430X</td>
+									<td>9043</td>
+									<td>Map X 1st Inhibitors</td>
+									<td>&nbsp;</td>
+								</tr>
+								<tr>
+									<td>&nbsp;</td>
+									<td>Map X 2nd Inhibitors</td>
+									<td>90440X</td>
+									<td>9044</td>
+									<td>Map X 2nd Inhibitors</td>
+									<td>&nbsp;</td>
+								</tr>
+								<tr>
+									<td>&nbsp;</td>
+									<td>Map X 3rd Inhibitors</td>
+									<td>90450X</td>
+									<td>9045</td>
+									<td>Map X 3rd Inhibitors</td>
+									<td>&nbsp;</td>
+								</tr>
+								<tr>
+									<td>&nbsp;</td>
+									<td rowspan="4">Map X Tyrants Score</td>
+									<td rowspan="4">90460X</td>
+									<td>9046</td>
+									<td>Map X Total Tyrants Handicap</td>
+									<td>&nbsp;</td>
+								</tr>
+								<tr>
+									<td>&nbsp;</td>
+									<td>9047</td>
+									<td>Map X Total Tyrants Over/Under</td>
+									<td>&nbsp;</td>
+								</tr>
+								<tr>
+									<td>&nbsp;</td>
+									<td>9048</td>
+									<td>Map X Total Tyrants Moneyline</td>
+									<td>&nbsp;</td>
+								</tr>
+								<tr>
+									<td>&nbsp;</td>
+									<td>9085</td>
+									<td>Map X Total Tyrants Odd/Even</td>
+									<td>&nbsp;</td>
+								</tr>
+								<tr>
+									<td>&nbsp;</td>
+									<td>Map X 1st Tyrants</td>
+									<td>90490X</td>
+									<td>9049</td>
+									<td>Map X 1st Tyrants</td>
+									<td>&nbsp;</td>
+								</tr>
+								<tr>
+									<td>&nbsp;</td>
+									<td>Map X 2nd Tyrants</td>
+									<td>90500X</td>
+									<td>9050</td>
+									<td>Map X 2nd Tyrants</td>
+									<td>&nbsp;</td>
+								</tr>
+								<tr>
+									<td>&nbsp;</td>
+									<td>Map X 3rd Tyrants</td>
+									<td>90510X</td>
+									<td>9051</td>
+									<td>Map X 3rd Tyrants</td>
+									<td>&nbsp;</td>
+								</tr>
+								<tr>
+									<td>&nbsp;</td>
+									<td rowspan="4">Map X Overlords Score</td>
+									<td rowspan="4">90520X</td>
+									<td>9052</td>
+									<td>Map X Total Overlords Handicap</td>
+									<td>&nbsp;</td>
+								</tr>
+								<tr>
+									<td>&nbsp;</td>
+									<td>9053</td>
+									<td>Map X Total Overlords Over/Under</td>
+									<td>&nbsp;</td>
+								</tr>
+								<tr>
+									<td>&nbsp;</td>
+									<td>9054</td>
+									<td>Map X Total Overlords Moneyline</td>
+									<td>&nbsp;</td>
+								</tr>
+								<tr>
+									<td>&nbsp;</td>
+									<td>9086</td>
+									<td>Map X Total Overlords Odd/Even</td>
+									<td>&nbsp;</td>
+								</tr>
+								<tr>
+									<td>&nbsp;</td>
+									<td>Map X 1st Overlords</td>
+									<td>90550X</td>
+									<td>9055</td>
+									<td>Map X 1st Overlords</td>
+									<td>&nbsp;</td>
+								</tr>
+								<tr>
+									<td>&nbsp;</td>
+									<td>Map X 2nd Overlords</td>
+									<td>90560X</td>
+									<td>9056</td>
+									<td>Map X 2nd Overlords</td>
+									<td>&nbsp;</td>
+								</tr>
+								<tr>
+									<td>&nbsp;</td>
+									<td>Map X 3rd Overlords</td>
+									<td>90570X</td>
+									<td>9057</td>
+									<td>Map X 3rd Overlords</td>
+									<td>&nbsp;</td>
+								</tr>
+								<tr>
+									<td>&nbsp;</td>
+									<td>Map X Duration</td>
+									<td>90580X</td>
+									<td>9058</td>
+									<td>Map X Duration Over/Under (Mins)</td>
+									<td>&nbsp;</td>
+								</tr>
+								<tr>
+									<td>&nbsp;</td>
+									<td rowspan="3">Map X Rounds Score</td>
+									<td rowspan="3">90590X</td>
+									<td>9059</td>
+									<td>Map X Rounds Handicap</td>
+									<td>&nbsp;</td>
+								</tr>
+								<tr>
+									<td>&nbsp;</td>
+									<td>9060</td>
+									<td>Map X Rounds Over/Under</td>
+									<td>&nbsp;</td>
+								</tr>
+								<tr>
+									<td>&nbsp;</td>
+									<td>9061</td>
+									<td>Map X Rounds Odd/Even</td>
+									<td>&nbsp;</td>
+								</tr>
+								<tr>
+									<td>&nbsp;</td>
+									<td>Map X First to Y Rounds</td>
+									<td>90620X0Y</td>
+									<td>9062</td>
+									<td>Map X First to Y Rounds</td>
+									<td>&nbsp;</td>
+								</tr>
+								<tr>
+									<td>&nbsp;</td>
+									<td>Map X First Half</td>
+									<td>90630X</td>
+									<td>9063</td>
+									<td>Map X First Half</td>
+									<td>&nbsp;</td>
+								</tr>
+								<tr>
+									<td>&nbsp;</td>
+									<td>Map X Second Half</td>
+									<td>90640X</td>
+									<td>9064</td>
+									<td>Map X Second Half</td>
+									<td>&nbsp;</td>
+								</tr>
+								<tr>
+									<td>&nbsp;</td>
+									<td>Map X Total First Kills</td>
+									<td>90650X</td>
+									<td>9065</td>
+									<td>Map X Most First Kill</td>
+									<td>&nbsp;</td>
+								</tr>
+								<tr>
+									<td>&nbsp;</td>
+									<td rowspan="2">Map X Clutches Score</td>
+									<td rowspan="2">90660X</td>
+									<td>9066</td>
+									<td>Map X Clutches</td>
+									<td>&nbsp;</td>
+								</tr>
+								<tr>
+									<td>&nbsp;</td>
+									<td>9076</td>
+									<td>Map X Clutches Handicap</td>
+									<td>&nbsp;</td>
+								</tr>
+								<tr>
+									<td>&nbsp;</td>
+									<td>Map X 16th Round</td>
+									<td>90670X</td>
+									<td>9067</td>
+									<td>Map X 16th Round</td>
+									<td>&nbsp;</td>
+								</tr>
+								<tr>
+									<td>&nbsp;</td>
+									<td>Map X Round Y Winner</td>
+									<td>90680X0Y</td>
+									<td>9068</td>
+									<td>Map X Round Y Moneyline</td>
+									<td>&nbsp;</td>
+								</tr>
+								<tr>
+									<td>&nbsp;</td>
+									<td rowspan="4">Map X Round Y Total Kills</td>
+									<td rowspan="4">90690X0Y</td>
+									<td>9069</td>
+									<td>Map X Total Kills Handicap</td>
+									<td>&nbsp;</td>
+								</tr>
+								<tr>
+									<td>&nbsp;</td>
+									<td>9070</td>
+									<td>Map X Total Kills Over/Under</td>
+									<td>&nbsp;</td>
+								</tr>
+								<tr>
+									<td>&nbsp;</td>
+									<td>9071</td>
+									<td>Map X Total Kills Moneyline</td>
+									<td>&nbsp;</td>
+								</tr>
+								<tr>
+									<td>&nbsp;</td>
+									<td>9077</td>
+									<td>Map X Total Kills Odd/Even</td>
+									<td>&nbsp;</td>
+								</tr>
+								<tr>
+									<td>&nbsp;</td>
+									<td>Map X Round Y First Kill</td>
+									<td>90720X0Y</td>
+									<td>9072</td>
+									<td>Map X Round Y First Kill</td>
+									<td>&nbsp;</td>
+								</tr>
+								<tr>
+									<td>&nbsp;</td>
+									<td>Map X Round Y Bomb Plant</td>
+									<td>90730X0Y</td>
+									<td>9073</td>
+									<td>Map X Round Y Bomb Plant</td>
+									<td>&nbsp;</td>
+								</tr>
+								<tr>
+									<td>&nbsp;</td>
+									<td>Map X Rounds Score (including Overtime)</td>
+									<td>90740X</td>
+									<td>9074</td>
+									<td>Map X Overtime - Yes/No</td>
+									<td>&nbsp;</td>
+								</tr>
+								<tr>
+									<td>&nbsp;</td>
+									<td>Map X Final Round Bomb Plant</td>
+									<td>90750X</td>
+									<td>9075</td>
+									<td>Map X Final Round Bomb Plant</td>
+									<td>&nbsp;</td>
+								</tr>
+								<tr>
+									<td>&nbsp;</td>
+									<td>Map X Overtime</td>
+									<td>9087X</td>
+									<td>9087</td>
+									<td>Map X Overtime</td>
+									<td>&nbsp;</td>
+								</tr>
+							</tbody>
+						</table>
+						</li>
+					</ul>
+					</li>
+				</ul>
+				</li>
+			</ul>
+			</li>
+			<li><span class="ravh3">4.1 &raquo; Current State</span>
+			<ul style="list-style:disc">
+				<li>Tickets Count table only include Single-tickets.</li>
+				<li>&quot;Ticket Status&quot; column is displayed as follow:
+				<ul style="list-style:none">
+					<li>
+					<table class="rowCount" style="border-collapse:collapse;border:1px solid #888888;padding:0;margin:0">
+						<thead>
+							<tr>
+								<th rowspan="2">#</th>
+								<th>Condition</th>
+								<th colspan="2">System Response</th>
+								<th rowspan="2">Remark</th>
+							</tr>
+							<tr>
+								<th>each result/score row</th>
+								<th>Text</th>
+								<th>Background</th>
+							</tr>
+						</thead>
+						<tbody>
+							<tr>
+								<td>&nbsp;</td>
+								<td>At least 1 &#39;Running &amp; Not Marked&#39; Single-tickets</td>
+								<td align="center">Running</td>
+								<td>#FFFFFF</td>
+								<td>&nbsp;</td>
+							</tr>
+							<tr>
+								<td>&nbsp;</td>
+								<td>- At least 1 Single-ticket; AND<br>
+								- All Single-tickets are settled</td>
+								<td align="center" class="HL_Result_Calculated_DAC093">Calculated</td>
+								<td class="HL_Result_Calculated_DAC093">#DAC093</td>
+								<td>&nbsp;</td>
+							</tr>
+							<tr>
+								<td>&nbsp;</td>
+								<td>- No Single-tickets; AND<br>
+								- At least 1 &#39;Running&#39; Parlay-selection.</td>
+								<td align="center">Parlay Running</td>
+								<td>#FFFFFF</td>
+								<td>&nbsp;</td>
+							</tr>
+							<tr>
+								<td>&nbsp;</td>
+								<td>- No Single-ticket; AND<br>
+								- At least 1 Parlay-selection; AND<br>
+								- All Parlay-selection are settled.</td>
+								<td align="center" class="HL_Result_Calculated_DAC093">Calculated</td>
+								<td class="HL_Result_Calculated_DAC093">#DAC093</td>
+								<td>&nbsp;</td>
+							</tr>
+							<tr>
+								<td>&nbsp;</td>
+								<td>- No Running &amp; Not Marked Single-ticket; AND<br>
+								- At least 1 Running &amp; Marked Single-ticket.</td>
+								<td align="center" class="HL_Result_Marked_Ticket_FF0000">Marked</td>
+								<td class="HL_Result_Marked_Ticket_FF0000">#FF0000</td>
+								<td>&nbsp;</td>
+							</tr>
+							<tr>
+								<td>&nbsp;</td>
+								<td>- No Single-ticket nor Parlay-selection; AND<br>
+								- Has corresponding odds.</td>
+								<td align="center">No Ticket</td>
+								<td>#FFFFFF</td>
+								<td>for eSports only.</td>
+							</tr>
+							<tr>
+								<td>&nbsp;</td>
+								<td>No Single-ticket nor Parlay-selection</td>
+								<td align="center" colspan="2">&laquo;hide from display&raquo;</td>
+								<td>for non-eSports only.</td>
+							</tr>
+						</tbody>
+					</table>
+					</li>
+					<li>Note: All verification exclude &#39;Waiting&#39; tickets</li>
+				</ul>
+				</li>
+				<li>&quot;Calculate&quot; button: is only affect Single-tickets.</li>
+				<li>&#39;Refund&#39; button: is only affect Single-tickets.</li>
+			</ul>
+			</li>
+			<li><span class="ravh3">4.2 &raquo; Expected State</span>
+			<ul style="list-style:disc">
+				<li>Tickets Count table shall include Parlay-selections.</li>
+				<li>&quot;Ticket Status&quot; column shall be displayed as follow:
+				<ul style="list-style:none">
+					<li>
+					<table class="rowCount" style="border-collapse:collapse;border:1px solid #888888;padding:0;margin:0">
+						<thead>
+							<tr>
+								<th rowspan="2">#</th>
+								<th>Condition</th>
+								<th colspan="2">System Response</th>
+								<th rowspan="2">Remark</th>
+							</tr>
+							<tr>
+								<th>each result/score row</th>
+								<th>Text</th>
+								<th>Background</th>
+							</tr>
+						</thead>
+						<tbody>
+							<tr>
+								<td>&nbsp;</td>
+								<td>At least 1 &#39;Running &amp; Not Marked&#39; <strong>Single-ticket or Parlay-selection</strong>.</td>
+								<td align="center">Running</td>
+								<td>#FFFFFF</td>
+								<td>add Parlay-selection to the rule.</td>
+							</tr>
+							<tr>
+								<td>&nbsp;</td>
+								<td>- At least 1 <strong>Single-ticket or Parlay-selection</strong>; AND<br>
+								- All <strong>Single-ticket and Parlay-selection</strong> are settled.</td>
+								<td align="center" class="HL_Result_Calculated_DAC093">Calculated</td>
+								<td class="HL_Result_Calculated_DAC093">#DAC093</td>
+								<td>add Parlay-selection to the rule.</td>
+							</tr>
+							<tr>
+								<td>&nbsp;</td>
+								<td class="HL__RAVEN_Scratch_">- No Single-tickets; AND<br>
+								- At least 1 &#39;Running&#39; Parlay-selection.</td>
+								<td align="center" class="HL__RAVEN_Scratch_">Parlay Running</td>
+								<td class="HL__RAVEN_Scratch_">#FFFFFF</td>
+								<td>No longer in use.</td>
+							</tr>
+							<tr>
+								<td>&nbsp;</td>
+								<td class="HL__RAVEN_Scratch_">- No Single-ticket; AND<br>
+								- At least 1 Parlay-selection; AND<br>
+								- All Parlay-selection are settled.</td>
+								<td align="center" class="HL__RAVEN_Scratch_">Calculated</td>
+								<td class="HL__RAVEN_Scratch_">#DAC093</td>
+								<td>No longer in use.</td>
+							</tr>
+							<tr>
+								<td>&nbsp;</td>
+								<td>- No &#39;Running &amp; Not Marked&#39; <strong>Single-ticket nor Parlay-selection</strong>; AND<br>
+								- At least 1 &#39;Running &amp; Marked&#39; <strong>Single-ticket or Parlay-selection</strong>.</td>
+								<td align="center" class="HL_Result_Marked_Ticket_FF0000">Marked</td>
+								<td class="HL_Result_Marked_Ticket_FF0000">#FF0000</td>
+								<td>add Parlay-selection to the rule.</td>
+							</tr>
+							<tr>
+								<td>&nbsp;</td>
+								<td>- No Single-ticket nor Parlay-selection; AND<br>
+								- Has corresponding odds.</td>
+								<td align="center">No Ticket</td>
+								<td>#FFFFFF</td>
+								<td>unchanged; for eSports only.</td>
+							</tr>
+							<tr>
+								<td>&nbsp;</td>
+								<td>No Single-ticket nor Parlay-selection.</td>
+								<td align="center" colspan="2">&laquo;hide from display&raquo;</td>
+								<td>unchanged; for non-eSports only.</td>
+							</tr>
+						</tbody>
+					</table>
+					</li>
+					<li>Note: All verification exclude &#39;Waiting&#39; tickets.</li>
+				</ul>
+				</li>
+				<li>Changes on &quot;Calculate&quot; button:
+				<ul>
+					<li>shall affect both Single-tickets and Parlay-selections of selected results/scores.</li>
+					<li>when execute calculate function, system shall exclude Single-tickets and Parlay-selections that are &#39;Marked&#39;.</li>
+				</ul>
+				</li>
+				<li>Changes on &quot;Uncalculate&quot; button:
+				<ul>
+					<li>Current state: when a settled result is selected, system shall enable the button.</li>
+					<li>Expected state: when a result of any status is selected, system shall enable Uncalculate button.</li>
+				</ul>
+				</li>
+				<li>Changes on &quot;Refund&quot; button:
+				<ul>
+					<li>shall affect both Single-tickets and Parlay-selections of selected results/scores.</li>
+					<li>when execute refund function, system shall verify whether there is at least 1 Single-tickets or Parlay-selection of selected result
+					<ul>
+						<li>if not, continue with refund flow.</li>
+						<li>if so, display error message &quot;Error! Cannot proceed due to marked tickets. Please unmark them and try again.&quot; then stop the process.</li>
+					</ul>
+					</li>
+				</ul>
+				</li>
+				<li>See changes on settlement flow below for more detail.</li>
+			</ul>
+			</li>
+		</ul>
+		</li>
+		<li><span class="ravh2" id="ID_II_5">5 &raquo; Changes on Settlement Functions.</span>
+		<ul style="list-style:none">
+			<li><span class="ravh3">&raquo; Expected State.</span>
+			<ul style="list-style:disc">
+				<li>New SP work flow diagram:
+				<ul style="list-style:none">
+					<li><img alt="ERROR! Please check links." src="../files/2021/07/210701041258_mergeparlay.2021.07.01.png" style="margin:0.5em 0;border:solid thin"> <img alt="" onerror="this.onerror=null; this.src=''" src="IMG/mergeparlay.2021.07.01.png" style="margin:0.5em 0;border:none"></li>
+				</ul>
+				</li>
+				<li>&quot;Tickets Count&quot; tables from &quot;Calculation&quot; pop-ups shall include Parlay-selections.</li>
+				<li>Option &quot;Recalculate settled tickets&quot; shall include Parlay-selections and tickets.</li>
+				<li>Calculation and Refund functions shall include Single-tickets, Parlay-selections, and Parlay-tickets to the process.</li>
+				<li>Changes on SP Layer: When user press &quot;Calculate&quot; or &quot;Refund&quot; button:
+				<ul style="list-style:circle">
+					<li>Note:
+					<ul>
+						<li>see diagram above for tasks&#39; order.</li>
+						<li>the rule below apply for both Calculate and Refund functions.</li>
+					</ul>
+					</li>
+					<li>Following rule affected related tickets of selected results.</li>
+					<li>When user press &quot;Calculate&quot; or &quot;Refund&quot; button on selected results
+					<ul>
+						<li>System shall follow current rule to verify:
+						<ul style="list-style:none;padding-left:100pt">
+							<li>condition 1: no pending ticket;</li>
+							<li>condition 2: all corresponding tickets not marked;</li>
+							<li>contision 3: no on-hold status is &#39;ON&#39;;</li>
+							<li>condition 4: not being settled;</li>
+							<li>condition 5: not during move-bet;</li>
+						</ul>
+
+						<ul style="list-style:square">
+							<li>if at least 1 condition failed check,
+							<ul>
+								<li>write corresponding log follow current state.</li>
+								<li>stop the process.</li>
+							</ul>
+							</li>
+							<li>if all conditions met, &quot;Single_Calculate_Queue&quot; shall push into &quot;Sport Settle by Profile&quot; job queue.</li>
+						</ul>
+						</li>
+					</ul>
+					</li>
+				</ul>
+				</li>
+				<li>Changes on &quot;NAP Single Settement&quot; job:
+				<ul style="list-style:circle">
+					<li>s1- Get match to settle.</li>
+					<li>s2 verify whether the match is on-hold:
+					<ul>
+						<li>if not, go to next step.</li>
+						<li>if so,
+						<ul>
+							<li>write settlement log and send push notification: &quot;Failed to &laquo;settle-action&raquo; MatchID=&laquo;match_id&raquo; due to the match is on-hold.&quot;</li>
+							<li>stop the process.</li>
+						</ul>
+						</li>
+					</ul>
+					</li>
+					<li>s3- verify whether the match is locked
+					<ul>
+						<li>if not, go to next step.</li>
+						<li>if so,
+						<ul>
+							<li>write settlement log and send push notification: &quot;Failed to &laquo;settle-action&raquo; MatchID=&laquo;match_id&raquo; due to failed to lock match.&quot;</li>
+							<li>stop the process.</li>
+						</ul>
+						</li>
+					</ul>
+					</li>
+					<li>s4- lock match to process Single-tickets.</li>
+					<li>s5- update match and corresponding results.</li>
+					<li>s6- execute settle single tickets.</li>
+					<li>s7- update balance.</li>
+					<li>s8- release locked match.</li>
+					<li>s9- write corresponding settlement log.</li>
+					<li>s10- update Single_Calculate_Queue set isCalculating = &#39;100&#39;.</li>
+					<li>s11- verify whether at least 1 corresponding parlay-selection exist:
+					<ul>
+						<li>if not, end the process.</li>
+						<li>if so, go to next step.</li>
+					</ul>
+					</li>
+					<li>s12- execute parlay settlement function.</li>
+					<li>s13- verify whether the function is executed by calculate single-tickets function:
+					<ul>
+						<li>if not, go to next step.</li>
+						<li>if so, go to s16.</li>
+					</ul>
+					</li>
+					<li>s14- verify whether at least 1 of following conditions is met:
+					<ul style="list-style:none;padding-left:100pt">
+						<li>condition 1: all corresponding refno are not in [ParlayLocking] table.</li>
+						<li>condition 2: match is not locked.</li>
+						<li>condition 3: total refno &lt; @LimitNumber (10,000).</li>
+					</ul>
+
+					<ul style="list-style:square">
+						<li>if not, go to next step.</li>
+						<li>if so, push to parlay queue then end the process.</li>
+					</ul>
+					</li>
+					<li>s15- lock related refno.</li>
+					<li>s16- calculate corresponding parlay-selections.</li>
+					<li>s17- calculate corresponding parlay-tickets.</li>
+					<li>s18- update balance.</li>
+					<li>s19- verify whether current action is executed from calculate single-tickets
+					<ul>
+						<li>if not, go to next step.</li>
+						<li>if so, release locked refno(s) then go to next step.</li>
+					</ul>
+					</li>
+					<li>s20- write settle parlay log.
+					<ul>
+						<li>write log follow current log single state.</li>
+						<li>different from settle single log:
+						<ul>
+							<li>TC:&laquo;tickets count&raquo; shal display the number of parlay-selections processed.</li>
+						</ul>
+						</li>
+					</ul>
+					</li>
+					<li>s21- system shall wait for 1 second before starting another process.</li>
+				</ul>
+				</li>
+				<li>Changes on current Parlay Job
+				<ul style="list-style:circle">
+					<li>s1- verify whether at least 1 of following condition is met:
+					<ul style="list-style:none;padding-left:100pt">
+						<li>condition 1: at least 1 refno is locked.</li>
+						<li>condition 2: the match is locked.</li>
+						<li>if not, go to next step.</li>
+						<li>if so, end the process.</li>
+					</ul>
+					</li>
+					<li>s2-lock the match using systemsettings.</li>
+					<li>s3- verify whether the current Sport type is in settle by profile group:
+					<ul>
+						<li>if not, execute current parlay settlement process.</li>
+						<li>if so, go to {Sport Settle by Profile &raquo; s12} (above).</li>
+					</ul>
+					</li>
+				</ul>
+				</li>
+			</ul>
+			</li>
+		</ul>
+		</li>
+		<li><span class="ravh2" id="ID_II_6">6 &raquo; Changes on &quot;Move Tickets&quot; Page.</span>
+		<ul style="list-style:none">
+			<li><span class="ravh3">&raquo; Expected State.</span>
+			<ul style="list-style:disc">
+				<li>Changes on &quot;Move Tickets&quot; button &raquo; on press
+				<ul style="list-style:circle">
+					<li>System shall no longer auto execute Calculate MP after move tickets.</li>
+				</ul>
+				</li>
+			</ul>
+			</li>
+		</ul>
+		</li>
+		<li><span class="ravh2" id="ID_II_7">7 &raquo; Changes on Settlement Action Names.</span>
+		<ul style="list-style:none">
+			<li><span class="ravh3">&raquo; Expected State.</span>
+			<ul style="list-style:disc">
+				<li>Changes on &quot;Move Tickets&quot; button &raquo; on press
+				<ul style="list-style:none">
+					<li>
+					<table class="rowCount" style="border-collapse:collapse;border:1px solid #888888;padding:0;margin:0">
+						<thead>
+							<tr>
+								<th>#</th>
+								<th>Action ID</th>
+								<th>Current Name</th>
+								<th>Expected Name</th>
+							</tr>
+						</thead>
+						<tbody>
+							<tr>
+								<td>&nbsp;</td>
+								<td>104</td>
+								<td>Calculate Mix Parlay</td>
+								<td>Calculate Parlay</td>
+							</tr>
+							<tr>
+								<td>&nbsp;</td>
+								<td>105</td>
+								<td>Undo Mix Parlay Settlement</td>
+								<td>Undo Parlay</td>
+							</tr>
+							<tr>
+								<td>&nbsp;</td>
+								<td>107</td>
+								<td>Refund Mix Parlay All</td>
+								<td>Refund Parlay</td>
+							</tr>
+						</tbody>
+					</table>
+					</li>
+				</ul>
+				</li>
+			</ul>
+			</li>
+		</ul>
+		</li>
+		<li><span class="ravh2" id="ID_II_8">8 &raquo; Note on Parlay-Ticket in Relation to Parlay-Selection.</span>
+		<ul style="list-style:none">
+			<li>When a Parlay-ticket has at least 1 selection is active, the ticket is considered as active and be displayed as &#39;Running&#39;.</li>
+		</ul>
+		</li>
+	</ul>
+	</li>
+</ul>
+<script>
+			/* Script to: Hover spanned rows */
+			$("td").hover(
+				function()
+				{
+					$el = $(this);
+					$el.parent().addClass("hover");
+					if ($el.parent().has('td[rowspan]').length == 0)
+					$el
+					.parent()
+					.prevAll('tr:has(td[rowspan]):first')
+					.find('td[rowspan]')
+					.addClass("hover");
+				},
+				function()
+				{ 
+					$el
+					.parent()
+					.removeClass("hover")
+					.prevAll('tr:has(td[rowspan]):first')
+					.find('td[rowspan]')
+					.removeClass("hover");
+				}
+			);
+			/*END*/
+		</script></div>
+            <div class="attachments">
+                            <p>
+    <a class="icon icon-attachment" href="../files/2021/06/210621175454_CUR-PA-Calculate-BASKETBALL.png">CUR-PA-Calculate-BASKETBALL.png</a>
+    <span class="author">Raven TonThat, 2021-06-21</span>
+</p>
+<p>
+    <a class="icon icon-attachment" href="../files/2021/06/210621175454_CUR-PA-Calculate-BADMINTON.png">CUR-PA-Calculate-BADMINTON.png</a>
+    <span class="author">Raven TonThat, 2021-06-21</span>
+</p>
+<p>
+    <a class="icon icon-attachment" href="../files/2021/06/210621175455_CUR-PA-Calculate-Cricket.png">CUR-PA-Calculate-Cricket.png</a>
+    <span class="author">Raven TonThat, 2021-06-21</span>
+</p>
+<p>
+    <a class="icon icon-attachment" href="../files/2021/06/210621175455_CUR-PA-Calculate-TENNIS.png">CUR-PA-Calculate-TENNIS.png</a>
+    <span class="author">Raven TonThat, 2021-06-21</span>
+</p>
+<p>
+    <a class="icon icon-attachment" href="../files/2021/06/210621175455_CUR-PA-Calculate-eSPORTS.png">CUR-PA-Calculate-eSPORTS.png</a>
+    <span class="author">Raven TonThat, 2021-06-21</span>
+</p>
+<p>
+    <a class="icon icon-attachment" href="../files/2021/06/210621175455_CUR-PA-HTOverOnly-BASKETBALL.png">CUR-PA-HTOverOnly-BASKETBALL.png</a>
+    <span class="author">Raven TonThat, 2021-06-21</span>
+</p>
+<p>
+    <a class="icon icon-attachment" href="../files/2021/06/210621175455_CUR-PA-MultiSports.png">CUR-PA-MultiSports.png</a>
+    <span class="author">Raven TonThat, 2021-06-21</span>
+</p>
+<p>
+    <a class="icon icon-attachment" href="../files/2021/06/210621175508_CUR-PA-OverOnly-BADMINTON.png">CUR-PA-OverOnly-BADMINTON.png</a>
+    <span class="author">Raven TonThat, 2021-06-21</span>
+</p>
+<p>
+    <a class="icon icon-attachment" href="../files/2021/06/210621175508_CUR-PA-OverOnly-BASKETBALL.png">CUR-PA-OverOnly-BASKETBALL.png</a>
+    <span class="author">Raven TonThat, 2021-06-21</span>
+</p>
+<p>
+    <a class="icon icon-attachment" href="../files/2021/06/210621175508_CUR-PA-OverOnly-CRICKET.png">CUR-PA-OverOnly-CRICKET.png</a>
+    <span class="author">Raven TonThat, 2021-06-21</span>
+</p>
+<p>
+    <a class="icon icon-attachment" href="../files/2021/06/210621175509_CUR-PA-OverOnly-eSports.png">CUR-PA-OverOnly-eSports.png</a>
+    <span class="author">Raven TonThat, 2021-06-21</span>
+</p>
+<p>
+    <a class="icon icon-attachment" href="../files/2021/06/210621175509_CUR-PO-Calculation-BADMINTON.png">CUR-PO-Calculation-BADMINTON.png</a>
+    <span class="author">Raven TonThat, 2021-06-21</span>
+</p>
+<p>
+    <a class="icon icon-attachment" href="../files/2021/06/210621175509_CUR-PA-OverOnly-TENNIS.png">CUR-PA-OverOnly-TENNIS.png</a>
+    <span class="author">Raven TonThat, 2021-06-21</span>
+</p>
+<p>
+    <a class="icon icon-attachment" href="../files/2021/06/210621175509_CUR-PO-Calculation-BASKETBALL.png">CUR-PO-Calculation-BASKETBALL.png</a>
+    <span class="author">Raven TonThat, 2021-06-21</span>
+</p>
+<p>
+    <a class="icon icon-attachment" href="../files/2021/06/210621175509_CUR-PO-Calculation-CRICKET.png">CUR-PO-Calculation-CRICKET.png</a>
+    <span class="author">Raven TonThat, 2021-06-21</span>
+</p>
+<p>
+    <a class="icon icon-attachment" href="../files/2021/06/210621175509_CUR-PO-Calculation-ESPORTS.png">CUR-PO-Calculation-ESPORTS.png</a>
+    <span class="author">Raven TonThat, 2021-06-21</span>
+</p>
+<p>
+    <a class="icon icon-attachment" href="../files/2021/06/210621175537_CUR-PO-Early-BADMINTON.png">CUR-PO-Early-BADMINTON.png</a>
+    <span class="author">Raven TonThat, 2021-06-21</span>
+</p>
+<p>
+    <a class="icon icon-attachment" href="../files/2021/06/210621175537_CUR-PO-Calculation-TENNIS.png">CUR-PO-Calculation-TENNIS.png</a>
+    <span class="author">Raven TonThat, 2021-06-21</span>
+</p>
+<p>
+    <a class="icon icon-attachment" href="../files/2021/06/210621175538_CUR-PO-Early-BASKETBALL.png">CUR-PO-Early-BASKETBALL.png</a>
+    <span class="author">Raven TonThat, 2021-06-21</span>
+</p>
+<p>
+    <a class="icon icon-attachment" href="../files/2021/06/210621175538_CUR-PO-Early-CRICKET.png">CUR-PO-Early-CRICKET.png</a>
+    <span class="author">Raven TonThat, 2021-06-21</span>
+</p>
+<p>
+    <a class="icon icon-attachment" href="../files/2021/06/210621175538_CUR-PO-Early-ESPORTS.png">CUR-PO-Early-ESPORTS.png</a>
+    <span class="author">Raven TonThat, 2021-06-21</span>
+</p>
+<p>
+    <a class="icon icon-attachment" href="../files/2021/06/210621175538_CUR-PO-Log-TENNIS.png">CUR-PO-Log-TENNIS.png</a>
+    <span class="author">Raven TonThat, 2021-06-21</span>
+</p>
+<p>
+    <a class="icon icon-attachment" href="../files/2021/06/210621175538_CUR-PO-Refund-BADMINTON.png">CUR-PO-Refund-BADMINTON.png</a>
+    <span class="author">Raven TonThat, 2021-06-21</span>
+</p>
+<p>
+    <a class="icon icon-attachment" href="../files/2021/06/210621175548_CUR-PO-Refund-BASKETBALL.png">CUR-PO-Refund-BASKETBALL.png</a>
+    <span class="author">Raven TonThat, 2021-06-21</span>
+</p>
+<p>
+    <a class="icon icon-attachment" href="../files/2021/06/210621175548_CUR-PO-Refund-CRICKET.png">CUR-PO-Refund-CRICKET.png</a>
+    <span class="author">Raven TonThat, 2021-06-21</span>
+</p>
+<p>
+    <a class="icon icon-attachment" href="../files/2021/06/210621175548_CUR-PO-Refund-ESPORTS.png">CUR-PO-Refund-ESPORTS.png</a>
+    <span class="author">Raven TonThat, 2021-06-21</span>
+</p>
+<p>
+    <a class="icon icon-attachment" href="../files/2021/06/210621175548_CUR-PO-Refund-TENNIS.png">CUR-PO-Refund-TENNIS.png</a>
+    <span class="author">Raven TonThat, 2021-06-21</span>
+</p>
+<p>
+    <a class="icon icon-attachment" href="../files/2021/06/210621175548_0cead40fb300e0e73140fc8d9ce30f09.png">Diagram-New Calculate.png</a>
+    <span class="author">Raven TonThat, 2021-06-21</span>
+</p>
+<p>
+    <a class="icon icon-attachment" href="../files/2021/07/210701040215_c24cd6e07e19d11f0e8804b03099760d.png">DB Flow.png</a>
+    <span class="author">Kathy Nguyen, 2021-07-01</span>
+</p>
+<p>
+    <a class="icon icon-attachment" href="../files/2021/07/210701041258_mergeparlay.2021.07.01.png">mergeparlay.2021.07.01.png</a>
+    <span class="author">Raven TonThat, 2021-07-01</span>
+</p>
+
+                        </div>
+
+
+
+            <div id="wiki_add_attachment">
+              <p><a onclick="$(&#39;#add_attachment_form&#39;).show(); return false;" id="attach_files_link"
+                  href="https://nexdev.net/projects/nap-accounting-report/wiki/House_Win_Loss_by_Products">New file</a>
+              </p>
+              <form id="add_attachment_form" style="display:none;" enctype="multipart/form-data"
+                action="https://nexdev.net/projects/nap-accounting-report/wiki/House_Win_Loss_by_Products/add_attachment"
+                accept-charset="UTF-8" method="post"><input name="utf8" type="hidden" value="✓"><input type="hidden"
+                  name="authenticity_token"
+                  value="6VGqJ1DwTdNlPFfWjbVHp3cM8z2L3QlWaqr+CAtMGHlPI9swJCBiWra6pk19aSlTqL+fGuMHLTiFFubgsCN0ZQ==">
+                <div class="box">
+                  <p><span id="attachments_fields">
+                    </span>
+                    <span class="add_attachment">
+                      <input type="file" name="attachments[dummy][file]" class="file_selector" multiple="multiple"
+                        onchange="addInputFiles(this);" data-max-file-size="15728640"
+                        data-max-file-size-message="This file cannot be uploaded because it exceeds the maximum allowed file size (15 MB)"
+                        data-max-concurrent-uploads="2" data-upload-path="/uploads.js"
+                        data-description-placeholder="Optional description">
+                      (Maximum size: 15 MB)
+                    </span><span id="cbp_images_form">
+                      <span id="cbp_image_fields"></span>
+                      <span class="add_attachment"><a
+                          href="https://nexdev.net/projects/nap-accounting-report/wiki/House_Win_Loss_by_Products#"
+                          onclick="cbImagePaste.showPasteDialog(); return false;; return false;"
+                          class="add_attachment">Add picture from clipboard</a>
+                        (Maximum size: 15 MB)</span>
+                    </span>
+
+                  </p>
+                </div>
+                <input type="submit" name="commit" value="Add">
+                <a onclick="$(&#39;#add_attachment_form&#39;).hide(); return false;"
+                  href="https://nexdev.net/projects/nap-accounting-report/wiki/House_Win_Loss_by_Products">Cancel</a>
+              </form>
+            </div>
+
+            <p class="other-formats">Also available in: <span><a class="pdf" rel="nofollow"
+                  href="https://nexdev.net/projects/nap-accounting-report/wiki/House_Win_Loss_by_Products.pdf">PDF</a></span>
+              <span><a class="html" rel="nofollow"
+                  href="https://nexdev.net/projects/nap-accounting-report/wiki/House_Win_Loss_by_Products.html">HTML</a></span>
+              <span><a class="txt" rel="nofollow"
+                  href="https://nexdev.net/projects/nap-accounting-report/wiki/House_Win_Loss_by_Products.txt">TXT</a></span>
+            </p>
+
+
+            <div id="sidebarHandler">
+              <div id="hideSidebarButton" onclick="hideSideBar()"></div>
+            </div>
+
+            <div style="clear:both;"></div>
+          </div>
+        </div>
+      </div>
+
+      <div id="ajax-indicator" style="display:none;"><span>Loading...</span></div>
+      <div id="ajax-modal" style="display:none;"></div>
+
+      <div id="footer">
+        <div class="bgl">
+          <div class="bgr">
+            Powered by <a href="https://www.redmine.org/">Redmine</a> © 2006-2017 Jean-Philippe Lang
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div style="display: none" id="custom_queries">
+    <h3>My custom queries</h3>
+    <ul class="queries">
+      <li><a class="query" href="https://nexdev.net/issues?query_id=193">My Features</a></li>
+      <li><a class="query" href="https://nexdev.net/issues?query_id=1364">Wabi Sabi Query</a></li>
+    </ul>
+    <h3>Custom queries</h3>
+    <ul class="queries">
+      <li><a class="query" href="https://nexdev.net/issues?query_id=742">All hotfixes_LastMonth</a></li>
+      <li><a class="query" href="https://nexdev.net/issues?query_id=138">All Projects - Deployment Tickets</a></li>
+      <li><a class="query" href="https://nexdev.net/issues?query_id=777">Alpha, NAP, ExtNAP: Closed Features &amp;
+          Hotfixes last week</a></li>
+      <li><a class="query" href="https://nexdev.net/issues?query_id=774">Alpha, NAP, ExtNAP: Open Features &amp; Hotfix
+          - Other PMs</a></li>
+      <li><a class="query" href="https://nexdev.net/issues?query_id=1501">Alpha, NAP, ExtNAP: Release in the next 30
+          days</a></li>
+      <li><a class="query" href="https://nexdev.net/issues?query_id=776">Alpha, NAP, ExtNAP: Release Plan in a month</a>
+      </li>
+      <li><a class="query" href="https://nexdev.net/issues?query_id=1833">Audit: Orphaned Trackers</a></li>
+      <li><a class="query" href="https://nexdev.net/issues?query_id=1613">Ben Deploying Schedule</a></li>
+      <li><a class="query" href="https://nexdev.net/issues?query_id=1854">BU Assignment</a></li>
+      <li><a class="query" href="https://nexdev.net/issues?query_id=809">Bug, Hotfix are Wont Fix or Fixed Later</a>
+      </li>
+      <li><a class="query" href="https://nexdev.net/issues?query_id=822">Business Request - Last 30 Days</a></li>
+      <li><a class="query" href="https://nexdev.net/issues?query_id=824">Business Request: Open Features</a></li>
+      <li><a class="query" href="https://nexdev.net/issues?query_id=1614">Candy - Deploying Schedule</a></li>
+      <li><a class="query" href="https://nexdev.net/issues?query_id=1498">Candy's Reports</a></li>
+      <li><a class="query" href="https://nexdev.net/issues?query_id=817">CSD Request - Last 30 days Report</a></li>
+      <li><a class="query" href="https://nexdev.net/issues?query_id=803">CSD Request - Open Issues</a></li>
+      <li><a class="query" href="https://nexdev.net/issues?query_id=858">Design Team - Open Tasks</a></li>
+      <li><a class="query" href="https://nexdev.net/issues?query_id=44">Group By Projects</a></li>
+      <li><a class="query" href="https://nexdev.net/issues?query_id=631">Hotfix - Updated Last Week</a></li>
+      <li><a class="query" href="https://nexdev.net/issues?query_id=812">Hotfix for Alpha, NAP, ExtNAP</a></li>
+      <li><a class="query" href="https://nexdev.net/issues?query_id=732">Incidents_LastMonth</a></li>
+      <li><a class="query" href="https://nexdev.net/issues?query_id=863">Iris Team - Open Tasks</a></li>
+      <li><a class="query" href="https://nexdev.net/issues?query_id=1679">Julien - Upcoming Release</a></li>
+      <li><a class="query" href="https://nexdev.net/issues?query_id=1391">Monthly - Feature/Hotfix/Support - Data
+          Epic</a></li>
+      <li><a class="query" href="https://nexdev.net/issues?query_id=902">NSD - Open Features</a></li>
+      <li><a class="query" href="https://nexdev.net/issues?query_id=859">Olympus Team - Open Tasks</a></li>
+      <li><a class="query" href="https://nexdev.net/issues?query_id=804">OPS Request - Open Issues</a></li>
+      <li><a class="query" href="https://nexdev.net/issues?query_id=1853">Orphaned Trackers</a></li>
+      <li><a class="query" href="https://nexdev.net/issues?query_id=1738">Pioneers - Task Management by Assignee</a>
+      </li>
+      <li><a class="query" href="https://nexdev.net/issues?query_id=1739">Pioneers Task Management by Project</a></li>
+      <li><a class="query" href="https://nexdev.net/issues?query_id=1845">Pioneers – BU Assignment Review</a></li>
+      <li><a class="query" href="https://nexdev.net/issues?query_id=1021">PMO - Open Features without Release Date</a>
+      </li>
+      <li><a class="query" href="https://nexdev.net/issues?query_id=802">Request list - Group by Department (CSD, OPS,
+          Finance, etc.)</a></li>
+      <li><a class="query" href="https://nexdev.net/issues?query_id=1865">Sprint Meeting</a></li>
+      <li><a class="query" href="https://nexdev.net/issues?query_id=1360">Task Management</a></li>
+      <li><a class="query" href="https://nexdev.net/issues?query_id=1798">Weekly Report</a></li>
+    </ul>
+
+  </div>
+
+  <link rel="stylesheet" media="all" href="../assets/dropit.css">
+  <script src="../assets/dropit.js"></script>
+  <script src="../assets/jquery.cookie.js"></script>
+  <script src="../assets/top_menu.js"></script>
+  <script>
+    var relative_url_root = '';
+  </script>
+
+  <div style="display: none" id="spent_time_queries">
+
+
+    <a
+      href="https://nexdev.net/time_entries?utf8=%E2%9C%93&amp;f[]=spent_on&amp;op[spent_on]=%3Et-&amp;v[spent_on][]=14&amp;f[]=&amp;c[]=project&amp;c[]=spent_on&amp;c[]=user&amp;c[]=activity&amp;c[]=issue&amp;c[]=comments&amp;c[]=hours&amp;query[group_by]=project&amp;v[query]=last%202%20weeks%20spent%20time%20group%20by%20project">
+      Last 2 weeks spent time group by project
+    </a>
+    <a
+      href="https://nexdev.net/time_entries?utf8=%E2%9C%93&amp;f[]=spent_on&amp;op[spent_on]=w&amp;f[]=user_id&amp;op[user_id]==&amp;v[user_id][]=me&amp;f[]=&amp;c[]=project&amp;c[]=spent_on&amp;c[]=user&amp;c[]=activity&amp;c[]=issue&amp;c[]=comments&amp;c[]=hours&amp;query[group_by]=user&amp;v[query]=Candy%20Spenttime">
+      Your spent time this week
+    </a>
+    <a
+      href="https://nexdev.net/time_entries?f[]=spent_on&amp;op[spent_on]=m&amp;f[]=user_id&amp;op[user_id]==&amp;v[user_id][]=me&amp;f[]=&amp;c[]=project&amp;c[]=spent_on&amp;c[]=user&amp;c[]=activity&amp;c[]=issue&amp;c[]=comments&amp;c[]=hours&amp;query[group_by]=spent_on&amp;v[query]=Your%20spent%20time%20this%20month">
+      Your spent time this month
+    </a>
+    <a
+      href="https://nexdev.net/time_entries?f[]=spent_on&amp;op[spent_on]=lm&amp;f[]=user_id&amp;op[user_id]==&amp;v[user_id][]=me&amp;f[]=&amp;c[]=project&amp;c[]=spent_on&amp;c[]=user&amp;c[]=activity&amp;c[]=issue&amp;c[]=comments&amp;c[]=hours&amp;query[group_by]=spent_on&amp;v[query]=Your%20spent%20time%20last%20month">
+      Your spent time last month
+    </a>
+    <a
+      href="https://nexdev.net/time_entries/report?criteria[]=user&amp;f[]=spent_on&amp;op[spent_on]=lm&amp;f[]=user_id&amp;op[user_id]=*&amp;f[]=&amp;c[]=project&amp;c[]=spent_on&amp;c[]=user&amp;c[]=activity&amp;c[]=issue&amp;c[]=comments&amp;c[]=hours&amp;query[group_by]=&amp;columns=day&amp;criteria[]=&amp;v[query]=Spent%20Time%20of%20All">
+      Spent Time of All
+    </a>
+
+
+  </div>
+
+  <link rel="stylesheet" media="all" href="../assets/dropit(1).css">
+  <script src="../assets/dropit(1).js"></script>
+  <script src="../assets/save_spent_time_queries.js"></script>
+  <script>
+    //<![CDATA[
+    setSelect2Filter('issue_tags', { "url": "https://nexdev.net/auto_completes/redmine_tags" });
+    //]]>
+  </script>
+
+
+
+  <!-- input field span inspired by redmine/app/views/attachments/_form.html.erb -->
+
+
+  <!-- clipboard paste dialog -->
+  <div id="cbp_paste_dlg" title="Add picture from clipboard" style="display:none">
+    <script type="text/javascript">
+      // translated labels go here (inside namespace)
+      (function (cbImagePaste, $, undefined) {
+        cbImagePaste.cbp_txt_crop_box = "crop box:  x={1}  y={2}  width={3}  height={4}";
+        cbImagePaste.cbp_txt_print = "Use PrintScreen key and then Ctrl+V.";
+        cbImagePaste.cbp_txt_select = "Use mouse to select specific part of the image.";
+        cbImagePaste.cbp_txt_deselect = "Click outside selection to deselect.";
+        cbImagePaste.cbp_txt_empty_cb = "The clipboard is empty. Try PrintScreen key again.";
+        cbImagePaste.cbp_txt_no_image_cb = "No image found in the clipboard. Try PrintScreen key again.";
+        cbImagePaste.cbp_txt_no_image_pst = "No image has been pasted yet. Insert some first.";
+        cbImagePaste.cbp_txt_too_many_files = "Cannot add another attachment. Number of file attachments allowed for one update is limited to 10.";
+        cbImagePaste.cbp_txt_wrong_browser = "Your current browser cannot paste pictures. Please use Mozilla Firefox ver. >= 5, Google Chrome ver. >= 13 or Internet Explorer ver. >= 11.";
+        cbImagePaste.cbp_txt_btn_ok = "Ok";
+        cbImagePaste.cbp_txt_btn_cancel = "Cancel";
+        cbImagePaste.cbp_txt_too_big_image = "This file cannot be uploaded because it exceeds the maximum allowed file size (15 MB)";
+        cbImagePaste.cbp_max_attach_size = 15728640;
+        cbImagePaste.cbp_max_attachments = 10;
+        cbImagePaste.cbp_min_chrome_ver = 535;
+        cbImagePaste.cbp_min_firefox_ver = 5;
+        cbImagePaste.cbp_min_ie_ver = 11;
+        cbImagePaste.cbp_act_update_id = 244;
+      }(window.cbImagePaste = window.cbImagePaste || {}, j$cbp));
+    </script>
+
+    <div id="cbp_header_box">
+      <!-- canvas id="cbp_thumbnail" width="60" height="60"></canvas -->
+      <div id="cbp_instructions">&nbsp;</div>
+    </div>
+    <div id="cbp_panel_box">
+      <!-- place for pasted image editor -->
+    </div>
+  </div>
+
+  <!-- dialog to copy image link for wiki -->
+  <div id="cbp_link_dlg" title="Copy image and thumbnail link" style="display:none">
+    <input type="text" id="cbp_image_link" readonly="">
+    <p></p>
+    <input type="text" id="cbp_thumbnail_link" readonly="">
+  </div>
+
+  <script type="text/javascript">
+    if (field_formats === undefined) {
+      var field_formats = ['people']
+      var contact_filter_urls = { 'people': "/people/new/autocomplete_for_manager" };
+    } else {
+      field_formats.push('people');
+      contact_filter_urls['people'] = "/people/new/autocomplete_for_manager";
+    }
+  </script>
+
+
+
+
+</body>
+
+</html>

@@ -1,0 +1,3794 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <title>202007-_SOP-_Calculate-_ESports-_Phase_2-_Main_Calculation_Flow_(Full)</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+  <meta name="description" content="Redmine">
+  <meta name="keywords" content="issue,bug,tracker">
+  <meta name="csrf-param" content="authenticity_token">
+  <meta name="csrf-token"
+    content="6VGqJ1DwTdNlPFfWjbVHp3cM8z2L3QlWaqr+CAtMGHlPI9swJCBiWra6pk19aSlTqL+fGuMHLTiFFubgsCN0ZQ==">
+  <link rel="shortcut icon" href="https://nexdev.net/favicon.ico">
+  <link rel="stylesheet" media="all" href="../assets/jquery-ui-1.11.0.css">
+  <link rel="stylesheet" media="all" href="../assets/application.css">
+  <link rel="stylesheet" media="all" href="../assets/responsive.css">
+
+  <script src="../assets/jquery-1.11.1-ui-1.11.0-ujs-3.1.4.js"></script>
+  <script src="../assets/application.js"></script>
+  <script src="../assets/responsive.js"></script>
+  <script>
+    //<![CDATA[
+    $(window).load(function () { warnLeavingUnsaved('The current page contains unsaved text that will be lost if you leave this page.'); });
+    //]]>
+  </script>
+  <script src="../assets/theme.js"></script>
+
+  <link rel="stylesheet" media="screen" href="../assets/hint.css">
+  <link rel="stylesheet" media="screen" href="../assets/a_common_styles.css">
+  <link rel="stylesheet" media="screen" href="../assets/rmp_settings.css">
+  <script src="../assets/utils.js"></script>
+
+
+
+
+
+
+  <script src="../assets/select2.js"></script>
+  <link rel="stylesheet" media="screen" href="../assets/select2.css">
+  <script src="../assets/a_common_libs.js"></script>
+  <script src="../assets/select2_extentions.js"></script>
+
+
+
+
+
+
+  <script type="text/javascript">
+    RMPlus.Utils = (function (my) {
+      var my = my || {};
+
+      my.combobox_placeholder = 'Please, enter or select data';
+      my.combobox_404 = '404 error, URL not found';
+      my.combobox_error = 'Server error, please try again later';
+      my.relative_url_root = '';
+      my.redmine_version = '3.3.3.stable';
+      my.mobile = false
+
+      my.locale = {
+        clearButton: 'Clear',
+        closeButton: 'Close',
+        monthNames: ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"],
+        quarterNames: ["I qr.", "II qr.", "III qr.", "IV qr."]
+      };
+
+      return my;
+    })(RMPlus.Utils || {});
+  </script>
+
+
+
+
+  <script src="../assets/layout_enhance.js"></script>
+  <link rel="stylesheet" media="screen" href="../assets/layout_enhance.css">
+  <link rel="stylesheet" media="screen" href="../assets/redmine_agile.css">
+  <link rel="stylesheet" media="screen" href="../assets/redmine_dmsf.css">
+  <link rel="stylesheet" media="screen" href="../assets/select2.min.css">
+  <script src="../assets/select2.min.js"></script>
+  <script src="../assets/redmine_dmsf.js"></script>
+  <script src="../assets/attachments_dmsf.js"></script>
+  <link rel="stylesheet" media="screen" href="../assets/vs.css">
+  <link rel="stylesheet" media="screen" href="../assets/fixes.css">
+  <script src="../assets/highlight.pack.min.js"></script>
+  <script src="../assets/loader.js"></script>
+  <script src="../assets/issue-history-tabs.js"></script>
+  <link rel="stylesheet" media="screen" href="../assets/issue_templates.css">
+  <link rel="stylesheet" media="screen" href="../assets/questions.css">
+  <link rel="stylesheet" media="screen" href="../assets/spent_time_query.css">
+  <script src="../assets/slides.js"></script>
+  <link rel="stylesheet" media="screen" href="../assets/style.css">
+  <link rel="stylesheet" media="all" href="../assets/sidebar_hide.css">
+  <script src="../assets/sidebar_hide.js"></script>
+  <link rel="stylesheet" media="all" href="../assets/jquery.Jcrop-0.9.12.min.css">
+  <link rel="stylesheet" media="all" href="../assets/clipboard_image_paste.css">
+  <script src="../assets/jcrop-0.9.12-p1.min.js"></script>
+  <script src="../assets/clipboard_image_paste.js"></script>
+  <script type="text/javascript">
+    var j$cbp = $;
+  </script>
+  <script src="../assets/checklists.js"></script>
+  <link rel="stylesheet" media="screen" href="../assets/checklists.css">
+  <link rel="stylesheet" media="screen" href="../assets/redmine_people.css">
+  <script src="../assets/people_select2.js"></script>
+  <!-- page specific tags -->
+  <script src="../assets/attachments.js"></script>
+  <link rel="stylesheet" media="screen" href="../assets/redmine_tags.css">
+  <script src="../assets/redmine_tags.js"></script>
+  <script src="../assets/select2(1).js"></script>
+  <link rel="stylesheet" media="screen" href="../assets/select2(1).css">
+  <script src="../assets/select2_helpers.js"></script>
+</head>
+
+<body class="theme-A1 project-nap-accounting-report controller-wiki action-show">
+
+  <div id="wrapper">
+
+    <div class="flyout-menu js-flyout-menu">
+
+
+      <div class="flyout-menu__search">
+        <form action="https://nexdev.net/projects/nap-accounting-report/search" accept-charset="UTF-8" method="get">
+          <input name="utf8" type="hidden" value="✓">
+          <input type="hidden" name="wiki_pages" value="1">
+          <label class="search-magnifier search-magnifier--flyout" for="flyout-search">⚲</label>
+          <input type="text" name="q" id="flyout-search" class="small js-search-input" placeholder="Search">
+        </form>
+      </div>
+
+      <div class="flyout-menu__avatar ">
+        <a href="https://nexdev.net/users/17"><img default="default" rating="PG" alt="" title="" class="gravatar"
+            ssl="false" width="80" height="80" src="../assets/ronny.nguyen.jpg"></a>
+        <a href="https://nexdev.net/people/17">ronny.nguyen</a>
+      </div>
+
+      <h3>Project</h3>
+      <span class="js-project-menu"></span>
+
+      <h3>General</h3>
+      <span class="js-general-menu"></span>
+
+      <span class="js-sidebar flyout-menu__sidebar"></span>
+
+      <h3>Profile</h3>
+      <span class="js-profile-menu"></span>
+
+    </div>
+
+    <div id="wrapper2">
+      <div id="wrapper3">
+        <div id="top-menu" style="visibility: visible;">
+          <div id="account">
+            <ul class="dropit">
+              <li><a class="my-account" href="https://nexdev.net/my/account">My account</a></li>
+              <li><a class="logout" rel="nofollow" data-method="post" href="https://nexdev.net/logout">Sign out</a></li>
+            </ul>
+          </div>
+          <div id="loggedas"><img id="toggle_img" src="../assets/navigation-up.png"
+              style="     position: absolute;     z-index: 99999;     right: 310px;     top: -3px;     width: 30px;     cursor: pointer 	">Logged
+            in as <a href="https://nexdev.net/people/17">ronny.nguyen</a></div>
+          <ul class="dropit">
+            <li><a class="home" href="https://nexdev.net/welcome">Home</a></li>
+            <li><a class="my-page" href="https://nexdev.net/my/page">My page</a></li>
+            <li><a class="projects" href="https://nexdev.net/projects">Projects</a></li>
+            <li class="dropit-trigger"><a class="custom-queries-menu"
+                href="https://nexdev.net/projects/nap-accounting-report/wiki/House_Win_Loss_by_Products#">Custom queries
+                ▽</a>
+              <ul class="queries dropit-submenu dropit" style="display: none;">
+                <li><a class="query" href="https://nexdev.net/issues?query_id=742">All hotfixes_LastMonth</a></li>
+                <li><a class="query" href="https://nexdev.net/issues?query_id=138">All Projects - Deployment Tickets</a>
+                </li>
+                <li><a class="query" href="https://nexdev.net/issues?query_id=777">Alpha, NAP, ExtNAP: Closed Features
+                    &amp; Hotfixes last week</a></li>
+                <li><a class="query" href="https://nexdev.net/issues?query_id=774">Alpha, NAP, ExtNAP: Open Features
+                    &amp; Hotfix - Other PMs</a></li>
+                <li><a class="query" href="https://nexdev.net/issues?query_id=1501">Alpha, NAP, ExtNAP: Release in the
+                    next 30 days</a></li>
+                <li><a class="query" href="https://nexdev.net/issues?query_id=776">Alpha, NAP, ExtNAP: Release Plan in a
+                    month</a></li>
+                <li><a class="query" href="https://nexdev.net/issues?query_id=1833">Audit: Orphaned Trackers</a></li>
+                <li><a class="query" href="https://nexdev.net/issues?query_id=1613">Ben Deploying Schedule</a></li>
+                <li><a class="query" href="https://nexdev.net/issues?query_id=1854">BU Assignment</a></li>
+                <li><a class="query" href="https://nexdev.net/issues?query_id=809">Bug, Hotfix are Wont Fix or Fixed
+                    Later</a></li>
+                <li><a class="query" href="https://nexdev.net/issues?query_id=822">Business Request - Last 30 Days</a>
+                </li>
+                <li><a class="query" href="https://nexdev.net/issues?query_id=824">Business Request: Open Features</a>
+                </li>
+                <li><a class="query" href="https://nexdev.net/issues?query_id=1614">Candy - Deploying Schedule</a></li>
+                <li><a class="query" href="https://nexdev.net/issues?query_id=1498">Candy's Reports</a></li>
+                <li><a class="query" href="https://nexdev.net/issues?query_id=817">CSD Request - Last 30 days Report</a>
+                </li>
+                <li><a class="query" href="https://nexdev.net/issues?query_id=803">CSD Request - Open Issues</a></li>
+                <li><a class="query" href="https://nexdev.net/issues?query_id=858">Design Team - Open Tasks</a></li>
+                <li><a class="query" href="https://nexdev.net/issues?query_id=44">Group By Projects</a></li>
+                <li><a class="query" href="https://nexdev.net/issues?query_id=631">Hotfix - Updated Last Week</a></li>
+                <li><a class="query" href="https://nexdev.net/issues?query_id=812">Hotfix for Alpha, NAP, ExtNAP</a>
+                </li>
+                <li><a class="query" href="https://nexdev.net/issues?query_id=732">Incidents_LastMonth</a></li>
+                <li><a class="query" href="https://nexdev.net/issues?query_id=863">Iris Team - Open Tasks</a></li>
+                <li><a class="query" href="https://nexdev.net/issues?query_id=1679">Julien - Upcoming Release</a></li>
+                <li><a class="query" href="https://nexdev.net/issues?query_id=1391">Monthly - Feature/Hotfix/Support -
+                    Data Epic</a></li>
+                <li><a class="query" href="https://nexdev.net/issues?query_id=902">NSD - Open Features</a></li>
+                <li><a class="query" href="https://nexdev.net/issues?query_id=859">Olympus Team - Open Tasks</a></li>
+                <li><a class="query" href="https://nexdev.net/issues?query_id=804">OPS Request - Open Issues</a></li>
+                <li><a class="query" href="https://nexdev.net/issues?query_id=1853">Orphaned Trackers</a></li>
+                <li><a class="query" href="https://nexdev.net/issues?query_id=1738">Pioneers - Task Management by
+                    Assignee</a></li>
+                <li><a class="query" href="https://nexdev.net/issues?query_id=1739">Pioneers Task Management by
+                    Project</a></li>
+                <li><a class="query" href="https://nexdev.net/issues?query_id=1845">Pioneers – BU Assignment Review</a>
+                </li>
+                <li><a class="query" href="https://nexdev.net/issues?query_id=1021">PMO - Open Features without Release
+                    Date</a></li>
+                <li><a class="query" href="https://nexdev.net/issues?query_id=802">Request list - Group by Department
+                    (CSD, OPS, Finance, etc.)</a></li>
+                <li><a class="query" href="https://nexdev.net/issues?query_id=1865">Sprint Meeting</a></li>
+                <li><a class="query" href="https://nexdev.net/issues?query_id=1360">Task Management</a></li>
+                <li><a class="query" href="https://nexdev.net/issues?query_id=1798">Weekly Report</a></li>
+              </ul>
+            </li>
+            <li class="dropit-trigger"><a class="my-queries-menu"
+                href="https://nexdev.net/projects/nap-accounting-report/wiki/House_Win_Loss_by_Products#">My queries
+                ▽</a>
+              <ul class="queries dropit-submenu dropit" style="display: none;">
+                <li><a class="query" href="https://nexdev.net/issues?query_id=193">My Features</a></li>
+                <li><a class="query" href="https://nexdev.net/issues?query_id=1364">Wabi Sabi Query</a></li>
+              </ul>
+            </li>
+            <li><a class="people" href="https://nexdev.net/people">People</a></li>
+            <li class="dropit-trigger"><a class="spent-time-query"
+                href="https://nexdev.net/projects/House_Win_Loss_by_Products/spent_time_query">Spent time queries ▽</a>
+              <ul class="dropit-submenu dropit" style="display: none;">
+                <li><a
+                    href="https://nexdev.net/time_entries?utf8=%E2%9C%93&amp;f[]=spent_on&amp;op[spent_on]=%3Et-&amp;v[spent_on][]=14&amp;f[]=&amp;c[]=project&amp;c[]=spent_on&amp;c[]=user&amp;c[]=activity&amp;c[]=issue&amp;c[]=comments&amp;c[]=hours&amp;query[group_by]=project&amp;v[query]=last%202%20weeks%20spent%20time%20group%20by%20project">
+                    Last 2 weeks spent time group by project
+                  </a></li>
+                <li><a
+                    href="https://nexdev.net/time_entries?utf8=%E2%9C%93&amp;f[]=spent_on&amp;op[spent_on]=w&amp;f[]=user_id&amp;op[user_id]==&amp;v[user_id][]=me&amp;f[]=&amp;c[]=project&amp;c[]=spent_on&amp;c[]=user&amp;c[]=activity&amp;c[]=issue&amp;c[]=comments&amp;c[]=hours&amp;query[group_by]=user&amp;v[query]=Candy%20Spenttime">
+                    Your spent time this week
+                  </a></li>
+                <li><a
+                    href="https://nexdev.net/time_entries?f[]=spent_on&amp;op[spent_on]=m&amp;f[]=user_id&amp;op[user_id]==&amp;v[user_id][]=me&amp;f[]=&amp;c[]=project&amp;c[]=spent_on&amp;c[]=user&amp;c[]=activity&amp;c[]=issue&amp;c[]=comments&amp;c[]=hours&amp;query[group_by]=spent_on&amp;v[query]=Your%20spent%20time%20this%20month">
+                    Your spent time this month
+                  </a></li>
+                <li><a
+                    href="https://nexdev.net/time_entries?f[]=spent_on&amp;op[spent_on]=lm&amp;f[]=user_id&amp;op[user_id]==&amp;v[user_id][]=me&amp;f[]=&amp;c[]=project&amp;c[]=spent_on&amp;c[]=user&amp;c[]=activity&amp;c[]=issue&amp;c[]=comments&amp;c[]=hours&amp;query[group_by]=spent_on&amp;v[query]=Your%20spent%20time%20last%20month">
+                    Your spent time last month
+                  </a></li>
+                <li><a
+                    href="https://nexdev.net/time_entries/report?criteria[]=user&amp;f[]=spent_on&amp;op[spent_on]=lm&amp;f[]=user_id&amp;op[user_id]=*&amp;f[]=&amp;c[]=project&amp;c[]=spent_on&amp;c[]=user&amp;c[]=activity&amp;c[]=issue&amp;c[]=comments&amp;c[]=hours&amp;query[group_by]=&amp;columns=day&amp;criteria[]=&amp;v[query]=Spent%20Time%20of%20All">
+                    Spent Time of All
+                  </a></li>
+              </ul>
+            </li>
+            <li><a class="WorkLoad" href="https://nexdev.net/work_load/show">Workload</a></li>
+            <li><a class="questions" href="https://nexdev.net/questions">Help &amp; Support</a></li>
+          </ul>
+        </div>
+
+        <div id="header">
+
+          <a href="https://nexdev.net/projects/nap-accounting-report/wiki/House_Win_Loss_by_Products#"
+            class="mobile-toggle-button js-flyout-menu-toggle-button"></a>
+
+          <div id="main-menu" class="tabs">
+            <ul>
+              <li><a class="overview" href="https://nexdev.net/projects/nap-accounting-report">Overview</a></li>
+              <li><a class="activity" href="https://nexdev.net/projects/nap-accounting-report/activity">Activity</a>
+              </li>
+              <li><a class="s2b-lists"
+                  href="https://nexdev.net/lists/index?project_id=nap-accounting-report">Taskboard</a></li>
+              <li><a class="roadmap" href="https://nexdev.net/projects/nap-accounting-report/roadmap">Roadmap</a></li>
+              <li><a class="issues" href="https://nexdev.net/projects/nap-accounting-report/issues">Issues</a></li>
+              <li><a accesskey="7" class="new-issue"
+                  href="https://nexdev.net/projects/nap-accounting-report/issues/new">New issue</a></li>
+              <li><a class="gantt" href="https://nexdev.net/projects/nap-accounting-report/issues/gantt">Gantt</a></li>
+              <li><a class="agile" href="https://nexdev.net/projects/nap-accounting-report/agile/board">Agile</a></li>
+              <li><a class="agile-backlog"
+                  href="https://nexdev.net/projects/nap-accounting-report/agile_versions">Backlog</a></li>
+              <li><a class="calendar"
+                  href="https://nexdev.net/projects/nap-accounting-report/issues/calendar">Calendar</a></li>
+              <li><a class="news" href="https://nexdev.net/projects/nap-accounting-report/news">News</a></li>
+              <li><a class="dmsf" href="https://nexdev.net/projects/nap-accounting-report/dmsf">DMSF</a></li>
+              <li><a class="documents" href="https://nexdev.net/projects/nap-accounting-report/documents">Documents</a>
+              </li>
+              <li><a class="wiki selected" href="https://nexdev.net/projects/nap-accounting-report/wiki">Wiki</a></li>
+              <li><a class="settings" href="https://nexdev.net/projects/nap-accounting-report/settings">Settings</a>
+              </li>
+            </ul>
+            <div class="tabs-buttons" style="display:none;">
+              <button class="tab-left" onclick="moveTabLeft(this); return false;"></button>
+              <button class="tab-right" onclick="moveTabRight(this); return false;"></button>
+            </div>
+          </div>
+        </div>
+
+        <div id="main" class="" style="visibility: visible;">
+          <div id="sidebar">
+
+            <h3>Wiki</h3>
+            <ul>
+              <li><a href="https://nexdev.net/projects/nap-accounting-report/wiki">Start page</a></li>
+              <li><a href="https://nexdev.net/projects/nap-accounting-report/wiki/index">Index by title</a></li>
+              <li><a href="https://nexdev.net/projects/nap-accounting-report/wiki/date_index">Index by date</a></li>
+            </ul>
+
+
+
+          </div>
+
+          <div id="content">
+
+            <div class="contextual">
+              <a class="icon icon-add" data-remote="true"
+                href="https://nexdev.net/projects/nap-accounting-report/wiki/new">New wiki page</a>
+              <a class="icon icon-edit" accesskey="e"
+                href="https://nexdev.net/projects/nap-accounting-report/wiki/House_Win_Loss_by_Products/edit">Edit</a>
+              <a class="wiki_page-1840-watcher icon icon-fav-off" data-remote="true" rel="nofollow" data-method="post"
+                href="https://nexdev.net/watchers/watch?object_id=1840&amp;object_type=wiki_page">Watch</a>
+              <a class="icon icon-lock" rel="nofollow" data-method="post"
+                href="https://nexdev.net/projects/nap-accounting-report/wiki/House_Win_Loss_by_Products/protect?protected=1">Lock</a>
+
+              <a class="icon icon-move"
+                href="https://nexdev.net/projects/nap-accounting-report/wiki/House_Win_Loss_by_Products/rename">Rename</a>
+
+              <a class="icon icon-history"
+                href="https://nexdev.net/projects/nap-accounting-report/wiki/House_Win_Loss_by_Products/history">History</a>
+            </div>
+
+
+
+            <div class="wiki wiki-page"><meta charset="utf-8">
+<title></title>
+<!-- CSS File -->
+<link href="../../../Document/Template/Template-CSS/nc.css" rel="stylesheet" type="text/css"><!-- Script --><script src="../../../../Document/Template/Template-Script/ncjs.jss"></script><script src="https://nexdev.net/attachments/download/57453/ncjs.jss"></script><script src="https://nexdev.net/attachments/download/57451/floatTheadjs"></script><!-- Style／CSS -->
+<style type="text/css">.sub{
+				color:#FFFFFF;
+				background-color:#0095CC;
+				text-align:center;
+				text-emphasis:none;
+			}
+			/* HIGHLIGHT */
+			.HL__E5EBF2{
+				color:#000000;
+				background-color:#E5EBF2;
+			}
+			.HL__FBBDFB{
+				color:#000000;
+				background-color:#FBBDFB;
+			}
+			.HL__FFFF00{
+				color:#000000;
+				background-color:#FFFF00;
+			}
+			.HL__FF0000{
+				color:#000000;
+				background-color:#FF0000;
+			}
+			.HL__FFFFCC{
+				color:#000000;
+				background-color:#FFFFCC;
+			}
+			.HL__FCD5B4{
+				color:#000000;
+				background-color:#FCD5B4;
+			}
+			.HL__FDE9D9{
+				color:#000000;
+				background-color:#FDE9D9;
+			}
+			.HL__D8E4BC{
+				color:#000000;
+				background-color:#D8E4BC;
+			}
+			.HL__EBF1DE{
+				color:#000000;
+				background-color:#EBF1DE;
+			}
+			.HL__FFCC99{
+				color:#333333;
+				background:#FFCC99;
+			}
+			.HL__E2EFDA{
+				color:#333333;
+				background:#E2EFDA;
+			}
+			.HL__EEEEEE{
+				color:#333333;
+				background:#EEEEEE;
+			}
+			.HL__CCCCCC{
+				color:#333333;
+				background:#CCCCCC;
+			}
+			.HL__RAVEN_RED_{
+				color:#333333;
+				background:#FF0000;
+				font-weight:bold;
+				font-size:2em;
+			}
+			/* MATCH */
+			.HL_Match_Completed_DAC093{
+				color:#333333;
+				background:#DAC093;
+			}
+			.HL_Match_Completed_w_Running_Ticket_FBBDFB{
+				color:#000000;
+				background-color:#FBBDFB;
+			}
+			.HL_Match_Marked_Ticket_FF8261{
+				color:#000000;
+				background-color:#FF8261;
+			}
+			.HL_Match_MTD_Hold_F8D7D7{
+				color:#000000;
+				background-color:#F8D7D7;
+			}
+			.HL_Match_Posponed_FDFD87{
+				color:#333333;
+				background:#FDFD87;
+			}
+			.HL_Match_Refunded_AEEFF9{
+				color:#000000;
+				background-color:#AEEFF9;
+			}
+			.HL_Match_Result_Pending_FFFF00{
+				color:#333333;
+				background:#FFFF00;
+			}
+			.HL_Match_Running_FFFFFF{
+				color:#000000;
+				background-color:#FFFFFF;
+			}
+			/* RESULT */
+			.HL_Result_Calculated_DAC093{
+				color:#333333;
+				background:#DAC093;
+			}
+			.HL_Result_Error_FF0000{
+				color:#000000;
+				background-color:#FF0000;
+			}
+			.HL_Result_Marked_Ticket_FF0000{
+				color:#000000;
+				background-color:#FF0000;
+			}
+			.HL_Result_No_Result_FFFFFF{
+				color:#000000;
+				background-color:#FFFFFF;
+			}
+			.HL_Result_Running_FFFFFF{
+				color:#000000;
+				background-color:#FFFFFF;
+			}
+			.HL_Result_SDT_FFFF00{
+				color:#000000;
+				background-color:#FFFF00;
+			}
+			/* TICKET */
+			.HL_Ticket_DRAW_E2EFDA{
+				color:#333333;
+				background:#E2EFDA;
+			}
+			.HL_Ticket_LOSE_FFFFFF{
+				color:#000000;
+				background-color:#F5F5F5;
+			}
+			.HL_Ticket_LOSE_HALF_F5F5F5{
+				color:#000000;
+				background-color:#F5F5F5;
+			}
+			.HL_Ticket_REFUND_E2EFDA{
+				color:#333333;
+				background:#E2EFDA;
+			}
+			.HL_Ticket_WON_FFCC99{
+				color:#000000;
+				background-color:#FFCC99;
+			}
+			.HL_Ticket_WON_HALF_FFE6CC{ /*FCD5B4*/
+				color:#000000;
+				background-color:#FFE6CC;
+			}
+			/* ELEMENT */
+			body{
+				font-size:12px;
+				padding-top:0;
+				padding-bottom:0;
+			}
+			p{
+				padding-top:0.3em;
+				padding-bottom:0.3em;
+				margin-top:0.3em;
+				margin-bottom:0.3em;
+			}
+			thead tr.first th, thead tr.first td {
+				position: sticky;
+				position: -webkit-sticky; /* Safari */
+				top: 0;
+			}
+			thead tr.second th, thead tr.second td {
+				position: sticky;
+				position: -webkit-sticky; /* Safari */
+			}
+			table{
+				font-size:1em;
+				border:2px solid #E0E0E0;
+				border-collapse:collapse;
+				margin-top:0.5em;
+				margin-right:0;
+				margin-left:0;
+				margin-bottom:0.5em;
+			}
+			th{
+				font-size:1em;
+				border:1px solid #E0E0E0;
+				border-collapse:collapse;
+				color:#FFFFFF;
+				background-color:#0095cc;
+				text-align:center;
+				padding:0.5em;
+			}
+			.ravth{
+				font-size:1em;
+				border:1px solid #E0E0E0;
+				border-collapse:collapse;
+				color:#FFFFFF;
+				background-color:#0095cc;
+				text-align:center;
+				padding-top:0.5em;
+				padding-bottom:0.5em;
+				padding-left:1em;
+				padding-right:1em;
+			}
+			td{
+				font-size:1em;
+				border:1px solid #E0E0E0;
+				border-collapse:collapse;
+				padding-top:0.5em;
+				padding-bottom:0.5em;
+				padding-left:1em;
+				padding-right:1em;
+			}
+			tfoot{
+				font-size:1em;
+				font-style:italic;
+				border:1px solid #E0E0E0;
+				border-collapse:collapse;
+				padding:0.5em;
+			}
+			.ravtd{
+				padding-top:0.5em;
+				padding-bottom:0.5em;
+				padding-left:1em;
+				padding-right:1em;
+			}
+			.cell-clean{ background-color:transparent; }
+			.pre{
+				font-family:"Consolas", "Andale Mono", "Lucida Console", "Lucida Sans Typewriter", "Monaco", "Courier New", "monospace";
+				font-size:1em;
+				white-space:pre;
+				background:#DDDDDD;
+				color:#000000;
+			}
+			ravtitle{
+				font-size:1.7em;
+				font-weight:bold;
+				color:#2D9CDB;
+				display:block;
+				padding-top:0;
+				padding-bottom:0.5em;
+				margin:0;
+			}
+			.ravtitle{
+				font-size:1.7em;
+				font-weight:bold;
+				color:#2D9CDB;
+				display:block;
+				padding-top:0;
+				padding-bottom:0.5em;
+				margin:0;
+			}
+			.ravtitlesub{
+				font-size:1.5em;
+				font-weight:bold;
+				font-style:italic;
+				color:#2D9CDB;
+				display:block;
+				padding-top:0;
+				padding-bottom:0.5em;
+				margin:0;
+			}
+			ravh1{
+				font-size:1.2em;
+				font-weight:bold;
+				color:#b22222;
+				line-height:1.2em;
+				display:block;
+				padding-top:0.5em;
+				padding-bottom:0.5em;
+				margin:0;
+			}
+			.ravh1{
+				font-size:1.2em;
+				font-weight:bold;
+				color:#b22222;
+				line-height:1.2em;
+				display:block;
+				padding-top:0.5em;
+				padding-bottom:0.5em;
+				margin:0;
+			}
+			ravh2{
+				font-size:1.1em;
+				font-weight:bold;
+				color:#365f91;
+				line-height:1.1em;
+				display:block;
+				padding-top:0.5em;
+				padding-bottom:0.5em; 
+				margin:0;
+			}
+			.ravh2{
+				font-size:1.1em;
+				font-weight:bold;
+				color:#365f91;
+				line-height:1.1em;
+				display:block;
+				padding-top:0.5em;
+				padding-bottom:0.5em; 
+				margin:0;
+			}
+			ravh3{
+				font-size:1em;
+				font-weight:bold;
+				color:#b22222;
+				line-height:1em;
+				display:block;
+				padding-top:0.5em;
+				padding-bottom:0.5em;
+				margin:0;
+			}
+			.ravh3{
+				font-size:1em;
+				font-weight:bold;
+				color:#b22222;
+				line-height:1em;
+				display:inline-block;
+				padding-top:0.5em;
+				padding-bottom:0.5em;
+				margin:0;
+			}
+			ravh4{
+				font-size:1em;
+				font-weight:bold;
+				color:#000000;
+				line-height:1em;
+				display:block;
+				padding-top:0.5em;
+				padding-bottom:0.5em;
+				margin:0;
+			}
+			.ravh4{
+				font-size:1em;
+				font-weight:bold;
+				color:#000000;
+				line-height:1em;
+				display:block;
+				padding-top:0.5em;
+				padding-bottom:0.5em;
+				margin:0;
+			}
+			ravh5{
+				font-size:1em;
+				font-weight:bold;
+				color:#000000;
+				line-height:1em;
+				display:block;
+				padding-top:0.5em;
+				padding-bottom:0.5em;
+				margin:0;
+			}
+			.ravh5{
+				font-size:1em;
+				font-weight:bold;
+				color:#000000;
+				line-height:1em;
+				display:inline-block;
+				padding-top:0.5em;
+				padding-bottom:0.5em;
+				margin:0;
+			}
+			ravh6{
+				font-size:1em;
+				font-weight:bold;
+				color:#000000;
+				line-height:1em;
+				display:block;
+				padding-top:0.5em;
+				padding-bottom:0.5em;
+				margin:0;
+			}
+			.ravh6{
+				font-size:1em;
+				font-weight:bold;
+				color:#000000;
+				line-height:1em;
+				display:block;
+				padding-top:0.5em;
+				padding-bottom:0.5em;
+				margin:0;
+			}
+			ol{
+				/* list-style:none; */
+				padding-top:0;
+				padding-bottom:0;
+				margin:0;
+			}
+			ul{
+				/* list-style:none; */
+				padding-top:0;
+				padding-bottom:0;
+				margin:0;
+			}
+			li{
+				padding-top:0.5em;
+				padding-bottom:0em;
+				margin:0;
+			}	
+			a:link{ color:#0000FF; }
+			a:visited{ color:#6600A6; }
+			a:hover{ color:#00FF00; }
+			a:active{ color:#FF0000; }
+			pre{
+				font-family:"Consolas", "Andale Mono", "Lucida Console", "Lucida Sans Typewriter", "Monaco", "Courier New", "monospace";
+				font-size:1em;
+				white-space:pre;
+				background:#DDDDDD;
+				color:#000000;
+				padding:1.5em;
+				margin-top:0.5em;
+				margin-right:0;
+				margin-bottom:0.5em;
+				margin-left:0;
+			}
+			/* Style for Table-Row-On-Hover */
+			.hover_Table_Row tr:hover{ background:#FFFFCC; }
+			.hover{ background:#E4DFEC; }
+			/* END */
+
+			/* 2-Column Layout: Create X equal columns that floats next to each other */
+			.column{
+				float: left;
+				padding-right:3em;
+				margin:0;
+			}
+			/* Clear floats after the columns */
+			.row:after{
+				content: "";
+				display: table;
+				clear: both;
+			}
+			/* Sample
+				<div class="row">
+					<div class="column">
+					</div>
+					<div class="column">
+					</div>
+				</div>
+			*/
+			/* END */
+
+			/* Table: Add Row number to the first column */
+			.rowCount { counter-reset: rowNumber; }
+			.rowCount tr > td:first-child { counter-increment: rowNumber; }
+			.rowCount tr td:first-child::before { content: counter(rowNumber); }
+			/* END */
+			table thead tr th {
+			  /* you could also change td instead th depending your html code */
+			  position: sticky;
+			  z-index: 100;
+			  top: 0;
+			}
+</style>
+<!-- CONTENT: TITLE --><script src="https://nexdev.net/attachments/download/57453/ncjs.jss"></script>
+<p><span class="ravtitle">Sportsbook &raquo; Upgrade Settlement SOP &raquo; Phase 2: </span> <span class="ravtitlesub">- Apply for E-Sports Main Calculation Flow (Full) -</span></p>
+
+<p>&nbsp;</p>
+
+<hr><!-- CONTENT: REVISION HISTORY -->
+<p><strong>Revision History</strong></p>
+
+<ul style="list-style:none">
+	<li>
+	<table class="rowCount" style="border-collapse:collapse;border:1px solid #888888;padding:0;margin:0">
+		<thead>
+			<tr>
+				<th style="padding:0.5em 1em">#</th>
+				<th style="padding:0.5em 1em">Date</th>
+				<th style="padding:0.5em 1em">Description</th>
+				<th style="padding:0.5em 1em">Feature #</th>
+				<th style="padding:0.5em 1em">BA</th>
+				<th style="padding:0.5em 1em">PM</th>
+			</tr>
+		</thead>
+		<tbody>
+			<tr>
+				<td style="padding:0.5em 1em">&nbsp;</td>
+				<td style="padding:0.5em 1em">July 07, 2020</td>
+				<td style="padding:0.5em 1em">- Create the specification.</td>
+				<td style="padding:0.5em 1em">#138656</td>
+				<td style="padding:0.5em 1em">Raven Ton</td>
+				<td style="padding:0.5em 1em">Michael Nguyen</td>
+			</tr>
+			<tr>
+				<td style="padding:0.5em 1em">&nbsp;</td>
+				<td style="padding:0.5em 1em">&nbsp;</td>
+				<td style="padding:0.5em 1em">&nbsp;</td>
+				<td style="padding:0.5em 1em">&nbsp;</td>
+				<td style="padding:0.5em 1em">&nbsp;</td>
+				<td style="padding:0.5em 1em">&nbsp;</td>
+			</tr>
+		</tbody>
+	</table>
+	</li>
+</ul>
+
+<p><br>
+<!-- CONTENT: TABLE OF CONTENT --><strong>Table of Contents</strong></p>
+
+<ul style="list-style:none">
+	<li><a href="#ID_I">I &raquo; Introduction</a></li>
+	<li><a href="#ID_II">II &raquo; Specific Requirements</a>
+	<ul style="list-style:none">
+		<li><a href="#ID_II_1">1 &raquo; Changes on &#39;Main Menu</a>&#39;</li>
+		<li><a href="#ID_II_2">2 &raquo; Add New Screen: &#39;Manage Provider Source&#39; Page</a></li>
+		<li><a href="#ID_II_3">3 &raquo; Add New Screen: &#39;Manage Outside Source&#39; Page</a></li>
+		<li><a href="#ID_II_4">4 &raquo; Add New Screen: &#39;New Outside Source&#39; Pop-up</a></li>
+		<li><a href="#ID_II_5">5 &raquo; Add New Screen: &#39;Edit Outside Source&#39; Pop-up</a></li>
+		<li><a href="#ID_II_6">6 &raquo; Add New Screen: &#39;Mange League Outside Source&#39; Pop-up</a></li>
+		<li><a href="#ID_II_7">7 &raquo; Changes on &#39;Calculation&#39; to Pop-up</a></li>
+		<li><a href="#ID_II_8">8 &raquo; Changes on &#39;Settlement Log&#39; Page/Pop-up</a></li>
+		<li><a href="#ID_II_9">9 &raquo; Changes on Access Permission</a></li>
+		<li><a href="#ID_II_A">Appendix</a>
+		<ul style="list-style:none">
+			<li><a href="#ID_II_A_1">A.1 &raquo; Result and [ResourceID] Association</a></li>
+			<li><a href="#ID_II_A_2">A.2 &raquo; Score Source</a></li>
+			<li><a href="#ID_II_A_3">A.3 &raquo; Message Content</a></li>
+		</ul>
+		</li>
+	</ul>
+	</li>
+	<li><a href="#ID_III">III &raquo; Database Structure</a>
+	<ul style="list-style:none">
+		<li><a href="#ID_III_1">1 &raquo; [ProviderExternalResultDetailES] Table</a></li>
+		<li><a href="#ID_III_2">2 &raquo; [ProviderInfo] Table</a></li>
+		<li><a href="#ID_III_3">3 &raquo; [ProviderGameTypeMapping] Table</a></li>
+		<li><a href="#">4 &raquo; [ProviderLeagueMappingOutsideSource] Table</a></li>
+	</ul>
+	</li>
+</ul>
+
+<hr><!-- CONTENT: INTRODUCTION -->
+<p><span class="ravh1" id="ID_I">I. Introduction</span></p>
+
+<ul style="list-style:none">
+	<li id="ID_I_1"><span class="ravh2">1 &raquo; Purpose</span> This document describes what to do to:
+
+	<ul style="list-style:disc">
+		<li>Upgrade eSports main Flow to fully follow new Settlement SOP.</li>
+	</ul>
+	</li>
+	<li id="ID_I_2"><span class="ravh2">2 &raquo; Scope of Work</span>
+	<ul style="list-style:disc">
+		<li>Product: Sportsbook.</li>
+		<li>Sport type: E-Sports.</li>
+	</ul>
+	</li>
+	<li id="ID_I_3"><span class="ravh2">3 &raquo; Reference</span>
+	<ul style="list-style:disc">
+		<li>Upgrade Settlement SOP &raquo; Phase 1: Apply for E-Sports Main Flow (Simple): <a href="https://nexdev.net/projects/accounting-settlement/wiki/202007-_Upgrade_Settlement_SOP-_Phase_1-_ES">LINK</a>.</li>
+	</ul>
+	</li>
+</ul>
+
+<hr><!-- CONTENT: SPECIFICATION -->
+<p><span class="ravh1" id="ID_II">II. Specific Requirements</span></p>
+
+<ul style="list-style:none">
+	<li><span class="ravh2" id="ID_II_1">1 &raquo; Change on &#39;Main Menu&#39;</span>
+
+	<ul style="list-style:none">
+		<li><span class="ravh3">&raquo; Expected State</span>
+
+		<ul style="list-style:disc">
+			<li>Mock-up:
+			<ul style="list-style:circle">
+				<li>Main Menu
+				<ul style="list-style:none">
+					<li><a href="https://nexdev.net/attachments/download/58308/MainMenu.png"><img alt="ERROR! Please check links." src="../files/2020/07/200731113252_MainMenu.png" style="margin:0.5em 0;border:solid thin"></a> <img alt="" onerror="this.onerror=null; this.src=''" src="Image/MainMenu.png" style="margin:0.5em 0;border:none"></li>
+				</ul>
+				</li>
+			</ul>
+			</li>
+			<li>Add New Menu Item &#39;Settings&#39;
+			<ul style="list-style:circle">
+				<li>Label: &#39;Settings&#39;.</li>
+				<li>Location: see mock-up above.</li>
+				<li>Access permission: see <a href="#ID_II_8">Changes on Access Permission</a>.</li>
+				<li>On-hover: display sub-menus as follow:
+				<ul style="list-style:none">
+					<li>
+					<table class="rowCount" style="border-collapse:collapse;border:1px solid #888888;padding:0;margin:0">
+						<thead>
+							<tr>
+								<th style="padding:0.5em 1em">#</th>
+								<th style="padding:0.5em 1em">Main Item</th>
+								<th style="padding:0.5em 1em">Sub-Item Lv1</th>
+								<th style="padding:0.5em 1em">Sub-Item Lv2</th>
+								<th style="padding:0.5em 1em">On-click</th>
+							</tr>
+						</thead>
+						<tbody>
+							<tr>
+								<td style="padding:0.5em 1em">&nbsp;</td>
+								<td rowspan="2" style="padding:0.5em 1em">Settings</td>
+								<td rowspan="2" style="padding:0.5em 1em">Source Setting</td>
+								<td style="padding:0.5em 1em">Provider Source</td>
+								<td style="padding:0.5em 1em">Open <a href="#ID_II_6">&#39;Manage Provider Source&#39; page</a>.</td>
+							</tr>
+							<tr>
+								<td style="padding:0.5em 1em">&nbsp;</td>
+								<td style="padding:0.5em 1em">Outside Source</td>
+								<td style="padding:0.5em 1em">Open <a href="#ID_II_3">&#39;Manage Outside Source&#39; page</a>.</td>
+							</tr>
+						</tbody>
+					</table>
+					</li>
+				</ul>
+				</li>
+			</ul>
+			</li>
+		</ul>
+		</li>
+	</ul>
+	</li>
+	<li><span class="ravh2" id="ID_II_2">2 &raquo; Add New &#39;Manage Provider Source&#39; Pop-up</span>
+	<ul style="list-style:none">
+		<li><span class="ravh3">&raquo; Expected State</span>
+		<ul style="list-style:disc">
+			<li>Mock-up:
+			<ul style="list-style:circle">
+				<li>&#39;Manage Provider Source&#39; Page
+				<ul style="list-style:none">
+					<li><a href="https://nexdev.net/attachments/download/58326/PA_Source_Provider_Sorting.png"><img alt="ERROR! Please check links." src="../files/2020/08/200803071550_PA_Source_Provider_Sorting.png" style="margin:0.5em 0;border:solid thin"></a> <img alt="" onerror="this.onerror=null; this.src=''" src="Image/PO_Source_Provider_Sorting.png" style="margin:0.5em 0;border:none"></li>
+				</ul>
+				</li>
+				<li>&#39;Game&#39; Dropdown
+				<ul style="list-style:none">
+					<li><a href="https://nexdev.net/attachments/download/58306/Filter_Game_ES_Single.png"><img alt="ERROR! Please check links." src="../files/2020/07/200731113252_Filter_Game_ES_Single.png" style="margin:0.5em 0;border:solid thin"></a> <img alt="" onerror="this.onerror=null; this.src=''" src="Image/Filter_Game_ES_Single.png" style="margin:0.5em 0;border:none"></li>
+				</ul>
+				</li>
+			</ul>
+			</li>
+			<li>Description
+			<ul style="list-style:circle">
+				<li>&#39;Game&#39; dropdown:
+				<ul style="list-style:square">
+					<li>Control type: single select.</li>
+					<li>Location: see mock-up above.</li>
+					<li>Option: (hardcoded)
+					<ul style="list-style:none">
+						<li>
+						<table class="rowCount" style="border-collapse:collapse;border:1px solid #888888;padding:0;margin:0">
+							<thead>
+								<tr>
+									<th style="padding:0.5em 1em">#</th>
+									<th style="padding:0.5em 1em">What to display</th>
+									<th style="padding:0.5em 1em">Is Default?</th>
+									<th style="padding:0.5em 1em">[GameType] Value</th>
+								</tr>
+							</thead>
+							<tbody>
+								<tr>
+									<td style="padding:0.5em 1em">&nbsp;</td>
+									<td style="padding:0.5em 1em">DOTA2</td>
+									<td style="padding:0.5em 1em">Yes</td>
+									<td style="padding:0.5em 1em">1</td>
+								</tr>
+								<tr>
+									<td style="padding:0.5em 1em">&nbsp;</td>
+									<td style="padding:0.5em 1em">LOL</td>
+									<td style="padding:0.5em 1em">-</td>
+									<td style="padding:0.5em 1em">2</td>
+								</tr>
+								<tr>
+									<td style="padding:0.5em 1em">&nbsp;</td>
+									<td style="padding:0.5em 1em">CS:GO</td>
+									<td style="padding:0.5em 1em">-</td>
+									<td style="padding:0.5em 1em">3</td>
+								</tr>
+								<tr>
+									<td style="padding:0.5em 1em">&nbsp;</td>
+									<td style="padding:0.5em 1em">KOG</td>
+									<td style="padding:0.5em 1em">-</td>
+									<td style="padding:0.5em 1em">4</td>
+								</tr>
+								<tr>
+									<td style="padding:0.5em 1em">&nbsp;</td>
+									<td style="padding:0.5em 1em">Others</td>
+									<td style="padding:0.5em 1em">-</td>
+									<td style="padding:0.5em 1em">99</td>
+								</tr>
+							</tbody>
+						</table>
+						</li>
+					</ul>
+					</li>
+					<li>On-change: system shall execute reload for table &#39;Providers List&#39;.</li>
+				</ul>
+				</li>
+				<li>&#39;Provider Sources List&#39; table
+				<ul style="list-style:square">
+					<li>Column:
+					<ul style="list-style:none">
+						<li>
+						<table class="rowCount" style="border-collapse:collapse;border:1px solid #888888;padding:0;margin:0">
+							<thead>
+								<tr>
+									<th rowspan="2" style="padding:0.5em 1em">#</th>
+									<th rowspan="2" style="padding:0.5em 1em">Column</th>
+									<th rowspan="2" style="padding:0.5em 1em">Control</th>
+									<th colspan="2" style="padding:0.5em 1em">Content</th>
+								</tr>
+								<tr>
+									<th style="padding:0.5em 1em">Data</th>
+									<th style="padding:0.5em 1em">Description</th>
+								</tr>
+							</thead>
+							<tbody>
+								<tr>
+									<td style="padding:0.5em 1em">&nbsp;</td>
+									<td style="padding:0.5em 1em">Order</td>
+									<td style="padding:0.5em 1em">Label</td>
+									<td style="padding:0.5em 1em">[OrderNo]</td>
+									<td style="padding:0.5em 1em">Data row&#39;s position based on information in [OrderNo].</td>
+								</tr>
+								<tr>
+									<td style="padding:0.5em 1em">&nbsp;</td>
+									<td style="padding:0.5em 1em">Provider Name</td>
+									<td style="padding:0.5em 1em">Label</td>
+									<td style="padding:0.5em 1em">[SourceName]</td>
+									<td style="padding:0.5em 1em">Corresponding Provider Source&#39;s name in [ProviderInfo] table.</td>
+								</tr>
+							</tbody>
+						</table>
+						</li>
+					</ul>
+					</li>
+					<li>Row Arranging:
+					<ul>
+						<li>User can select then drag-and-drop a row to re-arrange Provider order.</li>
+					</ul>
+					</li>
+					<li>On-load, system display rows as follow:
+					<ul>
+						<li>Get data from [ProviderGameTypeMapping] tables where:
+						<ul>
+							<li>[SourceID] ＜ 1001; AND</li>
+							<li>[SourceID] &lt;&gt; 100; AND</li>
+							<li>[GameType] ＝ &#39;Game Type&#39; dropdown selected value; AND</li>
+							<li>[isActive] ＝ 1.</li>
+						</ul>
+						</li>
+						<li>Group by:
+						<ul>
+							<li>Group 1: [OrderNo] &lt;&gt; 0.</li>
+							<li>Group 2: [OrderNo] ＝ 0.</li>
+						</ul>
+						</li>
+						<li>Order by:
+						<ul>
+							<li>Group 1: on top.
+							<ul>
+								<li>Items in Group 1: assending by [OrderNo].</li>
+							</ul>
+							</li>
+							<li>For Group 2: at the bottom.
+							<ul>
+								<li>Items in Group 2:assending by [SourceName].</li>
+							</ul>
+							</li>
+						</ul>
+						</li>
+						<li>If there is no record, display &quot;There is no information available.&quot;</li>
+					</ul>
+					</li>
+				</ul>
+				</li>
+				<li>&#39;Save&#39; button&#39;
+				<ul>
+					<li>On-click:
+					<ul>
+						<li>Display confirmation messagge <a href="#ID_II_A_3">#MSG_10</a>.
+						<ul>
+							<li>User disagree: close the message and do nothing else.</li>
+							<li>User agree: Update [ProviderGameTypeMapping] table, set [OrderNo] ＝ corresponding data row position.</li>
+						</ul>
+						</li>
+					</ul>
+					</li>
+				</ul>
+				</li>
+			</ul>
+			</li>
+		</ul>
+		</li>
+	</ul>
+	</li>
+	<li><span class="ravh2" id="ID_II_3">3 &raquo; Add New Page: &#39;Outside Source&#39;</span>
+	<ul style="list-style:none">
+		<li><span class="ravh3">&raquo; Expected State</span>
+		<ul style="list-style:disc">
+			<li>Mock-up:
+			<ul style="list-style:circle">
+				<li>&#39;Outside Source Setting&#39; Page
+				<ul style="list-style:none">
+					<li><a href="https://nexdev.net/attachments/download/58350/PA_Outside_Source_O2.png"><img alt="ERROR! Please check links." src="../files/2020/08/200804040955_PA_Outside_Source_O2.png" style="margin:0.5em 0;border:solid thin"></a> <img alt="" onerror="this.onerror=null; this.src=''" src="Image/PA_Outside_Source_O2.png" style="margin:0.5em 0;border:none"></li>
+				</ul>
+				</li>
+				<li>&#39;Game&#39; Dropdown
+				<ul style="list-style:none">
+					<li><a href="https://nexdev.net/attachments/download/58305/Filter_Game_ES_Multi.png"><img alt="ERROR! Please check links." src="../files/2020/07/200731113228_Filter_Game_ES_Multi.png" style="margin:0.5em 0;border:solid thin"></a> <img alt="" onerror="this.onerror=null; this.src=''" src="Image/Filter_Game_ES_Multi.png" style="margin:0.5em 0;border:none"></li>
+				</ul>
+				</li>
+				<li>&#39;Status&#39; Dropdown
+				<ul style="list-style:none">
+					<li><a href="https://nexdev.net/attachments/download/58307/Filter_Status.png"><img alt="ERROR! Please check links." src="../files/2020/07/200731113252_Filter_Status.png" style="margin:0.5em 0;border:solid thin"></a> <img alt="" onerror="this.onerror=null; this.src=''" src="Image/Filter_Status.png" style="margin:0.5em 0;border:none"></li>
+				</ul>
+				</li>
+			</ul>
+			</li>
+			<li>Filter Area:
+			<ul style="list-style:circle">
+				<li>Controls&#39; placement: see the mock-ups above.</li>
+				<li>&#39;Source Name&#39; textbox:
+				<ul style="list-style:square">
+					<li>Type: textbox.</li>
+					<li>Default value: &laquo;blank&raquo;.</li>
+					<li>Value: user inputted text.
+					<ul style="list-style:none">
+						<li>
+						<table class="rowCount" style="border-collapse:collapse;border:1px solid #888888;padding:0;margin:0">
+							<thead>
+								<tr>
+									<th rowspan="2" style="padding:0.5em 1em">#</th>
+									<th rowspan="2" style="padding:0.5em 1em">Value</th>
+									<th colspan="2" style="padding:0.5em 1em">Filter Rule</th>
+								</tr>
+								<tr>
+									<th style="padding:0.5em 1em">What to Filter</th>
+									<th style="padding:0.5em 1em">Description</th>
+								</tr>
+							</thead>
+							<tbody>
+								<tr>
+									<td style="padding:0.5em 1em">&nbsp;</td>
+									<td style="padding:0.5em 1em">&laquo;blank&raquo;</td>
+									<td style="padding:0.5em 1em">&laquo;ignore&raquo;</td>
+									<td style="padding:0.5em 1em">Not add &#39;Source Name&#39; to filter conditions.</td>
+								</tr>
+								<tr>
+									<td style="padding:0.5em 1em">&nbsp;</td>
+									<td style="padding:0.5em 1em">Not &laquo;blank&raquo;</td>
+									<td style="padding:0.5em 1em">- [SourceName] LIKE &laquo;inputted_text&raquo;; OR<br>
+									- [Remark] LIKE &laquo;inputted_text&raquo;.</td>
+									<td style="padding:0.5em 1em">Display sources that have names or links similar to inputted text.</td>
+								</tr>
+							</tbody>
+						</table>
+						</li>
+					</ul>
+					</li>
+				</ul>
+				</li>
+				<li>&#39;Game&#39; dropdown:
+				<ul>
+					<li>Type: multi-select.</li>
+					<li>Options:
+					<ul style="list-style:none">
+						<li>
+						<table class="rowCount" style="border-collapse:collapse;border:1px solid #888888;padding:0;margin:0">
+							<thead>
+								<tr>
+									<th rowspan="2" style="padding:0.5em 1em">Order of<br>
+									Display</th>
+									<th rowspan="2" style="padding:0.5em 1em">What to<br>
+									Display</th>
+									<th rowspan="2" style="padding:0.5em 1em">Data<br>
+									Value</th>
+									<th rowspan="2" style="padding:0.5em 1em">Default<br>
+									State</th>
+									<th colspan="2" style="padding:0.5em 1em">Filter Rule</th>
+								</tr>
+								<tr>
+									<th style="padding:0.5em 1em">Filter Operator</th>
+									<th style="padding:0.5em 1em">Description</th>
+								</tr>
+							</thead>
+							<tbody>
+								<tr>
+									<td style="padding:0.5em 1em">/Top</td>
+									<td style="padding:0.5em 1em">Check All</td>
+									<td style="padding:0.5em 1em">-</td>
+									<td style="padding:0.5em 1em">CHECKED</td>
+									<td style="padding:0.5em 1em">&laquo;ignore&raquo;</td>
+									<td style="padding:0.5em 1em">On-changed: set all options to CHECKED/UNCHECKED accordingly.</td>
+								</tr>
+								<tr>
+									<td style="padding:0.5em 1em">&nbsp;</td>
+									<td style="padding:0.5em 1em">DOTA2</td>
+									<td style="padding:0.5em 1em">1</td>
+									<td style="padding:0.5em 1em">CHECKED</td>
+									<td rowspan="5" style="padding:0.5em 1em">IN {list_of_selected_games}</td>
+									<td rowspan="5" style="padding:0.5em 1em">- CHEKCED: display sources that support selected games.<br>
+									- UNCHEKCED: exclude unselected game from filter conditions.</td>
+								</tr>
+								<tr>
+									<td style="padding:0.5em 1em">&nbsp;</td>
+									<td style="padding:0.5em 1em">LOL</td>
+									<td style="padding:0.5em 1em">2</td>
+									<td style="padding:0.5em 1em">CHECKED</td>
+								</tr>
+								<tr>
+									<td style="padding:0.5em 1em">&nbsp;</td>
+									<td style="padding:0.5em 1em">CS:GO</td>
+									<td style="padding:0.5em 1em">3</td>
+									<td style="padding:0.5em 1em">CHECKED</td>
+								</tr>
+								<tr>
+									<td style="padding:0.5em 1em">&nbsp;</td>
+									<td style="padding:0.5em 1em">KOG</td>
+									<td style="padding:0.5em 1em">4</td>
+									<td style="padding:0.5em 1em">CHECKED</td>
+								</tr>
+								<tr>
+									<td style="padding:0.5em 1em">/Bottom</td>
+									<td style="padding:0.5em 1em">Others</td>
+									<td style="padding:0.5em 1em">99</td>
+									<td style="padding:0.5em 1em">CHECKED</td>
+								</tr>
+							</tbody>
+						</table>
+						</li>
+					</ul>
+					</li>
+				</ul>
+				</li>
+				<li>&#39;Status&#39; dropdown:
+				<ul>
+					<li>Type: multi-select.</li>
+					<li>Options:
+					<ul style="list-style:none">
+						<li>
+						<table class="rowCount" style="border-collapse:collapse;border:1px solid #888888;padding:0;margin:0">
+							<thead>
+								<tr>
+									<th rowspan="2" style="padding:0.5em 1em">Order of<br>
+									Display</th>
+									<th rowspan="2" style="padding:0.5em 1em">Item</th>
+									<th rowspan="2" style="padding:0.5em 1em">Data<br>
+									Value</th>
+									<th rowspan="2" style="padding:0.5em 1em">Default<br>
+									State</th>
+									<th colspan="2" style="padding:0.5em 1em">Filter Rule</th>
+								</tr>
+								<tr>
+									<th style="padding:0.5em 1em">Filter Operator</th>
+									<th style="padding:0.5em 1em">Description</th>
+								</tr>
+							</thead>
+							<tbody>
+								<tr>
+									<td style="padding:0.5em 1em">/Top</td>
+									<td style="padding:0.5em 1em">Check All</td>
+									<td style="padding:0.5em 1em">-</td>
+									<td style="padding:0.5em 1em">CHECKED</td>
+									<td style="padding:0.5em 1em">&laquo;ignore&raquo;</td>
+									<td style="padding:0.5em 1em">On-changed: set all options to CHECKED/UNCHECKED accordingly.</td>
+								</tr>
+								<tr>
+									<td style="padding:0.5em 1em">&nbsp;</td>
+									<td style="padding:0.5em 1em">Active</td>
+									<td style="padding:0.5em 1em">1</td>
+									<td style="padding:0.5em 1em">CHECKED</td>
+									<td style="padding:0.5em 1em">＝ 1</td>
+									<td style="padding:0.5em 1em">Display sources that is Active.</td>
+								</tr>
+								<tr>
+									<td style="padding:0.5em 1em">/Bottom</td>
+									<td style="padding:0.5em 1em">Inactive</td>
+									<td style="padding:0.5em 1em">0</td>
+									<td style="padding:0.5em 1em">CHECKED</td>
+									<td style="padding:0.5em 1em">＝ 0</td>
+									<td style="padding:0.5em 1em">Display sources that is Inactive.</td>
+								</tr>
+							</tbody>
+						</table>
+						</li>
+					</ul>
+					</li>
+				</ul>
+				</li>
+				<li>Filter Controls General Rules
+				<ul style="list-style:square">
+					<li>Controls and Values/Options relationship:
+					<ul style="list-style:none">
+						<li>
+						<table class="rowCount" style="border-collapse:collapse;border:1px solid #888888;padding:0;margin:0">
+							<thead>
+								<tr>
+									<th style="padding:0.5em 1em">#</th>
+									<th style="padding:0.5em 1em">Relationship</th>
+									<th style="padding:0.5em 1em">Operator</th>
+								</tr>
+							</thead>
+							<tbody>
+								<tr>
+									<td style="padding:0.5em 1em">&nbsp;</td>
+									<td style="padding:0.5em 1em">Between Controls</td>
+									<td style="padding:0.5em 1em">AND</td>
+								</tr>
+								<tr>
+									<td style="padding:0.5em 1em">&nbsp;</td>
+									<td style="padding:0.5em 1em">Between values/options within a control</td>
+									<td style="padding:0.5em 1em">OR</td>
+								</tr>
+							</tbody>
+						</table>
+						</li>
+					</ul>
+					</li>
+					<li>Verification priority:
+					<ul>
+						<li>Priority 1/Highest: &#39;Source Name/Link&#39;.
+						<ul>
+							<li>If &#39;Source Name/Link&#39; is not &laquo;blank&raquo;, system shall not include other conditions.</li>
+							<li>If &#39;Source Name/Link&#39; is &laquo;blank&raquo;, system shall include other conditions.</li>
+						</ul>
+						</li>
+						<li>Priority 2: Game</li>
+						<li>Priority 3: Status</li>
+					</ul>
+
+					<ul style="list-style:none">
+						<li>&nbsp;</li>
+					</ul>
+					</li>
+				</ul>
+				</li>
+				<li>&#39;Submit&#39; Button:
+				<ul style="list-style:square">
+					<li>Type: single-action.</li>
+					<li>On-click: execute filter of Outside Sources based on inputted criteria.
+					<ul style="list-style:square;display:none">
+						<li>Filter operation: display list of Outside Sources from [ProviderGameTypeMapping] JOIN [ProviderInfo] where
+						<ul style="list-style:square">
+							<li>[SourceID] ＞ 1001; AND</li>
+							<li>[SourceName] OR [Remark] LIKE &#39;Source Name&#39; textbox value; AND</li>
+							<li>[GameType] IN &#39;Supported Game&#39; dropdown&#39;s selected options; AND</li>
+							<li>[Status] IN &#39;Status&#39; dropdown&#39;s selected options.</li>
+						</ul>
+						</li>
+					</ul>
+					</li>
+				</ul>
+				</li>
+				<li>&#39;New Outside Source&#39; Button:
+				<ul style="list-style:square">
+					<li>Type: single-action.</li>
+					<li>On-click: open <a href="#ID_II4">&#39;New Outside Source&#39; pop-up</a>.</li>
+				</ul>
+				</li>
+			</ul>
+			</li>
+			<li>Outside Sources List Table
+			<ul style="list-style:circle">
+				<li>Columns and Data Rows:
+				<ul style="list-style:square">
+					<li>Load data from [providerInfo] for Source&#39;s general formation.</li>
+					<li>Load data from [ProviderGameTypeMapping] for Sourrce&#39;s Game Types supoprt.</li>
+					<li>Display data as follow:
+					<ul style="list-style:none">
+						<li>
+						<table class="rowCount" style="border-collapse:collapse;border:1px solid #888888;padding:0;margin:0">
+							<thead>
+								<tr>
+									<th rowspan="2" style="padding:0.5em 1em">Display<br>
+									Order</th>
+									<th rowspan="2" style="padding:0.5em 1em">Column</th>
+									<th colspan="3" style="padding:0.5em 1em">Cell Content</th>
+								</tr>
+								<tr>
+									<th style="padding:0.5em 1em">Control</th>
+									<th style="padding:0.5em 1em">Data</th>
+									<th style="padding:0.5em 1em">Content</th>
+								</tr>
+							</thead>
+							<tbody>
+								<tr>
+									<td style="padding:0.5em 1em">&nbsp;</td>
+									<td style="padding:0.5em 1em">Outside Source</td>
+									<td style="padding:0.5em 1em">Label</td>
+									<td style="padding:0.5em 1em">[SourceName]</td>
+									<td style="padding:0.5em 1em">Corresponding value.</td>
+								</tr>
+								<tr>
+									<td style="padding:0.5em 1em">&nbsp;</td>
+									<td style="padding:0.5em 1em">Link</td>
+									<td style="padding:0.5em 1em">Link</td>
+									<td style="padding:0.5em 1em">[Remark]</td>
+									<td style="padding:0.5em 1em">- Corresponding value.<br>
+									- On-click: open the link in new browser tab.</td>
+								</tr>
+								<tr>
+									<td style="padding:0.5em 1em">&nbsp;</td>
+									<td style="padding:0.5em 1em;border-right:none">Game &raquo; DOTA2</td>
+									<td style="padding:0.5em 1em">Label</td>
+									<td style="padding:0.5em 1em">[GameType] = 1.</td>
+									<td rowspan="5" style="padding:0.5em 1em">- Verify whether a record of corresponding Outside Source with correlative GameType exist in [ProviderGameTypeMapping] table:
+									<ul style="list-style:disc">
+										<li>If so, verify whether [isActive] is &quot;1&quot;
+										<ul style="list-style:circle">
+											<li>If so, display &#39;Yes&#39;.</li>
+											<li>If not, display &#39;No&#39;.</li>
+										</ul>
+										</li>
+										<li>If not, display &#39;No&#39;.</li>
+									</ul>
+									</td>
+								</tr>
+								<tr>
+									<td style="padding:0.5em 1em">&nbsp;</td>
+									<td style="padding:0.5em 1em;border-right:none">Game &raquo; LOL</td>
+									<td style="padding:0.5em 1em">Label</td>
+									<td style="padding:0.5em 1em">[GameType] = 2.</td>
+								</tr>
+								<tr>
+									<td style="padding:0.5em 1em">&nbsp;</td>
+									<td style="padding:0.5em 1em;border-right:none">Game &raquo; CSGO</td>
+									<td style="padding:0.5em 1em">Label</td>
+									<td style="padding:0.5em 1em">[GameType] = 3.</td>
+								</tr>
+								<tr>
+									<td style="padding:0.5em 1em">&nbsp;</td>
+									<td style="padding:0.5em 1em;border-right:none">Game &raquo; KOG</td>
+									<td style="padding:0.5em 1em">Label</td>
+									<td style="padding:0.5em 1em">[GameType] = 4.</td>
+								</tr>
+								<tr>
+									<td style="padding:0.5em 1em">&nbsp;</td>
+									<td style="padding:0.5em 1em;border-right:none">Game &raquo; Others</td>
+									<td style="padding:0.5em 1em">Label</td>
+									<td style="padding:0.5em 1em">[GameType] = 99.</td>
+								</tr>
+								<tr>
+									<td style="padding:0.5em 1em">&nbsp;</td>
+									<td style="padding:0.5em 1em;border-right:none">Active</td>
+									<td style="padding:0.5em 1em">Label</td>
+									<td style="padding:0.5em 1em">[isActive]</td>
+									<td style="padding:0.5em 1em">
+									<ul style="list-style:disc;padding-left:1.5em">
+										<li>If value = 1: display &#39;Active&#39;.</li>
+										<li>If value = 0
+										<ul style="list-style:circle;padding-left:1.5em">
+											<li>Text: &#39;Inactive&#39;</li>
+											<li>Row background: <span class="HL__CCCCCC">#CCCCCC</span>.</li>
+										</ul>
+										</li>
+									</ul>
+									</td>
+								</tr>
+								<tr>
+									<td style="padding:0.5em 1em">&nbsp;</td>
+									<td style="padding:0.5em 1em;border-right:none">Action &raquo; Edit</td>
+									<td style="padding:0.5em 1em;border-right:none">Link</td>
+									<td style="padding:0.5em 1em;border-right:none">-</td>
+									<td style="padding:0.5em 1em;border-right:none">- Text: &#39;Edit&#39;<br>
+									- On-click: open <a href="#ID_II_5">&#39;Edit Outside Source&#39; pop-up</a> for corresponding source.</td>
+								</tr>
+							</tbody>
+						</table>
+						</li>
+					</ul>
+					</li>
+				</ul>
+				</li>
+				<li>Row settings:
+				<ul>
+					<li>On-load: system shall not display this table.</li>
+					<li>On-filter-executed:
+					<ul>
+						<li>Verify whether there is at least 1 result:
+						<ul>
+							<li>If so, display valid records normally.</li>
+							<li>If not, display &quot;There is no information available.&quot; in row data section (similar to &#39;Calcualte&#39; page).</li>
+						</ul>
+						</li>
+						<li>For each [SourceID] found, system shall display row background as follow:
+						<ul>
+							<li>[isAcive] ＝ 1: #FFFFFF.</li>
+							<li>[isAcive] ＝ 0: <span class="HL__CCCCCC">#CCCCCC</span>.</li>
+							<li>On-hover row: <span class="HL__E5EBF2">#E5EBF2</span>.</li>
+						</ul>
+						</li>
+					</ul>
+					</li>
+				</ul>
+				</li>
+			</ul>
+			</li>
+		</ul>
+		</li>
+	</ul>
+	</li>
+	<li><span class="ravh2" id="ID_II_4">4 &raquo; Add New &#39;New Outside Source&#39; Pop-up</span>
+	<ul style="list-style:none">
+		<li><span class="ravh3">&raquo; Expected State</span>
+		<ul style="list-style:disc">
+			<li><strong>Mock-up:</strong>
+			<ul style="list-style:circle">
+				<li>&#39;New Outside Source&#39; pop-up:
+				<ul style="list-style:none">
+					<li><a href="https://nexdev.net/attachments/download/58313/PO_Outside_Source_New.png"><img alt="ERROR! Please check links." src="../files/2020/07/200731113321_PO_Outside_Source_New.png" style="margin:0.5em 0;border:solid thin"></a> <img alt="" onerror="this.onerror=null; this.src=''" src="Image/PO_Outside_Source_New.png" style="margin:0.5em 0;border:none"></li>
+				</ul>
+				</li>
+			</ul>
+			</li>
+			<li><strong>Description:</strong>
+			<ul style="list-style:circle">
+				<li>Title bar: &#39;New Outside Source&#39;.</li>
+				<li>&#39;Name&#39; textbox:
+				<ul>
+					<li>To key-in new source&#39;s name.</li>
+					<li>Store to: [SourceName].</li>
+					<li>Default: &laquo;blank&raquo;.</li>
+				</ul>
+				</li>
+				<li>&#39;Link&#39; textbox:
+				<ul>
+					<li>To key-in new source&#39;s URL.</li>
+					<li>Store to [Desription].</li>
+					<li>Default: &laquo;blank&raquo;.</li>
+				</ul>
+				</li>
+				<li style="display:none"><s>&#39;Is Active&#39; checkbox </s>
+				<ul>
+					<li><s>To set new source&#39;s state.</s></li>
+					<li><s>Default: CHECKED.</s></li>
+				</ul>
+				<s> </s></li>
+				<li>&#39;Game&#39; table: display all available game.
+				<ul>
+					<li>Column:
+					<ul style="list-style:none">
+						<li>
+						<table style="border-collapse:collapse;border:1px solid #888888;padding:0;margin:0">
+							<thead>
+								<tr>
+									<th rowspan="2" style="padding:0.5em 1em">Column<br>
+									Header</th>
+									<th colspan="3" style="padding:0.5em 1em">Cell Content</th>
+								</tr>
+								<tr>
+									<th style="padding:0.5em 1em">Control</th>
+									<th style="padding:0.5em 1em">Default</th>
+									<th style="padding:0.5em 1em">Description</th>
+								</tr>
+							</thead>
+							<tbody>
+								<tr>
+									<td style="padding:0.5em 1em">Game</td>
+									<td style="padding:0.5em 1em">Label</td>
+									<td style="padding:0.5em 1em">-</td>
+									<td style="padding:0.5em 1em">- Game Type name.<br>
+									- Sort by [GameTypeID].</td>
+								</tr>
+								<tr>
+									<td style="padding:0.5em 1em">&laquo;select&raquo;</td>
+									<td style="padding:0.5em 1em">Content checkboxes</td>
+									<td style="padding:0.5em 1em">UNCHECKED</td>
+									<td style="padding:0.5em 1em">- CHECKED: this source support corresponding Game Type.<br>
+									- UNCHECKED: this source does not support corresponding Game Type.</td>
+								</tr>
+							</tbody>
+						</table>
+						</li>
+					</ul>
+					</li>
+					<li>Row:
+					<ul>
+						<li>List of Game Types:
+						<ul style="list-style:none">
+							<li>
+							<table class="rowCount" style="border-collapse:collapse;border:1px solid #888888;padding:0;margin:0">
+								<thead>
+									<tr>
+										<th style="padding:0.5em 1em">#</th>
+										<th style="padding:0.5em 1em">Game Type</th>
+										<th style="padding:0.5em 1em">Game Type ID</th>
+									</tr>
+								</thead>
+								<tbody>
+									<tr>
+										<td style="padding:0.5em 1em">&nbsp;</td>
+										<td style="padding:0.5em 1em;border-right:none">DOTA2</td>
+										<td style="padding:0.5em 1em">1</td>
+									</tr>
+									<tr>
+										<td style="padding:0.5em 1em">&nbsp;</td>
+										<td style="padding:0.5em 1em;border-right:none">LOL</td>
+										<td style="padding:0.5em 1em">2</td>
+									</tr>
+									<tr>
+										<td style="padding:0.5em 1em">&nbsp;</td>
+										<td style="padding:0.5em 1em;border-right:none">CSGO</td>
+										<td style="padding:0.5em 1em">3</td>
+									</tr>
+									<tr>
+										<td style="padding:0.5em 1em">&nbsp;</td>
+										<td style="padding:0.5em 1em;border-right:none">KOG</td>
+										<td style="padding:0.5em 1em">4</td>
+									</tr>
+									<tr>
+										<td style="padding:0.5em 1em">&nbsp;</td>
+										<td style="padding:0.5em 1em;border-right:none">Others</td>
+										<td style="padding:0.5em 1em">99</td>
+									</tr>
+								</tbody>
+							</table>
+							</li>
+						</ul>
+						</li>
+					</ul>
+					</li>
+				</ul>
+				</li>
+				<li>&#39;Close&#39; button:
+				<ul>
+					<li>On-click: discard any unsaved changes and close the pop-up.</li>
+				</ul>
+				</li>
+				<li>&#39;Create&#39; button:
+				<ul>
+					<li>On-click:
+					<ul>
+						<li>Display confirmation message <a href="#ID_II_8"><strong>#MSG_11</strong></a>:
+						<ul>
+							<li>User disagree: close the message and do nothing else.</li>
+							<li>User agree:
+							<ul>
+								<li>Add new Outside source into [ProviderInfo] AND [ProviderGameTypeMapping].</li>
+								<li>Set new Outside source to Active.</li>
+								<li style="display:none">For each selected Game Type: INSERT INTO [ProviderInfo] SET
+								<ul>
+									<li>[SourceID] = &laquo;auto_generate&raquo;.</li>
+									<li>[SourceName] = &#39;Source Name&#39; textbox value.</li>
+									<li>[Remark] = &#39;Link&#39; textbox value.</li>
+									<li>[Status] = 1.</li>
+								</ul>
+								</li>
+								<li style="display:none">For each CHECKED Game Type: INSERT INTO [ProviderGameTypeMapping] table
+								<ul style="list-style:square">
+									<li>[SourceId] = the same value as above.</li>
+									<li>[GameType] corresponding &#39;Game Type ID&#39;.</li>
+									<li>[isActive] = 1.</li>
+								</ul>
+								</li>
+								<li>Close the pop-up.</li>
+								<li>Refresh &#39;Outside Source Setting&#39; page&#39;s display.</li>
+							</ul>
+							</li>
+						</ul>
+						</li>
+					</ul>
+					</li>
+				</ul>
+				</li>
+			</ul>
+			</li>
+		</ul>
+		</li>
+	</ul>
+	</li>
+	<li><span class="ravh2" id="ID_II_5">5 &raquo; Add New &#39;Edit Outside Source&#39; Pop-up</span>
+	<ul style="list-style:none">
+		<li><span class="ravh3">&raquo; Expected State</span>
+		<ul style="list-style:disc">
+			<li><strong>Mock-up:</strong>
+			<ul style="list-style:circle">
+				<li>&#39;Edit Outside Source&#39; pop-up:
+				<ul style="list-style:none">
+					<li><a href="https://nexdev.net/attachments/download/58312/PO_Outside_Source_Edit.png"><img alt="ERROR! Please check links." src="../files/2020/07/200731113252_PO_Outside_Source_Edit.png" style="margin:0.5em 0;border:solid thin"></a> <img alt="" onerror="this.onerror=null; this.src=''" src="Image/PO_Outside_Source_Edit.png" style="margin:0.5em 0;border:none"></li>
+				</ul>
+				</li>
+			</ul>
+			</li>
+			<li><strong>Description:</strong>
+			<ul style="list-style:circle">
+				<li>Title bar: &#39;Edit Outside Source&#39;.</li>
+				<li>&#39;Name&#39; textbox:
+				<ul>
+					<li>To key-in source&#39;s name.</li>
+					<li>On-load: corresponding Outside source [SourceName].</li>
+				</ul>
+				</li>
+				<li>&#39;Link&#39; textbox:
+				<ul>
+					<li>To key-in source&#39;s URL.</li>
+					<li>On-load: corresponding Outside ource [Remark].</li>
+				</ul>
+				</li>
+				<li>&#39;Is Active&#39; checkbox
+				<ul>
+					<li>To set source&#39;s state.</li>
+					<li>On-load: verify corresponding source&#39;s [isActive] value:
+					<ul>
+						<li>If [isActive] ＝ 1, display as CHECKED.</li>
+						<li>If [isActive] ＝ 0, display as UNCHECKED.</li>
+					</ul>
+					</li>
+				</ul>
+				</li>
+				<li>&#39;Game&#39; table: display all available games.
+				<ul>
+					<li>Column:
+					<ul style="list-style:none">
+						<li>
+						<table style="border-collapse:collapse;border:1px solid #888888;padding:0;margin:0">
+							<thead>
+								<tr>
+									<th rowspan="2" style="padding:0.5em 1em">Column<br>
+									Header</th>
+									<th colspan="2" style="padding:0.5em 1em">Cell Content</th>
+								</tr>
+								<tr>
+									<th style="padding:0.5em 1em">Control</th>
+									<th style="padding:0.5em 1em">On-load</th>
+								</tr>
+							</thead>
+							<tbody>
+								<tr>
+									<td style="padding:0.5em 1em">Game</td>
+									<td style="padding:0.5em 1em">Label</td>
+									<td style="padding:0.5em 1em">- Game Type name.<br>
+									- Sort by [GameTypeID].</td>
+								</tr>
+								<tr>
+									<td style="padding:0.5em 1em">&laquo;select&raquo;</td>
+									<td style="padding:0.5em 1em">Content checkboxes</td>
+									<td style="padding:0.5em 1em">Verify whether selected Outside source support corresponding game:<br>
+									- If so, display as CHECKED.<br>
+									- If not, display as UNCHECKED.</td>
+								</tr>
+							</tbody>
+						</table>
+						</li>
+					</ul>
+					</li>
+					<li>Row:
+					<ul>
+						<li>List of Game Types:
+						<ul style="list-style:none">
+							<li>
+							<table class="rowCount" style="border-collapse:collapse;border:1px solid #888888;padding:0;margin:0">
+								<thead>
+									<tr>
+										<th style="padding:0.5em 1em">#</th>
+										<th style="padding:0.5em 1em">Game Type</th>
+										<th style="padding:0.5em 1em">Game Type ID</th>
+									</tr>
+								</thead>
+								<tbody>
+									<tr>
+										<td style="padding:0.5em 1em">&nbsp;</td>
+										<td style="padding:0.5em 1em;border-right:none">DOTA2</td>
+										<td style="padding:0.5em 1em">1</td>
+									</tr>
+									<tr>
+										<td style="padding:0.5em 1em">&nbsp;</td>
+										<td style="padding:0.5em 1em;border-right:none">LOL</td>
+										<td style="padding:0.5em 1em">2</td>
+									</tr>
+									<tr>
+										<td style="padding:0.5em 1em">&nbsp;</td>
+										<td style="padding:0.5em 1em;border-right:none">CSGO</td>
+										<td style="padding:0.5em 1em">3</td>
+									</tr>
+									<tr>
+										<td style="padding:0.5em 1em">&nbsp;</td>
+										<td style="padding:0.5em 1em;border-right:none">KOG</td>
+										<td style="padding:0.5em 1em">4</td>
+									</tr>
+									<tr>
+										<td style="padding:0.5em 1em">&nbsp;</td>
+										<td style="padding:0.5em 1em;border-right:none">Others</td>
+										<td style="padding:0.5em 1em">99</td>
+									</tr>
+								</tbody>
+							</table>
+							</li>
+						</ul>
+						</li>
+					</ul>
+					</li>
+				</ul>
+				</li>
+				<li>&#39;Close&#39; button:
+				<ul>
+					<li>On-click: discard any unsaved and close the pop-up.</li>
+				</ul>
+				</li>
+				<li>&#39;Save&#39; button:
+				<ul>
+					<li>On-click:
+					<ul>
+						<li>Display confirmation message <a href="#ID_II_A_3">#MSG_12</a>:
+						<ul>
+							<li>User disagree: close the message and do nothing else.</li>
+							<li>User agree:
+							<ul>
+								<li>Update new data into [ProviderInfo] AND [ProviderGameTypeMapping] tables.</li>
+								<li style="display:none"><s>For each selected Game Type: INSERT INTO [ProviderInfo] SET </s>
+								<ul>
+									<li><s>[SourceID] = &laquo;auto_generate&raquo;.</s></li>
+									<li><s>[SourceName] = &#39;Source Name&#39; textbox value.</s></li>
+									<li><s>[Remark] = &#39;Link&#39; textbox value.</s></li>
+									<li><s>[Status] = 1. </s></li>
+								</ul>
+								<s> </s></li>
+								<li style="display:none"><s>For each CHECKED Game Type: INSERT INTO [ProviderGameTypeMapping] table </s>
+								<ul style="list-style:square">
+									<li><s>[SourceId] = the same value as above.</s></li>
+									<li><s>[GameType] corresponding &#39;Game Type ID&#39;.</s></li>
+									<li><s>[isActive] = 1.</s></li>
+								</ul>
+								<s> </s></li>
+								<li>Close the pop-up.</li>
+								<li>Refresh &#39;Outside Source Setting&#39; Page&#39;s display.</li>
+							</ul>
+							</li>
+						</ul>
+						</li>
+						<li style="display:none">Display confirmation message: &quot;Are you sure you want to update this Source?&quot;:
+						<ul>
+							<li>User disagree: close the confirmation message and do nothing else.</li>
+							<li>User agree:
+							<ul>
+								<li>UPDATE [ProviderInfo] and SET
+								<ul>
+									<li>[SourceName] = &#39;Source Name&#39; textbox value.</li>
+									<li>[Remark] = &#39;Link&#39; textbox value.</li>
+									<li>[Status] =
+									<ul>
+										<li>0 if &#39;Is Active&#39; checkbox = UNCHEKCED.</li>
+										<li>1 if &#39;Is Active&#39; checkbox = CHEKCED.</li>
+									</ul>
+									</li>
+								</ul>
+								</li>
+								<li>For each CHECKED Game Type: verify whether corresponding record exist:
+								<ul>
+									<li>If so, continue to next step.</li>
+									<li>If not, INSERT INTO [ProviderGameTypeMapping] table
+									<ul style="list-style:square">
+										<li>[SourceId] corresponding [SourceID] value.</li>
+										<li>[GameType] corresponding &#39;Game Type ID&#39;.</li>
+										<li>[isActive] = 1.</li>
+									</ul>
+									</li>
+								</ul>
+								</li>
+								<li>For each UNCHECKED Game Type: verify whether corresponding record exist:
+								<ul style="list-style:square">
+									<li>If not, continue to next step.</li>
+									<li>If so, UPDATE [ProviderGameTypeMapping] table, SET
+									<ul style="list-style:square">
+										<li>[isActive] = 0.</li>
+									</ul>
+									</li>
+								</ul>
+								</li>
+								<li>Close the pop-up.</li>
+							</ul>
+							</li>
+						</ul>
+						</li>
+					</ul>
+					</li>
+				</ul>
+				</li>
+			</ul>
+			</li>
+		</ul>
+		</li>
+	</ul>
+	</li>
+	<li><span class="ravh2" id="ID_II_6">6 &raquo; Add New &#39;Manage League Outside Source&#39; Pop-up</span>
+	<ul style="list-style:none">
+		<li><span class="ravh3">&raquo; Expected State</span>
+		<ul style="list-style:disc">
+			<li><strong>Mock-up:</strong>
+			<ul style="list-style:circle">
+				<li>&#39;Manage League Outside Source&#39; pop-up:
+				<ul style="list-style:none">
+					<li><a href="https://nexdev.net/attachments/download/58374/PO_Source_Outside_Sort.png"><img alt="ERROR! Please check links." src="../files/2020/08/200804075633_PO_Source_Outside_Sort.png" style="margin:0.5em 0;border:solid thin"></a> <img alt="" onerror="this.onerror=null; this.src=''" src="Image/PO_Source_Outside_Sort.png" style="margin:0.5em 0;border:none"></li>
+				</ul>
+				</li>
+			</ul>
+			</li>
+			<li><strong>Description:</strong>
+			<ul style="list-style:circle">
+				<li>Title bar: &#39;Manage League Outside Source&#39;.</li>
+				<li>League Area: display current match information as follow:
+				<ul>
+					<li>Pattern: &laquo;sport_name&raquo; - &laquo;league_name&raquo;.</li>
+					<li>Background: <span class="HL__CCCCCC">#CCCCCC</span>.</li>
+				</ul>
+				</li>
+				<li>&#39;Outside Source&#39; dropdown:
+				<ul>
+					<li>Type: single-select.</li>
+					<li>Option:
+					<ul>
+						<li>Data: load data from [ProviderGameTypeMapping] table where:
+						<ul>
+							<li>[SourceID] ＞ 1001; AND</li>
+							<li>[isActive] ＝ 1.</li>
+						</ul>
+						</li>
+						<li>Display a list of corresponding [SourceName] for each records found.</li>
+						<li>Sorting: ascending by [SourceID].</li>
+					</ul>
+					</li>
+					<li>On-load: display the first source found.</li>
+				</ul>
+				</li>
+				<li>&#39;Add&#39; button:
+				<ul>
+					<li>Type: single-action.</li>
+					<li>On-load:
+					<ul>
+						<li>System shall verify whether there are 4 rows in &#39;Outside Source&#39; table (see below):
+						<ul>
+							<li>If so, disable the button.</li>
+							<li>if not, display the button normally.</li>
+						</ul>
+						</li>
+					</ul>
+					</li>
+					<li>On-click:
+					<ul>
+						<li><s>System shall verify whether &#39;Outside Source&#39; table have 4 source (Max): </s>
+						<ul>
+							<li><s>If so, display error message <a href="#ID_II_A_3">#MSG_7</a>.</s></li>
+							<li><s>If not, continue to next step.</s></li>
+						</ul>
+						</li>
+						<li>System shall verify whether selected source from dropdown is already in &#39;Outside Source&#39; table:
+						<ul>
+							<li>If so, display error message <a href="#ID_II_A_3">#MSG_8</a>.</li>
+							<li>If not, add selected source to the bottom of &#39;Outside Source&#39; table on UI.</li>
+						</ul>
+						</li>
+						<li>Sytem shall verify whether there are 4 rows in &#39;Outside Source&#39; table (see below):
+						<ul>
+							<li>If so, disable the button.</li>
+							<li>if not, display the button normally.</li>
+						</ul>
+						</li>
+					</ul>
+					</li>
+				</ul>
+				</li>
+				<li>&#39;Outside Source&#39; table:
+				<ul>
+					<li>Column:
+					<ul style="list-style:none">
+						<li>
+						<table class="rowCount" style="border-collapse:collapse;border:1px solid #888888;padding:0;margin:0">
+							<thead>
+								<tr>
+									<th rowspan="2" style="padding:0.5em 1em">Display<br>
+									Order</th>
+									<th rowspan="2" style="padding:0.5em 1em">Column</th>
+									<th colspan="3" style="padding:0.5em 1em">Cell Content</th>
+								</tr>
+								<tr>
+									<th style="padding:0.5em 1em">Control</th>
+									<th style="padding:0.5em 1em">Content</th>
+									<th style="padding:0.5em 1em">Description</th>
+								</tr>
+							</thead>
+							<tbody>
+								<tr>
+									<td style="padding:0.5em 1em">&nbsp;</td>
+									<td style="padding:0.5em 1em">Order</td>
+									<td style="padding:0.5em 1em">Label</td>
+									<td style="padding:0.5em 1em">[OrderNo]</td>
+									<td style="padding:0.5em 1em">The display order of the the source in Calculation pop-up.</td>
+								</tr>
+								<tr>
+									<td style="padding:0.5em 1em">&nbsp;</td>
+									<td style="padding:0.5em 1em">Outside Source Name</td>
+									<td style="padding:0.5em 1em">Label</td>
+									<td style="padding:0.5em 1em">[SourceName]</td>
+									<td style="padding:0.5em 1em">Outside source name.</td>
+								</tr>
+								<tr>
+									<td style="padding:0.5em 1em">&nbsp;</td>
+									<td style="padding:0.5em 1em">Link</td>
+									<td style="padding:0.5em 1em">Label</td>
+									<td style="padding:0.5em 1em">[Remark]</td>
+									<td style="padding:0.5em 1em">Outside source link.</td>
+								</tr>
+								<tr>
+									<td style="padding:0.5em 1em">&nbsp;</td>
+									<td style="padding:0.5em 1em">Action</td>
+									<td style="padding:0.5em 1em">Button</td>
+									<td style="padding:0.5em 1em">&laquo;remove_x&raquo; button</td>
+									<td style="padding:0.5em 1em">On-click:<br>
+									- Remove corresponding row from the UI table.<br>
+									- Re-arrange order by moving existing rows UP to removed row.<br>
+									- Enable &#39;Add&#39; button.</td>
+								</tr>
+							</tbody>
+						</table>
+						</li>
+					</ul>
+					</li>
+					<li>Data Rows:
+					<ul>
+						<li>User can select then drag-and-drop the row to re-arrange.</li>
+						<li>Row #1:
+						<ul>
+							<li>Is always at the top row and cannot be re-arranged.</li>
+							<li>Does not have &laquo;remove_x&raquo; botton.</li>
+						</ul>
+						</li>
+						<li>List of sources:
+						<ul style="list-style:square">
+							<li>Data: load data from table [ProviderLeaugeMappingOutsideSource] where [LeagueID] ＝ corresponding League&#39;s ID.</li>
+							<li>Sorting: ascending by [OrderNo].</li>
+						</ul>
+						</li>
+					</ul>
+					</li>
+				</ul>
+				</li>
+				<li>&#39;Close&#39; button:
+				<ul>
+					<li>On-click: discard any changes and then close the pop-up.</li>
+				</ul>
+				</li>
+				<li>&#39;Save&#39; button:
+				<ul>
+					<li>On-click:
+					<ul>
+						<li>Display confirmation message <a href="#ID_II_A_3">#MSG_9</a>.
+						<ul>
+							<li>User disagree: close the confirmation message and do nothing else.</li>
+							<li>User agree: continue to next step.</li>
+						</ul>
+						</li>
+						<li>For each Outside Source of current League in &#39;Outside Source&#39; table:
+						<ul>
+							<li>INSERT INTO [ProviderLeaugeMappingOutsideSource] table SET [OrderNo] ＝ corresponding row position.</li>
+						</ul>
+						</li>
+						<li>For each Outside Source of current League NOT in &#39;Outside Source&#39; table but in [ProviderLeaugeMappingOutsideSource] table:
+						<ul>
+							<li>DELETE from database.</li>
+						</ul>
+						</li>
+						<li>Close the pop-up.</li>
+						<li>Refresh &#39;Calculation&#39; pop-up&#39;s display.</li>
+					</ul>
+					</li>
+				</ul>
+				</li>
+			</ul>
+			</li>
+		</ul>
+		</li>
+	</ul>
+	</li>
+	<li><span class="ravh2" id="ID_II_7">7 &raquo; Change on &#39;Calculation&#39; to Pop-up</span>
+	<ul style="list-style:none">
+		<li><span class="ravh3">7.1 &raquo; Current State</span>
+		<ul style="list-style:disc">
+			<li><strong>Mock-up:</strong>
+			<ul style="list-style:circle">
+				<li>&#39;Calculation&#39; pop-up:
+				<ul style="list-style:none">
+					<li><a href="https://nexdev.net/attachments/download/58299/CUR_PO_Calculation.png"><img alt="ERROR! Please check links." src="../files/2020/07/200731113227_CUR_PO_Calculation.png" style="margin:0.5em 0;border:solid thin"></a> <img alt="" onerror="this.onerror=null; this.src=''" src="Image/CUR_PO_Calculation.png" style="margin:0.5em 0;border:none"></li>
+				</ul>
+				</li>
+			</ul>
+			</li>
+			<li><strong>Description:</strong>
+			<ul style="list-style:none">
+				<li>Please see <a href="https://nexdev.net/projects/accounting-settlement/wiki/202007-_Upgrade_Settlement_SOP-_Phase_1-_ES">Upgrade Settlement SOP &raquo; Phase 1: Apply for E-Sports Main Flow (Simple)</a> for more detail.</li>
+			</ul>
+			</li>
+		</ul>
+		</li>
+		<li><span class="ravh3">7.2 &raquo; Expected State</span>
+		<ul style="list-style:disc">
+			<li><strong>Mock-up:</strong>
+			<ul style="list-style:circle">
+				<li>&#39;Calculation&#39; pop-up for Leader:
+				<ul style="list-style:none">
+					<li><a href="https://nexdev.net/attachments/download/58310/PO_Calculation_Leader.png"><img alt="ERROR! Please check links." src="../files/2020/07/200731113252_PO_Calculation_Leader.png" style="margin:0.5em 0;border:solid thin"></a> <img alt="" onerror="this.onerror=null; this.src=''" src="Image/PO_Calculation_Leader.png" style="margin:0.5em 0;border:none"></li>
+				</ul>
+				</li>
+				<li>&#39;Calculation&#39; pop-up for Member:
+				<ul style="list-style:none">
+					<li><a href="https://nexdev.net/attachments/download/58311/PO_Calculation_Member.png"><img alt="ERROR! Please check links." src="../files/2020/07/200731113252_PO_Calculation_Member.png" style="margin:0.5em 0;border:solid thin"></a> <img alt="" onerror="this.onerror=null; this.src=''" src="Image/PO_Calculation_Member.png" style="margin:0.5em 0;border:none"></li>
+				</ul>
+				</li>
+				<li>Final Confirmation Message:
+				<ul style="list-style:none">
+					<li><img alt="ERROR! Please check links." style="margin:0.5em 0;border:solid thin"> <img alt="" onerror="this.onerror=null; this.src=''" style="margin:0.5em 0;border:none"></li>
+				</ul>
+				</li>
+			</ul>
+			</li>
+			<li><strong id="ID_CHG_League">Changes on League Area:</strong>
+			<ul style="list-style:circle">
+				<li>Change background colour to <span class="HL__CCCCCC">#CCCCCC</span>.</li>
+				<li>Add new button: &#39;Manage Outside Source&#39;:
+				<ul>
+					<li><em>Show/Hide the button based on user permission.</em><br>
+					On-load: system shall verify whether user permission is &quot;Setting &raquo; Score Source&quot;:
+					<ul>
+						<li>If so, show the button.</li>
+						<li>If not, hide the button.</li>
+					</ul>
+					</li>
+					<li>Type: single action.</li>
+					<li>On-click: system shall open <a href="#ID_II_2">&#39;Manage Outside Source&#39; pop-up</a>.</li>
+				</ul>
+				</li>
+			</ul>
+			</li>
+			<li><strong id="ID_CHG_ResTable">Changes on Result Table:</strong>
+			<ul style="list-style:circle">
+				<li id="ID_CHG_Final">Changes on &#39;Final Score&#39; column:
+				<ul style="list-style:square">
+					<li>On-load:
+					<ul>
+						<li>Verify whether permission is &#39;LeaderCalculate&#39;:
+						<ul>
+							<li>If so, enable all input controls following current settings.</li>
+							<li>If not, disable all input controls.</li>
+						</ul>
+						</li>
+						<li>For each row, verify whether there is at a record in [ResultDtailES] with [ResultStatusID] ＝ &#39;5&#39;:
+						<ul>
+							<li>If so, display &laquo;textbox_1&raquo; ＝ [HomeValue] and &laquo;textbox_2&raquo; ＝ [AwayValue].</li>
+							<li>If not, display both textboxes ＝ &laquo;blank&raquo;.</li>
+						</ul>
+						</li>
+						<li>Continue with existing on-load process.</li>
+					</ul>
+					</li>
+					<li>On-change:
+					<ul>
+						<li>Verify whether &#39;Input Full Time Score directly&#39; is CHECKED:
+						<ul>
+							<li>If so, system shall not apply Full Time and Map score computation rules.</li>
+							<li>If not, continue with other verification.</li>
+						</ul>
+						</li>
+					</ul>
+					</li>
+				</ul>
+				</li>
+				<li id="ID_CHG_Directly">Changes on &#39;Input Full Time Score directly&#39;:
+				<ul>
+					<li>On-click:
+					<ul>
+						<li>Diable all Map rows controls.</li>
+						<li>Set &#39;Full Time&#39; row&#39;s &#39;Select to Proceed&#39; checkbox to CHECKED.</li>
+					</ul>
+					</li>
+				</ul>
+				</li>
+				<li id="ID_ADD_Trader">Add new column: &#39;Trader Score&#39;:
+				<ul>
+					<li>Placement: refer to mock-up.</li>
+					<li>Header: &#39;Trader Score&#39;.</li>
+					<li>Control: text label.</li>
+					<li>On-load:
+					<ul>
+						<li>System shall verify whether the user is &quot;LeaderCalculate&quot;:
+						<ul>
+							<li>If so, show the column.</li>
+							<li>If not, hide the column.</li>
+						</ul>
+						</li>
+						<li>Data Rows:
+						<ul>
+							<li>Load data from [ProviderExteralResultDetailES] table.</li>
+							<li>For each interval, verify whether there is at least 1 record of corresponding [ResourceID] and [SourceID] ＝ &#39;100&#39;:
+							<ul>
+								<li>If so, display: [HomeValue]-[AwayValue] of the LATEST/NEWEST record.</li>
+								<li>If not, display &#39;-&#39;.</li>
+							</ul>
+							</li>
+						</ul>
+						</li>
+					</ul>
+					</li>
+				</ul>
+				</li>
+				<li id="ID_CHG_Provider">Changes on &#39;Provider Score&#39; columns set:
+				<ul>
+					<li>On-load:
+					<ul>
+						<li>System shall verify whether the user is &quot;LeaderCalculate&quot;:
+						<ul>
+							<li>If so, show sub-columns accordingly.</li>
+							<li>If not, hide all sub-columns.</li>
+						</ul>
+						</li>
+					</ul>
+					</li>
+					<li>Provider Score column #1 and #2:
+					<ul>
+						<li>Load data: from [ProviderExternalResultDetailES] where:
+						<ul>
+							<li>[SourceID] ＜ 1001; AND</li>
+							<li>[SourceID] &lt;&gt; 100; AND</li>
+							<li>[OrderNo] ＝ the lowest and next to lowest value found.</li>
+						</ul>
+						</li>
+						<li>Associate columns with data:
+						<ul>
+							<li>Column #1 with loaded Provider with the lowest [OrderNo].</li>
+							<li>Column #2 with loaded Provider with the next to lowest [OrderNo].</li>
+						</ul>
+						</li>
+						<li>Header:
+						<ul>
+							<li>Display header with associated [SourceName]&#39;s value.</li>
+							<li>If no associated record found, display &#39;-&#39;.</li>
+						</ul>
+						</li>
+						<li>Data Rows:
+						<ul>
+							<li>Controls for each sub-column: text label</li>
+							<li>For each interval, verify whether there is at least 1 record of corresponding [ResourceID] and [SourceID]:
+							<ul>
+								<li>If so, display: [HomeValue]-[AwayValue] of the LATEST/NEWEST record.</li>
+								<li>If not, display &#39;-&#39;.</li>
+							</ul>
+							</li>
+						</ul>
+						</li>
+					</ul>
+					</li>
+				</ul>
+				</li>
+				<li id="ID_ADD_Outside">Add new columns set: &#39;Outside Score&#39;
+				<ul>
+					<li>Placement: see mock-up above.</li>
+					<li>Column Set Header: &#39;Outside Source&#39;.</li>
+					<li>Sub-column:
+					<ul>
+						<li>Columns and data association:
+						<ul>
+							<li>Load data from [ProviderLeagueMappingOutsideSource] where [LeagueID] = current league&#39;s ID.</li>
+							<li>Column #1: Outside source where [ProviderLeagueMappingOutsideSource].[OrderNo] = &#39;1&#39;;</li>
+							<li>Column #2: Outside source where [ProviderLeagueMappingOutsideSource].[OrderNo] = &#39;2&#39;;</li>
+							<li>Column #3: Outside source where [ProviderLeagueMappingOutsideSource].[OrderNo] = &#39;3&#39;;</li>
+							<li>Column #4: Outside source where [ProviderLeagueMappingOutsideSource].[OrderNo] = &#39;4&#39;;</li>
+						</ul>
+						</li>
+						<li>Header:
+						<ul>
+							<li>Type: hyperlink.</li>
+							<li>Display: for each sub-column system shall verify whether association Outside source found:
+							<ul>
+								<li>If so:
+								<ul>
+									<li>Text: associated Outside Source&#39;s [SourceName].</li>
+									<li>URL: associated Outside Source&#39;s [Remark].</li>
+								</ul>
+								</li>
+							</ul>
+
+							<ul>
+								<li>If not hide corresponding column.</li>
+							</ul>
+							</li>
+							<li>On-click: open the link to new browser tab.</li>
+						</ul>
+						</li>
+						<li>Data rows:
+						<ul>
+							<li>Controls: system shall verify whether association Outside source found:
+							<ul>
+								<li>If so, display 2 textboxes with pattern: &laquo;home_textbox&raquo;│&laquo;away_textbox&raquo;.</li>
+								<li>If not, display &#39;-&#39;.</li>
+							</ul>
+							</li>
+							<li>On-load:
+							<ul>
+								<li>Load data from [ProviderExternalResultDetailES] where:
+								<ul>
+									<li>[SourceID] ＝ associated Outside source.</li>
+									<li>[ResourceID] ＝ value according to interval.</li>
+								</ul>
+								</li>
+								<li>For each interval, system verify whether at least 1 corresponding record exist:
+								<ul>
+									<li>If so, display &laquo;home_textbox&raquo; ＝ [HomeValue] and &laquo;away_textbox&raquo; ＝ [AwayValue].</li>
+									<li>If not, display &laquo;home_textbox&raquo; ＝ &laquo;blank&raquo; and &laquo;away_textbox&raquo; ＝ &laquo;blank&raquo;.</li>
+								</ul>
+								</li>
+							</ul>
+							</li>
+						</ul>
+						</li>
+					</ul>
+					</li>
+				</ul>
+				</li>
+				<li id="ID_CHG_Interval">Changes on &#39;Map X&#39; and &#39;Full Time&#39; rows:
+				<ul>
+					<li><strong>On-load</strong><br>
+					<em>Ensure existing scores sets are consistent and auto fill &laquo;blank&raquo; &#39;Final Score&#39; with consistent scores:</em>
+					<ul style="list-style:square">
+						<li>System shall add new verifications to existing one as follow:
+						<ul style="list-style:none">
+							<li>
+							<table style="border-collapse:collapse;border:1px solid #888888;padding:0;margin:0">
+								<thead>
+									<tr>
+										<th colspan="2" style="padding:0.5em 1em">Condition</th>
+										<th colspan="3" style="padding:0.5em 1em">System Response</th>
+									</tr>
+									<tr>
+										<th style="padding:0.5em 1em">Step</th>
+										<th style="padding:0.5em 1em">Action</th>
+										<th style="padding:0.5em 1em">If So</th>
+										<th style="padding:0.5em 1em">If Not</th>
+										<th style="padding:0.5em 1em">Description</th>
+									</tr>
+								</thead>
+								<tbody>
+									<tr>
+										<td style="padding:0.5em 1em">#1</td>
+										<td style="padding:0.5em 1em">Verify all scores values are consistent<br>
+										(include &#39;Final Score&#39;)?</td>
+										<td style="padding:0.5em 1em">Go to step #2</td>
+										<td style="padding:0.5em 1em">- Set row background to <span class="HL__FF0000">#FF0000</span>.<br>
+										- Go to step #4.</td>
+										<td style="padding:0.5em 1em">Highlight the row if any score mismatch.</td>
+									</tr>
+									<tr>
+										<td style="padding:0.5em 1em">#2</td>
+										<td style="padding:0.5em 1em">Verify corresponding &#39;Final Score&#39;<br>
+										is settled?</td>
+										<td style="padding:0.5em 1em">Go to step #4</td>
+										<td style="padding:0.5em 1em">Go to step #3</td>
+										<td style="padding:0.5em 1em">&#39;Final Score&#39; must be not settled<br>
+										to auto fill loaded score.</td>
+									</tr>
+									<tr>
+										<td style="padding:0.5em 1em">#3</td>
+										<td style="padding:0.5em 1em">Verify at least 1 Trader/Provider Score and<br>
+										1 Outside Score with valid value?</td>
+										<td style="padding:0.5em 1em">Set &#39;Final Score&#39; =<br>
+										consistent scores</td>
+										<td style="padding:0.5em 1em">Go to step #4</td>
+										<td style="padding:0.5em 1em">Must have min 1 Trader/Provider Score and<br>
+										1 Outside Score to auto compute [Final Score]</td>
+									</tr>
+									<tr>
+										<td style="padding:0.5em 1em">#4</td>
+										<td colspan="4" style="padding:0.5em 1em">Continue with existing on-load process.</td>
+									</tr>
+								</tbody>
+							</table>
+							</li>
+						</ul>
+						</li>
+					</ul>
+					</li>
+					<li><strong>On-change</strong><br>
+					<em>Ensure existing scores are consistent and auto fill &laquo;blank&raquo; &#39;Final Score&#39; with consistent scores:</em>
+					<ul style="list-style:square">
+						<li>System shall add new verifications as follow:
+						<ul style="list-style:none">
+							<li>
+							<table style="border-collapse:collapse;border:1px solid #888888;padding:0;margin:0">
+								<thead>
+									<tr>
+										<th colspan="2" style="padding:0.5em 1em">Condition</th>
+										<th colspan="3" style="padding:0.5em 1em">System Response</th>
+									</tr>
+									<tr>
+										<th style="padding:0.5em 1em">Step</th>
+										<th style="padding:0.5em 1em">Action</th>
+										<th style="padding:0.5em 1em">If So</th>
+										<th style="padding:0.5em 1em">If Not</th>
+										<th style="padding:0.5em 1em">Description</th>
+									</tr>
+									<tr>
+										<td style="padding:0.5em 1em">#1</td>
+										<td style="padding:0.5em 1em">Verify all scores values are consistent<br>
+										(include &#39;Final Score&#39;)?</td>
+										<td style="padding:0.5em 1em">Go to step #2.1</td>
+										<td style="padding:0.5em 1em">- Set row background to <span class="HL__FF0000">#FF0000</span>.<br>
+										- Go to step #2.2.</td>
+										<td style="padding:0.5em 1em">Highlight the row if any score mismatch.</td>
+									</tr>
+								</thead>
+								<tbody>
+									<tr>
+										<td style="padding:0.5em 1em">#2.1</td>
+										<td style="padding:0.5em 1em">Verify corresponding &#39;Final Score&#39;<br>
+										is settled?</td>
+										<td style="padding:0.5em 1em">Go to step #4</td>
+										<td style="padding:0.5em 1em">Go to step #3</td>
+										<td style="padding:0.5em 1em">&#39;Final Score&#39; must NOT be settled to auto copy loaded score.</td>
+									</tr>
+									<tr>
+										<td style="padding:0.5em 1em">#2.2</td>
+										<td style="padding:0.5em 1em">Verify corresponding &#39;Final Score&#39;<br>
+										is not settled and have value?</td>
+										<td style="padding:0.5em 1em">Clear Final Score<br>
+										value</td>
+										<td style="padding:0.5em 1em">Go to step #4</td>
+										<td style="padding:0.5em 1em">Clear un-settled Final Score when newly inputted values are inconsistent.</td>
+									</tr>
+									<tr>
+										<td style="padding:0.5em 1em">#3</td>
+										<td style="padding:0.5em 1em">Verify at least 1 Trader/Provider Score and<br>
+										1 Outside Score with valid value?</td>
+										<td style="padding:0.5em 1em">Set &#39;Final Score&#39; =<br>
+										consistent scores</td>
+										<td style="padding:0.5em 1em">Go to step #4</td>
+										<td style="padding:0.5em 1em">Must have min 1 Trader/Provider Score and<br>
+										1 Outside Score to auto compute [Final Score]</td>
+									</tr>
+									<tr>
+										<td style="padding:0.5em 1em">#4</td>
+										<td colspan="4" style="padding:0.5em 1em">Continue with existing on-change process.</td>
+									</tr>
+								</tbody>
+							</table>
+							</li>
+						</ul>
+						</li>
+					</ul>
+					</li>
+				</ul>
+				</li>
+			</ul>
+			</li>
+			<li><strong id="Changes on Settlement Action">Changes on Settlement Action:</strong>
+			<ul style="list-style:circle">
+				<li id="ID_CHG_Calculate">Changes on &#39;Calculate&#39; button:
+				<ul>
+					<li>On-click:
+					<ul style="list-style:square">
+						<li>Add verify whether &quot;PrepareSportsbookSettlement &raquo; LeaderCalculate&quot; is granted:
+						<ul>
+							<li>If so start the flow below:
+							<ul style="list-style:none">
+								<li>
+								<table style="border-collapse:collapse;border:1px solid #888888;padding:0;margin:0">
+									<thead>
+										<tr>
+											<th colspan="2" style="padding:0.5em 1em">Condition</th>
+											<th colspan="3" style="padding:0.5em 1em">System Response</th>
+										</tr>
+										<tr>
+											<th style="padding:0.5em 1em">Step</th>
+											<th style="padding:0.5em 1em">Verification</th>
+											<th style="padding:0.5em 1em">If So</th>
+											<th style="padding:0.5em 1em">If Not</th>
+											<th style="padding:0.5em 1em">Description</th>
+										</tr>
+									</thead>
+									<tbody>
+										<tr>
+											<td style="padding:0.5em 1em">#1</td>
+											<td style="padding:0.5em 1em">Verify [Final Score] has values?</td>
+											<td style="padding:0.5em 1em">Go to #2</td>
+											<td style="padding:0.5em 1em">- Display error message <a href="ID_II_A_3">#MSG_1</a>;<br>
+											- End the process.</td>
+											<td style="padding:0.5em 1em">Must have [Final Score] value to execute calculate.</td>
+										</tr>
+										<tr>
+											<td style="padding:0.5em 1em">#2</td>
+											<td style="padding:0.5em 1em">Verify at least 1 Trader/Provider Score and<br>
+											1 Outside Score with valid value?</td>
+											<td style="padding:0.5em 1em">Go to #3</td>
+											<td style="padding:0.5em 1em">- Display confirmation message <a href="ID_II_A_3">#MSG_2</a>:
+											<ul style="list-style:disc;padding-left:3.5em">
+												<li>User agrees: go to #3.</li>
+												<li>User disagrees: end the process.</li>
+											</ul>
+											</td>
+											<td style="padding:0.5em 1em">Leader can by pass Min sources rule.</td>
+										</tr>
+										<tr>
+											<td style="padding:0.5em 1em">#3</td>
+											<td style="padding:0.5em 1em">Verify all Score-Sets consistent?<br>
+											(Include [Final Score])</td>
+											<td style="padding:0.5em 1em">Go to #4</td>
+											<td style="padding:0.5em 1em">- Display confirmation message <a href="ID_II_A_3">#MSG_3</a>:
+											<ul style="list-style:disc;padding-left:3.5em">
+												<li>User agrees: go to step #4.</li>
+												<li>User disagrees: end the process.</li>
+											</ul>
+											</td>
+											<td style="padding:0.5em 1em">Leader can by pass inconsistent scores rule.</td>
+										</tr>
+										<tr>
+											<td style="padding:0.5em 1em">#4</td>
+											<td colspan="4" style="padding:0.5em 1em">Continue with existing calculation process.</td>
+										</tr>
+									</tbody>
+								</table>
+								</li>
+							</ul>
+							</li>
+							<li>If not, start the flow below:
+							<ul style="list-style:none">
+								<li>
+								<table style="border-collapse:collapse;border:1px solid #888888;padding:0;margin:0">
+									<thead>
+										<tr>
+											<th colspan="2" style="padding:0.5em 1em">Condition</th>
+											<th colspan="3" style="padding:0.5em 1em">System Response</th>
+										</tr>
+										<tr>
+											<th style="padding:0.5em 1em">Step</th>
+											<th style="padding:0.5em 1em">Verification</th>
+											<th style="padding:0.5em 1em">If So</th>
+											<th style="padding:0.5em 1em">If Not</th>
+											<th style="padding:0.5em 1em">Description</th>
+										</tr>
+									</thead>
+									<tbody>
+										<tr>
+											<td style="padding:0.5em 1em">#1</td>
+											<td style="padding:0.5em 1em">Verify [Final Score] has values?</td>
+											<td style="padding:0.5em 1em">Go to #2</td>
+											<td style="padding:0.5em 1em">- Display error message <a href="ID_II_A_3">#MSG_4</a>;<br>
+											- End the process.</td>
+											<td style="padding:0.5em 1em">Must have [Final Score] value to execute calculate.</td>
+										</tr>
+										<tr>
+											<td style="padding:0.5em 1em">#2</td>
+											<td style="padding:0.5em 1em">Verify at least 1 Trader/Provider Score and<br>
+											1 Outside Score with valid value?</td>
+											<td style="padding:0.5em 1em">Go to #3</td>
+											<td style="padding:0.5em 1em">- Display error message <a href="ID_II_A_3">#MSG_5</a>;<br>
+											- End the process.</td>
+											<td style="padding:0.5em 1em">- Member must have sufficient score sets to continue.<br>
+											- Member cannot see Trader/Provider score.</td>
+										</tr>
+										<tr>
+											<td style="padding:0.5em 1em">#3</td>
+											<td style="padding:0.5em 1em">Verify all Score-Sets consistent?<br>
+											(Include [Final Score])</td>
+											<td style="padding:0.5em 1em">Go to #4</td>
+											<td style="padding:0.5em 1em">- Display error message <a href="ID_II_A_3">#MSG_6</a>;<br>
+											- End the process.</td>
+											<td style="padding:0.5em 1em">Member must have all scores match to calculate.</td>
+										</tr>
+										<tr>
+											<td style="padding:0.5em 1em">#4</td>
+											<td colspan="4" style="padding:0.5em 1em">Continue with existing calculation process.</td>
+										</tr>
+									</tbody>
+								</table>
+								</li>
+							</ul>
+							</li>
+						</ul>
+						</li>
+					</ul>
+					</li>
+				</ul>
+				</li>
+				<li id="ID_ADD_Save">Add new &#39;Save Score&#39; button
+				<ul style="list-style:square">
+					<li>Type: single-action.</li>
+					<li>Format:
+					<ul>
+						<li>Text colour: #000000.</li>
+						<li>Background colour: <span class="HL__FF0000">#FF0000</span>.</li>
+					</ul>
+					</li>
+					<li>Placement: see mock-up above.</li>
+					<li>On-load: disabled.</li>
+					<li>Button state and intervals/Full Time association:
+					<ul>
+						<li>When at least 1 interval is selected to proceed: enabled.</li>
+						<li>When no interval is selected to proceed: disabled.</li>
+					</ul>
+					</li>
+					<li>On-click:
+					<ul>
+						<li>System shall display confirmation message <a href="ID_II_A_3">#MSG_13</a>:
+						<ul>
+							<li>User agrees: go to next step.</li>
+							<li>User disagree: close the message and do nothing.</li>
+						</ul>
+						</li>
+						<li>System shall verify whether selected interval Outside Score values currently on-screen are the same as when on-load:
+						<ul>
+							<li>If so, do nothing to database.</li>
+							<li>If not, insert into [ProviderExternalResultDetailES] table corresponding Outside source record with changed score values.</li>
+							<li>For both cases above: Write log for selected interval and score following <a href="#ID_II_8">8 &raquo; Changes &#39;Settlement Log&#39; Page/Pop-up</a>.</li>
+						</ul>
+						</li>
+					</ul>
+					</li>
+				</ul>
+				</li>
+			</ul>
+			</li>
+		</ul>
+		</li>
+	</ul>
+	</li>
+	<li><span class="ravh2" id="ID_II_8">8 &raquo; Changes &#39;Settlement Log&#39; Page/Pop-up</span>
+	<ul style="list-style:none">
+		<li><span class="ravh3">8.1 &raquo; Current State</span>
+		<ul style="list-style:disc">
+			<li>When user execute settleemnt actions, system write log as follow:
+			<ul style="list-style:none">
+				<li>
+				<table class="rowCount" style="border-collapse:collapse;border:1px solid #888888;padding:0;margin:0">
+					<thead>
+						<tr>
+							<th rowspan="2" style="padding:0.5em 1em">#</th>
+							<th rowspan="2" style="padding:0.5em 1em">Condition</th>
+							<th style="padding:0.5em 1em">System Response</th>
+						</tr>
+						<tr>
+							<th style="padding:0.5em 1em">Remark</th>
+						</tr>
+					</thead>
+					<tbody>
+						<tr>
+							<td style="padding:0.5em 1em">&nbsp;</td>
+							<td style="padding:0.5em 1em">Execute calculation on selected intervals/FT</td>
+							<td style="padding:0.5em 1em">- Pattern: &quot;Result:&laquo;intv-1_resourceID&raquo;(final_score),&laquo;intv-2_resourceID&raquo;(final_score),&laquo;intv-n_resourceID&raquo;(final_score),FT(final_score)&quot;.<br>
+							- Sample: &quot;Result:M1(2-3),M2(4-5),M3(6-7),M4(8-9),M5(3-2),FT(23-26)&quot;.</td>
+						</tr>
+						<tr>
+							<td style="padding:0.5em 1em">&nbsp;</td>
+							<td style="padding:0.5em 1em">Execute calculation with no score difference</td>
+							<td style="padding:0.5em 1em">isLeader:0</td>
+						</tr>
+						<tr>
+							<td style="padding:0.5em 1em">&nbsp;</td>
+							<td style="padding:0.5em 1em">Execute calculation with score difference</td>
+							<td style="padding:0.5em 1em">isLeader:1</td>
+						</tr>
+					</tbody>
+				</table>
+				</li>
+			</ul>
+			</li>
+		</ul>
+		</li>
+		<li><span class="ravh3">8.2 &raquo; Expected State</span>
+		<ul style="list-style:disc">
+			<li>When user execute settleemnt actions, system shall write log as follow:
+			<ul style="list-style:none">
+				<li>
+				<table class="rowCount" style="border-collapse:collapse;border:1px solid #888888;padding:0;margin:0">
+					<tbody>
+						<tr>
+							<th rowspan="2" style="padding:0.5em 1em">#</th>
+							<th rowspan="2" style="padding:0.5em 1em">Condition</th>
+							<th colspan="2" style="padding:0.5em 1em">System Response</th>
+						</tr>
+						<tr>
+							<th style="padding:0.5em 1em">Action</th>
+							<th style="padding:0.5em 1em">Remark</th>
+						</tr>
+					</tbody>
+					<tbody>
+						<tr>
+							<td style="padding:0.5em 1em">-(exist)</td>
+							<td style="padding:0.5em 1em">- Press &#39;Calculate&#39; button on selected intervals/FT</td>
+							<td style="padding:0.5em 1em">Calculate All</td>
+							<td style="padding:0.5em 1em">- Pattern: &quot;Result:&laquo;resourceID_1&raquo;(final_score_1),&laquo;resourceID_2&raquo;(final_score_2),&laquo;resourceID_N&raquo;(final_score_N),FT(final_score_FT)&quot;.<br>
+							- Sample: &quot;Result:M1(2-3),M2(4-5),M3(6-7),M4(8-9),M5(3-2),FT(23-26)&quot;.</td>
+						</tr>
+						<tr>
+							<td style="padding:0.5em 1em">-(new)</td>
+							<td style="padding:0.5em 1em">- Press &#39;Calculate&#39; button on selected intervals/FT<br>
+							- Press &#39;Save Score&#39; button.</td>
+							<td style="padding:0.5em 1em">Save Score</td>
+							<td style="padding:0.5em 1em">
+							<ul style="list-style:none;padding-left:0em">
+								<li>- Log sources and values for each selected Results following this pattern:
+								<ul style="list-style:none">
+									<li>&quot;&laquo;ResourceID&raquo;(&laquo;final_score&raquo;)&laquo;source_1_ID&raquo;(&laquo;score_1_value&raquo;)&laquo;source_2_ID&raquo;(&laquo;score_2_value&raquo;)&laquo;source_N_ID&raquo;(&laquo;score_N_value&raquo;))&quot;</li>
+								</ul>
+								</li>
+								<li>- Display log for each selected result in an individual line and separate them using comma &#39;,&#39;.</li>
+								<li>- There is no comma after last value.</li>
+								<li>- Sample:
+								<ul style="list-style:none">
+									<li>M1(2-0)100(2-0)22(2-0)16(2-0)1001(2-0),</li>
+									<li>M2(0-6)100(0-6)22(2-0)16(0-6)201(6-0)1001(0-6),</li>
+									<li>M3(7-6)100(7-6)22(7-6)16(7-6)1001(7-6),</li>
+									<li>FT(9-6)100(9-6)1001(9-6)</li>
+								</ul>
+								</li>
+							</ul>
+							</td>
+						</tr>
+						<tr>
+							<td style="padding:0.5em 1em">-(exist)</td>
+							<td style="padding:0.5em 1em"><s>Execute calculation with no score difference</s></td>
+							<td style="padding:0.5em 1em"><s>Calculate All</s></td>
+							<td style="padding:0.5em 1em"><s>isLeader:0</s></td>
+						</tr>
+						<tr>
+							<td style="padding:0.5em 1em">-(exist)</td>
+							<td style="padding:0.5em 1em"><s>Execute calculation with score difference</s></td>
+							<td style="padding:0.5em 1em"><s>Calculate All</s></td>
+							<td style="padding:0.5em 1em"><s>isLeader:1</s></td>
+						</tr>
+						<tr>
+							<td style="padding:0.5em 1em">-(new)</td>
+							<td style="padding:0.5em 1em">Calculate while user permission is NOT &quot;LeaderCalculate&quot;</td>
+							<td style="padding:0.5em 1em">Calculate All</td>
+							<td style="padding:0.5em 1em">isLeader:0</td>
+						</tr>
+						<tr>
+							<td style="padding:0.5em 1em">-(new)</td>
+							<td style="padding:0.5em 1em">Calculate while user permission is &quot;LeaderCalculate&quot;</td>
+							<td style="padding:0.5em 1em">Calculate All</td>
+							<td style="padding:0.5em 1em">isLeader:1</td>
+						</tr>
+					</tbody>
+				</table>
+				</li>
+			</ul>
+			</li>
+		</ul>
+		</li>
+	</ul>
+	</li>
+	<li><span class="ravh2" id="ID_II_9">9 &raquo; Changes on Access Permission</span>
+	<ul style="list-style:square">
+		<li><span class="ravh3">Main Menu</span>
+		<ul style="list-style:none">
+			<li>
+			<table class="rowCount" style="border-collapse:collapse;border:1px solid #888888;padding:0;margin:0">
+				<thead>
+					<tr>
+						<th rowspan="2" style="padding:0.5em 1em">#</th>
+						<th colspan="2" style="padding:0.5em 1em">Main Menu</th>
+						<th style="padding:0.5em 1em">Permission Needed</th>
+						<th colspan="2" style="padding:0.5em 1em">System Response</th>
+					</tr>
+					<tr>
+						<th style="padding:0.5em 1em">Control Type</th>
+						<th style="padding:0.5em 1em">Menu Item</th>
+						<th style="padding:0.5em 1em">Function &raquo; Settlement</th>
+						<th style="padding:0.5em 1em">Permission Not Granted</th>
+						<th style="padding:0.5em 1em">Permission Granted</th>
+					</tr>
+				</thead>
+				<tbody>
+					<tr>
+						<td style="padding:0.5em 1em">&nbsp;</td>
+						<td style="padding:0.5em 1em">menu item</td>
+						<td style="padding:0.5em 1em">Settings</td>
+						<td style="padding:0.5em 1em">Setting</td>
+						<td rowspan="3" style="padding:0.5em 1em">- Hide item.<br>
+						- Not allow access link.</td>
+						<td rowspan="3" style="padding:0.5em 1em">- Show item.<br>
+						- Allow access link.</td>
+					</tr>
+					<tr>
+						<td style="padding:0.5em 1em">&nbsp;</td>
+						<td style="padding:0.5em 1em">menu item</td>
+						<td style="padding:0.5em 1em">Settings &raquo; Score Source &raquo; Provider Source</td>
+						<td style="padding:0.5em 1em">Setting &raquo; Score Source</td>
+					</tr>
+					<tr>
+						<td style="padding:0.5em 1em">&nbsp;</td>
+						<td style="padding:0.5em 1em">menu item</td>
+						<td style="padding:0.5em 1em">Settings &raquo; Score Source &raquo; Outside Source</td>
+						<td style="padding:0.5em 1em">Setting &raquo; Score Source</td>
+					</tr>
+				</tbody>
+			</table>
+			</li>
+		</ul>
+		</li>
+		<li><span class="ravh3">&quot;Manage Provider Source&quot; Page</span>
+		<ul style="list-style:disc">
+			<li>Access permission: &quot;Setting &raquo; Score Source&quot;.</li>
+		</ul>
+		</li>
+		<li><span class="ravh3">&quot;Manage Outside Source&quot; Page</span>
+		<ul style="list-style:disc">
+			<li>Access permission: &quot;Setting &raquo; Score Source&quot;.</li>
+		</ul>
+		</li>
+		<li><span class="ravh3">&quot;New Outside Source&#39; Pop-up</span>
+		<ul style="list-style:disc">
+			<li>Access permission: &quot;Setting &raquo; Score Source&quot;.</li>
+		</ul>
+		</li>
+		<li><span class="ravh3">&quot;Edit Outside Source&quot; Pop-up</span>
+		<ul style="list-style:disc">
+			<li>Access permission: &quot;Setting &raquo; Score Source&quot;.</li>
+		</ul>
+		</li>
+		<li><span class="ravh3">&quot;Manage League Outside Source&quot; Pop-up</span>
+		<ul style="list-style:disc">
+			<li>Access permission: &quot;Setting &raquo; Score Source&quot;.</li>
+		</ul>
+		</li>
+		<li><span class="ravh3">&quot;Calculation&quot; Pop-up</span>
+		<ul style="list-style:none">
+			<li>
+			<table class="rowCount" style="border-collapse:collapse;border:1px solid #888888;padding:0;margin:0">
+				<thead>
+					<tr>
+						<th rowspan="2" style="padding:0.5em 1em">#</th>
+						<th colspan="2" style="padding:0.5em 1em">Main Menu</th>
+						<th style="padding:0.5em 1em">Permission Needed</th>
+						<th colspan="2" style="padding:0.5em 1em">System Response</th>
+					</tr>
+					<tr>
+						<th style="padding:0.5em 1em">Control Type</th>
+						<th style="padding:0.5em 1em">Menu Item</th>
+						<th style="padding:0.5em 1em">Function &raquo; Settlement</th>
+						<th style="padding:0.5em 1em">Permission Not Granted</th>
+						<th style="padding:0.5em 1em">Permission Granted</th>
+					</tr>
+				</thead>
+				<tbody>
+					<tr>
+						<td style="padding:0.5em 1em">&nbsp;</td>
+						<td style="padding:0.5em 1em">button</td>
+						<td style="padding:0.5em 1em">Manage Outside Source</td>
+						<td style="padding:0.5em 1em">Setting &raquo; Score Source</td>
+						<td style="padding:0.5em 1em">Hide item.</td>
+						<td style="padding:0.5em 1em">Show item</td>
+					</tr>
+					<tr>
+						<td style="padding:0.5em 1em">&nbsp;</td>
+						<td style="padding:0.5em 1em">table column</td>
+						<td style="padding:0.5em 1em">Interval table &raquo; Final Score</td>
+						<td style="padding:0.5em 1em">PrepareSportsbookSettlement &raquo; SportBookSettlement &raquo; LeaderCalculate</td>
+						<td rowspan="2" style="padding:0.5em 1em">Enable/disable all controls<br>
+						following current rules.</td>
+						<td rowspan="2" style="padding:0.5em 1em">Enable/disable all controls<br>
+						following current rules.</td>
+					</tr>
+					<tr>
+						<td style="padding:0.5em 1em">&nbsp;</td>
+						<td style="padding:0.5em 1em">checkbox</td>
+						<td style="padding:0.5em 1em">Input Full Time Score directly</td>
+						<td style="padding:0.5em 1em">PrepareSportsbookSettlement &raquo; SportBookSettlement &raquo; LeaderCalculate</td>
+					</tr>
+					<tr>
+						<td style="padding:0.5em 1em">&nbsp;</td>
+						<td style="padding:0.5em 1em">table column</td>
+						<td style="padding:0.5em 1em">Interval table &raquo; Trader Score</td>
+						<td style="padding:0.5em 1em">PrepareSportsbookSettlement &raquo; SportBookSettlement &raquo; LeaderCalculate</td>
+						<td rowspan="2" style="padding:0.5em 1em">Hide the column.</td>
+						<td rowspan="2" style="padding:0.5em 1em">Show the column.</td>
+					</tr>
+					<tr>
+						<td style="padding:0.5em 1em">&nbsp;</td>
+						<td style="padding:0.5em 1em">table column</td>
+						<td style="padding:0.5em 1em">Interval table &raquo; Provider Score</td>
+						<td style="padding:0.5em 1em">PrepareSportsbookSettlement &raquo; SportBookSettlement &raquo; LeaderCalculate</td>
+					</tr>
+					<tr>
+						<td style="padding:0.5em 1em">&nbsp;</td>
+						<td style="padding:0.5em 1em">button</td>
+						<td style="padding:0.5em 1em">Calculate</td>
+						<td style="padding:0.5em 1em">PrepareSportsbookSettlement &raquo; SportBookSettlement &raquo; LeaderCalculate</td>
+						<td style="padding:0.5em 1em">Execute <a href="#Changes%20on%20Settlement%20Action">Member&#39;s calculation flow</a>.</td>
+						<td style="padding:0.5em 1em">Execute <a href="#Changes%20on%20Settlement%20Action">Leader&#39;s calculation flow</a>.</td>
+					</tr>
+				</tbody>
+			</table>
+			</li>
+		</ul>
+		</li>
+	</ul>
+	</li>
+	<li><span class="ravh2" id="ID_II_A">Appendix</span>
+	<ul style="list-style:none">
+		<li><span class="ravh3" id="ID_II_A_1">A.1 &raquo; Interval and ResourceID Association</span>
+		<ul style="list-style:none">
+			<li>
+			<table class="rowCount" style="border-collapse:collapse;border:1px solid #888888;padding:0;margin:0">
+				<thead>
+					<tr>
+						<th style="padding:0.5em 1em">#</th>
+						<th style="padding:0.5em 1em">Interval</th>
+						<th style="padding:0.5em 1em">[ResourceID]</th>
+					</tr>
+				</thead>
+				<tbody>
+					<tr>
+						<td style="padding:0.5em 1em">.</td>
+						<td style="padding:0.5em 1em">Map 1</td>
+						<td style="padding:0.5em 1em">&#39;M1&#39;</td>
+					</tr>
+					<tr>
+						<td style="padding:0.5em 1em">.</td>
+						<td style="padding:0.5em 1em">Map 2</td>
+						<td style="padding:0.5em 1em">&#39;M2&#39;</td>
+					</tr>
+					<tr>
+						<td style="padding:0.5em 1em">.</td>
+						<td style="padding:0.5em 1em">Map 3</td>
+						<td style="padding:0.5em 1em">&#39;M3&#39;</td>
+					</tr>
+					<tr>
+						<td style="padding:0.5em 1em">.</td>
+						<td style="padding:0.5em 1em">Map 4</td>
+						<td style="padding:0.5em 1em">&#39;M4&#39;</td>
+					</tr>
+					<tr>
+						<td style="padding:0.5em 1em">.</td>
+						<td style="padding:0.5em 1em">Map 5</td>
+						<td style="padding:0.5em 1em">&#39;M5&#39;</td>
+					</tr>
+					<tr>
+						<td style="padding:0.5em 1em">.</td>
+						<td style="padding:0.5em 1em">Map 6</td>
+						<td style="padding:0.5em 1em">&#39;M6&#39;</td>
+					</tr>
+					<tr>
+						<td style="padding:0.5em 1em">.</td>
+						<td style="padding:0.5em 1em">Map 7</td>
+						<td style="padding:0.5em 1em">&#39;M7&#39;</td>
+					</tr>
+					<tr>
+						<td style="padding:0.5em 1em">.</td>
+						<td style="padding:0.5em 1em">Map 8</td>
+						<td style="padding:0.5em 1em">&#39;M8&#39;</td>
+					</tr>
+					<tr>
+						<td style="padding:0.5em 1em">.</td>
+						<td style="padding:0.5em 1em">Map 9</td>
+						<td style="padding:0.5em 1em">&#39;M9&#39;</td>
+					</tr>
+					<tr>
+						<td style="padding:0.5em 1em">.</td>
+						<td style="padding:0.5em 1em">Full Time</td>
+						<td style="padding:0.5em 1em">&#39;00&#39;</td>
+					</tr>
+				</tbody>
+			</table>
+			</li>
+			<li>Apply for both [ResultDetailES] and [ProviderExternalResultDetailES] tables.</li>
+		</ul>
+		</li>
+		<li><span class="ravh3" id="ID_II_A_2">A.2 &raquo; Score Source</span>
+		<ul style="list-style:none">
+			<li>
+			<table class="rowCount" style="border-collapse:collapse;border:1px solid #888888;padding:0;margin:0">
+				<thead>
+					<tr>
+						<th style="padding:0.5em 1em">#</th>
+						<th style="padding:0.5em 1em">[SourceID]</th>
+						<th style="padding:0.5em 1em">Source Name</th>
+					</tr>
+				</thead>
+				<tbody>
+					<tr>
+						<td style="padding:0.5em 1em">.</td>
+						<td style="padding:0.5em 1em">16</td>
+						<td style="padding:0.5em 1em">PandaScore</td>
+					</tr>
+					<tr>
+						<td style="padding:0.5em 1em">.</td>
+						<td style="padding:0.5em 1em">22</td>
+						<td style="padding:0.5em 1em">GameScoreKeeper</td>
+					</tr>
+					<tr>
+						<td style="padding:0.5em 1em">.</td>
+						<td class="HL__FFFFCC" style="padding:0.5em 1em">100</td>
+						<td class="HL__FFFFCC" style="padding:0.5em 1em">Trader Score</td>
+					</tr>
+					<tr>
+						<td style="padding:0.5em 1em">.</td>
+						<td style="padding:0.5em 1em">201</td>
+						<td style="padding:0.5em 1em">BetRadar</td>
+					</tr>
+					<tr>
+						<td style="padding:0.5em 1em">.</td>
+						<td class="HL__FFFFCC" style="padding:0.5em 1em">1001</td>
+						<td class="HL__FFFFCC" style="padding:0.5em 1em">Screenshot</td>
+					</tr>
+				</tbody>
+			</table>
+			</li>
+		</ul>
+		</li>
+		<li><span class="ravh3" id="ID_II_A_3">A.3 &raquo; Message Content</span>
+		<ul style="list-style:none">
+			<li>
+			<table style="border-collapse:collapse;border:1px solid #888888;padding:0;margin:0">
+				<thead>
+					<tr>
+						<th style="padding:0.5em 1em">#</th>
+						<th style="padding:0.5em 1em">Message Type</th>
+						<th style="padding:0.5em 1em">Content</th>
+						<th style="padding:0.5em 1em">Reason to Display</th>
+					</tr>
+				</thead>
+				<tbody>
+					<tr>
+						<td style="padding:0.5em 1em">#MSG_1</td>
+						<td style="padding:0.5em 1em">Error</td>
+						<td style="padding:0.5em 1em">WARNING! Selected intervals&#39; &quot;Final Score&quot; must not be blank. Please input &quot;Final Score&quot; values!</td>
+						<td style="padding:0.5em 1em">Leader executes calculation with &laquo;blank&raquo; [Final Score].</td>
+					</tr>
+					<tr>
+						<td style="padding:0.5em 1em">#MSG_2</td>
+						<td style="padding:0.5em 1em">Confirmation</td>
+						<td style="padding:0.5em 1em">WARNING! Insufficient Score Sources! Are you sure you want to proceed?</td>
+						<td style="padding:0.5em 1em">Leader executes calculation with less than 2 valid Source Scores.</td>
+					</tr>
+					<tr>
+						<td style="padding:0.5em 1em">#MSG_3</td>
+						<td style="padding:0.5em 1em">Confirmation</td>
+						<td style="padding:0.5em 1em">WARNING! There are inconsistent scores! Are you sure you want to proceed with &quot;Final Score&quot; values?</td>
+						<td style="padding:0.5em 1em">Leader executes calculation with inconsistent score values.</td>
+					</tr>
+					<tr>
+						<td style="padding:0.5em 1em">#MSG_4</td>
+						<td style="padding:0.5em 1em">Error</td>
+						<td style="padding:0.5em 1em">WARNING! Selected intervals&#39; &quot;Final Score&quot; must not be blank! Please check Score Sources or contact leaders.</td>
+						<td style="padding:0.5em 1em">Member executes calculation with &laquo;blank&raquo; [Final Score].</td>
+					</tr>
+					<tr>
+						<td style="padding:0.5em 1em">#MSG_5</td>
+						<td style="padding:0.5em 1em">Error</td>
+						<td style="padding:0.5em 1em">WARNING! There are insufficient Source Scores! Please check Score Sources or contact leaders.</td>
+						<td style="padding:0.5em 1em">Member executes calculation with less than 2 valid Source Scores.</td>
+					</tr>
+					<tr>
+						<td style="padding:0.5em 1em">#MSG_6</td>
+						<td style="padding:0.5em 1em">Error</td>
+						<td style="padding:0.5em 1em">WARNING! There are inconsistent Scores! Please check inputted values.</td>
+						<td style="padding:0.5em 1em">Member executes calculation with inconsistent score values.</td>
+					</tr>
+					<tr>
+						<td style="padding:0.5em 1em"><s>#MSG_7</s></td>
+						<td style="padding:0.5em 1em"><s>Error</s></td>
+						<td style="padding:0.5em 1em"><s>WARNING! Max number of sources reached! Please remove one and try again.</s></td>
+						<td style="padding:0.5em 1em"><s>User attemps to add more than 4 Ourside source to the list.</s></td>
+					</tr>
+					<tr>
+						<td style="padding:0.5em 1em">#MSG_8</td>
+						<td style="padding:0.5em 1em">Error</td>
+						<td style="padding:0.5em 1em">WARNING! Selected source is on the list! Please select a different source and try again.</td>
+						<td style="padding:0.5em 1em">User attemps to add the same Ourside source to the list.</td>
+					</tr>
+					<tr>
+						<td style="padding:0.5em 1em">#MSG_9</td>
+						<td style="padding:0.5em 1em">Confirmation</td>
+						<td style="padding:0.5em 1em">Are you sure you want to update source setting for this league?</td>
+						<td style="padding:0.5em 1em">User attemps to save Outside source setting on League.</td>
+					</tr>
+					<tr>
+						<td style="padding:0.5em 1em">#MsG_10</td>
+						<td style="padding:0.5em 1em">Confirmation</td>
+						<td style="padding:0.5em 1em">Are you sure you want to update Providers&#39; order for &laquo;selected_game_name&raquo;?</td>
+						<td style="padding:0.5em 1em">User attemps to save Providers order for specific Game Type.</td>
+					</tr>
+					<tr>
+						<td style="padding:0.5em 1em">#MSG_11</td>
+						<td style="padding:0.5em 1em">Confirmation</td>
+						<td style="padding:0.5em 1em">Are you sure you want to create this new Outside Source?</td>
+						<td style="padding:0.5em 1em">User attemps to create a new Outside source.</td>
+					</tr>
+					<tr>
+						<td style="padding:0.5em 1em">#MSG_12</td>
+						<td style="padding:0.5em 1em">Confirmation</td>
+						<td style="padding:0.5em 1em">Are you sure you want to update this Outside Source?</td>
+						<td style="padding:0.5em 1em">User attemps to updatea new Outside source information.</td>
+					</tr>
+					<tr>
+						<td style="padding:0.5em 1em">#MSG_13</td>
+						<td style="padding:0.5em 1em">Confirmation</td>
+						<td style="padding:0.5em 1em">Are you sure you want to save changes made to selected Outside Scores?</td>
+						<td style="padding:0.5em 1em">User attemps to save selected Outside Scores (due to scores inconsistent).</td>
+					</tr>
+				</tbody>
+			</table>
+			</li>
+		</ul>
+		</li>
+	</ul>
+	</li>
+</ul>
+
+<hr><!-- CONTENT: DATABASE-->
+<p><span class="ravh1" id="ID_III">III. Database Structure</span></p>
+
+<ul style="list-style:none">
+	<li><span class="ravh2" id="ID_III_0">0 &raquo; Tables Relationship Diagram</span>
+
+	<ul style="list-style:none">
+		<li><a href="https://nexdev.net/attachments/download/58490/Diagram_Database.png"><img alt="ERROR! Please check links." src="../files/2020/08/200807045135_Diagram_Database.png" style="margin:0.5em 0;border:solid thin"></a> <img alt="" onerror="this.onerror=null; this.src=''" src="Image/Diagram_Database.png" style="margin:0.5em 0;border:none"></li>
+	</ul>
+	</li>
+	<li><span class="ravh2" id="ID_III_1">1 &raquo; [ProviderExternalResultDetailES] Table</span>
+	<ul style="list-style:none">
+		<li>
+		<table class="rowCount" style="border-collapse:collapse;border:1px solid #888888;padding:0;margin:0">
+			<thead>
+				<tr>
+					<th style="padding:0.5em 1em">#</th>
+					<th style="padding:0.5em 1em">Field</th>
+					<th style="padding:0.5em 1em">Data Type</th>
+					<th style="padding:0.5em 1em">Nullable</th>
+					<th style="padding:0.5em 1em">Default Value</th>
+					<th style="padding:0.5em 1em">Description</th>
+				</tr>
+			</thead>
+			<tbody>
+				<tr>
+					<td style="padding:0.5em 1em">.</td>
+					<td style="padding:0.5em 1em">ProvderExternalID</td>
+					<td style="padding:0.5em 1em">int</td>
+					<td style="padding:0.5em 1em">No</td>
+					<td style="padding:0.5em 1em">&laquo;none&raquo;</td>
+					<td style="padding:0.5em 1em">PK, Identity.</td>
+				</tr>
+				<tr>
+					<td style="padding:0.5em 1em">.</td>
+					<td style="padding:0.5em 1em">MatchID3rd</td>
+					<td style="padding:0.5em 1em">int</td>
+					<td style="padding:0.5em 1em">No</td>
+					<td style="padding:0.5em 1em">&laquo;none&raquo;</td>
+					<td style="padding:0.5em 1em">3rd match ID.</td>
+				</tr>
+				<tr>
+					<td style="padding:0.5em 1em">.</td>
+					<td style="padding:0.5em 1em">MatchID</td>
+					<td style="padding:0.5em 1em">int</td>
+					<td style="padding:0.5em 1em">No</td>
+					<td style="padding:0.5em 1em">0</td>
+					<td style="padding:0.5em 1em">In-house match ID.</td>
+				</tr>
+				<tr>
+					<td style="padding:0.5em 1em">.</td>
+					<td style="padding:0.5em 1em">SourceID</td>
+					<td style="padding:0.5em 1em">smallint</td>
+					<td style="padding:0.5em 1em">No</td>
+					<td style="padding:0.5em 1em">&laquo;none&raquo;</td>
+					<td style="padding:0.5em 1em">&nbsp;</td>
+				</tr>
+				<tr>
+					<td style="padding:0.5em 1em">.</td>
+					<td style="padding:0.5em 1em">ResourceID</td>
+					<td style="padding:0.5em 1em">varchar(20)</td>
+					<td style="padding:0.5em 1em">No</td>
+					<td style="padding:0.5em 1em">&laquo;none&raquo;</td>
+					<td style="padding:0.5em 1em">&nbsp;</td>
+				</tr>
+				<tr>
+					<td style="padding:0.5em 1em">.</td>
+					<td style="padding:0.5em 1em">HomeValue</td>
+					<td style="padding:0.5em 1em">varchar(50)</td>
+					<td style="padding:0.5em 1em">Yes</td>
+					<td style="padding:0.5em 1em">&laquo;none&raquo;</td>
+					<td style="padding:0.5em 1em">&nbsp;</td>
+				</tr>
+				<tr>
+					<td style="padding:0.5em 1em">.</td>
+					<td style="padding:0.5em 1em">AwayValue</td>
+					<td style="padding:0.5em 1em">varchar(50)</td>
+					<td style="padding:0.5em 1em">Yes</td>
+					<td style="padding:0.5em 1em">&laquo;none&raquo;</td>
+					<td style="padding:0.5em 1em">&nbsp;</td>
+				</tr>
+				<tr>
+					<td style="padding:0.5em 1em">.</td>
+					<td style="padding:0.5em 1em">OtherInfo</td>
+					<td style="padding:0.5em 1em">varchar(50)</td>
+					<td style="padding:0.5em 1em">Yes</td>
+					<td style="padding:0.5em 1em">&laquo;none&raquo;</td>
+					<td style="padding:0.5em 1em">&nbsp;</td>
+				</tr>
+				<tr>
+					<td style="padding:0.5em 1em">.</td>
+					<td style="padding:0.5em 1em">CreateDate</td>
+					<td style="padding:0.5em 1em">datetime</td>
+					<td style="padding:0.5em 1em">Yes</td>
+					<td style="padding:0.5em 1em">&laquo;none&raquo;</td>
+					<td style="padding:0.5em 1em">Current timestamp.</td>
+				</tr>
+				<tr>
+					<td style="padding:0.5em 1em">.</td>
+					<td style="padding:0.5em 1em">Createby</td>
+					<td style="padding:0.5em 1em">int</td>
+					<td style="padding:0.5em 1em">Yes</td>
+					<td style="padding:0.5em 1em">&laquo;none&raquo;</td>
+					<td style="padding:0.5em 1em">&nbsp;</td>
+				</tr>
+			</tbody>
+		</table>
+		</li>
+	</ul>
+	</li>
+	<li><span class="ravh2" id="ID_III_2">2 &raquo; [ProviderInfo] Table</span>
+	<ul style="list-style:none">
+		<li>
+		<table class="rowCount" style="border-collapse:collapse;border:1px solid #888888;padding:0;margin:0">
+			<thead>
+				<tr>
+					<th style="padding:0.5em 1em">#</th>
+					<th style="padding:0.5em 1em">Field</th>
+					<th style="padding:0.5em 1em">Data Type</th>
+					<th style="padding:0.5em 1em">Nullable</th>
+					<th style="padding:0.5em 1em">Default Value</th>
+					<th style="padding:0.5em 1em">Description</th>
+				</tr>
+			</thead>
+			<tbody>
+				<tr>
+					<td style="padding:0.5em 1em">.</td>
+					<td style="padding:0.5em 1em">SourceID</td>
+					<td style="padding:0.5em 1em">smallint</td>
+					<td style="padding:0.5em 1em">no</td>
+					<td style="padding:0.5em 1em">&nbsp;</td>
+					<td style="padding:0.5em 1em">- [1-1000]: Internal usage or Provider results from API.<br>
+					- [1001-n]: Outside source managed by OPS.</td>
+				</tr>
+				<tr>
+					<td style="padding:0.5em 1em">.</td>
+					<td style="padding:0.5em 1em">SourceName</td>
+					<td style="padding:0.5em 1em">varchar(50)</td>
+					<td style="padding:0.5em 1em">no</td>
+					<td style="padding:0.5em 1em">&nbsp;</td>
+					<td style="padding:0.5em 1em">&nbsp;</td>
+				</tr>
+				<tr>
+					<td style="padding:0.5em 1em">.</td>
+					<td style="padding:0.5em 1em">Description</td>
+					<td style="padding:0.5em 1em">nvarchar(1000)</td>
+					<td style="padding:0.5em 1em">yes</td>
+					<td style="padding:0.5em 1em">&nbsp;</td>
+					<td style="padding:0.5em 1em">&nbsp;</td>
+				</tr>
+				<tr>
+					<td style="padding:0.5em 1em">.</td>
+					<td style="padding:0.5em 1em">isActive</td>
+					<td style="padding:0.5em 1em">bit</td>
+					<td style="padding:0.5em 1em">yes</td>
+					<td style="padding:0.5em 1em">0</td>
+					<td style="padding:0.5em 1em">&nbsp;</td>
+				</tr>
+			</tbody>
+		</table>
+		</li>
+	</ul>
+	</li>
+	<li><span class="ravh2" id="ID_III_3">3 &raquo; [ProviderGameTypeMapping] Table</span>
+	<ul style="list-style:none">
+		<li>
+		<table class="rowCount" style="border-collapse:collapse;border:1px solid #888888;padding:0;margin:0">
+			<thead>
+				<tr>
+					<th style="padding:0.5em 1em">#</th>
+					<th style="padding:0.5em 1em">Field</th>
+					<th style="padding:0.5em 1em">Data Type</th>
+					<th style="padding:0.5em 1em">Nullable</th>
+					<th style="padding:0.5em 1em">Default Value</th>
+					<th style="padding:0.5em 1em">Description</th>
+				</tr>
+			</thead>
+			<tbody>
+				<tr>
+					<td style="padding:0.5em 1em">.</td>
+					<td style="padding:0.5em 1em">PGID</td>
+					<td style="padding:0.5em 1em">int</td>
+					<td style="padding:0.5em 1em">no</td>
+					<td style="padding:0.5em 1em">&nbsp;</td>
+					<td style="padding:0.5em 1em">PK, Identity</td>
+				</tr>
+				<tr>
+					<td style="padding:0.5em 1em">.</td>
+					<td style="padding:0.5em 1em">SourceID</td>
+					<td style="padding:0.5em 1em">smallint</td>
+					<td style="padding:0.5em 1em">no</td>
+					<td style="padding:0.5em 1em">&nbsp;</td>
+					<td style="padding:0.5em 1em">1: DOTA2<br>
+					2: LOL<br>
+					3: CS:GO<br>
+					4: KOG<br>
+					99: Others</td>
+				</tr>
+				<tr>
+					<td style="padding:0.5em 1em">.</td>
+					<td style="padding:0.5em 1em">GameType</td>
+					<td style="padding:0.5em 1em">tinyint</td>
+					<td style="padding:0.5em 1em">no</td>
+					<td style="padding:0.5em 1em">&nbsp;</td>
+					<td style="padding:0.5em 1em">&nbsp;</td>
+				</tr>
+				<tr>
+					<td style="padding:0.5em 1em">.</td>
+					<td style="padding:0.5em 1em">Description</td>
+					<td style="padding:0.5em 1em">nvarchar(1000)</td>
+					<td style="padding:0.5em 1em">yes</td>
+					<td style="padding:0.5em 1em">&nbsp;</td>
+					<td style="padding:0.5em 1em">&nbsp;</td>
+				</tr>
+				<tr>
+					<td style="padding:0.5em 1em">.</td>
+					<td style="padding:0.5em 1em">OrderNo</td>
+					<td style="padding:0.5em 1em">int</td>
+					<td style="padding:0.5em 1em">yes</td>
+					<td style="padding:0.5em 1em">0</td>
+					<td style="padding:0.5em 1em">Order of source will be displayed on Settlement Site.</td>
+				</tr>
+				<tr>
+					<td style="padding:0.5em 1em">.</td>
+					<td style="padding:0.5em 1em">isActive</td>
+					<td style="padding:0.5em 1em">bit</td>
+					<td style="padding:0.5em 1em">yes</td>
+					<td style="padding:0.5em 1em">0</td>
+					<td style="padding:0.5em 1em">&nbsp;</td>
+				</tr>
+			</tbody>
+		</table>
+		</li>
+	</ul>
+	</li>
+	<li><span class="ravh2" id="ID_III_4">4 &raquo; [ProviderLeagueMappingOutsideSource] Table</span>
+	<ul style="list-style:none">
+		<li>
+		<table class="rowCount" style="border-collapse:collapse;border:1px solid #888888;padding:0;margin:0">
+			<thead>
+				<tr>
+					<th style="padding:0.5em 1em">#</th>
+					<th style="padding:0.5em 1em">Field</th>
+					<th style="padding:0.5em 1em">Data Type</th>
+					<th style="padding:0.5em 1em">Nullable</th>
+					<th style="padding:0.5em 1em">Default Value</th>
+					<th style="padding:0.5em 1em">Description</th>
+				</tr>
+			</thead>
+			<tbody>
+				<tr>
+					<td style="padding:0.5em 1em">.</td>
+					<td style="padding:0.5em 1em">LeagueID</td>
+					<td style="padding:0.5em 1em">int</td>
+					<td style="padding:0.5em 1em">no</td>
+					<td style="padding:0.5em 1em">&nbsp;</td>
+					<td style="padding:0.5em 1em">PK</td>
+				</tr>
+				<tr>
+					<td style="padding:0.5em 1em">.</td>
+					<td style="padding:0.5em 1em">PGID</td>
+					<td style="padding:0.5em 1em">in</td>
+					<td style="padding:0.5em 1em">no</td>
+					<td style="padding:0.5em 1em">&nbsp;</td>
+					<td style="padding:0.5em 1em">PK</td>
+				</tr>
+				<tr>
+					<td style="padding:0.5em 1em">.</td>
+					<td style="padding:0.5em 1em">OrderNo</td>
+					<td style="padding:0.5em 1em">int</td>
+					<td style="padding:0.5em 1em">yes</td>
+					<td style="padding:0.5em 1em">0</td>
+					<td style="padding:0.5em 1em">Order of source will be displayed on Settlement Site.</td>
+				</tr>
+			</tbody>
+		</table>
+		</li>
+	</ul>
+	</li>
+</ul>
+<!-- SCRIPT --><script>
+			/* SCRIPT to: Collapse and Expand content when clicked */
+			/* START */
+			var coll ＝ document.getElementsByClassName("collapse_button");
+			var i;
+
+			for (i ＝ 0; i < coll.length; i++)
+			{
+				coll[i].addEventListener("click",	function()
+													{
+														this.classList.toggle("active");
+														var content ＝ this.nextElementSibling;
+														if (content.style.display === "none")
+														{
+															content.style.display ＝ "block";
+														}
+														else
+														{
+															content.style.display ＝ "none";
+														}
+													}
+										);
+			}
+			/* END */
+			
+			/* Script to: Auto Images Carousel */
+			var slideIndex ＝ 0;
+			carousel();
+
+			function carousel() {
+				var i;
+				var x ＝ document.getElementsByClassName("mySlides");
+				for (i ＝ 0; i < x.length; i++) {
+					x[i].style.display ＝ "none";
+				}
+				slideIndex++;
+				if (slideIndex > x.length) {slideIndex ＝ 1}
+				x[slideIndex-1].style.display ＝ "block";
+				setTimeout(carousel, 500); // Change image every 2 seconds
+			}
+			/* Sample HTML
+			<div class="w3-content w3-section" style="max-width:500px">
+				<img class="mySlides" src="img_la.jpg" style="width:100%">
+				<img class="mySlides" src="img_ny.jpg" style="width:100%">
+				<img class="mySlides" src="img_chicago.jpg" style="width:100%">
+			</div>
+			*/
+			/*END*/
+		</script><script>
+			/* Script to: Hover spanned rows */
+			$("td").hover(function() {
+							$el = $(this);
+							$el.parent().addClass("hover");
+							if ($el.parent().has('td[rowspan]').length == 0)
+							$el
+							.parent()
+							.prevAll('tr:has(td[rowspan]):first')
+							.find('td[rowspan]')
+							.addClass("hover");
+						}, function() { 
+								$el
+								.parent()
+								.removeClass("hover")
+								.prevAll('tr:has(td[rowspan]):first')
+								.find('td[rowspan]')
+								.removeClass("hover");
+								}
+						 );
+			/*END*/
+		</script><script>
+			$(document).ready(function() { 
+				var firstheight = $('.first').height();
+				$("thead tr.second th, thead tr.second td").css("top", firstheight)
+			});
+		</script></div>
+            <div class="attachments">
+                            <p>
+    <a class="icon icon-attachment" href="../files/2020/07/200731113227_CUR_PO_Calculation.png">CUR_PO_Calculation.png</a>
+    <span class="author">Raven TonThat, 2020-07-31</span>
+</p>
+<p>
+    <a class="icon icon-attachment" href="../files/2020/07/200731113227_Diagram_Calculate_On-click_Leader.png">Diagram_Calculate_On-click_Leader.png</a>
+    <span class="author">Raven TonThat, 2020-07-31</span>
+</p>
+<p>
+    <a class="icon icon-attachment" href="../files/2020/07/200731113227_Diagram_Calculate_On-click_Member.png">Diagram_Calculate_On-click_Member.png</a>
+    <span class="author">Raven TonThat, 2020-07-31</span>
+</p>
+<p>
+    <a class="icon icon-attachment" href="../files/2020/07/200731113227_Diagram_Interval_On-change.png">Diagram_Interval_On-change.png</a>
+    <span class="author">Raven TonThat, 2020-07-31</span>
+</p>
+<p>
+    <a class="icon icon-attachment" href="../files/2020/07/200731113227_Diagram_Interval_On-load.png">Diagram_Interval_On-load.png</a>
+    <span class="author">Raven TonThat, 2020-07-31</span>
+</p>
+<p>
+    <a class="icon icon-attachment" href="../files/2020/07/200731113228_Filter_Game_ES_Multi.png">Filter_Game_ES_Multi.png</a>
+    <span class="author">Raven TonThat, 2020-07-31</span>
+</p>
+<p>
+    <a class="icon icon-attachment" href="../files/2020/07/200731113252_Filter_Game_ES_Single.png">Filter_Game_ES_Single.png</a>
+    <span class="author">Raven TonThat, 2020-07-31</span>
+</p>
+<p>
+    <a class="icon icon-attachment" href="../files/2020/07/200731113252_Filter_Status.png">Filter_Status.png</a>
+    <span class="author">Raven TonThat, 2020-07-31</span>
+</p>
+<p>
+    <a class="icon icon-attachment" href="../files/2020/07/200731113252_MainMenu.png">MainMenu.png</a>
+    <span class="author">Raven TonThat, 2020-07-31</span>
+</p>
+<p>
+    <a class="icon icon-attachment" href="../files/2020/07/200731113252_PO_Calculation_Leader.png">PO_Calculation_Leader.png</a>
+    <span class="author">Raven TonThat, 2020-07-31</span>
+</p>
+<p>
+    <a class="icon icon-attachment" href="../files/2020/07/200731113252_PO_Calculation_Member.png">PO_Calculation_Member.png</a>
+    <span class="author">Raven TonThat, 2020-07-31</span>
+</p>
+<p>
+    <a class="icon icon-attachment" href="../files/2020/07/200731113252_PO_Outside_Source_Edit.png">PO_Outside_Source_Edit.png</a>
+    <span class="author">Raven TonThat, 2020-07-31</span>
+</p>
+<p>
+    <a class="icon icon-attachment" href="../files/2020/07/200731113321_PO_Outside_Source_New.png">PO_Outside_Source_New.png</a>
+    <span class="author">Raven TonThat, 2020-07-31</span>
+</p>
+<p>
+    <a class="icon icon-attachment" href="../files/2020/07/200731113321_PO_Source_Provider_Sorting.png">PO_Source_Provider_Sorting.png</a>
+    <span class="author">Raven TonThat, 2020-07-31</span>
+</p>
+<p>
+    <a class="icon icon-attachment" href="../files/2020/08/200803071550_PA_Source_Provider_Sorting.png">PA_Source_Provider_Sorting.png</a>
+    <span class="author">Raven TonThat, 2020-08-03</span>
+</p>
+<p>
+    <a class="icon icon-attachment" href="../files/2020/08/200804040955_PA_Outside_Source_O2.png">PA_Outside_Source_O2.png</a>
+    <span class="author">Raven TonThat, 2020-08-04</span>
+</p>
+<p>
+    <a class="icon icon-attachment" href="../files/2020/08/200804075633_PO_Source_Outside_Sort.png">PO_Source_Outside_Sort.png</a>
+    <span class="author">Raven TonThat, 2020-08-04</span>
+</p>
+<p>
+    <a class="icon icon-attachment" href="../files/2020/08/200807045135_Diagram_Database.png">Diagram_Database.png</a>
+    <span class="author">Raven TonThat, 2020-08-07</span>
+</p>
+
+                        </div>
+
+
+
+            <div id="wiki_add_attachment">
+              <p><a onclick="$(&#39;#add_attachment_form&#39;).show(); return false;" id="attach_files_link"
+                  href="https://nexdev.net/projects/nap-accounting-report/wiki/House_Win_Loss_by_Products">New file</a>
+              </p>
+              <form id="add_attachment_form" style="display:none;" enctype="multipart/form-data"
+                action="https://nexdev.net/projects/nap-accounting-report/wiki/House_Win_Loss_by_Products/add_attachment"
+                accept-charset="UTF-8" method="post"><input name="utf8" type="hidden" value="✓"><input type="hidden"
+                  name="authenticity_token"
+                  value="6VGqJ1DwTdNlPFfWjbVHp3cM8z2L3QlWaqr+CAtMGHlPI9swJCBiWra6pk19aSlTqL+fGuMHLTiFFubgsCN0ZQ==">
+                <div class="box">
+                  <p><span id="attachments_fields">
+                    </span>
+                    <span class="add_attachment">
+                      <input type="file" name="attachments[dummy][file]" class="file_selector" multiple="multiple"
+                        onchange="addInputFiles(this);" data-max-file-size="15728640"
+                        data-max-file-size-message="This file cannot be uploaded because it exceeds the maximum allowed file size (15 MB)"
+                        data-max-concurrent-uploads="2" data-upload-path="/uploads.js"
+                        data-description-placeholder="Optional description">
+                      (Maximum size: 15 MB)
+                    </span><span id="cbp_images_form">
+                      <span id="cbp_image_fields"></span>
+                      <span class="add_attachment"><a
+                          href="https://nexdev.net/projects/nap-accounting-report/wiki/House_Win_Loss_by_Products#"
+                          onclick="cbImagePaste.showPasteDialog(); return false;; return false;"
+                          class="add_attachment">Add picture from clipboard</a>
+                        (Maximum size: 15 MB)</span>
+                    </span>
+
+                  </p>
+                </div>
+                <input type="submit" name="commit" value="Add">
+                <a onclick="$(&#39;#add_attachment_form&#39;).hide(); return false;"
+                  href="https://nexdev.net/projects/nap-accounting-report/wiki/House_Win_Loss_by_Products">Cancel</a>
+              </form>
+            </div>
+
+            <p class="other-formats">Also available in: <span><a class="pdf" rel="nofollow"
+                  href="https://nexdev.net/projects/nap-accounting-report/wiki/House_Win_Loss_by_Products.pdf">PDF</a></span>
+              <span><a class="html" rel="nofollow"
+                  href="https://nexdev.net/projects/nap-accounting-report/wiki/House_Win_Loss_by_Products.html">HTML</a></span>
+              <span><a class="txt" rel="nofollow"
+                  href="https://nexdev.net/projects/nap-accounting-report/wiki/House_Win_Loss_by_Products.txt">TXT</a></span>
+            </p>
+
+
+            <div id="sidebarHandler">
+              <div id="hideSidebarButton" onclick="hideSideBar()"></div>
+            </div>
+
+            <div style="clear:both;"></div>
+          </div>
+        </div>
+      </div>
+
+      <div id="ajax-indicator" style="display:none;"><span>Loading...</span></div>
+      <div id="ajax-modal" style="display:none;"></div>
+
+      <div id="footer">
+        <div class="bgl">
+          <div class="bgr">
+            Powered by <a href="https://www.redmine.org/">Redmine</a> © 2006-2017 Jean-Philippe Lang
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div style="display: none" id="custom_queries">
+    <h3>My custom queries</h3>
+    <ul class="queries">
+      <li><a class="query" href="https://nexdev.net/issues?query_id=193">My Features</a></li>
+      <li><a class="query" href="https://nexdev.net/issues?query_id=1364">Wabi Sabi Query</a></li>
+    </ul>
+    <h3>Custom queries</h3>
+    <ul class="queries">
+      <li><a class="query" href="https://nexdev.net/issues?query_id=742">All hotfixes_LastMonth</a></li>
+      <li><a class="query" href="https://nexdev.net/issues?query_id=138">All Projects - Deployment Tickets</a></li>
+      <li><a class="query" href="https://nexdev.net/issues?query_id=777">Alpha, NAP, ExtNAP: Closed Features &amp;
+          Hotfixes last week</a></li>
+      <li><a class="query" href="https://nexdev.net/issues?query_id=774">Alpha, NAP, ExtNAP: Open Features &amp; Hotfix
+          - Other PMs</a></li>
+      <li><a class="query" href="https://nexdev.net/issues?query_id=1501">Alpha, NAP, ExtNAP: Release in the next 30
+          days</a></li>
+      <li><a class="query" href="https://nexdev.net/issues?query_id=776">Alpha, NAP, ExtNAP: Release Plan in a month</a>
+      </li>
+      <li><a class="query" href="https://nexdev.net/issues?query_id=1833">Audit: Orphaned Trackers</a></li>
+      <li><a class="query" href="https://nexdev.net/issues?query_id=1613">Ben Deploying Schedule</a></li>
+      <li><a class="query" href="https://nexdev.net/issues?query_id=1854">BU Assignment</a></li>
+      <li><a class="query" href="https://nexdev.net/issues?query_id=809">Bug, Hotfix are Wont Fix or Fixed Later</a>
+      </li>
+      <li><a class="query" href="https://nexdev.net/issues?query_id=822">Business Request - Last 30 Days</a></li>
+      <li><a class="query" href="https://nexdev.net/issues?query_id=824">Business Request: Open Features</a></li>
+      <li><a class="query" href="https://nexdev.net/issues?query_id=1614">Candy - Deploying Schedule</a></li>
+      <li><a class="query" href="https://nexdev.net/issues?query_id=1498">Candy's Reports</a></li>
+      <li><a class="query" href="https://nexdev.net/issues?query_id=817">CSD Request - Last 30 days Report</a></li>
+      <li><a class="query" href="https://nexdev.net/issues?query_id=803">CSD Request - Open Issues</a></li>
+      <li><a class="query" href="https://nexdev.net/issues?query_id=858">Design Team - Open Tasks</a></li>
+      <li><a class="query" href="https://nexdev.net/issues?query_id=44">Group By Projects</a></li>
+      <li><a class="query" href="https://nexdev.net/issues?query_id=631">Hotfix - Updated Last Week</a></li>
+      <li><a class="query" href="https://nexdev.net/issues?query_id=812">Hotfix for Alpha, NAP, ExtNAP</a></li>
+      <li><a class="query" href="https://nexdev.net/issues?query_id=732">Incidents_LastMonth</a></li>
+      <li><a class="query" href="https://nexdev.net/issues?query_id=863">Iris Team - Open Tasks</a></li>
+      <li><a class="query" href="https://nexdev.net/issues?query_id=1679">Julien - Upcoming Release</a></li>
+      <li><a class="query" href="https://nexdev.net/issues?query_id=1391">Monthly - Feature/Hotfix/Support - Data
+          Epic</a></li>
+      <li><a class="query" href="https://nexdev.net/issues?query_id=902">NSD - Open Features</a></li>
+      <li><a class="query" href="https://nexdev.net/issues?query_id=859">Olympus Team - Open Tasks</a></li>
+      <li><a class="query" href="https://nexdev.net/issues?query_id=804">OPS Request - Open Issues</a></li>
+      <li><a class="query" href="https://nexdev.net/issues?query_id=1853">Orphaned Trackers</a></li>
+      <li><a class="query" href="https://nexdev.net/issues?query_id=1738">Pioneers - Task Management by Assignee</a>
+      </li>
+      <li><a class="query" href="https://nexdev.net/issues?query_id=1739">Pioneers Task Management by Project</a></li>
+      <li><a class="query" href="https://nexdev.net/issues?query_id=1845">Pioneers – BU Assignment Review</a></li>
+      <li><a class="query" href="https://nexdev.net/issues?query_id=1021">PMO - Open Features without Release Date</a>
+      </li>
+      <li><a class="query" href="https://nexdev.net/issues?query_id=802">Request list - Group by Department (CSD, OPS,
+          Finance, etc.)</a></li>
+      <li><a class="query" href="https://nexdev.net/issues?query_id=1865">Sprint Meeting</a></li>
+      <li><a class="query" href="https://nexdev.net/issues?query_id=1360">Task Management</a></li>
+      <li><a class="query" href="https://nexdev.net/issues?query_id=1798">Weekly Report</a></li>
+    </ul>
+
+  </div>
+
+  <link rel="stylesheet" media="all" href="../assets/dropit.css">
+  <script src="../assets/dropit.js"></script>
+  <script src="../assets/jquery.cookie.js"></script>
+  <script src="../assets/top_menu.js"></script>
+  <script>
+    var relative_url_root = '';
+  </script>
+
+  <div style="display: none" id="spent_time_queries">
+
+
+    <a
+      href="https://nexdev.net/time_entries?utf8=%E2%9C%93&amp;f[]=spent_on&amp;op[spent_on]=%3Et-&amp;v[spent_on][]=14&amp;f[]=&amp;c[]=project&amp;c[]=spent_on&amp;c[]=user&amp;c[]=activity&amp;c[]=issue&amp;c[]=comments&amp;c[]=hours&amp;query[group_by]=project&amp;v[query]=last%202%20weeks%20spent%20time%20group%20by%20project">
+      Last 2 weeks spent time group by project
+    </a>
+    <a
+      href="https://nexdev.net/time_entries?utf8=%E2%9C%93&amp;f[]=spent_on&amp;op[spent_on]=w&amp;f[]=user_id&amp;op[user_id]==&amp;v[user_id][]=me&amp;f[]=&amp;c[]=project&amp;c[]=spent_on&amp;c[]=user&amp;c[]=activity&amp;c[]=issue&amp;c[]=comments&amp;c[]=hours&amp;query[group_by]=user&amp;v[query]=Candy%20Spenttime">
+      Your spent time this week
+    </a>
+    <a
+      href="https://nexdev.net/time_entries?f[]=spent_on&amp;op[spent_on]=m&amp;f[]=user_id&amp;op[user_id]==&amp;v[user_id][]=me&amp;f[]=&amp;c[]=project&amp;c[]=spent_on&amp;c[]=user&amp;c[]=activity&amp;c[]=issue&amp;c[]=comments&amp;c[]=hours&amp;query[group_by]=spent_on&amp;v[query]=Your%20spent%20time%20this%20month">
+      Your spent time this month
+    </a>
+    <a
+      href="https://nexdev.net/time_entries?f[]=spent_on&amp;op[spent_on]=lm&amp;f[]=user_id&amp;op[user_id]==&amp;v[user_id][]=me&amp;f[]=&amp;c[]=project&amp;c[]=spent_on&amp;c[]=user&amp;c[]=activity&amp;c[]=issue&amp;c[]=comments&amp;c[]=hours&amp;query[group_by]=spent_on&amp;v[query]=Your%20spent%20time%20last%20month">
+      Your spent time last month
+    </a>
+    <a
+      href="https://nexdev.net/time_entries/report?criteria[]=user&amp;f[]=spent_on&amp;op[spent_on]=lm&amp;f[]=user_id&amp;op[user_id]=*&amp;f[]=&amp;c[]=project&amp;c[]=spent_on&amp;c[]=user&amp;c[]=activity&amp;c[]=issue&amp;c[]=comments&amp;c[]=hours&amp;query[group_by]=&amp;columns=day&amp;criteria[]=&amp;v[query]=Spent%20Time%20of%20All">
+      Spent Time of All
+    </a>
+
+
+  </div>
+
+  <link rel="stylesheet" media="all" href="../assets/dropit(1).css">
+  <script src="../assets/dropit(1).js"></script>
+  <script src="../assets/save_spent_time_queries.js"></script>
+  <script>
+    //<![CDATA[
+    setSelect2Filter('issue_tags', { "url": "https://nexdev.net/auto_completes/redmine_tags" });
+    //]]>
+  </script>
+
+
+
+  <!-- input field span inspired by redmine/app/views/attachments/_form.html.erb -->
+
+
+  <!-- clipboard paste dialog -->
+  <div id="cbp_paste_dlg" title="Add picture from clipboard" style="display:none">
+    <script type="text/javascript">
+      // translated labels go here (inside namespace)
+      (function (cbImagePaste, $, undefined) {
+        cbImagePaste.cbp_txt_crop_box = "crop box:  x={1}  y={2}  width={3}  height={4}";
+        cbImagePaste.cbp_txt_print = "Use PrintScreen key and then Ctrl+V.";
+        cbImagePaste.cbp_txt_select = "Use mouse to select specific part of the image.";
+        cbImagePaste.cbp_txt_deselect = "Click outside selection to deselect.";
+        cbImagePaste.cbp_txt_empty_cb = "The clipboard is empty. Try PrintScreen key again.";
+        cbImagePaste.cbp_txt_no_image_cb = "No image found in the clipboard. Try PrintScreen key again.";
+        cbImagePaste.cbp_txt_no_image_pst = "No image has been pasted yet. Insert some first.";
+        cbImagePaste.cbp_txt_too_many_files = "Cannot add another attachment. Number of file attachments allowed for one update is limited to 10.";
+        cbImagePaste.cbp_txt_wrong_browser = "Your current browser cannot paste pictures. Please use Mozilla Firefox ver. >= 5, Google Chrome ver. >= 13 or Internet Explorer ver. >= 11.";
+        cbImagePaste.cbp_txt_btn_ok = "Ok";
+        cbImagePaste.cbp_txt_btn_cancel = "Cancel";
+        cbImagePaste.cbp_txt_too_big_image = "This file cannot be uploaded because it exceeds the maximum allowed file size (15 MB)";
+        cbImagePaste.cbp_max_attach_size = 15728640;
+        cbImagePaste.cbp_max_attachments = 10;
+        cbImagePaste.cbp_min_chrome_ver = 535;
+        cbImagePaste.cbp_min_firefox_ver = 5;
+        cbImagePaste.cbp_min_ie_ver = 11;
+        cbImagePaste.cbp_act_update_id = 244;
+      }(window.cbImagePaste = window.cbImagePaste || {}, j$cbp));
+    </script>
+
+    <div id="cbp_header_box">
+      <!-- canvas id="cbp_thumbnail" width="60" height="60"></canvas -->
+      <div id="cbp_instructions">&nbsp;</div>
+    </div>
+    <div id="cbp_panel_box">
+      <!-- place for pasted image editor -->
+    </div>
+  </div>
+
+  <!-- dialog to copy image link for wiki -->
+  <div id="cbp_link_dlg" title="Copy image and thumbnail link" style="display:none">
+    <input type="text" id="cbp_image_link" readonly="">
+    <p></p>
+    <input type="text" id="cbp_thumbnail_link" readonly="">
+  </div>
+
+  <script type="text/javascript">
+    if (field_formats === undefined) {
+      var field_formats = ['people']
+      var contact_filter_urls = { 'people': "/people/new/autocomplete_for_manager" };
+    } else {
+      field_formats.push('people');
+      contact_filter_urls['people'] = "/people/new/autocomplete_for_manager";
+    }
+  </script>
+
+
+
+
+</body>
+
+</html>

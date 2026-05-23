@@ -1,0 +1,971 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <title>Search_by_Performance</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+  <meta name="description" content="Redmine">
+  <meta name="keywords" content="issue,bug,tracker">
+  <meta name="csrf-param" content="authenticity_token">
+  <meta name="csrf-token"
+    content="6VGqJ1DwTdNlPFfWjbVHp3cM8z2L3QlWaqr+CAtMGHlPI9swJCBiWra6pk19aSlTqL+fGuMHLTiFFubgsCN0ZQ==">
+  <link rel="shortcut icon" href="https://nexdev.net/favicon.ico">
+  <link rel="stylesheet" media="all" href="../assets/jquery-ui-1.11.0.css">
+  <link rel="stylesheet" media="all" href="../assets/application.css">
+  <link rel="stylesheet" media="all" href="../assets/responsive.css">
+
+  <script src="../assets/jquery-1.11.1-ui-1.11.0-ujs-3.1.4.js"></script>
+  <script src="../assets/application.js"></script>
+  <script src="../assets/responsive.js"></script>
+  <script>
+    //<![CDATA[
+    $(window).load(function () { warnLeavingUnsaved('The current page contains unsaved text that will be lost if you leave this page.'); });
+    //]]>
+  </script>
+  <script src="../assets/theme.js"></script>
+
+  <link rel="stylesheet" media="screen" href="../assets/hint.css">
+  <link rel="stylesheet" media="screen" href="../assets/a_common_styles.css">
+  <link rel="stylesheet" media="screen" href="../assets/rmp_settings.css">
+  <script src="../assets/utils.js"></script>
+
+
+
+
+
+
+  <script src="../assets/select2.js"></script>
+  <link rel="stylesheet" media="screen" href="../assets/select2.css">
+  <script src="../assets/a_common_libs.js"></script>
+  <script src="../assets/select2_extentions.js"></script>
+
+
+
+
+
+
+  <script type="text/javascript">
+    RMPlus.Utils = (function (my) {
+      var my = my || {};
+
+      my.combobox_placeholder = 'Please, enter or select data';
+      my.combobox_404 = '404 error, URL not found';
+      my.combobox_error = 'Server error, please try again later';
+      my.relative_url_root = '';
+      my.redmine_version = '3.3.3.stable';
+      my.mobile = false
+
+      my.locale = {
+        clearButton: 'Clear',
+        closeButton: 'Close',
+        monthNames: ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"],
+        quarterNames: ["I qr.", "II qr.", "III qr.", "IV qr."]
+      };
+
+      return my;
+    })(RMPlus.Utils || {});
+  </script>
+
+
+
+
+  <script src="../assets/layout_enhance.js"></script>
+  <link rel="stylesheet" media="screen" href="../assets/layout_enhance.css">
+  <link rel="stylesheet" media="screen" href="../assets/redmine_agile.css">
+  <link rel="stylesheet" media="screen" href="../assets/redmine_dmsf.css">
+  <link rel="stylesheet" media="screen" href="../assets/select2.min.css">
+  <script src="../assets/select2.min.js"></script>
+  <script src="../assets/redmine_dmsf.js"></script>
+  <script src="../assets/attachments_dmsf.js"></script>
+  <link rel="stylesheet" media="screen" href="../assets/vs.css">
+  <link rel="stylesheet" media="screen" href="../assets/fixes.css">
+  <script src="../assets/highlight.pack.min.js"></script>
+  <script src="../assets/loader.js"></script>
+  <script src="../assets/issue-history-tabs.js"></script>
+  <link rel="stylesheet" media="screen" href="../assets/issue_templates.css">
+  <link rel="stylesheet" media="screen" href="../assets/questions.css">
+  <link rel="stylesheet" media="screen" href="../assets/spent_time_query.css">
+  <script src="../assets/slides.js"></script>
+  <link rel="stylesheet" media="screen" href="../assets/style.css">
+  <link rel="stylesheet" media="all" href="../assets/sidebar_hide.css">
+  <script src="../assets/sidebar_hide.js"></script>
+  <link rel="stylesheet" media="all" href="../assets/jquery.Jcrop-0.9.12.min.css">
+  <link rel="stylesheet" media="all" href="../assets/clipboard_image_paste.css">
+  <script src="../assets/jcrop-0.9.12-p1.min.js"></script>
+  <script src="../assets/clipboard_image_paste.js"></script>
+  <script type="text/javascript">
+    var j$cbp = $;
+  </script>
+  <script src="../assets/checklists.js"></script>
+  <link rel="stylesheet" media="screen" href="../assets/checklists.css">
+  <link rel="stylesheet" media="screen" href="../assets/redmine_people.css">
+  <script src="../assets/people_select2.js"></script>
+  <!-- page specific tags -->
+  <script src="../assets/attachments.js"></script>
+  <link rel="stylesheet" media="screen" href="../assets/redmine_tags.css">
+  <script src="../assets/redmine_tags.js"></script>
+  <script src="../assets/select2(1).js"></script>
+  <link rel="stylesheet" media="screen" href="../assets/select2(1).css">
+  <script src="../assets/select2_helpers.js"></script>
+</head>
+
+<body class="theme-A1 project-nap-accounting-report controller-wiki action-show">
+
+  <div id="wrapper">
+
+    <div class="flyout-menu js-flyout-menu">
+
+
+      <div class="flyout-menu__search">
+        <form action="https://nexdev.net/projects/nap-accounting-report/search" accept-charset="UTF-8" method="get">
+          <input name="utf8" type="hidden" value="✓">
+          <input type="hidden" name="wiki_pages" value="1">
+          <label class="search-magnifier search-magnifier--flyout" for="flyout-search">⚲</label>
+          <input type="text" name="q" id="flyout-search" class="small js-search-input" placeholder="Search">
+        </form>
+      </div>
+
+      <div class="flyout-menu__avatar ">
+        <a href="https://nexdev.net/users/17"><img default="default" rating="PG" alt="" title="" class="gravatar"
+            ssl="false" width="80" height="80" src="../assets/ronny.nguyen.jpg"></a>
+        <a href="https://nexdev.net/people/17">ronny.nguyen</a>
+      </div>
+
+      <h3>Project</h3>
+      <span class="js-project-menu"></span>
+
+      <h3>General</h3>
+      <span class="js-general-menu"></span>
+
+      <span class="js-sidebar flyout-menu__sidebar"></span>
+
+      <h3>Profile</h3>
+      <span class="js-profile-menu"></span>
+
+    </div>
+
+    <div id="wrapper2">
+      <div id="wrapper3">
+        <div id="top-menu" style="visibility: visible;">
+          <div id="account">
+            <ul class="dropit">
+              <li><a class="my-account" href="https://nexdev.net/my/account">My account</a></li>
+              <li><a class="logout" rel="nofollow" data-method="post" href="https://nexdev.net/logout">Sign out</a></li>
+            </ul>
+          </div>
+          <div id="loggedas"><img id="toggle_img" src="../assets/navigation-up.png"
+              style="     position: absolute;     z-index: 99999;     right: 310px;     top: -3px;     width: 30px;     cursor: pointer 	">Logged
+            in as <a href="https://nexdev.net/people/17">ronny.nguyen</a></div>
+          <ul class="dropit">
+            <li><a class="home" href="https://nexdev.net/welcome">Home</a></li>
+            <li><a class="my-page" href="https://nexdev.net/my/page">My page</a></li>
+            <li><a class="projects" href="https://nexdev.net/projects">Projects</a></li>
+            <li class="dropit-trigger"><a class="custom-queries-menu"
+                href="https://nexdev.net/projects/nap-accounting-report/wiki/House_Win_Loss_by_Products#">Custom queries
+                ▽</a>
+              <ul class="queries dropit-submenu dropit" style="display: none;">
+                <li><a class="query" href="https://nexdev.net/issues?query_id=742">All hotfixes_LastMonth</a></li>
+                <li><a class="query" href="https://nexdev.net/issues?query_id=138">All Projects - Deployment Tickets</a>
+                </li>
+                <li><a class="query" href="https://nexdev.net/issues?query_id=777">Alpha, NAP, ExtNAP: Closed Features
+                    &amp; Hotfixes last week</a></li>
+                <li><a class="query" href="https://nexdev.net/issues?query_id=774">Alpha, NAP, ExtNAP: Open Features
+                    &amp; Hotfix - Other PMs</a></li>
+                <li><a class="query" href="https://nexdev.net/issues?query_id=1501">Alpha, NAP, ExtNAP: Release in the
+                    next 30 days</a></li>
+                <li><a class="query" href="https://nexdev.net/issues?query_id=776">Alpha, NAP, ExtNAP: Release Plan in a
+                    month</a></li>
+                <li><a class="query" href="https://nexdev.net/issues?query_id=1833">Audit: Orphaned Trackers</a></li>
+                <li><a class="query" href="https://nexdev.net/issues?query_id=1613">Ben Deploying Schedule</a></li>
+                <li><a class="query" href="https://nexdev.net/issues?query_id=1854">BU Assignment</a></li>
+                <li><a class="query" href="https://nexdev.net/issues?query_id=809">Bug, Hotfix are Wont Fix or Fixed
+                    Later</a></li>
+                <li><a class="query" href="https://nexdev.net/issues?query_id=822">Business Request - Last 30 Days</a>
+                </li>
+                <li><a class="query" href="https://nexdev.net/issues?query_id=824">Business Request: Open Features</a>
+                </li>
+                <li><a class="query" href="https://nexdev.net/issues?query_id=1614">Candy - Deploying Schedule</a></li>
+                <li><a class="query" href="https://nexdev.net/issues?query_id=1498">Candy's Reports</a></li>
+                <li><a class="query" href="https://nexdev.net/issues?query_id=817">CSD Request - Last 30 days Report</a>
+                </li>
+                <li><a class="query" href="https://nexdev.net/issues?query_id=803">CSD Request - Open Issues</a></li>
+                <li><a class="query" href="https://nexdev.net/issues?query_id=858">Design Team - Open Tasks</a></li>
+                <li><a class="query" href="https://nexdev.net/issues?query_id=44">Group By Projects</a></li>
+                <li><a class="query" href="https://nexdev.net/issues?query_id=631">Hotfix - Updated Last Week</a></li>
+                <li><a class="query" href="https://nexdev.net/issues?query_id=812">Hotfix for Alpha, NAP, ExtNAP</a>
+                </li>
+                <li><a class="query" href="https://nexdev.net/issues?query_id=732">Incidents_LastMonth</a></li>
+                <li><a class="query" href="https://nexdev.net/issues?query_id=863">Iris Team - Open Tasks</a></li>
+                <li><a class="query" href="https://nexdev.net/issues?query_id=1679">Julien - Upcoming Release</a></li>
+                <li><a class="query" href="https://nexdev.net/issues?query_id=1391">Monthly - Feature/Hotfix/Support -
+                    Data Epic</a></li>
+                <li><a class="query" href="https://nexdev.net/issues?query_id=902">NSD - Open Features</a></li>
+                <li><a class="query" href="https://nexdev.net/issues?query_id=859">Olympus Team - Open Tasks</a></li>
+                <li><a class="query" href="https://nexdev.net/issues?query_id=804">OPS Request - Open Issues</a></li>
+                <li><a class="query" href="https://nexdev.net/issues?query_id=1853">Orphaned Trackers</a></li>
+                <li><a class="query" href="https://nexdev.net/issues?query_id=1738">Pioneers - Task Management by
+                    Assignee</a></li>
+                <li><a class="query" href="https://nexdev.net/issues?query_id=1739">Pioneers Task Management by
+                    Project</a></li>
+                <li><a class="query" href="https://nexdev.net/issues?query_id=1845">Pioneers – BU Assignment Review</a>
+                </li>
+                <li><a class="query" href="https://nexdev.net/issues?query_id=1021">PMO - Open Features without Release
+                    Date</a></li>
+                <li><a class="query" href="https://nexdev.net/issues?query_id=802">Request list - Group by Department
+                    (CSD, OPS, Finance, etc.)</a></li>
+                <li><a class="query" href="https://nexdev.net/issues?query_id=1865">Sprint Meeting</a></li>
+                <li><a class="query" href="https://nexdev.net/issues?query_id=1360">Task Management</a></li>
+                <li><a class="query" href="https://nexdev.net/issues?query_id=1798">Weekly Report</a></li>
+              </ul>
+            </li>
+            <li class="dropit-trigger"><a class="my-queries-menu"
+                href="https://nexdev.net/projects/nap-accounting-report/wiki/House_Win_Loss_by_Products#">My queries
+                ▽</a>
+              <ul class="queries dropit-submenu dropit" style="display: none;">
+                <li><a class="query" href="https://nexdev.net/issues?query_id=193">My Features</a></li>
+                <li><a class="query" href="https://nexdev.net/issues?query_id=1364">Wabi Sabi Query</a></li>
+              </ul>
+            </li>
+            <li><a class="people" href="https://nexdev.net/people">People</a></li>
+            <li class="dropit-trigger"><a class="spent-time-query"
+                href="https://nexdev.net/projects/House_Win_Loss_by_Products/spent_time_query">Spent time queries ▽</a>
+              <ul class="dropit-submenu dropit" style="display: none;">
+                <li><a
+                    href="https://nexdev.net/time_entries?utf8=%E2%9C%93&amp;f[]=spent_on&amp;op[spent_on]=%3Et-&amp;v[spent_on][]=14&amp;f[]=&amp;c[]=project&amp;c[]=spent_on&amp;c[]=user&amp;c[]=activity&amp;c[]=issue&amp;c[]=comments&amp;c[]=hours&amp;query[group_by]=project&amp;v[query]=last%202%20weeks%20spent%20time%20group%20by%20project">
+                    Last 2 weeks spent time group by project
+                  </a></li>
+                <li><a
+                    href="https://nexdev.net/time_entries?utf8=%E2%9C%93&amp;f[]=spent_on&amp;op[spent_on]=w&amp;f[]=user_id&amp;op[user_id]==&amp;v[user_id][]=me&amp;f[]=&amp;c[]=project&amp;c[]=spent_on&amp;c[]=user&amp;c[]=activity&amp;c[]=issue&amp;c[]=comments&amp;c[]=hours&amp;query[group_by]=user&amp;v[query]=Candy%20Spenttime">
+                    Your spent time this week
+                  </a></li>
+                <li><a
+                    href="https://nexdev.net/time_entries?f[]=spent_on&amp;op[spent_on]=m&amp;f[]=user_id&amp;op[user_id]==&amp;v[user_id][]=me&amp;f[]=&amp;c[]=project&amp;c[]=spent_on&amp;c[]=user&amp;c[]=activity&amp;c[]=issue&amp;c[]=comments&amp;c[]=hours&amp;query[group_by]=spent_on&amp;v[query]=Your%20spent%20time%20this%20month">
+                    Your spent time this month
+                  </a></li>
+                <li><a
+                    href="https://nexdev.net/time_entries?f[]=spent_on&amp;op[spent_on]=lm&amp;f[]=user_id&amp;op[user_id]==&amp;v[user_id][]=me&amp;f[]=&amp;c[]=project&amp;c[]=spent_on&amp;c[]=user&amp;c[]=activity&amp;c[]=issue&amp;c[]=comments&amp;c[]=hours&amp;query[group_by]=spent_on&amp;v[query]=Your%20spent%20time%20last%20month">
+                    Your spent time last month
+                  </a></li>
+                <li><a
+                    href="https://nexdev.net/time_entries/report?criteria[]=user&amp;f[]=spent_on&amp;op[spent_on]=lm&amp;f[]=user_id&amp;op[user_id]=*&amp;f[]=&amp;c[]=project&amp;c[]=spent_on&amp;c[]=user&amp;c[]=activity&amp;c[]=issue&amp;c[]=comments&amp;c[]=hours&amp;query[group_by]=&amp;columns=day&amp;criteria[]=&amp;v[query]=Spent%20Time%20of%20All">
+                    Spent Time of All
+                  </a></li>
+              </ul>
+            </li>
+            <li><a class="WorkLoad" href="https://nexdev.net/work_load/show">Workload</a></li>
+            <li><a class="questions" href="https://nexdev.net/questions">Help &amp; Support</a></li>
+          </ul>
+        </div>
+
+        <div id="header">
+
+          <a href="https://nexdev.net/projects/nap-accounting-report/wiki/House_Win_Loss_by_Products#"
+            class="mobile-toggle-button js-flyout-menu-toggle-button"></a>
+
+          <div id="main-menu" class="tabs">
+            <ul>
+              <li><a class="overview" href="https://nexdev.net/projects/nap-accounting-report">Overview</a></li>
+              <li><a class="activity" href="https://nexdev.net/projects/nap-accounting-report/activity">Activity</a>
+              </li>
+              <li><a class="s2b-lists"
+                  href="https://nexdev.net/lists/index?project_id=nap-accounting-report">Taskboard</a></li>
+              <li><a class="roadmap" href="https://nexdev.net/projects/nap-accounting-report/roadmap">Roadmap</a></li>
+              <li><a class="issues" href="https://nexdev.net/projects/nap-accounting-report/issues">Issues</a></li>
+              <li><a accesskey="7" class="new-issue"
+                  href="https://nexdev.net/projects/nap-accounting-report/issues/new">New issue</a></li>
+              <li><a class="gantt" href="https://nexdev.net/projects/nap-accounting-report/issues/gantt">Gantt</a></li>
+              <li><a class="agile" href="https://nexdev.net/projects/nap-accounting-report/agile/board">Agile</a></li>
+              <li><a class="agile-backlog"
+                  href="https://nexdev.net/projects/nap-accounting-report/agile_versions">Backlog</a></li>
+              <li><a class="calendar"
+                  href="https://nexdev.net/projects/nap-accounting-report/issues/calendar">Calendar</a></li>
+              <li><a class="news" href="https://nexdev.net/projects/nap-accounting-report/news">News</a></li>
+              <li><a class="dmsf" href="https://nexdev.net/projects/nap-accounting-report/dmsf">DMSF</a></li>
+              <li><a class="documents" href="https://nexdev.net/projects/nap-accounting-report/documents">Documents</a>
+              </li>
+              <li><a class="wiki selected" href="https://nexdev.net/projects/nap-accounting-report/wiki">Wiki</a></li>
+              <li><a class="settings" href="https://nexdev.net/projects/nap-accounting-report/settings">Settings</a>
+              </li>
+            </ul>
+            <div class="tabs-buttons" style="display:none;">
+              <button class="tab-left" onclick="moveTabLeft(this); return false;"></button>
+              <button class="tab-right" onclick="moveTabRight(this); return false;"></button>
+            </div>
+          </div>
+        </div>
+
+        <div id="main" class="" style="visibility: visible;">
+          <div id="sidebar">
+
+            <h3>Wiki</h3>
+            <ul>
+              <li><a href="https://nexdev.net/projects/nap-accounting-report/wiki">Start page</a></li>
+              <li><a href="https://nexdev.net/projects/nap-accounting-report/wiki/index">Index by title</a></li>
+              <li><a href="https://nexdev.net/projects/nap-accounting-report/wiki/date_index">Index by date</a></li>
+            </ul>
+
+
+
+          </div>
+
+          <div id="content">
+
+            <div class="contextual">
+              <a class="icon icon-add" data-remote="true"
+                href="https://nexdev.net/projects/nap-accounting-report/wiki/new">New wiki page</a>
+              <a class="icon icon-edit" accesskey="e"
+                href="https://nexdev.net/projects/nap-accounting-report/wiki/House_Win_Loss_by_Products/edit">Edit</a>
+              <a class="wiki_page-1840-watcher icon icon-fav-off" data-remote="true" rel="nofollow" data-method="post"
+                href="https://nexdev.net/watchers/watch?object_id=1840&amp;object_type=wiki_page">Watch</a>
+              <a class="icon icon-lock" rel="nofollow" data-method="post"
+                href="https://nexdev.net/projects/nap-accounting-report/wiki/House_Win_Loss_by_Products/protect?protected=1">Lock</a>
+
+              <a class="icon icon-move"
+                href="https://nexdev.net/projects/nap-accounting-report/wiki/House_Win_Loss_by_Products/rename">Rename</a>
+
+              <a class="icon icon-history"
+                href="https://nexdev.net/projects/nap-accounting-report/wiki/House_Win_Loss_by_Products/history">History</a>
+            </div>
+
+
+
+            <div class="wiki wiki-page"><h1 style="text-align:center">NAP Accounting Report</h1>
+
+<h1 style="text-align:center">Fraud &amp; Risk&nbsp;&raquo; Punter Analysis&nbsp;&raquo; Search by Performance</h1>
+
+<hr>
+<p><span style="font-family:tahoma,geneva,sans-serif"><strong><span style="color:rgb(178, 34, 34)">Revision History</span></strong></span></p>
+
+<table border="1" cellpadding="1" cellspacing="1" style="background-color:rgb(255, 255, 255); border-collapse:collapse; border:1px solid rgb(187, 187, 187); font-family:lucida grande,verdana,arial,helvetica,sans-serif; height:54px; margin-bottom:1em; padding:4px; width:1000px">
+	<tbody>
+		<tr>
+			<td style="background-color:rgb(0, 149, 204); text-align:center; width:80px"><span style="font-family:tahoma,geneva,sans-serif"><span style="color:rgb(255, 255, 255)">Date</span></span></td>
+			<td style="background-color:rgb(0, 149, 204); height:10px; text-align:center"><span style="font-family:tahoma,geneva,sans-serif"><span style="color:rgb(255, 255, 255)">Description</span></span></td>
+			<td style="background-color:rgb(0, 149, 204); text-align:center; width:100px"><span style="font-family:tahoma,geneva,sans-serif"><span style="color:rgb(255, 255, 255)">Author</span></span></td>
+			<td style="background-color:rgb(0, 149, 204); text-align:center; width:100px"><span style="font-family:tahoma,geneva,sans-serif"><span style="color:rgb(255, 255, 255)">Feature</span></span></td>
+			<td style="background-color:rgb(0, 149, 204); text-align:center; width:100px"><span style="font-family:tahoma,geneva,sans-serif"><span style="color:#FFFFFF">Reviewed by</span></span></td>
+			<td style="background-color:rgb(0, 149, 204); text-align:center; width:100px"><span style="font-family:tahoma,geneva,sans-serif"><span style="color:#FFFFFF">Approved by</span></span></td>
+		</tr>
+		<tr>
+			<td style="height:10px; text-align:center"><span style="font-family:tahoma,geneva,sans-serif">21-Dec-2016</span></td>
+			<td style="height:5px"><span style="font-family:tahoma,geneva,sans-serif">- Create the specification</span></td>
+			<td style="text-align:center"><span style="font-family:tahoma,geneva,sans-serif">Sarah Nguyen</span></td>
+			<td style="text-align:center"><span style="font-family:tahoma,geneva,sans-serif"><a class="issue tracker-6 status-2 priority-2 priority-default parent" href="https://nexdev.net/issues/67055" title="Renovate the Top Punter Analysis Report (In Progress)">#67055</a></span></td>
+			<td style="text-align:center"><span style="font-family:tahoma,geneva,sans-serif">Ronny Nguyen</span></td>
+			<td style="text-align:center"><span style="font-family:tahoma,geneva,sans-serif"><span style="background-color:rgb(255, 255, 255)">Ronny Nguyen</span></span></td>
+		</tr>
+		<tr>
+			<td style="height:10px; text-align:center"><span style="font-family:tahoma,geneva,sans-serif">25-Apr-2017</span></td>
+			<td style="height:5px">
+			<p><span style="font-family:tahoma,geneva,sans-serif">- Support to select Period type by Month range</span></p>
+
+			<p><span style="font-family:tahoma,geneva,sans-serif">- Dont support to export excel file</span></p>
+			</td>
+			<td style="text-align:center"><span style="font-family:tahoma,geneva,sans-serif">Sarah Nguyen</span></td>
+			<td style="text-align:center"><a class="issue tracker-6 status-2 priority-2 priority-default parent" href="https://nexdev.net/issues/67055" style="font-family: tahoma, geneva, sans-serif; text-align: center; background-color: rgb(255, 255, 255);" title="Renovate the Top Punter Analysis Report (In Progress)">#67055</a></td>
+			<td style="text-align:center"><span style="background-color:rgb(255, 255, 255); font-family:tahoma,geneva,sans-serif">Ronny Nguyen</span></td>
+			<td style="text-align:center"><span style="background-color:rgb(255, 255, 255); font-family:tahoma,geneva,sans-serif">Ronny Nguyen</span></td>
+		</tr>
+		<tr>
+			<td style="height:10px; text-align:center">6-Jun-2017</td>
+			<td style="height:5px">
+			<p><a href="#jun6">- Turnover By Product chart: Show all products instead of show top 5 product + Others</a></p>
+
+			<p><a href="#jun6-2">- Sort the charts by their main criteria instead of by margin</a></p>
+
+			<p><a href="#jun7">- Winloss by sport: Sort by win loss ascendingly</a></p>
+			</td>
+			<td style="text-align:center">Kahn Tran</td>
+			<td style="text-align:center"><a class="issue tracker-6 status-2 priority-2 priority-default parent" href="https://nexdev.net/issues/67055" style="font-family: tahoma, geneva, sans-serif; text-align: center; background-color: rgb(255, 255, 255);" title="Renovate the Top Punter Analysis Report (In Progress)">#67055</a></td>
+			<td style="text-align:center"><span style="background-color:rgb(255, 255, 255); font-family:tahoma,geneva,sans-serif">Ronny Nguyen</span></td>
+			<td style="text-align:center"><span style="background-color:rgb(255, 255, 255); font-family:tahoma,geneva,sans-serif">Ronny Nguyen</span></td>
+		</tr>
+	</tbody>
+</table>
+
+<p><span style="font-family:tahoma,geneva,sans-serif"><strong><span style="color:rgb(178, 34, 34)">Content</span></strong></span></p>
+
+<p><span style="font-family:tahoma,geneva,sans-serif"><a href="https://nexdev.net/projects/nap-accounting-report/wiki/Add_new_report_2h_-_Soccer_LiveNon-Live#I" style="color: rgb(0, 87, 130);">I. Introduction</a></span></p>
+
+<p><span style="font-family:tahoma,geneva,sans-serif"><span style="color:rgb(0, 87, 130)"><a href="https://nexdev.net/projects/nap-accounting-report/wiki/Match_Win_Loss_%282a%29#II" style="color: rgb(0, 87, 130);">II. Specific Requirement</a></span></span></p>
+
+<p><span style="font-family:tahoma,geneva,sans-serif"><span style="color:rgb(0, 87, 130)">&nbsp;&nbsp; <a href="#Filter_Area">&nbsp;1. Filter Area</a></span></span></p>
+
+<p><span style="font-family:tahoma,geneva,sans-serif"><span style="color:rgb(0, 87, 130)">&nbsp;&nbsp; <a href="#Main_Report">&nbsp;2. Main Report</a></span></span></p>
+
+<p><span style="font-family:tahoma,geneva,sans-serif"><span style="color:rgb(0, 87, 130)">&nbsp; &nbsp;<a href="#drilldown"> 3. Detail Report</a></span></span></p>
+
+<p><a href="#III"><span style="font-family:tahoma,geneva,sans-serif"><span style="color:rgb(0, 87, 130)">III. Database Structure</span></span></a></p>
+
+<hr>
+<p><span style="font-family:tahoma,geneva,sans-serif"><strong><span style="color:rgb(178, 34, 34)"><a id="I" name="I"></a>I. Introduction</span></strong></span></p>
+
+<p style="text-align:start"><span style="font-family:tahoma,geneva,sans-serif">As requested by OPS, OPS team wish to be able to have a punter&#39;s historical report (kinda punter&#39;s dashboard) and the report will contains last 12 months information such as win loss, turnover, avg margin, etc.. which is represented by graph or chart.</span></p>
+
+<p style="text-align:start"><span style="font-family:tahoma,geneva,sans-serif">This specification is to describe the details of new report.</span></p>
+
+<p style="text-align:start"><span style="color:#0000FF"><span style="font-family:tahoma,geneva,sans-serif"><strong>* Notes</strong>:</span></span></p>
+
+<p style="text-align:start"><span style="font-family:tahoma,geneva,sans-serif">- Data displayed on report and used to draw chart/graph shall be calculated <span style="color:#FF0000">with <strong>actual rate in base currency</strong> for All products.&nbsp;</span></span></p>
+
+<p style="text-align:start"><span style="font-family:tahoma,geneva,sans-serif">- Mix Parlay/System Parlay tickets will not be included on report.</span></p>
+
+<p style="text-align:start"><span style="font-family:tahoma,geneva,sans-serif">- Shall not treat special bettype as one separated bettype when calculating Top 10 bettypes. These bettypes shall be grouped into our existing bettypes that are used when creating new leagues for special bettypes.</span></p>
+
+<p style="text-align:start"><span style="font-family:tahoma,geneva,sans-serif">- </span><span style="background-color:rgb(255, 255, 255); font-family:tahoma,geneva,sans-serif">Support data from the range that DW can support until yesterday date.</span></p>
+
+<p style="text-align:start"><span style="font-family:tahoma,geneva,sans-serif">- This report needs to cover ALL &nbsp;products in our system (except Bettrade &amp; Cash out).</span></p>
+
+<p style="text-align:start"><span style="background-color:rgb(255, 255, 255); font-family:tahoma,geneva,sans-serif">This report does not contains Void, Reject, Refund tickets.</span></p>
+
+<p><span style="font-family:tahoma,geneva,sans-serif"><strong><span style="color:rgb(178, 34, 34)"><a id="II" name="II"></a>II. Specific Requirement</span></strong></span></p>
+
+<ul>
+	<li><span style="color:#ff3300"><span style="font-family:tahoma,geneva,sans-serif"><strong><a id="Filter_Area" name="Filter_Area"></a>1. Filter Area</strong></span></span><br>
+	<br>
+	<img alt="" src="../files/2017/04/170425100524_5d36f76ff7c10798f940a4df01b704ca.png" style="height:224px; width:1089px"><br>
+	<strong><span style="font-family:tahoma,geneva,sans-serif"><span style="background-color:rgb(255, 255, 255)"><span style="color:rgb(255, 51, 0)">​</span></span></span></strong>
+
+	<ul>
+		<li><span style="font-family:tahoma,geneva,sans-serif"><strong>From/To</strong></span><br>
+		&nbsp;
+		<ul>
+			<li><span style="font-family:tahoma,geneva,sans-serif">Control type: Dropdownlist</span><br>
+			&nbsp;</li>
+			<li><span style="font-family:tahoma,geneva,sans-serif">​L<span style="font-family:tahoma,geneva,sans-serif">ist of values: </span></span><span style="background-color:rgb(255, 255, 255); font-family:tahoma,geneva,sans-serif">Support data from the range that DW can support until yesterday date.</span><br>
+			&nbsp;</li>
+			<li><span style="font-family:tahoma,geneva,sans-serif"><span style="font-family:tahoma,geneva,sans-serif"><span style="font-family:tahoma,geneva,sans-serif">Default value : [From-To] = 6 months which is To =&nbsp;</span></span></span><span style="background-color:rgb(255, 255, 255); font-family:tahoma,geneva,sans-serif">Month (Yesterday), Year (Yesterday)</span><br>
+			&nbsp;</li>
+			<li><span style="font-family:tahoma,geneva,sans-serif"><span style="background-color:rgb(255, 255, 255)">Constrains:&nbsp;</span>Date range should not exceed 1 year. If user select [From-To] exceed 1 year, display an error message: &quot;<span style="color:#FF0000">Date range should not exceed 1 year.</span>&quot;</span><br>
+			&nbsp;</li>
+		</ul>
+		</li>
+		<li><strong><span style="font-family:tahoma,geneva,sans-serif">Depth/Account name</span></strong><br>
+		&nbsp;
+		<ul>
+			<li><span style="font-family:tahoma,geneva,sans-serif">Control type: Dropdownlist</span><br>
+			&nbsp;</li>
+			<li><span style="font-family:tahoma,geneva,sans-serif">List of value: Super, Master, Agent, Member</span><br>
+			&nbsp;</li>
+			<li><span style="font-family:tahoma,geneva,sans-serif">Meaning: </span><span style="background-color:rgb(255, 255, 255); color:rgb(178, 34, 34); font-family:tahoma,geneva,sans-serif">Allow user to choose to search by Super/Master/Agent/Member username.</span><br>
+			&nbsp;</li>
+			<li><span style="font-family:tahoma,geneva,sans-serif">Default value: Agent</span><br>
+			&nbsp;</li>
+			<li><span style="font-family:tahoma,geneva,sans-serif">Contrains: </span>
+			<ul>
+				<li><span style="background-color:rgb(255, 255, 255); font-family:tahoma,geneva,sans-serif">When Depth = Super</span>
+				<ul>
+					<li><span style="background-color:rgb(255, 255, 255); font-family:tahoma,geneva,sans-serif">​Account name is required with red star (<span style="color:rgb(255, 0, 0)">*</span>).&nbsp;If no Account name is inputed, display an error message:&nbsp;<span style="color:rgb(255, 0, 0)">&quot;Account name field is required!&quot;&nbsp;</span></span></li>
+					<li><span style="font-family:tahoma,geneva,sans-serif">Placeholder:</span><span style="font-family:tahoma,geneva,sans-serif">&nbsp;&quot;Super name&quot; in Italic format.</span></li>
+					<li><span style="font-family:tahoma,geneva,sans-serif">Search by Super&#39;s username: report shows statistic figures of the downlines of searched Super who satify the search conditions.</span><br>
+					&nbsp;</li>
+				</ul>
+				</li>
+				<li><span style="background-color:rgb(255, 255, 255); font-family:tahoma,geneva,sans-serif">When Depth = Master</span>
+				<ul>
+					<li><span style="background-color:rgb(255, 255, 255); font-family:tahoma,geneva,sans-serif">​Account name is required with red star (<span style="color:rgb(255, 0, 0)">*</span>).&nbsp;If no Account name is inputed, display an error message:&nbsp;<span style="color:rgb(255, 0, 0)">&quot;Account name field is required!&quot;&nbsp;</span></span></li>
+					<li><span style="font-family:tahoma,geneva,sans-serif">Placeholder:</span><span style="font-family:tahoma,geneva,sans-serif">&nbsp;&quot;Master name&quot; in Italic format.</span></li>
+					<li><span style="font-family:tahoma,geneva,sans-serif">Search by Master&#39;s username: report shows statistic figures of the downlines of searched master who satify the search conditions.</span><br>
+					&nbsp;</li>
+				</ul>
+				</li>
+				<li><span style="background-color:rgb(255, 255, 255); font-family:tahoma,geneva,sans-serif">​When Depth = Agent</span>
+				<ul>
+					<li><span style="background-color:rgb(255, 255, 255); font-family:tahoma,geneva,sans-serif">​<span style="font-family:tahoma,geneva,sans-serif">Account name is required with red star (<span style="color:rgb(255, 0, 0)">*</span>).&nbsp;</span><span style="font-family:tahoma,geneva,sans-serif">If no Account name is inputed, display an error message:&nbsp;</span><span style="color:rgb(255, 0, 0); font-family:tahoma,geneva,sans-serif">&quot;Account name field is required!&quot;&nbsp;</span></span></li>
+					<li><span style="font-family:tahoma,geneva,sans-serif">Placeholder:</span><span style="font-family:tahoma,geneva,sans-serif">&nbsp;&quot;Agent name&quot; in Italic format.</span></li>
+					<li><span style="font-family:tahoma,geneva,sans-serif">Search by Agent&#39;s username: report shows statistic figures of the downlines of searched agent who satify the search conditions.</span><br>
+					<br>
+					&nbsp;</li>
+				</ul>
+				</li>
+				<li><span style="background-color:rgb(255, 255, 255); font-family:tahoma,geneva,sans-serif">When Depth = Member</span>
+				<ul>
+					<li><span style="background-color:rgb(255, 255, 255); font-family:tahoma,geneva,sans-serif">​Account name is required with red star (<span style="color:rgb(255, 0, 0)">*</span>).&nbsp;If no Account name is inputed, display an error message:&nbsp;<span style="color:rgb(255, 0, 0)">&quot;Account name field is required!&quot;&nbsp;</span></span></li>
+					<li><span style="font-family:tahoma,geneva,sans-serif">Placeholder:&nbsp;&quot;Member name&quot; in Italic format.</span></li>
+					<li><span style="font-family:tahoma,geneva,sans-serif">Search by Member&#39;s username: report shows statistic figures of the searched punter.</span><br>
+					&nbsp;</li>
+				</ul>
+				</li>
+			</ul>
+			</li>
+		</ul>
+		</li>
+		<li><strong><span style="font-family:tahoma,geneva,sans-serif">Generate button</span></strong><br>
+		&nbsp;
+		<ul>
+			<li><span style="font-family:tahoma,geneva,sans-serif">Control type: button</span><br>
+			&nbsp;</li>
+			<li><span style="font-family:tahoma,geneva,sans-serif">On click:</span>&nbsp;<span style="background-color:rgb(255, 255, 255); font-family:tahoma,geneva,sans-serif">open punter&#39;s performance report of selected Period time. Display &#39;</span><span style="color:rgb(255, 0, 0)"><span style="background-color:rgb(255, 255, 255); font-family:tahoma,geneva,sans-serif">There is no data.</span></span><span style="background-color:rgb(255, 255, 255); font-family:tahoma,geneva,sans-serif">&#39; if there is no data for satistics or draw chart.</span><br>
+			&nbsp;</li>
+		</ul>
+		</li>
+		<li><strong><span style="background-color:rgb(255, 255, 255); font-family:tahoma,geneva,sans-serif">​Don&#39;t support to Export excel file.</span></strong><br>
+		&nbsp;</li>
+	</ul>
+	</li>
+	<li><span style="font-family:tahoma,geneva,sans-serif"><span style="color:#ff3300"><strong><a id="Main_Report" name="Main_Report"></a>2. Main Report</strong></span></span><br>
+	&nbsp;
+	<ul>
+		<li><span style="font-family:tahoma,geneva,sans-serif">This report aims to provide analysis</span><span style="background-color:rgb(255, 255, 255); color:rgb(72, 72, 72); font-family:tahoma,geneva,sans-serif; font-size:12px"> of punter&#39;s historical performance on all products and more details for Sportsbook<strong>.</strong></span><br>
+		<br>
+		<span style="font-family:tahoma,geneva,sans-serif"><em>Expected mock-up for main report</em></span><br>
+		<br>
+		<img alt="" src="../files/2017/04/170425100853_a360e3ac6053bd58b09305c832bc390e.png" style="height:948px; width:1092px"><br>
+		&nbsp;</li>
+		<li><strong><span style="font-family:tahoma,geneva,sans-serif">Description</span></strong><br>
+		&nbsp;
+		<ul>
+			<li><span style="font-family:tahoma,geneva,sans-serif">Breadcrumbs: Punter [Account name]&#39;s Performance From&nbsp;[selected From value] To&nbsp;[selected To value</span><span style="font-family:tahoma,geneva,sans-serif">]</span><br>
+			&nbsp;</li>
+			<li><span style="font-size:16px"><span style="background-color:rgb(255, 255, 255); color:rgb(72, 72, 72); font-family:tahoma,geneva,sans-serif">① </span></span><span style="background-color:rgb(255, 255, 255); color:rgb(72, 72, 72); font-family:tahoma,geneva,sans-serif; font-size:12px">Summary data : shall show statistic figures of all products. Data of all products shall be calculated with actual rate.</span><br>
+			&nbsp;
+			<ul>
+				<li><span style="font-family:tahoma,geneva,sans-serif">Turnover: total stakes of all tickets.</span><br>
+				&nbsp;</li>
+				<li><span style="font-family:tahoma,geneva,sans-serif">Win Loss: total member win loss amount (exclude member commission) of settled tickets.</span><br>
+				&nbsp;</li>
+				<li><span style="font-family:tahoma,geneva,sans-serif">Margin: Margin is a ratio of profit calculated as</span> <span style="font-family:tahoma,geneva,sans-serif">Win Loss / Turnover. Displayed as &#39;N/A&#39; if Turnover is &#39;0.00&#39;.</span><br>
+				&nbsp;</li>
+				<li><span style="font-family:tahoma,geneva,sans-serif">Bet Count:</span> <span style="font-family:tahoma,geneva,sans-serif">number of settled tickets</span> <span style="font-family:tahoma,geneva,sans-serif">of member.</span><br>
+				&nbsp;</li>
+			</ul>
+			</li>
+			<li><span style="font-size:16px"><span style="background-color:rgb(255, 255, 255); color:rgb(72, 72, 72); font-family:tahoma,geneva,sans-serif">②</span> </span><span style="background-color:rgb(255, 255, 255); color:rgb(72, 72, 72); font-family:tahoma,geneva,sans-serif; font-size:12px">Charts</span> &nbsp;<br>
+			&nbsp;
+			<ul>
+				<li><span style="font-family:tahoma,geneva,sans-serif">Margin (%) by month</span>:<br>
+				&nbsp;
+				<ul>
+					<li><span style="font-family:tahoma,geneva,sans-serif">Chart type: column</span><br>
+					&nbsp;</li>
+					<li><span style="font-family:tahoma,geneva,sans-serif">Data</span>: <span style="font-family:tahoma,geneva,sans-serif">monthly margin (%).</span><br>
+					&nbsp;</li>
+				</ul>
+				</li>
+				<li><span style="font-family:tahoma,geneva,sans-serif">Winloss/Turnover</span> :<br>
+				&nbsp;
+				<ul>
+					<li><span style="font-family:tahoma,geneva,sans-serif">Chart type: line for winloss and column for turnover.</span><br>
+					&nbsp;</li>
+					<li><span style="font-family:tahoma,geneva,sans-serif">Data: monthly win loss and turnover amount</span><br>
+					&nbsp;</li>
+				</ul>
+				</li>
+				<li><span style="font-family:tahoma,geneva,sans-serif">Bet count by month</span>:<br>
+				&nbsp;
+				<ul>
+					<li><span style="font-family:tahoma,geneva,sans-serif">Chart type: pie</span><br>
+					&nbsp;</li>
+					<li><span style="font-family:tahoma,geneva,sans-serif">Data: percentage of bet count amount on each month.</span><br>
+					&nbsp;</li>
+				</ul>
+				</li>
+				<li><span style="font-family:tahoma,geneva,sans-serif">Turnover by product:</span><br>
+				&nbsp;
+				<ul>
+					<li><span style="font-family:tahoma,geneva,sans-serif">Chart type: pie</span><br>
+					&nbsp;</li>
+					<li><span style="font-family:tahoma,geneva,sans-serif">Data: <span style="background-color:#FFFF00">Show Turnover amount of all products. <a id="jun6" name="jun6"></a></span></span><br>
+					&nbsp;</li>
+					<li><span style="font-family:tahoma,geneva,sans-serif">Click on any points representing Sportsbook, users can view more Details for this product (please refer to <a href="#drilldown">Drill down report</a>)&nbsp;</span><br>
+					&nbsp;</li>
+					<li><span style="font-family:tahoma,geneva,sans-serif">There is a note in <span style="color:#0000FF">Itatic Blue </span>text under the Turnover by Product&#39;s chart: &quot;<span style="color:#0000FF"><em>Click on Sportsbook to view details</em></span> &quot;</span><br>
+					&nbsp;</li>
+				</ul>
+				</li>
+			</ul>
+			</li>
+			<li><span style="font-size:16px"><span style="background-color:rgb(255, 255, 255); color:rgb(72, 72, 72); font-family:tahoma,geneva,sans-serif">③</span> </span><span style="background-color:rgb(255, 255, 255); color:rgb(72, 72, 72); font-family:tahoma,geneva,sans-serif; font-size:12px">Top 5 Sports : shall list out top 5 sports of SPORTSBOOK on which member get highest <strong>margin </strong>value</span><span style="background-color:rgb(255, 255, 255); color:rgb(72, 72, 72); font-family:lucida grande,verdana,arial,helvetica,sans-serif; font-size:12px">s, </span><span style="background-color:rgb(255, 255, 255); color:rgb(72, 72, 72); font-family:tahoma,geneva,sans-serif; font-size:12px">along with Turnover and Winloss value for each sport.</span><br>
+			&nbsp;</li>
+			<li><span style="font-size:16px"><span style="background-color:rgb(255, 255, 255); color:rgb(72, 72, 72); font-family:tahoma,geneva,sans-serif">④</span> </span><span style="background-color:rgb(255, 255, 255); color:rgb(72, 72, 72); font-family:tahoma,geneva,sans-serif; font-size:12px">Top 10 bet types : shall list out top 10 bettypes&nbsp;of SPORTSBOOK on which member get highest <strong>margin </strong>values, along with Turnover and Winloss value for each bet type.</span><br>
+			&nbsp;</li>
+			<li><span style="font-size:16px"><span style="background-color:rgb(255, 255, 255); color:rgb(72, 72, 72); font-family:tahoma,geneva,sans-serif">⑤</span></span><span style="font-family:tahoma,geneva,sans-serif"> Event choices </span><br>
+			&nbsp;
+			<ul>
+				<li><span style="font-family:tahoma,geneva,sans-serif">Live: Turnover, Winloss, Margin (%) of all live tickets </span><span style="background-color:rgb(255, 255, 255); color:rgb(72, 72, 72); font-family:tahoma,geneva,sans-serif; font-size:12px">of SPORTSBOOK </span><br>
+				&nbsp;</li>
+				<li><span style="font-family:tahoma,geneva,sans-serif">Non-Live :&nbsp;Turnover, Winloss, Margin (%) of all non-live tickets </span><span style="background-color:rgb(255, 255, 255); color:rgb(72, 72, 72); font-family:tahoma,geneva,sans-serif; font-size:12px">of SPORTSBOOK.</span><br>
+				&nbsp;</li>
+			</ul>
+			</li>
+		</ul>
+		</li>
+		<li><span style="font-family:tahoma,geneva,sans-serif"><span style="color:#ff3300"><strong><a id="drilldown" name="drilldown"></a>3. Drilldown Report</strong></span><br>
+		<br>
+		<em>Expeceted mock-up for drilldown report</em></span><br>
+		<br>
+		<img alt="" src="../files/2017/06/170607085302_6e234f61cdc9b9ced7019198389667ab.png" style="height:980px; width:1096px">
+		<ul>
+			<li><span style="font-family:tahoma,geneva,sans-serif">Breadcrumbs: Punter [Account name]&#39;s Performance From [selected From value] To [selected To value</span><span style="font-family:tahoma,geneva,sans-serif">]&nbsp;- Detail from Sportsbook</span><br>
+			&nbsp;</li>
+			<li><span style="font-size:16px"><span style="background-color:rgb(255, 255, 255); color:rgb(72, 72, 72); font-family:tahoma,geneva,sans-serif">① </span></span><span style="background-color:rgb(255, 255, 255); color:rgb(72, 72, 72); font-family:tahoma,geneva,sans-serif; font-size:12px">Summary data of Sportsbook product. All data is calculated based on Actual rate.</span><br>
+			&nbsp;
+			<ul>
+				<li><span style="font-family:tahoma,geneva,sans-serif">Turnover: total stakes of all SB tickets.</span><br>
+				&nbsp;</li>
+				<li><span style="font-family:tahoma,geneva,sans-serif">Win Loss: total member win loss amount (exclude member commission) of settled tickets.</span><br>
+				&nbsp;</li>
+				<li><span style="font-family:tahoma,geneva,sans-serif">Margin: Margin is a ratio of profit calculated as</span> <span style="font-family:tahoma,geneva,sans-serif">Win Loss / Turnover. Displayed as &#39;N/A&#39; if Turnover is &#39;0.00&#39;.</span><br>
+				&nbsp;</li>
+				<li><span style="font-family:tahoma,geneva,sans-serif">Bet Count:</span> <span style="font-family:tahoma,geneva,sans-serif">number of settled tickets</span> <span style="font-family:tahoma,geneva,sans-serif">of member.</span><br>
+				&nbsp;</li>
+			</ul>
+			</li>
+			<li><span style="font-size:16px"><span style="background-color:rgb(255, 255, 255); color:rgb(72, 72, 72); font-family:tahoma,geneva,sans-serif">②</span> </span><span style="background-color:rgb(255, 255, 255); color:rgb(72, 72, 72); font-family:tahoma,geneva,sans-serif; font-size:12px">Charts</span> &nbsp;<br>
+			&nbsp;
+			<ul>
+				<li><span style="font-family:tahoma,geneva,sans-serif">Bet Count by Sport :</span><br>
+				&nbsp;
+				<ul>
+					<li><span style="font-family:tahoma,geneva,sans-serif">Chart type: pie</span><br>
+					&nbsp;</li>
+					<li><span style="font-family:tahoma,geneva,sans-serif">Show bet count amount of the top 5 sports <span style="background-color:#FFFF00">that have most tickets</span> (by<span style="background-color:#FFFF00"> bet count </span>). The remaining sports will be grouped into &ldquo;<span style="background-color:#FFFF00">The </span>Others&rdquo; if any.<a id="jun6-2" name="jun6-2"></a></span><br>
+					&nbsp;</li>
+				</ul>
+				</li>
+				<li><span style="font-family:tahoma,geneva,sans-serif">Bet Count by Event type</span>:<br>
+				&nbsp;
+				<ul>
+					<li><span style="font-family:tahoma,geneva,sans-serif">Chart type: pie</span><br>
+					&nbsp;</li>
+					<li><span style="font-family:tahoma,geneva,sans-serif">Show the percentage of each event type choice compared to others.</span><br>
+					&nbsp;</li>
+				</ul>
+				</li>
+				<li><span style="font-family:tahoma,geneva,sans-serif">Win Loss by Sport</span>:<span style="font-family:tahoma,geneva,sans-serif"> </span><br>
+				&nbsp;
+				<ul>
+					<li><span style="font-family:tahoma,geneva,sans-serif">Chart type: column</span><br>
+					&nbsp;</li>
+					<li><span style="font-family:tahoma,geneva,sans-serif">Show winloss amount of the top 5 sports <span style="background-color:#FFFF00">that have lowest win loss (members lose most), sorted ascendingly</span>. The remaining sports will be grouped into &ldquo;<span style="background-color:#FFFF00">The </span>Others&rdquo; if any.<a id="jun7" name="jun7"></a></span><br>
+					&nbsp;</li>
+				</ul>
+				</li>
+				<li><span style="font-family:tahoma,geneva,sans-serif">Turnover by Sport</span>:<br>
+				&nbsp;
+				<ul>
+					<li><span style="font-family:tahoma,geneva,sans-serif">Chart type: pie</span><br>
+					&nbsp;</li>
+					<li><span style="font-family:tahoma,geneva,sans-serif">Show turnover amount of the top 5 sports <span style="background-color:#FFFF00">that have highest turnover</span>. The remaining sports will be grouped into &ldquo;<span style="background-color:#FFFF00">The </span>Others&rdquo; if any.</span><br>
+					&nbsp;</li>
+				</ul>
+				</li>
+			</ul>
+			</li>
+			<li><span style="font-family:tahoma,geneva,sans-serif">Top 5 sports, Top 10 bet tyes and Event choices show statistic figure of Sportsbook only as the main level (Don&#39;t need to reload this region).</span></li>
+		</ul>
+		</li>
+	</ul>
+	</li>
+</ul>
+
+<p><br>
+<span style="font-family:tahoma,geneva,sans-serif"><strong><span style="color:rgb(178, 34, 34)"><a id="III" name="III"></a>III. Database Structure</span></strong></span></p>
+</div>
+            <div class="attachments">
+                            <p>
+    <a class="icon icon-attachment" href="../files/2013/06/130629095315_ViewDetail_RemoveName.jpg">ViewDetail_RemoveName.jpg</a>
+    <span class="author">Anna Le, 2013-06-29</span>
+</p>
+<p>
+    <a class="icon icon-attachment" href="../files/2016/12/161221181302_343561c814f8237aba34739500e0033d.xlsx">Flow chart of Punter Performance.xlsx</a>
+    <span class="author">Sarah Nguyen, 2016-12-21</span>
+</p>
+<p>
+    <a class="icon icon-attachment" href="../files/2016/12/161223100105_4a590cfc7fd8cb58e4aad76ba3a54e7e.png">Drilldown page.png</a>
+    <span class="author">Sarah Nguyen, 2016-12-23</span>
+</p>
+<p>
+    <a class="icon icon-attachment" href="../files/2016/12/161223100106_a360e3ac6053bd58b09305c832bc390e.png">Main page.png</a>
+    <span class="author">Sarah Nguyen, 2016-12-23</span>
+</p>
+<p>
+    <a class="icon icon-attachment" href="../files/2016/12/161223101550_5d36f76ff7c10798f940a4df01b704ca.png">Filter Area.png</a>
+    <span class="author">Sarah Nguyen, 2016-12-23</span>
+</p>
+<p>
+    <a class="icon icon-attachment" href="../files/2017/02/170223133219_5d36f76ff7c10798f940a4df01b704ca.png">Filter Area.png</a>
+    <span class="author">Sarah Nguyen, 2017-02-23</span>
+</p>
+<p>
+    <a class="icon icon-attachment" href="../files/2017/02/170223152025_a360e3ac6053bd58b09305c832bc390e.png">Main page.png</a>
+    <span class="author">Sarah Nguyen, 2017-02-23</span>
+</p>
+<p>
+    <a class="icon icon-attachment" href="../files/2017/02/170223152029_4a590cfc7fd8cb58e4aad76ba3a54e7e.png">Drilldown page.png</a>
+    <span class="author">Sarah Nguyen, 2017-02-23</span>
+</p>
+<p>
+    <a class="icon icon-attachment" href="../files/2017/04/170424092852_a360e3ac6053bd58b09305c832bc390e.png">Main page.png</a>
+    <span class="author">Sarah Nguyen, 2017-04-24</span>
+</p>
+<p>
+    <a class="icon icon-attachment" href="../files/2017/04/170424092857_4a590cfc7fd8cb58e4aad76ba3a54e7e.png">Drilldown page.png</a>
+    <span class="author">Sarah Nguyen, 2017-04-24</span>
+</p>
+<p>
+    <a class="icon icon-attachment" href="../files/2017/04/170425095152_5d36f76ff7c10798f940a4df01b704ca.png">Filter Area.png</a>
+    <span class="author">Sarah Nguyen, 2017-04-25</span>
+</p>
+<p>
+    <a class="icon icon-attachment" href="../files/2017/04/170425095201_a360e3ac6053bd58b09305c832bc390e.png">Main page.png</a>
+    <span class="author">Sarah Nguyen, 2017-04-25</span>
+</p>
+<p>
+    <a class="icon icon-attachment" href="../files/2017/04/170425095206_4a590cfc7fd8cb58e4aad76ba3a54e7e.png">Drilldown page.png</a>
+    <span class="author">Sarah Nguyen, 2017-04-25</span>
+</p>
+<p>
+    <a class="icon icon-attachment" href="../files/2017/04/170425100524_5d36f76ff7c10798f940a4df01b704ca.png">Filter Area.png</a>
+    <span class="author">Sarah Nguyen, 2017-04-25</span>
+</p>
+<p>
+    <a class="icon icon-attachment" href="../files/2017/04/170425100853_a360e3ac6053bd58b09305c832bc390e.png">Main page.png</a>
+    <span class="author">Sarah Nguyen, 2017-04-25</span>
+</p>
+<p>
+    <a class="icon icon-attachment" href="../files/2017/04/170425100901_4a590cfc7fd8cb58e4aad76ba3a54e7e.png">Drilldown page.png</a>
+    <span class="author">Sarah Nguyen, 2017-04-25</span>
+</p>
+<p>
+    <a class="icon icon-attachment" href="../files/2017/06/170607085302_6e234f61cdc9b9ced7019198389667ab.png">soccer drilled down.png</a>
+    <span class="author">Kahn Tran, 2017-06-07</span>
+</p>
+
+                        </div>
+
+
+
+            <div id="wiki_add_attachment">
+              <p><a onclick="$(&#39;#add_attachment_form&#39;).show(); return false;" id="attach_files_link"
+                  href="https://nexdev.net/projects/nap-accounting-report/wiki/House_Win_Loss_by_Products">New file</a>
+              </p>
+              <form id="add_attachment_form" style="display:none;" enctype="multipart/form-data"
+                action="https://nexdev.net/projects/nap-accounting-report/wiki/House_Win_Loss_by_Products/add_attachment"
+                accept-charset="UTF-8" method="post"><input name="utf8" type="hidden" value="✓"><input type="hidden"
+                  name="authenticity_token"
+                  value="6VGqJ1DwTdNlPFfWjbVHp3cM8z2L3QlWaqr+CAtMGHlPI9swJCBiWra6pk19aSlTqL+fGuMHLTiFFubgsCN0ZQ==">
+                <div class="box">
+                  <p><span id="attachments_fields">
+                    </span>
+                    <span class="add_attachment">
+                      <input type="file" name="attachments[dummy][file]" class="file_selector" multiple="multiple"
+                        onchange="addInputFiles(this);" data-max-file-size="15728640"
+                        data-max-file-size-message="This file cannot be uploaded because it exceeds the maximum allowed file size (15 MB)"
+                        data-max-concurrent-uploads="2" data-upload-path="/uploads.js"
+                        data-description-placeholder="Optional description">
+                      (Maximum size: 15 MB)
+                    </span><span id="cbp_images_form">
+                      <span id="cbp_image_fields"></span>
+                      <span class="add_attachment"><a
+                          href="https://nexdev.net/projects/nap-accounting-report/wiki/House_Win_Loss_by_Products#"
+                          onclick="cbImagePaste.showPasteDialog(); return false;; return false;"
+                          class="add_attachment">Add picture from clipboard</a>
+                        (Maximum size: 15 MB)</span>
+                    </span>
+
+                  </p>
+                </div>
+                <input type="submit" name="commit" value="Add">
+                <a onclick="$(&#39;#add_attachment_form&#39;).hide(); return false;"
+                  href="https://nexdev.net/projects/nap-accounting-report/wiki/House_Win_Loss_by_Products">Cancel</a>
+              </form>
+            </div>
+
+            <p class="other-formats">Also available in: <span><a class="pdf" rel="nofollow"
+                  href="https://nexdev.net/projects/nap-accounting-report/wiki/House_Win_Loss_by_Products.pdf">PDF</a></span>
+              <span><a class="html" rel="nofollow"
+                  href="https://nexdev.net/projects/nap-accounting-report/wiki/House_Win_Loss_by_Products.html">HTML</a></span>
+              <span><a class="txt" rel="nofollow"
+                  href="https://nexdev.net/projects/nap-accounting-report/wiki/House_Win_Loss_by_Products.txt">TXT</a></span>
+            </p>
+
+
+            <div id="sidebarHandler">
+              <div id="hideSidebarButton" onclick="hideSideBar()"></div>
+            </div>
+
+            <div style="clear:both;"></div>
+          </div>
+        </div>
+      </div>
+
+      <div id="ajax-indicator" style="display:none;"><span>Loading...</span></div>
+      <div id="ajax-modal" style="display:none;"></div>
+
+      <div id="footer">
+        <div class="bgl">
+          <div class="bgr">
+            Powered by <a href="https://www.redmine.org/">Redmine</a> © 2006-2017 Jean-Philippe Lang
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div style="display: none" id="custom_queries">
+    <h3>My custom queries</h3>
+    <ul class="queries">
+      <li><a class="query" href="https://nexdev.net/issues?query_id=193">My Features</a></li>
+      <li><a class="query" href="https://nexdev.net/issues?query_id=1364">Wabi Sabi Query</a></li>
+    </ul>
+    <h3>Custom queries</h3>
+    <ul class="queries">
+      <li><a class="query" href="https://nexdev.net/issues?query_id=742">All hotfixes_LastMonth</a></li>
+      <li><a class="query" href="https://nexdev.net/issues?query_id=138">All Projects - Deployment Tickets</a></li>
+      <li><a class="query" href="https://nexdev.net/issues?query_id=777">Alpha, NAP, ExtNAP: Closed Features &amp;
+          Hotfixes last week</a></li>
+      <li><a class="query" href="https://nexdev.net/issues?query_id=774">Alpha, NAP, ExtNAP: Open Features &amp; Hotfix
+          - Other PMs</a></li>
+      <li><a class="query" href="https://nexdev.net/issues?query_id=1501">Alpha, NAP, ExtNAP: Release in the next 30
+          days</a></li>
+      <li><a class="query" href="https://nexdev.net/issues?query_id=776">Alpha, NAP, ExtNAP: Release Plan in a month</a>
+      </li>
+      <li><a class="query" href="https://nexdev.net/issues?query_id=1833">Audit: Orphaned Trackers</a></li>
+      <li><a class="query" href="https://nexdev.net/issues?query_id=1613">Ben Deploying Schedule</a></li>
+      <li><a class="query" href="https://nexdev.net/issues?query_id=1854">BU Assignment</a></li>
+      <li><a class="query" href="https://nexdev.net/issues?query_id=809">Bug, Hotfix are Wont Fix or Fixed Later</a>
+      </li>
+      <li><a class="query" href="https://nexdev.net/issues?query_id=822">Business Request - Last 30 Days</a></li>
+      <li><a class="query" href="https://nexdev.net/issues?query_id=824">Business Request: Open Features</a></li>
+      <li><a class="query" href="https://nexdev.net/issues?query_id=1614">Candy - Deploying Schedule</a></li>
+      <li><a class="query" href="https://nexdev.net/issues?query_id=1498">Candy's Reports</a></li>
+      <li><a class="query" href="https://nexdev.net/issues?query_id=817">CSD Request - Last 30 days Report</a></li>
+      <li><a class="query" href="https://nexdev.net/issues?query_id=803">CSD Request - Open Issues</a></li>
+      <li><a class="query" href="https://nexdev.net/issues?query_id=858">Design Team - Open Tasks</a></li>
+      <li><a class="query" href="https://nexdev.net/issues?query_id=44">Group By Projects</a></li>
+      <li><a class="query" href="https://nexdev.net/issues?query_id=631">Hotfix - Updated Last Week</a></li>
+      <li><a class="query" href="https://nexdev.net/issues?query_id=812">Hotfix for Alpha, NAP, ExtNAP</a></li>
+      <li><a class="query" href="https://nexdev.net/issues?query_id=732">Incidents_LastMonth</a></li>
+      <li><a class="query" href="https://nexdev.net/issues?query_id=863">Iris Team - Open Tasks</a></li>
+      <li><a class="query" href="https://nexdev.net/issues?query_id=1679">Julien - Upcoming Release</a></li>
+      <li><a class="query" href="https://nexdev.net/issues?query_id=1391">Monthly - Feature/Hotfix/Support - Data
+          Epic</a></li>
+      <li><a class="query" href="https://nexdev.net/issues?query_id=902">NSD - Open Features</a></li>
+      <li><a class="query" href="https://nexdev.net/issues?query_id=859">Olympus Team - Open Tasks</a></li>
+      <li><a class="query" href="https://nexdev.net/issues?query_id=804">OPS Request - Open Issues</a></li>
+      <li><a class="query" href="https://nexdev.net/issues?query_id=1853">Orphaned Trackers</a></li>
+      <li><a class="query" href="https://nexdev.net/issues?query_id=1738">Pioneers - Task Management by Assignee</a>
+      </li>
+      <li><a class="query" href="https://nexdev.net/issues?query_id=1739">Pioneers Task Management by Project</a></li>
+      <li><a class="query" href="https://nexdev.net/issues?query_id=1845">Pioneers – BU Assignment Review</a></li>
+      <li><a class="query" href="https://nexdev.net/issues?query_id=1021">PMO - Open Features without Release Date</a>
+      </li>
+      <li><a class="query" href="https://nexdev.net/issues?query_id=802">Request list - Group by Department (CSD, OPS,
+          Finance, etc.)</a></li>
+      <li><a class="query" href="https://nexdev.net/issues?query_id=1865">Sprint Meeting</a></li>
+      <li><a class="query" href="https://nexdev.net/issues?query_id=1360">Task Management</a></li>
+      <li><a class="query" href="https://nexdev.net/issues?query_id=1798">Weekly Report</a></li>
+    </ul>
+
+  </div>
+
+  <link rel="stylesheet" media="all" href="../assets/dropit.css">
+  <script src="../assets/dropit.js"></script>
+  <script src="../assets/jquery.cookie.js"></script>
+  <script src="../assets/top_menu.js"></script>
+  <script>
+    var relative_url_root = '';
+  </script>
+
+  <div style="display: none" id="spent_time_queries">
+
+
+    <a
+      href="https://nexdev.net/time_entries?utf8=%E2%9C%93&amp;f[]=spent_on&amp;op[spent_on]=%3Et-&amp;v[spent_on][]=14&amp;f[]=&amp;c[]=project&amp;c[]=spent_on&amp;c[]=user&amp;c[]=activity&amp;c[]=issue&amp;c[]=comments&amp;c[]=hours&amp;query[group_by]=project&amp;v[query]=last%202%20weeks%20spent%20time%20group%20by%20project">
+      Last 2 weeks spent time group by project
+    </a>
+    <a
+      href="https://nexdev.net/time_entries?utf8=%E2%9C%93&amp;f[]=spent_on&amp;op[spent_on]=w&amp;f[]=user_id&amp;op[user_id]==&amp;v[user_id][]=me&amp;f[]=&amp;c[]=project&amp;c[]=spent_on&amp;c[]=user&amp;c[]=activity&amp;c[]=issue&amp;c[]=comments&amp;c[]=hours&amp;query[group_by]=user&amp;v[query]=Candy%20Spenttime">
+      Your spent time this week
+    </a>
+    <a
+      href="https://nexdev.net/time_entries?f[]=spent_on&amp;op[spent_on]=m&amp;f[]=user_id&amp;op[user_id]==&amp;v[user_id][]=me&amp;f[]=&amp;c[]=project&amp;c[]=spent_on&amp;c[]=user&amp;c[]=activity&amp;c[]=issue&amp;c[]=comments&amp;c[]=hours&amp;query[group_by]=spent_on&amp;v[query]=Your%20spent%20time%20this%20month">
+      Your spent time this month
+    </a>
+    <a
+      href="https://nexdev.net/time_entries?f[]=spent_on&amp;op[spent_on]=lm&amp;f[]=user_id&amp;op[user_id]==&amp;v[user_id][]=me&amp;f[]=&amp;c[]=project&amp;c[]=spent_on&amp;c[]=user&amp;c[]=activity&amp;c[]=issue&amp;c[]=comments&amp;c[]=hours&amp;query[group_by]=spent_on&amp;v[query]=Your%20spent%20time%20last%20month">
+      Your spent time last month
+    </a>
+    <a
+      href="https://nexdev.net/time_entries/report?criteria[]=user&amp;f[]=spent_on&amp;op[spent_on]=lm&amp;f[]=user_id&amp;op[user_id]=*&amp;f[]=&amp;c[]=project&amp;c[]=spent_on&amp;c[]=user&amp;c[]=activity&amp;c[]=issue&amp;c[]=comments&amp;c[]=hours&amp;query[group_by]=&amp;columns=day&amp;criteria[]=&amp;v[query]=Spent%20Time%20of%20All">
+      Spent Time of All
+    </a>
+
+
+  </div>
+
+  <link rel="stylesheet" media="all" href="../assets/dropit(1).css">
+  <script src="../assets/dropit(1).js"></script>
+  <script src="../assets/save_spent_time_queries.js"></script>
+  <script>
+    //<![CDATA[
+    setSelect2Filter('issue_tags', { "url": "https://nexdev.net/auto_completes/redmine_tags" });
+    //]]>
+  </script>
+
+
+
+  <!-- input field span inspired by redmine/app/views/attachments/_form.html.erb -->
+
+
+  <!-- clipboard paste dialog -->
+  <div id="cbp_paste_dlg" title="Add picture from clipboard" style="display:none">
+    <script type="text/javascript">
+      // translated labels go here (inside namespace)
+      (function (cbImagePaste, $, undefined) {
+        cbImagePaste.cbp_txt_crop_box = "crop box:  x={1}  y={2}  width={3}  height={4}";
+        cbImagePaste.cbp_txt_print = "Use PrintScreen key and then Ctrl+V.";
+        cbImagePaste.cbp_txt_select = "Use mouse to select specific part of the image.";
+        cbImagePaste.cbp_txt_deselect = "Click outside selection to deselect.";
+        cbImagePaste.cbp_txt_empty_cb = "The clipboard is empty. Try PrintScreen key again.";
+        cbImagePaste.cbp_txt_no_image_cb = "No image found in the clipboard. Try PrintScreen key again.";
+        cbImagePaste.cbp_txt_no_image_pst = "No image has been pasted yet. Insert some first.";
+        cbImagePaste.cbp_txt_too_many_files = "Cannot add another attachment. Number of file attachments allowed for one update is limited to 10.";
+        cbImagePaste.cbp_txt_wrong_browser = "Your current browser cannot paste pictures. Please use Mozilla Firefox ver. >= 5, Google Chrome ver. >= 13 or Internet Explorer ver. >= 11.";
+        cbImagePaste.cbp_txt_btn_ok = "Ok";
+        cbImagePaste.cbp_txt_btn_cancel = "Cancel";
+        cbImagePaste.cbp_txt_too_big_image = "This file cannot be uploaded because it exceeds the maximum allowed file size (15 MB)";
+        cbImagePaste.cbp_max_attach_size = 15728640;
+        cbImagePaste.cbp_max_attachments = 10;
+        cbImagePaste.cbp_min_chrome_ver = 535;
+        cbImagePaste.cbp_min_firefox_ver = 5;
+        cbImagePaste.cbp_min_ie_ver = 11;
+        cbImagePaste.cbp_act_update_id = 244;
+      }(window.cbImagePaste = window.cbImagePaste || {}, j$cbp));
+    </script>
+
+    <div id="cbp_header_box">
+      <!-- canvas id="cbp_thumbnail" width="60" height="60"></canvas -->
+      <div id="cbp_instructions">&nbsp;</div>
+    </div>
+    <div id="cbp_panel_box">
+      <!-- place for pasted image editor -->
+    </div>
+  </div>
+
+  <!-- dialog to copy image link for wiki -->
+  <div id="cbp_link_dlg" title="Copy image and thumbnail link" style="display:none">
+    <input type="text" id="cbp_image_link" readonly="">
+    <p></p>
+    <input type="text" id="cbp_thumbnail_link" readonly="">
+  </div>
+
+  <script type="text/javascript">
+    if (field_formats === undefined) {
+      var field_formats = ['people']
+      var contact_filter_urls = { 'people': "/people/new/autocomplete_for_manager" };
+    } else {
+      field_formats.push('people');
+      contact_filter_urls['people'] = "/people/new/autocomplete_for_manager";
+    }
+  </script>
+
+
+
+
+</body>
+
+</html>

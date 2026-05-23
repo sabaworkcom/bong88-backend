@@ -1,0 +1,790 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <title>Adminsite_-_Create_API_for_Adminsite_to_support_PH_filtering_the_assigned_matches</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+  <meta name="description" content="Redmine">
+  <meta name="keywords" content="issue,bug,tracker">
+  <meta name="csrf-param" content="authenticity_token">
+  <meta name="csrf-token"
+    content="6VGqJ1DwTdNlPFfWjbVHp3cM8z2L3QlWaqr+CAtMGHlPI9swJCBiWra6pk19aSlTqL+fGuMHLTiFFubgsCN0ZQ==">
+  <link rel="shortcut icon" href="https://nexdev.net/favicon.ico">
+  <link rel="stylesheet" media="all" href="../assets/jquery-ui-1.11.0.css">
+  <link rel="stylesheet" media="all" href="../assets/application.css">
+  <link rel="stylesheet" media="all" href="../assets/responsive.css">
+
+  <script src="../assets/jquery-1.11.1-ui-1.11.0-ujs-3.1.4.js"></script>
+  <script src="../assets/application.js"></script>
+  <script src="../assets/responsive.js"></script>
+  <script>
+    //<![CDATA[
+    $(window).load(function () { warnLeavingUnsaved('The current page contains unsaved text that will be lost if you leave this page.'); });
+    //]]>
+  </script>
+  <script src="../assets/theme.js"></script>
+
+  <link rel="stylesheet" media="screen" href="../assets/hint.css">
+  <link rel="stylesheet" media="screen" href="../assets/a_common_styles.css">
+  <link rel="stylesheet" media="screen" href="../assets/rmp_settings.css">
+  <script src="../assets/utils.js"></script>
+
+
+
+
+
+
+  <script src="../assets/select2.js"></script>
+  <link rel="stylesheet" media="screen" href="../assets/select2.css">
+  <script src="../assets/a_common_libs.js"></script>
+  <script src="../assets/select2_extentions.js"></script>
+
+
+
+
+
+
+  <script type="text/javascript">
+    RMPlus.Utils = (function (my) {
+      var my = my || {};
+
+      my.combobox_placeholder = 'Please, enter or select data';
+      my.combobox_404 = '404 error, URL not found';
+      my.combobox_error = 'Server error, please try again later';
+      my.relative_url_root = '';
+      my.redmine_version = '3.3.3.stable';
+      my.mobile = false
+
+      my.locale = {
+        clearButton: 'Clear',
+        closeButton: 'Close',
+        monthNames: ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"],
+        quarterNames: ["I qr.", "II qr.", "III qr.", "IV qr."]
+      };
+
+      return my;
+    })(RMPlus.Utils || {});
+  </script>
+
+
+
+
+  <script src="../assets/layout_enhance.js"></script>
+  <link rel="stylesheet" media="screen" href="../assets/layout_enhance.css">
+  <link rel="stylesheet" media="screen" href="../assets/redmine_agile.css">
+  <link rel="stylesheet" media="screen" href="../assets/redmine_dmsf.css">
+  <link rel="stylesheet" media="screen" href="../assets/select2.min.css">
+  <script src="../assets/select2.min.js"></script>
+  <script src="../assets/redmine_dmsf.js"></script>
+  <script src="../assets/attachments_dmsf.js"></script>
+  <link rel="stylesheet" media="screen" href="../assets/vs.css">
+  <link rel="stylesheet" media="screen" href="../assets/fixes.css">
+  <script src="../assets/highlight.pack.min.js"></script>
+  <script src="../assets/loader.js"></script>
+  <script src="../assets/issue-history-tabs.js"></script>
+  <link rel="stylesheet" media="screen" href="../assets/issue_templates.css">
+  <link rel="stylesheet" media="screen" href="../assets/questions.css">
+  <link rel="stylesheet" media="screen" href="../assets/spent_time_query.css">
+  <script src="../assets/slides.js"></script>
+  <link rel="stylesheet" media="screen" href="../assets/style.css">
+  <link rel="stylesheet" media="all" href="../assets/sidebar_hide.css">
+  <script src="../assets/sidebar_hide.js"></script>
+  <link rel="stylesheet" media="all" href="../assets/jquery.Jcrop-0.9.12.min.css">
+  <link rel="stylesheet" media="all" href="../assets/clipboard_image_paste.css">
+  <script src="../assets/jcrop-0.9.12-p1.min.js"></script>
+  <script src="../assets/clipboard_image_paste.js"></script>
+  <script type="text/javascript">
+    var j$cbp = $;
+  </script>
+  <script src="../assets/checklists.js"></script>
+  <link rel="stylesheet" media="screen" href="../assets/checklists.css">
+  <link rel="stylesheet" media="screen" href="../assets/redmine_people.css">
+  <script src="../assets/people_select2.js"></script>
+  <!-- page specific tags -->
+  <script src="../assets/attachments.js"></script>
+  <link rel="stylesheet" media="screen" href="../assets/redmine_tags.css">
+  <script src="../assets/redmine_tags.js"></script>
+  <script src="../assets/select2(1).js"></script>
+  <link rel="stylesheet" media="screen" href="../assets/select2(1).css">
+  <script src="../assets/select2_helpers.js"></script>
+</head>
+
+<body class="theme-A1 project-nap-accounting-report controller-wiki action-show">
+
+  <div id="wrapper">
+
+    <div class="flyout-menu js-flyout-menu">
+
+
+      <div class="flyout-menu__search">
+        <form action="https://nexdev.net/projects/nap-accounting-report/search" accept-charset="UTF-8" method="get">
+          <input name="utf8" type="hidden" value="✓">
+          <input type="hidden" name="wiki_pages" value="1">
+          <label class="search-magnifier search-magnifier--flyout" for="flyout-search">⚲</label>
+          <input type="text" name="q" id="flyout-search" class="small js-search-input" placeholder="Search">
+        </form>
+      </div>
+
+      <div class="flyout-menu__avatar ">
+        <a href="https://nexdev.net/users/17"><img default="default" rating="PG" alt="" title="" class="gravatar"
+            ssl="false" width="80" height="80" src="../assets/ronny.nguyen.jpg"></a>
+        <a href="https://nexdev.net/people/17">ronny.nguyen</a>
+      </div>
+
+      <h3>Project</h3>
+      <span class="js-project-menu"></span>
+
+      <h3>General</h3>
+      <span class="js-general-menu"></span>
+
+      <span class="js-sidebar flyout-menu__sidebar"></span>
+
+      <h3>Profile</h3>
+      <span class="js-profile-menu"></span>
+
+    </div>
+
+    <div id="wrapper2">
+      <div id="wrapper3">
+        <div id="top-menu" style="visibility: visible;">
+          <div id="account">
+            <ul class="dropit">
+              <li><a class="my-account" href="https://nexdev.net/my/account">My account</a></li>
+              <li><a class="logout" rel="nofollow" data-method="post" href="https://nexdev.net/logout">Sign out</a></li>
+            </ul>
+          </div>
+          <div id="loggedas"><img id="toggle_img" src="../assets/navigation-up.png"
+              style="     position: absolute;     z-index: 99999;     right: 310px;     top: -3px;     width: 30px;     cursor: pointer 	">Logged
+            in as <a href="https://nexdev.net/people/17">ronny.nguyen</a></div>
+          <ul class="dropit">
+            <li><a class="home" href="https://nexdev.net/welcome">Home</a></li>
+            <li><a class="my-page" href="https://nexdev.net/my/page">My page</a></li>
+            <li><a class="projects" href="https://nexdev.net/projects">Projects</a></li>
+            <li class="dropit-trigger"><a class="custom-queries-menu"
+                href="https://nexdev.net/projects/nap-accounting-report/wiki/House_Win_Loss_by_Products#">Custom queries
+                ▽</a>
+              <ul class="queries dropit-submenu dropit" style="display: none;">
+                <li><a class="query" href="https://nexdev.net/issues?query_id=742">All hotfixes_LastMonth</a></li>
+                <li><a class="query" href="https://nexdev.net/issues?query_id=138">All Projects - Deployment Tickets</a>
+                </li>
+                <li><a class="query" href="https://nexdev.net/issues?query_id=777">Alpha, NAP, ExtNAP: Closed Features
+                    &amp; Hotfixes last week</a></li>
+                <li><a class="query" href="https://nexdev.net/issues?query_id=774">Alpha, NAP, ExtNAP: Open Features
+                    &amp; Hotfix - Other PMs</a></li>
+                <li><a class="query" href="https://nexdev.net/issues?query_id=1501">Alpha, NAP, ExtNAP: Release in the
+                    next 30 days</a></li>
+                <li><a class="query" href="https://nexdev.net/issues?query_id=776">Alpha, NAP, ExtNAP: Release Plan in a
+                    month</a></li>
+                <li><a class="query" href="https://nexdev.net/issues?query_id=1833">Audit: Orphaned Trackers</a></li>
+                <li><a class="query" href="https://nexdev.net/issues?query_id=1613">Ben Deploying Schedule</a></li>
+                <li><a class="query" href="https://nexdev.net/issues?query_id=1854">BU Assignment</a></li>
+                <li><a class="query" href="https://nexdev.net/issues?query_id=809">Bug, Hotfix are Wont Fix or Fixed
+                    Later</a></li>
+                <li><a class="query" href="https://nexdev.net/issues?query_id=822">Business Request - Last 30 Days</a>
+                </li>
+                <li><a class="query" href="https://nexdev.net/issues?query_id=824">Business Request: Open Features</a>
+                </li>
+                <li><a class="query" href="https://nexdev.net/issues?query_id=1614">Candy - Deploying Schedule</a></li>
+                <li><a class="query" href="https://nexdev.net/issues?query_id=1498">Candy's Reports</a></li>
+                <li><a class="query" href="https://nexdev.net/issues?query_id=817">CSD Request - Last 30 days Report</a>
+                </li>
+                <li><a class="query" href="https://nexdev.net/issues?query_id=803">CSD Request - Open Issues</a></li>
+                <li><a class="query" href="https://nexdev.net/issues?query_id=858">Design Team - Open Tasks</a></li>
+                <li><a class="query" href="https://nexdev.net/issues?query_id=44">Group By Projects</a></li>
+                <li><a class="query" href="https://nexdev.net/issues?query_id=631">Hotfix - Updated Last Week</a></li>
+                <li><a class="query" href="https://nexdev.net/issues?query_id=812">Hotfix for Alpha, NAP, ExtNAP</a>
+                </li>
+                <li><a class="query" href="https://nexdev.net/issues?query_id=732">Incidents_LastMonth</a></li>
+                <li><a class="query" href="https://nexdev.net/issues?query_id=863">Iris Team - Open Tasks</a></li>
+                <li><a class="query" href="https://nexdev.net/issues?query_id=1679">Julien - Upcoming Release</a></li>
+                <li><a class="query" href="https://nexdev.net/issues?query_id=1391">Monthly - Feature/Hotfix/Support -
+                    Data Epic</a></li>
+                <li><a class="query" href="https://nexdev.net/issues?query_id=902">NSD - Open Features</a></li>
+                <li><a class="query" href="https://nexdev.net/issues?query_id=859">Olympus Team - Open Tasks</a></li>
+                <li><a class="query" href="https://nexdev.net/issues?query_id=804">OPS Request - Open Issues</a></li>
+                <li><a class="query" href="https://nexdev.net/issues?query_id=1853">Orphaned Trackers</a></li>
+                <li><a class="query" href="https://nexdev.net/issues?query_id=1738">Pioneers - Task Management by
+                    Assignee</a></li>
+                <li><a class="query" href="https://nexdev.net/issues?query_id=1739">Pioneers Task Management by
+                    Project</a></li>
+                <li><a class="query" href="https://nexdev.net/issues?query_id=1845">Pioneers – BU Assignment Review</a>
+                </li>
+                <li><a class="query" href="https://nexdev.net/issues?query_id=1021">PMO - Open Features without Release
+                    Date</a></li>
+                <li><a class="query" href="https://nexdev.net/issues?query_id=802">Request list - Group by Department
+                    (CSD, OPS, Finance, etc.)</a></li>
+                <li><a class="query" href="https://nexdev.net/issues?query_id=1865">Sprint Meeting</a></li>
+                <li><a class="query" href="https://nexdev.net/issues?query_id=1360">Task Management</a></li>
+                <li><a class="query" href="https://nexdev.net/issues?query_id=1798">Weekly Report</a></li>
+              </ul>
+            </li>
+            <li class="dropit-trigger"><a class="my-queries-menu"
+                href="https://nexdev.net/projects/nap-accounting-report/wiki/House_Win_Loss_by_Products#">My queries
+                ▽</a>
+              <ul class="queries dropit-submenu dropit" style="display: none;">
+                <li><a class="query" href="https://nexdev.net/issues?query_id=193">My Features</a></li>
+                <li><a class="query" href="https://nexdev.net/issues?query_id=1364">Wabi Sabi Query</a></li>
+              </ul>
+            </li>
+            <li><a class="people" href="https://nexdev.net/people">People</a></li>
+            <li class="dropit-trigger"><a class="spent-time-query"
+                href="https://nexdev.net/projects/House_Win_Loss_by_Products/spent_time_query">Spent time queries ▽</a>
+              <ul class="dropit-submenu dropit" style="display: none;">
+                <li><a
+                    href="https://nexdev.net/time_entries?utf8=%E2%9C%93&amp;f[]=spent_on&amp;op[spent_on]=%3Et-&amp;v[spent_on][]=14&amp;f[]=&amp;c[]=project&amp;c[]=spent_on&amp;c[]=user&amp;c[]=activity&amp;c[]=issue&amp;c[]=comments&amp;c[]=hours&amp;query[group_by]=project&amp;v[query]=last%202%20weeks%20spent%20time%20group%20by%20project">
+                    Last 2 weeks spent time group by project
+                  </a></li>
+                <li><a
+                    href="https://nexdev.net/time_entries?utf8=%E2%9C%93&amp;f[]=spent_on&amp;op[spent_on]=w&amp;f[]=user_id&amp;op[user_id]==&amp;v[user_id][]=me&amp;f[]=&amp;c[]=project&amp;c[]=spent_on&amp;c[]=user&amp;c[]=activity&amp;c[]=issue&amp;c[]=comments&amp;c[]=hours&amp;query[group_by]=user&amp;v[query]=Candy%20Spenttime">
+                    Your spent time this week
+                  </a></li>
+                <li><a
+                    href="https://nexdev.net/time_entries?f[]=spent_on&amp;op[spent_on]=m&amp;f[]=user_id&amp;op[user_id]==&amp;v[user_id][]=me&amp;f[]=&amp;c[]=project&amp;c[]=spent_on&amp;c[]=user&amp;c[]=activity&amp;c[]=issue&amp;c[]=comments&amp;c[]=hours&amp;query[group_by]=spent_on&amp;v[query]=Your%20spent%20time%20this%20month">
+                    Your spent time this month
+                  </a></li>
+                <li><a
+                    href="https://nexdev.net/time_entries?f[]=spent_on&amp;op[spent_on]=lm&amp;f[]=user_id&amp;op[user_id]==&amp;v[user_id][]=me&amp;f[]=&amp;c[]=project&amp;c[]=spent_on&amp;c[]=user&amp;c[]=activity&amp;c[]=issue&amp;c[]=comments&amp;c[]=hours&amp;query[group_by]=spent_on&amp;v[query]=Your%20spent%20time%20last%20month">
+                    Your spent time last month
+                  </a></li>
+                <li><a
+                    href="https://nexdev.net/time_entries/report?criteria[]=user&amp;f[]=spent_on&amp;op[spent_on]=lm&amp;f[]=user_id&amp;op[user_id]=*&amp;f[]=&amp;c[]=project&amp;c[]=spent_on&amp;c[]=user&amp;c[]=activity&amp;c[]=issue&amp;c[]=comments&amp;c[]=hours&amp;query[group_by]=&amp;columns=day&amp;criteria[]=&amp;v[query]=Spent%20Time%20of%20All">
+                    Spent Time of All
+                  </a></li>
+              </ul>
+            </li>
+            <li><a class="WorkLoad" href="https://nexdev.net/work_load/show">Workload</a></li>
+            <li><a class="questions" href="https://nexdev.net/questions">Help &amp; Support</a></li>
+          </ul>
+        </div>
+
+        <div id="header">
+
+          <a href="https://nexdev.net/projects/nap-accounting-report/wiki/House_Win_Loss_by_Products#"
+            class="mobile-toggle-button js-flyout-menu-toggle-button"></a>
+
+          <div id="main-menu" class="tabs">
+            <ul>
+              <li><a class="overview" href="https://nexdev.net/projects/nap-accounting-report">Overview</a></li>
+              <li><a class="activity" href="https://nexdev.net/projects/nap-accounting-report/activity">Activity</a>
+              </li>
+              <li><a class="s2b-lists"
+                  href="https://nexdev.net/lists/index?project_id=nap-accounting-report">Taskboard</a></li>
+              <li><a class="roadmap" href="https://nexdev.net/projects/nap-accounting-report/roadmap">Roadmap</a></li>
+              <li><a class="issues" href="https://nexdev.net/projects/nap-accounting-report/issues">Issues</a></li>
+              <li><a accesskey="7" class="new-issue"
+                  href="https://nexdev.net/projects/nap-accounting-report/issues/new">New issue</a></li>
+              <li><a class="gantt" href="https://nexdev.net/projects/nap-accounting-report/issues/gantt">Gantt</a></li>
+              <li><a class="agile" href="https://nexdev.net/projects/nap-accounting-report/agile/board">Agile</a></li>
+              <li><a class="agile-backlog"
+                  href="https://nexdev.net/projects/nap-accounting-report/agile_versions">Backlog</a></li>
+              <li><a class="calendar"
+                  href="https://nexdev.net/projects/nap-accounting-report/issues/calendar">Calendar</a></li>
+              <li><a class="news" href="https://nexdev.net/projects/nap-accounting-report/news">News</a></li>
+              <li><a class="dmsf" href="https://nexdev.net/projects/nap-accounting-report/dmsf">DMSF</a></li>
+              <li><a class="documents" href="https://nexdev.net/projects/nap-accounting-report/documents">Documents</a>
+              </li>
+              <li><a class="wiki selected" href="https://nexdev.net/projects/nap-accounting-report/wiki">Wiki</a></li>
+              <li><a class="settings" href="https://nexdev.net/projects/nap-accounting-report/settings">Settings</a>
+              </li>
+            </ul>
+            <div class="tabs-buttons" style="display:none;">
+              <button class="tab-left" onclick="moveTabLeft(this); return false;"></button>
+              <button class="tab-right" onclick="moveTabRight(this); return false;"></button>
+            </div>
+          </div>
+        </div>
+
+        <div id="main" class="" style="visibility: visible;">
+          <div id="sidebar">
+
+            <h3>Wiki</h3>
+            <ul>
+              <li><a href="https://nexdev.net/projects/nap-accounting-report/wiki">Start page</a></li>
+              <li><a href="https://nexdev.net/projects/nap-accounting-report/wiki/index">Index by title</a></li>
+              <li><a href="https://nexdev.net/projects/nap-accounting-report/wiki/date_index">Index by date</a></li>
+            </ul>
+
+
+
+          </div>
+
+          <div id="content">
+
+            <div class="contextual">
+              <a class="icon icon-add" data-remote="true"
+                href="https://nexdev.net/projects/nap-accounting-report/wiki/new">New wiki page</a>
+              <a class="icon icon-edit" accesskey="e"
+                href="https://nexdev.net/projects/nap-accounting-report/wiki/House_Win_Loss_by_Products/edit">Edit</a>
+              <a class="wiki_page-1840-watcher icon icon-fav-off" data-remote="true" rel="nofollow" data-method="post"
+                href="https://nexdev.net/watchers/watch?object_id=1840&amp;object_type=wiki_page">Watch</a>
+              <a class="icon icon-lock" rel="nofollow" data-method="post"
+                href="https://nexdev.net/projects/nap-accounting-report/wiki/House_Win_Loss_by_Products/protect?protected=1">Lock</a>
+
+              <a class="icon icon-move"
+                href="https://nexdev.net/projects/nap-accounting-report/wiki/House_Win_Loss_by_Products/rename">Rename</a>
+
+              <a class="icon icon-history"
+                href="https://nexdev.net/projects/nap-accounting-report/wiki/House_Win_Loss_by_Products/history">History</a>
+            </div>
+
+
+
+            <div class="wiki wiki-page"><h1>Adminsite - Create API for Adminsite to support PH filtering the assigned matches</h1>
+
+<table border="1" cellpadding="0" cellspacing="0" style="-webkit-text-stroke-width: 0px; background-color: rgb(255, 255, 255); border-collapse: collapse; border: 1px solid rgb(187, 187, 187); color: rgb(51, 51, 51); font-family: &quot;Lucida Grande&quot;, verdana, arial, helvetica, sans-serif; font-size: 12px; font-style: normal; font-variant-caps: normal; font-variant-ligatures: normal; font-weight: 400; letter-spacing: normal; margin-bottom: 1em; orphans: 2; padding: 4px; text-align: start; text-decoration-color: initial; text-decoration-style: initial; text-indent: 0px; text-transform: none; white-space: normal; widows: 2; word-spacing: 0px; width: 70%;">
+	<tbody>
+		<tr>
+			<td style="padding: 4px; border: 1px solid rgb(187, 187, 187); background-color: rgb(0, 149, 204); text-align: center; width: 90px;">
+			<p style="margin: 0px;"><span style="font-family:Arial,Helvetica,sans-serif;"><span style="color: rgb(255, 255, 255);"><span style="background-color:null;">Date</span></span></span></p>
+			</td>
+			<td style="padding: 4px; border: 1px solid rgb(187, 187, 187); background-color: rgb(0, 149, 204); text-align: center; width: 90px;">
+			<p style="margin: 0px;"><span style="font-family:Arial,Helvetica,sans-serif;"><span style="color: rgb(255, 255, 255);"><span style="background-color:null;">Version</span></span></span></p>
+			</td>
+			<td style="padding: 4px; border: 1px solid rgb(187, 187, 187); background-color: rgb(0, 149, 204); text-align: center; width: 400px;">
+			<p style="margin: 0px;"><span style="font-family:Arial,Helvetica,sans-serif;"><span style="color: rgb(255, 255, 255);"><span style="background-color:null;">Description</span></span></span></p>
+			</td>
+			<td style="padding: 4px; border: 1px solid rgb(187, 187, 187); background-color: rgb(0, 149, 204); text-align: center; width: 90px;">
+			<p style="margin: 0px;"><span style="font-family:Arial,Helvetica,sans-serif;"><span style="color: rgb(255, 255, 255);"><span style="background-color:null;">Feature #</span></span></span></p>
+			</td>
+			<td style="padding: 4px; border: 1px solid rgb(187, 187, 187); background-color: rgb(0, 149, 204); text-align: center; width: 120px;">
+			<p style="margin: 0px;"><span style="font-family:Arial,Helvetica,sans-serif;"><span style="color: rgb(255, 255, 255);"><span style="background-color:null;">Author</span></span></span></p>
+			</td>
+			<td style="padding: 4px; border: 1px solid rgb(187, 187, 187); background-color: rgb(0, 149, 204); text-align: center; width: 120px;">
+			<p style="margin: 0px;"><span style="font-family:Arial,Helvetica,sans-serif;"><span style="color: rgb(255, 255, 255);"><span style="background-color:null;">PM</span></span></span></p>
+			</td>
+		</tr>
+		<tr>
+			<td style="padding: 4px; border: 1px solid rgb(187, 187, 187); text-align: center;">
+			<p style="margin: 0px;"><span style="font-family:Arial,Helvetica,sans-serif;"><span style="background-color:null;">Aug 15, 2024</span></span></p>
+			</td>
+			<td style="padding: 4px; border: 1px solid rgb(187, 187, 187); text-align: center;"><span style="font-family:Arial,Helvetica,sans-serif;"><span style="background-color:null;">0.1</span></span></td>
+			<td style="padding: 4px; border: 1px solid rgb(187, 187, 187);"><span style="font-family:Arial,Helvetica,sans-serif;"><span style="background-color:null;">Init</span></span></td>
+			<td style="padding: 4px; border: 1px solid rgb(187, 187, 187); text-align: center;">#209390</td>
+			<td style="padding: 4px; border: 1px solid rgb(187, 187, 187); text-align: center;"><span style="font-family:Arial,Helvetica,sans-serif;"><span style="background-color:null;">Dion &amp; Mira</span></span></td>
+			<td style="padding: 4px; border: 1px solid rgb(187, 187, 187); text-align: center;"><span style="font-family:Arial,Helvetica,sans-serif;"><span style="background-color:null;">Julien Le</span></span></td>
+		</tr>
+	</tbody>
+</table>
+
+<p>&nbsp;</p>
+
+<p style="margin-left: 40px;"><strong>1. Introduction:</strong></p>
+
+<p style="margin-left: 80px;">1. Current state: PH open the matches one by one to create settings&nbsp;=&gt;this&nbsp;takes time &amp; PH department suffered the employee shortage</p>
+
+<p style="margin-left: 80px;">2. Expected state: PH open the assigned match&eacute;&nbsp;once =&gt; save time</p>
+
+<p style="margin-left: 120px;">There are 2 solutions:</p>
+
+<p style="margin-left: 160px;">Solution 1. Open via quick opening trading page function in OWP</p>
+
+<p style="margin-left: 160px;">Solution 2. Create API: OWP will send the matches assigned by certain PH, then adminsite will create filter. PH will use this filter to find the assigned matches</p>
+
+<p style="margin-left: 120px;">Adminsite (Rumi) prefers solution 2.&nbsp;</p>
+
+<p style="margin-left: 120px;">&nbsp;</p>
+
+<p style="margin-left: 40px;"><strong>2. Details:</strong></p>
+
+<p style="margin-left: 80px;">1. Provide API for adminsite</p>
+
+<table style="background-color:#ffffff;border-collapse:collapse;border-color:#bbbbbb;border-style:solid;font-family:&quot;Lucida Grande&quot;,verdana,arial,helvetica,sans-serif;height:800px;margin-bottom:1em;margin-left:40px;padding:4px;width:1200px;">
+	<tbody>
+		<tr>
+			<td style="border-style: solid; border-color: rgb(187, 187, 187); padding: 4px; background-color: rgb(0, 149, 204); text-align: center; width: 90px;">
+			<p>&nbsp;</p>
+			</td>
+			<td style="border-style: solid; border-color: rgb(187, 187, 187); padding: 4px; background-color: rgb(0, 149, 204); text-align: center; width: 500px;">
+			<p><font color="#ffffff">Body content example</font></p>
+			</td>
+			<td style="border-style: solid; border-color: rgb(187, 187, 187); padding: 4px; background-color: rgb(0, 149, 204); text-align: center; width: 90px;"><span style="color:#ffffff;"><strong>Parameters</strong></span></td>
+			<td style="border-style: solid; border-color: rgb(187, 187, 187); padding: 4px; background-color: rgb(0, 149, 204); text-align: center; width: 90px;"><span style="color:#ffffff;">Data type</span></td>
+			<td style="border-style: solid; border-color: rgb(187, 187, 187); padding: 4px; background-color: rgb(0, 149, 204); text-align: center; width: 90px;"><span style="color:#ffffff;">OWP Meaning</span></td>
+			<td style="border-style: solid; border-color: rgb(187, 187, 187); padding: 4px; background-color: rgb(0, 149, 204); text-align: center; width: 90px;"><span style="color:#ffffff;">Remark</span></td>
+		</tr>
+		<tr>
+			<td rowspan="3" style="border-style: solid; border-color: rgb(187, 187, 187); padding: 4px;">Request</td>
+			<td rowspan="3" style="border-style: solid; border-color: rgb(187, 187, 187); padding: 4px; width: 600px;">
+			<p><span style="color: rgb(51, 51, 51); font-family: Arial, Helvetica, sans-serif; font-size: 12px; font-style: normal; font-variant-ligatures: normal; font-variant-caps: normal; font-weight: 400; letter-spacing: normal; orphans: 2; text-align: start; text-indent: 0px; text-transform: none; widows: 2; word-spacing: 0px; -webkit-text-stroke-width: 0px; white-space: normal; background-color: rgb(255, 255, 255); text-decoration-thickness: initial; text-decoration-style: initial; text-decoration-color: initial; display: inline !important; float: none;"><strong>API link</strong>:&nbsp;</span><a href="https://owp1.oneops.net/api/trader"><span style="background-color:#ffd700;">https://owp1.oneops.net/api/trader</span></a></p>
+
+			<p><strong>Method</strong>: <strong><span style="color:#a52a2a;"><span style="background-color:null;">POST</span></span></strong></p>
+
+			<p>Content-Type: application/json</p>
+
+			<p><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAQAAAACdCAYAAABb/aZPAAAAAXNSR0IArs4c6QAAD+NJREFUeF7tnV9sFMcdx79+TPMQXgwhpICloBTFpVaDGqBBoVIAAVVbsBJik4eclAcglVpEJcsCXNVgIUtBtFICPFAdDzHGRKZtFEBA1VBBMVQguZKRGjWSjVKwMWqVSrR5dDX75252dvb2z+0euzdfng7f7Mz8Pr/ffHdm9vY3LXNzc3PgPxIgASMJtFAAjPQ7jSYBiwAFgIFAAgYToAAY7HyaTgIUAMYACRhMgAJgsPNpOglQABgDJGAwAQqAwc6n6SRAAWAMkIDBBCgABjufppOATwDGDrZgTR+AN4YwfbYbz5IRCZBA0xLQCMAAcGAfVjetyTSMBEjAJUABYCyQgMEEKAAGO5+mkwAFgDFAAgYToAAY7HyaTgIUAMYACRhMgAJgsPNpOglQABgDJGAwAQqAwc6n6STAXwIyBkjAYAJ8F8Bg59N0EqAAMAZIwGACFACDnU/TSYACwBggAYMJUAAMdj5NJwEKAGOABAwmQAEw2Pk0nQQoAIwBEjCYAAXAYOfTdBKgADAGSMBgAhQAg51P00kgvwLwz9Po/OYOfHdsDvtW0VEkQAJZEMitAMwMD+BPa/eh+/kszGadJEACggAFgHFAAgYToAAY7HyaTgK5FYCxg52YLI1yCcAYJYEMCeRQAGZw+s2FGN06jdEuHkyWoe9ZNQnkdw+AMwBGJwlkTyCHMwDbaD4FyN75bIEEKACMARIwmAAFwGDn03QSyK0AgL8EZHSSQOYE8isAmZvOBkiABCgAjAESMJgABcBg59N0EqAAMAZIwGACFACDnU/TSYACwBggAYMJUAAMdj5NJwEKAGOABAwmQAEw2Pk0nQQoAIwBEjCYAAUgyPkPRjHasQtf91zA2133qp/3rsxRuMzi+rvtmPqkFx2ze9CeWs/09U4cmY/xwS1YOl7GvOHq51efS61hu6Lpy+g6VcYfxOdnSpjcvQEL5Cbk7wH8ctMwejqUPoyX8Y2Ll50/LkP5nX5sX+iWmcXIsZ+h9B/lmrb9+N9bL0l/9JbztaP0Q1yo68utM134waRdrbavTot2uQ34rLeEV1JGGlQdBSAQ9G1cmr8Zj09MoHPVNUsAID5vm5+ya27j0hFgY2JhEYN1CPNO1hAAV8yUnrdenMXGl4PNmThyFNhbrXfmXAl/3LnCEhtYYpC28Ii+iEH3AbDVGbBiIP/9e9LAvIvBw3/FusogUcq7AvI74NcV4dBdcx5Ld0sDbfoyBic60LPe9a+45hBQERe1Dkeo/rwIwx7R0AhRpf+avrrFLTsXofzv+95+pRxtanUUgBABgDVIbDGwP6ftkQYIgNRldVDXskYrABd+iNdPdgJCDJzPqeZtEndVZVA9vFLG1faSdAf3D7JBlPyzAKlYWB0Pr/ThVGt/vDo0fVV53jrTh6nX5NnHXQyeAXo8ouGKyxZMHVOEKe1wU+qjAAQCFnfWHqC/jFefEwLwIZ4eF58Beyrci9aew3g0CDx1YgIvTrZjfBCAWDK4d3P1zvuj49bgcQeMfUc9r/TAnmJ7ptV3juKjTYcr5VpPHAewFhut2YgzA9gFjLtllHbkBoIFwBa5R05h26YhzwwAoh9X11r2WX2ffK9qa6URO6Xbjo+3YejLBDkdtQJQe3D6B5nqVHHnrTWwwr4X9QXMANylitWkf/quFYBj9/GOtKwRU/+r3xLLmCj9SFcRKAAJeQoR+LxNLAlgrcMfbnY/S9PxB7cxgZVod9fI0gCqNhsyAxDXHF8sCYe9PrfbcwWgHVOoiosYnH9bUtbOVvQC4BU40TdX5OLvLdQpALolwMXLgWtncef+OX6K4crU3e/Q6gALcHatO3llna/uI2jqEmU9Sw8AniWMs6cAaV/D9z1nAAmHZGMvkwdS9bO6HvfeVa0eyjME6w+1BCDC+t6dAch7AHeOYvTeDu1+hVYA7hzFJexRBCNK2xkx92yuLUN5ZRumWv1TfGvTDOrGndwne8D9ftlvagpElOm/PQMYwVLPZqJObMrAW95NPHkTEG0llAGse8ve2BRtt93+h7ci3cZnRqg5A0gINlwA5CWE04hYEgwvQadnw48CEOaCh1cuY2r9BmlnPMrAVjfxglu5dcY/aLWlfRuFcZca9lJi5EortmtnLFwChMVCbr4PF4DbuPTuPXynsuZ3Hq0tl/YI3BmAXE6Z8uvW2t6/ae7UcWcAYhbi6Stgrfc3IcHjxXqXAIqLtU8B5N15e5rt2QS0ZhDX8RPpbh28CajblHOm7jcWSY8gbdGZWuM+clT/79zN/7VdeZSozkikJxy+aA4WgJnhTizsPodDKZ+VyRlAAkmx18fiQvmZuHgktgNfyc/lNZt3j3c6vy2QZgHV+gBoNvB8m4WVZYT7vF70xXkkJ7UpNvKsfYIojwGVvop+LF2+C1OxH/XVKwD2nftXrl/U6bDn+X7VefLzde20GgFreFU85HhQ2vrxSnUpofyeQDN1V/sS+DsAuS1fPQ5TDGH6bHdlEzlB6PouoQCkQZF1kECWBKz8mKPoTPJUJaRfFIAsHce6SSAFAtb0/4tfYO7A6hRq81ZBAUgdKSskgeIQoAAUx1fsKQmkToACkDpSVkgCxSFAASiOr9hTEkidAAUgdaSskASKQ4ACUBxfsackkDoBCkDqSFkhCRSHAAWgOL5iT0kgdQIUgNSRskISKA4BCkBxfMWekkDqBCgAqSNlhSRQHAIUgCBfFSIr8BMMNOftwcobh6IrDWQmv2VXK9PuEyRUiKYpAIFualRW4AbFyYNRXLrp5hH0t+l5Jdn9ukZuQauIr84GMXvCabQa5LGGNEMBCBGA7LMCN8TPmsEa0G6IUHiuChCAbJnNYuTMeCWlltWf0Ew9DWJcwGYoAIFOC84KbGfLOezNBizqUe+YIVmBrXyAViZeObGIqEjOt6/mFfRmDbaThQBLT6zA1E4nc7DSD+3d3dOGBKGGAHgTk/SiY3wx7ntmFTWYyZxvDqBl9X6g/0aCV1w1GXwipOcu4NhsSJcpAEkxO4Pbc1iImvU3UlZg2Cm2d563BMXO4FPNJjxxpISvuuQ04UIQrmGRdBKQdb2Uo1+bFTjqnT2gnC81mc7+qCzrFQAlrbZ1klDYAR1R+2ZYOQpAUodrE3yKdNryaTpRsgILATiKL1bt8Z4FYPVLc73TX/lUH9/1upyAdQnALK4fuYYX9lbPNLC6USP3YFKs4dfdxSAFIBxTxBIUgIigfMUCBlT1jh01K3CIAKjJOjX9NUsANHsA42V0PdpSM/V3Ujc3+3UUgKQetqbAn2KB5xQfOcV31KzAtQTAXh78BYM1zySMKgBySvLAk31qLAG8h42oB5TEAFnXEkBk7L2MkQUbKkeFBaX1HjvYgjV9CU8oimFOkYtSAJJ6zxooAHbuqhyn5WYJrhzrFZYVWM3Ea/XFfzSYbhPPXQLIG3PW31A9RszzjN46QEScJOwYrBxQEv4YULkegDiiTGQ5jn1oar0CYB3SUc0c7M/WK2wcw0DLGuxPtNGYNCiKdx0FIKnPoq6pk9bP6+ojYIkMcGNuH9JPpVlf1/J0NQUgqTcoAEnJNeQ6Mf1//4VpjHalenZxQ/reyEYoAEloq1P7TI4NT9IxXkMC8QhQAOLxYmkSaCoCFICmcieNIYF4BCgA8XixNAk0FQEKQFO5k8aQQDwCFIB4vFiaBJqKAAWgqdxJY0ggHgEKQDxeLE0CTUWAAtBU7qQxJBCPAAUgHi+WJoGmIkABCHJn1gku5fr3rixEUNkvDMnZi/wvLqVjiPSyzzMlTO7egAXpVMxaFAIUgMCQaESCS/n14eDYDE4Y0th4tt88XIGO2T2AJQZy6rK0+jKLkWMfAFv77dd9+a5/WmC19VAAQgQg2wSXBRQAJ/UYlDRkqUXpeBmDKKGno1pj0Pv+qbVpcEUUgEDnR0hwqb4U1NOLx2077OQdat78Slkl4ecRYOO6a1aSUftfrYSgThH5XX5NvZV3+0U5p26RG+DFyXaMDzp1hCUw1SUNlXIeBiYUwQxOv7kQOz5Olojj4ZUyrraXKsk+RG9vnenD1GvOjMDgwZqF6RSAxFTVPHmaDDm+nHmizBDmndyDdqtdJ+efPBjF3kAf8P2T1fx7tZcAdrv/3TWLjS+7xoh6P8TTbrai0ASmar+cQz6UfkRDVa8A9OFUa78yA6AARGMfvxQFID6zyhXeNNkAlCw7/qSZGgHQ5PxTs/qG7gGIO/PxxXjdEQ1tBt/hJehUNhsrCUzV9OUVC7Pa5AuGLk78oQDUEZQxL6UAxARWq7gvf1+UGYBYAigDM7YAOOm+7FmAcvcXHQ5LYIpRyPkCU0QSvyrfHoDYFDyPpbtLeCV+bbwihAAFIGmIaNKC6wTgo6tr8bYzwO21uX+N/9g9D8AZrP4lQAnVhJy6Kb+dolvMAjo2f4rxyfcqbVrmhSYwFenM5+P+OnkZkRRMfUsAYBYjVx5h+/qX7A7w1J+kjoh0HQUgEiZNId20WV0CKIk4nzpxAQsubMbUJ/apOp937MLXPRfQgc3VzTnd5pvSlnwmQLVnbtJOzbQ9SgJTNWmoVXGSJUC9AgDIB38CG/BZL+/+ScM07DoKQBihwnzvCMDyC967f40lQGFMY0czI0AByAxtgyvWTvOdPjCBaYOdUZzmKADF8ZW2p74nEerzfSYwLbiHs+0+BSBbvqydBHJNgAKQa/ewcySQLQEKQLZ8WTsJ5JoABSDX7mHnSCBbAhSAbPmydhLINQEKQK7dw86RQLYEKADZ8mXtJJBrAhSAXLuHnSOBbAlQALLly9pJINcEcigAzssk376BuQOrcw2PnSOBohPIoQAIpEIEfou2s/tACSh6iLH/eSaQUwEAxg4OAAcoAHkOHvat+AQoAMX3IS0ggcQEciwAnZgsjaL7+cS28UISIIEQArkVAGAMAy3vo+1LigCjmASyIpBbARg7yBlAVk5nvSTgEsixANTaBBSzgzXY/8YQps9241mdP28OoGX1fqA/+HHizHAnFnafw7bT0xjt0tXitINDuDHHDUkOm+YjUEwBcAb3obE57FsV4BQKQPNFKy1KnUBOBaD27wDGDrZgDfhDodSjgRUaRyCHAhD2S0BuDhoXpTQ4MwI5FIDMbGXFJEACCgEKAEOCBAwmQAEw2Pk0nQQoAIwBEjCYAAXAYOfTdBKgADAGSMBgAhQAg51P00mAAsAYIAGDCVAADHY+TScBCgBjgAQMJkABMNj5NJ0EKgLgvhoLvvrKqCABYwj4ZgBMxmmM72koCYACwCAgAYMJUAAMdj5NJwEKAGOABAwmQAEw2Pk0nQQoAIwBEjCYAAXAYOfTdBKgADAGSMBgAhQAg51P00mAvwRkDJCAwQT4LoDBzqfpJEABYAyQgMEEKAAGO5+mkwAFgDFAAgYToAAY7HyaTgIUAMYACRhMgAJgsPNpOgn8H6LYscAX/lPqAAAAAElFTkSuQmCC"></p>
+			</td>
+			<td>
+			<p>matchId</p>
+			</td>
+			<td style="border-style: solid; border-color: rgb(187, 187, 187); padding: 4px; width: 300px;">int</td>
+			<td style="border-style: solid; border-color: rgb(187, 187, 187); padding: 4px; width: 300px;">AdminsiteMatchId</td>
+			<td style="border-style: solid; border-color: rgb(187, 187, 187); padding: 4px; width: 300px;">Both main match and special match id.</td>
+		</tr>
+		<tr>
+			<td style="border-style: solid; border-color: rgb(187, 187, 187); padding: 4px; width: 300px;">parentId</td>
+			<td style="border-style: solid; border-color: rgb(187, 187, 187); padding: 4px; width: 300px;">int</td>
+			<td style="border-style: solid; border-color: rgb(187, 187, 187); padding: 4px; width: 300px;">The parentID of&nbsp;the AdminsiteMatch&nbsp; &nbsp; &nbsp; &nbsp;</td>
+			<td style="border-style: solid; border-color: rgb(187, 187, 187); padding: 4px; width: 300px;">If main match, parentId =&nbsp;<code>0</code></td>
+		</tr>
+		<tr>
+			<td style="border-style: solid; border-color: rgb(187, 187, 187); padding: 4px; width: 300px;">subtype</td>
+			<td style="border-style: solid; border-color: rgb(187, 187, 187); padding: 4px; width: 300px;">int</td>
+			<td style="border-style: solid; border-color: rgb(187, 187, 187); padding: 4px; width: 300px;">
+			<p>The representation subtype of the special&nbsp;match.</p>
+
+			<ul>
+				<li>special subtype (PEN, ET): get trader of related directly match.</li>
+			</ul>
+
+			<p>Ex: subtype is</p>
+
+			<ul>
+				<li>100, 200: get trader of main match&nbsp;&nbsp;</li>
+				<li>2500: get trader of No. of corner</li>
+			</ul>
+
+			<p>&nbsp;</p>
+			</td>
+			<td style="border-style: solid; border-color: rgb(187, 187, 187); padding: 4px; width: 300px;">
+			<p>Base on this subtype to get the corresponding special&nbsp;OWPMatch.</p>
+
+			<p><span style="background-color:#ffd700;">Note: OWP hasn&#39;t subtype for ET, PEN (100, 200), but Adminsite has them (refer to the following sheet).</span></p>
+
+			<p>&nbsp;</p>
+
+			<p>Refer:</p>
+			<a href="https://docs.google.com/spreadsheets/d/1Muu9Ral1-uCUXAHIRfMlrtDiXhAgKBaXdYnK2zggkiQ/edit?gid=1558286538#gid=1558286538"><span style="background-color:#e6e6fa;">https://docs.google.com/spreadsheets/d/1Muu9Ral1-uCUXAHIRfMlrtDiXhAgKBaXdYnK2zggkiQ/edit?gid=1558286538#gid=1558286538</span></a>
+
+			<p>&nbsp;</p>
+
+			<p>&nbsp;</p>
+			</td>
+		</tr>
+		<tr>
+			<td colspan="1" rowspan="4" style="border-style: solid; border-color: rgb(187, 187, 187); padding: 4px;">Response</td>
+			<td rowspan="4" style="border-style: solid; border-color: rgb(187, 187, 187); padding: 4px; width: 300px;">
+			<div style="color: rgb(0, 0, 0); font-family: IBMPlexMono, &quot;Courier New&quot;, monospace, Consolas, &quot;Courier New&quot;, monospace; line-height: 18px; white-space: pre;">
+			<div style="color: #000000;background-color: #ffffff;font-family: IBMPlexMono, 'Courier New', monospace, Consolas, 'Courier New', monospace;font-weight: normal;font-size: 12px;line-height: 18px;white-space: pre;">
+			<div style="color: #000000;background-color: #ffffff;font-family: IBMPlexMono, 'Courier New', monospace, Consolas, 'Courier New', monospace;font-weight: normal;font-size: 12px;line-height: 18px;white-space: pre;">
+			<div><img alt="" data-rich-file-id="41874" src="../rich_files/000/041/874/original/Screenshot%202024-09-13%20140533.png"></div>
+			</div>
+			</div>
+			</div>
+			</td>
+			<td style="border-style: solid; border-color: rgb(187, 187, 187); padding: 4px; width: 300px;">matchId</td>
+			<td style="border-style: solid; border-color: rgb(187, 187, 187); padding: 4px; width: 300px;">int</td>
+			<td style="border-style: solid; border-color: rgb(187, 187, 187); padding: 4px; width: 300px;">AdminsiteMatchId of request.</td>
+			<td style="border-style: solid; border-color: rgb(187, 187, 187); padding: 4px; width: 300px;">
+			<ul style="margin-bottom: 1em; color: rgb(51, 51, 51); font-family: &quot;Lucida Grande&quot;, verdana, arial, helvetica, sans-serif; font-size: 12px; font-style: normal; font-variant-ligatures: normal; font-variant-caps: normal; font-weight: 400; letter-spacing: normal; orphans: 2; text-align: start; text-indent: 0px; text-transform: none; widows: 2; word-spacing: 0px; -webkit-text-stroke-width: 0px; white-space: normal; background-color: rgb(255, 255, 255); text-decoration-thickness: initial; text-decoration-style: initial; text-decoration-color: initial;">
+				<li><span style="font-size: 12px;"><span style="font-family: Arial, Helvetica, sans-serif;">Scope: Main matches&nbsp;and Child matches</span></span></li>
+				<li><span style="font-size: 12px;"><span style="font-family: Arial, Helvetica, sans-serif;"><span style="color: rgb(255, 0, 0);">Get matches from today to {today+1} (all GMT-4)</span></span></span></li>
+			</ul>
+			</td>
+		</tr>
+		<tr>
+			<td style="border-style: solid; border-color: rgb(187, 187, 187); padding: 4px; width: 200px;">traders</td>
+			<td style="border-style: solid; border-color: rgb(187, 187, 187); padding: 4px; width: 200px;">arrray</td>
+			<td style="border-style: solid; border-color: rgb(187, 187, 187); padding: 4px; width: 200px;">A list of assigned user to the match. Each trader object contains:
+			<ul>
+				<li><code>bettype</code></li>
+				<li><code>trader</code></li>
+			</ul>
+			</td>
+			<td style="border-style: solid; border-color: rgb(187, 187, 187); padding: 4px; width: 200px;">return []: if there is no any user assigned to&nbsp;corresponding&nbsp;match and bettypes.</td>
+		</tr>
+		<tr>
+			<td dir="rtl" style="border-style: solid; border-color: rgb(187, 187, 187); padding: 4px; width: 500px; text-align: left;">bettype</td>
+			<td style="border-style: solid; border-color: rgb(187, 187, 187); padding: 4px; width: 500px;">int</td>
+			<td style="border-style: solid; border-color: rgb(187, 187, 187); padding: 4px; width: 500px;">Only get 2 bettype ids in OWP:&nbsp;
+			<ul>
+				<li><span style="background-color:#ffffff;">FT1x2 = 5</span></li>
+				<li><span style="background-color:#ffffff;">HT1x2 = 15</span></li>
+				<li><span style="background-color:#ffd700;">AIO</span></li>
+			</ul>
+			</td>
+			<td style="border-style: solid; border-color: rgb(187, 187, 187); padding: 4px; width: 500px;">&nbsp;</td>
+		</tr>
+		<tr>
+			<td dir="rtl" style="border-style: solid; border-color: rgb(187, 187, 187); padding: 4px; width: 300px; text-align: left;">traderId</td>
+			<td style="border-style: solid; border-color: rgb(187, 187, 187); padding: 4px; width: 300px;">int</td>
+			<td style="border-style: solid; border-color: rgb(187, 187, 187); padding: 4px; width: 300px;">
+			<p>UserId that assigned to corresponding&nbsp;match and&nbsp;bettypes in:</p>
+
+			<ul>
+				<li>main assignment.</li>
+				<li>other assignmemt.&nbsp;&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp;</li>
+			</ul>
+
+			<p>&nbsp;</p>
+			</td>
+			<td style="border-style: solid; border-color: rgb(187, 187, 187); padding: 4px; width: 300px;">dbo.Assignment.UserId</td>
+		</tr>
+	</tbody>
+</table>
+
+<p style="margin-left: 40px;"><img alt="" data-rich-file-id="42332" src="../rich_files/000/042/332/original/Screenshot%202024-10-03%20161810.png"></p>
+
+<p style="margin-left: 40px;"><strong>3. Example</strong>:<br>
+&nbsp;</p>
+
+<p style="margin-left: 40px;"><img alt="" data-rich-file-id="41873" src="../rich_files/000/041/873/original/Screenshot%202024-09-13%20130701.png"></p>
+
+<p style="margin-left: 40px;">&nbsp;</p>
+
+<p>&nbsp;</p>
+
+<p style="margin-left: 40px;">&nbsp;</p>
+
+<p style="margin-left: 40px;">&nbsp;</p>
+
+<p style="margin-left: 40px;">&nbsp;</p>
+
+<p style="margin-left: 40px;">&nbsp;</p>
+
+<p style="margin-left: 40px;">&nbsp;</p>
+
+<div>&nbsp;</div>
+
+<p style="margin-left: 40px;">&nbsp;</p>
+
+<div class="eJOY__extension_root_class" id="eJOY__extension_root" style="all: unset;">&nbsp;</div>
+</div>
+            <div class="attachments">
+                            
+                        </div>
+
+
+
+            <div id="wiki_add_attachment">
+              <p><a onclick="$(&#39;#add_attachment_form&#39;).show(); return false;" id="attach_files_link"
+                  href="https://nexdev.net/projects/nap-accounting-report/wiki/House_Win_Loss_by_Products">New file</a>
+              </p>
+              <form id="add_attachment_form" style="display:none;" enctype="multipart/form-data"
+                action="https://nexdev.net/projects/nap-accounting-report/wiki/House_Win_Loss_by_Products/add_attachment"
+                accept-charset="UTF-8" method="post"><input name="utf8" type="hidden" value="✓"><input type="hidden"
+                  name="authenticity_token"
+                  value="6VGqJ1DwTdNlPFfWjbVHp3cM8z2L3QlWaqr+CAtMGHlPI9swJCBiWra6pk19aSlTqL+fGuMHLTiFFubgsCN0ZQ==">
+                <div class="box">
+                  <p><span id="attachments_fields">
+                    </span>
+                    <span class="add_attachment">
+                      <input type="file" name="attachments[dummy][file]" class="file_selector" multiple="multiple"
+                        onchange="addInputFiles(this);" data-max-file-size="15728640"
+                        data-max-file-size-message="This file cannot be uploaded because it exceeds the maximum allowed file size (15 MB)"
+                        data-max-concurrent-uploads="2" data-upload-path="/uploads.js"
+                        data-description-placeholder="Optional description">
+                      (Maximum size: 15 MB)
+                    </span><span id="cbp_images_form">
+                      <span id="cbp_image_fields"></span>
+                      <span class="add_attachment"><a
+                          href="https://nexdev.net/projects/nap-accounting-report/wiki/House_Win_Loss_by_Products#"
+                          onclick="cbImagePaste.showPasteDialog(); return false;; return false;"
+                          class="add_attachment">Add picture from clipboard</a>
+                        (Maximum size: 15 MB)</span>
+                    </span>
+
+                  </p>
+                </div>
+                <input type="submit" name="commit" value="Add">
+                <a onclick="$(&#39;#add_attachment_form&#39;).hide(); return false;"
+                  href="https://nexdev.net/projects/nap-accounting-report/wiki/House_Win_Loss_by_Products">Cancel</a>
+              </form>
+            </div>
+
+            <p class="other-formats">Also available in: <span><a class="pdf" rel="nofollow"
+                  href="https://nexdev.net/projects/nap-accounting-report/wiki/House_Win_Loss_by_Products.pdf">PDF</a></span>
+              <span><a class="html" rel="nofollow"
+                  href="https://nexdev.net/projects/nap-accounting-report/wiki/House_Win_Loss_by_Products.html">HTML</a></span>
+              <span><a class="txt" rel="nofollow"
+                  href="https://nexdev.net/projects/nap-accounting-report/wiki/House_Win_Loss_by_Products.txt">TXT</a></span>
+            </p>
+
+
+            <div id="sidebarHandler">
+              <div id="hideSidebarButton" onclick="hideSideBar()"></div>
+            </div>
+
+            <div style="clear:both;"></div>
+          </div>
+        </div>
+      </div>
+
+      <div id="ajax-indicator" style="display:none;"><span>Loading...</span></div>
+      <div id="ajax-modal" style="display:none;"></div>
+
+      <div id="footer">
+        <div class="bgl">
+          <div class="bgr">
+            Powered by <a href="https://www.redmine.org/">Redmine</a> © 2006-2017 Jean-Philippe Lang
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div style="display: none" id="custom_queries">
+    <h3>My custom queries</h3>
+    <ul class="queries">
+      <li><a class="query" href="https://nexdev.net/issues?query_id=193">My Features</a></li>
+      <li><a class="query" href="https://nexdev.net/issues?query_id=1364">Wabi Sabi Query</a></li>
+    </ul>
+    <h3>Custom queries</h3>
+    <ul class="queries">
+      <li><a class="query" href="https://nexdev.net/issues?query_id=742">All hotfixes_LastMonth</a></li>
+      <li><a class="query" href="https://nexdev.net/issues?query_id=138">All Projects - Deployment Tickets</a></li>
+      <li><a class="query" href="https://nexdev.net/issues?query_id=777">Alpha, NAP, ExtNAP: Closed Features &amp;
+          Hotfixes last week</a></li>
+      <li><a class="query" href="https://nexdev.net/issues?query_id=774">Alpha, NAP, ExtNAP: Open Features &amp; Hotfix
+          - Other PMs</a></li>
+      <li><a class="query" href="https://nexdev.net/issues?query_id=1501">Alpha, NAP, ExtNAP: Release in the next 30
+          days</a></li>
+      <li><a class="query" href="https://nexdev.net/issues?query_id=776">Alpha, NAP, ExtNAP: Release Plan in a month</a>
+      </li>
+      <li><a class="query" href="https://nexdev.net/issues?query_id=1833">Audit: Orphaned Trackers</a></li>
+      <li><a class="query" href="https://nexdev.net/issues?query_id=1613">Ben Deploying Schedule</a></li>
+      <li><a class="query" href="https://nexdev.net/issues?query_id=1854">BU Assignment</a></li>
+      <li><a class="query" href="https://nexdev.net/issues?query_id=809">Bug, Hotfix are Wont Fix or Fixed Later</a>
+      </li>
+      <li><a class="query" href="https://nexdev.net/issues?query_id=822">Business Request - Last 30 Days</a></li>
+      <li><a class="query" href="https://nexdev.net/issues?query_id=824">Business Request: Open Features</a></li>
+      <li><a class="query" href="https://nexdev.net/issues?query_id=1614">Candy - Deploying Schedule</a></li>
+      <li><a class="query" href="https://nexdev.net/issues?query_id=1498">Candy's Reports</a></li>
+      <li><a class="query" href="https://nexdev.net/issues?query_id=817">CSD Request - Last 30 days Report</a></li>
+      <li><a class="query" href="https://nexdev.net/issues?query_id=803">CSD Request - Open Issues</a></li>
+      <li><a class="query" href="https://nexdev.net/issues?query_id=858">Design Team - Open Tasks</a></li>
+      <li><a class="query" href="https://nexdev.net/issues?query_id=44">Group By Projects</a></li>
+      <li><a class="query" href="https://nexdev.net/issues?query_id=631">Hotfix - Updated Last Week</a></li>
+      <li><a class="query" href="https://nexdev.net/issues?query_id=812">Hotfix for Alpha, NAP, ExtNAP</a></li>
+      <li><a class="query" href="https://nexdev.net/issues?query_id=732">Incidents_LastMonth</a></li>
+      <li><a class="query" href="https://nexdev.net/issues?query_id=863">Iris Team - Open Tasks</a></li>
+      <li><a class="query" href="https://nexdev.net/issues?query_id=1679">Julien - Upcoming Release</a></li>
+      <li><a class="query" href="https://nexdev.net/issues?query_id=1391">Monthly - Feature/Hotfix/Support - Data
+          Epic</a></li>
+      <li><a class="query" href="https://nexdev.net/issues?query_id=902">NSD - Open Features</a></li>
+      <li><a class="query" href="https://nexdev.net/issues?query_id=859">Olympus Team - Open Tasks</a></li>
+      <li><a class="query" href="https://nexdev.net/issues?query_id=804">OPS Request - Open Issues</a></li>
+      <li><a class="query" href="https://nexdev.net/issues?query_id=1853">Orphaned Trackers</a></li>
+      <li><a class="query" href="https://nexdev.net/issues?query_id=1738">Pioneers - Task Management by Assignee</a>
+      </li>
+      <li><a class="query" href="https://nexdev.net/issues?query_id=1739">Pioneers Task Management by Project</a></li>
+      <li><a class="query" href="https://nexdev.net/issues?query_id=1845">Pioneers – BU Assignment Review</a></li>
+      <li><a class="query" href="https://nexdev.net/issues?query_id=1021">PMO - Open Features without Release Date</a>
+      </li>
+      <li><a class="query" href="https://nexdev.net/issues?query_id=802">Request list - Group by Department (CSD, OPS,
+          Finance, etc.)</a></li>
+      <li><a class="query" href="https://nexdev.net/issues?query_id=1865">Sprint Meeting</a></li>
+      <li><a class="query" href="https://nexdev.net/issues?query_id=1360">Task Management</a></li>
+      <li><a class="query" href="https://nexdev.net/issues?query_id=1798">Weekly Report</a></li>
+    </ul>
+
+  </div>
+
+  <link rel="stylesheet" media="all" href="../assets/dropit.css">
+  <script src="../assets/dropit.js"></script>
+  <script src="../assets/jquery.cookie.js"></script>
+  <script src="../assets/top_menu.js"></script>
+  <script>
+    var relative_url_root = '';
+  </script>
+
+  <div style="display: none" id="spent_time_queries">
+
+
+    <a
+      href="https://nexdev.net/time_entries?utf8=%E2%9C%93&amp;f[]=spent_on&amp;op[spent_on]=%3Et-&amp;v[spent_on][]=14&amp;f[]=&amp;c[]=project&amp;c[]=spent_on&amp;c[]=user&amp;c[]=activity&amp;c[]=issue&amp;c[]=comments&amp;c[]=hours&amp;query[group_by]=project&amp;v[query]=last%202%20weeks%20spent%20time%20group%20by%20project">
+      Last 2 weeks spent time group by project
+    </a>
+    <a
+      href="https://nexdev.net/time_entries?utf8=%E2%9C%93&amp;f[]=spent_on&amp;op[spent_on]=w&amp;f[]=user_id&amp;op[user_id]==&amp;v[user_id][]=me&amp;f[]=&amp;c[]=project&amp;c[]=spent_on&amp;c[]=user&amp;c[]=activity&amp;c[]=issue&amp;c[]=comments&amp;c[]=hours&amp;query[group_by]=user&amp;v[query]=Candy%20Spenttime">
+      Your spent time this week
+    </a>
+    <a
+      href="https://nexdev.net/time_entries?f[]=spent_on&amp;op[spent_on]=m&amp;f[]=user_id&amp;op[user_id]==&amp;v[user_id][]=me&amp;f[]=&amp;c[]=project&amp;c[]=spent_on&amp;c[]=user&amp;c[]=activity&amp;c[]=issue&amp;c[]=comments&amp;c[]=hours&amp;query[group_by]=spent_on&amp;v[query]=Your%20spent%20time%20this%20month">
+      Your spent time this month
+    </a>
+    <a
+      href="https://nexdev.net/time_entries?f[]=spent_on&amp;op[spent_on]=lm&amp;f[]=user_id&amp;op[user_id]==&amp;v[user_id][]=me&amp;f[]=&amp;c[]=project&amp;c[]=spent_on&amp;c[]=user&amp;c[]=activity&amp;c[]=issue&amp;c[]=comments&amp;c[]=hours&amp;query[group_by]=spent_on&amp;v[query]=Your%20spent%20time%20last%20month">
+      Your spent time last month
+    </a>
+    <a
+      href="https://nexdev.net/time_entries/report?criteria[]=user&amp;f[]=spent_on&amp;op[spent_on]=lm&amp;f[]=user_id&amp;op[user_id]=*&amp;f[]=&amp;c[]=project&amp;c[]=spent_on&amp;c[]=user&amp;c[]=activity&amp;c[]=issue&amp;c[]=comments&amp;c[]=hours&amp;query[group_by]=&amp;columns=day&amp;criteria[]=&amp;v[query]=Spent%20Time%20of%20All">
+      Spent Time of All
+    </a>
+
+
+  </div>
+
+  <link rel="stylesheet" media="all" href="../assets/dropit(1).css">
+  <script src="../assets/dropit(1).js"></script>
+  <script src="../assets/save_spent_time_queries.js"></script>
+  <script>
+    //<![CDATA[
+    setSelect2Filter('issue_tags', { "url": "https://nexdev.net/auto_completes/redmine_tags" });
+    //]]>
+  </script>
+
+
+
+  <!-- input field span inspired by redmine/app/views/attachments/_form.html.erb -->
+
+
+  <!-- clipboard paste dialog -->
+  <div id="cbp_paste_dlg" title="Add picture from clipboard" style="display:none">
+    <script type="text/javascript">
+      // translated labels go here (inside namespace)
+      (function (cbImagePaste, $, undefined) {
+        cbImagePaste.cbp_txt_crop_box = "crop box:  x={1}  y={2}  width={3}  height={4}";
+        cbImagePaste.cbp_txt_print = "Use PrintScreen key and then Ctrl+V.";
+        cbImagePaste.cbp_txt_select = "Use mouse to select specific part of the image.";
+        cbImagePaste.cbp_txt_deselect = "Click outside selection to deselect.";
+        cbImagePaste.cbp_txt_empty_cb = "The clipboard is empty. Try PrintScreen key again.";
+        cbImagePaste.cbp_txt_no_image_cb = "No image found in the clipboard. Try PrintScreen key again.";
+        cbImagePaste.cbp_txt_no_image_pst = "No image has been pasted yet. Insert some first.";
+        cbImagePaste.cbp_txt_too_many_files = "Cannot add another attachment. Number of file attachments allowed for one update is limited to 10.";
+        cbImagePaste.cbp_txt_wrong_browser = "Your current browser cannot paste pictures. Please use Mozilla Firefox ver. >= 5, Google Chrome ver. >= 13 or Internet Explorer ver. >= 11.";
+        cbImagePaste.cbp_txt_btn_ok = "Ok";
+        cbImagePaste.cbp_txt_btn_cancel = "Cancel";
+        cbImagePaste.cbp_txt_too_big_image = "This file cannot be uploaded because it exceeds the maximum allowed file size (15 MB)";
+        cbImagePaste.cbp_max_attach_size = 15728640;
+        cbImagePaste.cbp_max_attachments = 10;
+        cbImagePaste.cbp_min_chrome_ver = 535;
+        cbImagePaste.cbp_min_firefox_ver = 5;
+        cbImagePaste.cbp_min_ie_ver = 11;
+        cbImagePaste.cbp_act_update_id = 244;
+      }(window.cbImagePaste = window.cbImagePaste || {}, j$cbp));
+    </script>
+
+    <div id="cbp_header_box">
+      <!-- canvas id="cbp_thumbnail" width="60" height="60"></canvas -->
+      <div id="cbp_instructions">&nbsp;</div>
+    </div>
+    <div id="cbp_panel_box">
+      <!-- place for pasted image editor -->
+    </div>
+  </div>
+
+  <!-- dialog to copy image link for wiki -->
+  <div id="cbp_link_dlg" title="Copy image and thumbnail link" style="display:none">
+    <input type="text" id="cbp_image_link" readonly="">
+    <p></p>
+    <input type="text" id="cbp_thumbnail_link" readonly="">
+  </div>
+
+  <script type="text/javascript">
+    if (field_formats === undefined) {
+      var field_formats = ['people']
+      var contact_filter_urls = { 'people': "/people/new/autocomplete_for_manager" };
+    } else {
+      field_formats.push('people');
+      contact_filter_urls['people'] = "/people/new/autocomplete_for_manager";
+    }
+  </script>
+
+
+
+
+</body>
+
+</html>

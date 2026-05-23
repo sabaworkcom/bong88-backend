@@ -1,0 +1,173 @@
+USE [bodb_dwrs]
+GO
+/****** Object:  StoredProcedure [dbo].[Get_GetTotalOnline_peak]    Script Date: 07/14/2013 22:21:52 ******/
+SET ANSI_NULLS ON
+GO
+SET QUOTED_IDENTIFIER ON
+GO
+ALTER PROCEDURE [dbo].[Get_GetTotalOnline_peak]
+	@Date datetime,
+	@Date1 datetime,
+	@periodID int
+AS
+SET NOCOUNT ON
+
+--temp table to store result from DB onuser
+create table #PeakConcurrentBettors (KeyID int, LogHour tinyint PRIMARY KEY, TimeRange nvarchar(20), LocalTimeRange nvarchar(20), 
+	IBC int NOT NULL default 0, 
+	INDO int NOT NULL default 0, 
+	[789y] int NOT NULL default 0, 
+	XYZ int NOT NULL default 0,
+	king int NOT NULL default 0, --king and 933
+	trojan int NOT NULL default 0,
+	[611] int NOT NULL default 0, 
+	[822] int NOT NULL default 0, 
+	[722] int NOT NULL default 0, 
+	[733] int NOT NULL default 0, 
+	[755] int NOT NULL default 0,
+	[12Bet] int NOT NULL default 0,
+	[A88] int NOT NULL default 0, 
+	[IBCWAP] int NOT NULL default 0,
+	[IBCMobile] int NOT NULL default 0, 
+	[IBCSmart] int NOT NULL default 0, 
+	Total int NOT NULL default 0, 
+	others int NOT NULL default 0,
+	[Admin] int NOT NULL default 0, 
+	Agent int NOT NULL default 0,
+	TotalGames int NOT NULL default 0, 
+	TodayGames int NOT NULL default 0,
+	LiveGames int NOT NULL default 0,
+	MaxTotal int NOT NULL default 0,
+	[M88] int NOT NULL default 0,
+	[ALog] int NOT NULL default 0,
+	[KORIBC] int NOT NULL default 0,	--serverid=121000
+	[TLC] int NOT NULL default 0,
+	[spondemo] int NOT NULL default 0,	--serverid=204000 - 204101
+	[Dela] int NOT NULL default 0,		--serverid=206000 - 206103
+	[Sungame] int NOT NULL default 0,	--serverid=207000 - 207103
+	[Mayfair] int NOT NULL default 0,	--serverid=208000 - 208103
+	[Zzun88] int NOT NULL default 0,	--serverid=209000 - 209103
+	[Haifa] int NOT NULL default 0,		--serverid=211001 
+	[bodog] int NOT NULL default 0,		--serverid=212000 - 212103
+	[Tycoon] int NOT NULL default 0,	--serverid=215001 - 215103
+	[SG8] int NOT NULL default 0,		--serverid=214001 - 214103
+	[Vwin] int NOT NULL default 0,      --serverid=213001 
+	[Macaubet] int NOT NULL default 0,  --serverid=217001 - 217103
+	[IBOBet] int NOT NULL default 0,	--serverid=216001 - 216101
+    [VCBET] int NOT NULL default 0,		--serverid=218001 - 218003
+    [AonCash] int NOT NULL default 0,	--serverid=219001
+   	[Bwinning] int NOT NULL default 0,	--serverid=220001 - 220103
+	[ITCbet] int NOT NULL default 0,	--serverid=221001 - 221103
+	[LiveBet365] int NOT NULL default 0, --serverid=222001 - 222103
+	[i668bet] int NOT NULL default 0,	--serverid=228001
+	[i228bet] int NOT NULL default 0,	--serverid=229001
+	[yq355] int NOT NULL default 0,		--serverid=225001
+	[bcr999] int NOT NULL default 0,	--serverid=226001
+	[lebao8888] int NOT NULL default 0,	--serverid=227001
+	[wplace] int NOT NULL default 0,	--serverid=223001
+	[mymbet] int NOT NULL default 0		--serverid=258001
+	)
+
+--insert data into temp table
+declare @Sql varchar(500)
+set @Sql = 
+    'insert into #PeakConcurrentBettors
+    select *
+    from openquery(db05,''set fmtonly off exec ON_USER.dbo.Dot_Admin_GetTotalOnline_Report ''''' + convert(varchar(10),@date,120) + ''''''')'
+exec(@Sql)
+--select * from #PeakConcurrentBettors
+select top 1 * from #PeakConcurrentBettors order by Total Desc
+/*SELECT Site, PeakUserCnt [Peak Online Users Count]
+FROM
+(
+	SELECT TOP 1
+		IBC,
+		INDO,
+		[789y],
+		XYZ ,
+		king,
+		trojan,
+		[611],
+		[822],
+		[722],
+		[733],
+		[755],
+		[12Bet],
+		[A88],
+		[IBCWAP],
+		[IBCMobile],
+		[IBCSmart],
+		[M88],
+		[ALog],
+		[KORIBC],
+		[TLC],
+		[spondemo],
+		[Dela],
+		[Sungame],
+		[Mayfair],
+		[Zzun88],
+		[Haifa],
+		[bodog],
+		[Tycoon],
+		[SG8],
+		[Vwin],
+		[Macaubet],
+		[IBOBet],
+		[VCBET],
+		[AonCash],
+		others
+	from #PeakConcurrentBettors ORDER BY Total DESC
+) pvt
+UNPIVOT
+(
+	PeakUserCnt FOR Site IN
+	(
+		IBC,
+		INDO,
+		[789y],
+		XYZ ,
+		king,
+		trojan,
+		[611],
+		[822],
+		[722],
+		[733],
+		[755],
+		[12Bet],
+		[A88],
+		[IBCWAP],
+		[IBCMobile],
+		[IBCSmart],
+		[M88],
+		[ALog],
+		[KORIBC],
+		[TLC],
+		[spondemo],
+		[Dela],
+		[Sungame],
+		[Mayfair],
+		[Zzun88],
+		[Haifa],
+		[bodog],
+		[Tycoon],
+		[SG8],
+		[Vwin],
+		[Macaubet],
+		[IBOBet],
+		[VCBET],
+		[AonCash],
+		others
+	)
+) AS unpvt*/
+
+/*
+exec Get_GetTotalOnline '2012-12-3'
+*/
+
+
+
+
+
+
+
+
